@@ -1,0 +1,21 @@
+const express = require("express");
+
+const {
+  createLifestyleAndDailyHabits,
+  getAllLifestyleAndDailyHabits,
+  getLifestyleAndDailyHabitsById,
+  updateLifestyleAndDailyHabits,
+  deleteLifestyleAndDailyHabits,
+} = require("../controllers/lifestyleAndDailyHabitsCtrl");
+
+const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
+
+const router = express.Router();
+
+router.post("/", authMiddleware, isAdmin, createLifestyleAndDailyHabits);
+router.get("/", authMiddleware, isAdmin, getAllLifestyleAndDailyHabits);
+router.get("/:id", authMiddleware, isAdmin, getLifestyleAndDailyHabitsById);
+router.put("/:id", authMiddleware, isAdmin, updateLifestyleAndDailyHabits);
+router.delete("/:id", authMiddleware, isAdmin, deleteLifestyleAndDailyHabits);
+
+module.exports = router;
