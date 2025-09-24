@@ -57,6 +57,13 @@ const Form = () => {
         };
   return (
     <form onSubmit={addAdminLogin} className="admin-login-form">
+      <div className="logo-container text-center mb-4">
+        <img 
+          src="/img/plant-chat-logo-transparent.svg" 
+          alt="Plant Chat Logo" 
+          className="admin-login-logo"
+        />
+      </div>
       <div className="heading text-center mb-4">
         <h3>Login to CMS dashboard</h3>
         {/* <p className="text-center">
