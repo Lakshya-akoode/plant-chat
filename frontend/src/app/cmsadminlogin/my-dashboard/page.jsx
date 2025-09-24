@@ -20,7 +20,7 @@ export default async function MyDashboardPage() {
       getPropertyTableData(filter),
       getPropertyEnquiryTableData(filter),
       getLandingEnquiryTableData(),
-      getEnquiryTableData(),
+      getEnquiryTableData(filter),
     ]);
 
     const properties = propertyRes?.items || [];
