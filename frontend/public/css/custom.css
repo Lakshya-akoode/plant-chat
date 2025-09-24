@@ -1270,6 +1270,14 @@ header.main-header .header-sticky.active .navbar{
 	/* box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); */
 }
 
+.admin-login-logo {
+	height: 55px;
+	width: auto;
+	max-width: 200px;
+	object-fit: contain;
+	margin-bottom: 0;
+}
+
 .admin-login-form .heading h3 {
 	font-size: 28px;
 	font-weight: 600;
