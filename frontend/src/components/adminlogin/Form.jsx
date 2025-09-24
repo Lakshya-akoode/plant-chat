@@ -56,8 +56,8 @@ const Form = () => {
           }
         };
   return (
-    <form  onSubmit={addAdminLogin}  >
-      <div className="heading text-center">
+    <form onSubmit={addAdminLogin} className="admin-login-form">
+      <div className="heading text-center mb-4">
         <h3>Login to CMS dashboard</h3>
         {/* <p className="text-center">
           Dont have an account?{" "}
@@ -68,57 +68,67 @@ const Form = () => {
       </div>
       {/* End .heading */}
 
-      <div className="input-group mb-2 mr-sm-2">
-        <input
-          type="text"
-          className="form-control"
-          required
-          placeholder="User Name Or Email"  value={user} onChange={(e) => setUser(e.target.value)} 
-        />
-        <div className="input-group-prepend">
-          <div className="input-group-text">
-            <i className="flaticon-user"></i>
+      <div className="form-group mb-3">
+        <div className="input-group">
+          <input
+            type="text"
+            className="form-control admin-input"
+            required
+            placeholder="User Name Or Email"  
+            value={user} 
+            onChange={(e) => setUser(e.target.value)} 
+          />
+          <div className="input-group-prepend">
+            <div className="input-group-text">
+              <i className="flaticon-user"></i>
+            </div>
           </div>
         </div>
       </div>
       {/* End .input-group */}
 
-      <div className="input-group form-group">
-        <input
-          type="password"
-          className="form-control"
-          required
-          placeholder="Password"   value={password} onChange={(e) => setPassword(e.target.value)} 
-        />
-        <div className="input-group-prepend">
-          <div className="input-group-text">
-            <i className="flaticon-password"></i>
+      <div className="form-group mb-4">
+        <div className="input-group">
+          <input
+            type="password"
+            className="form-control admin-input"
+            required
+            placeholder="Password"   
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+          />
+          <div className="input-group-prepend">
+            <div className="input-group-text">
+              <i className="flaticon-password"></i>
+            </div>
           </div>
         </div>
       </div>
       {/* End .input-group */}
 
-      <div className="form-group form-check custom-checkbox mb-3">
-        <input
-          className="form-check-input"
-          type="checkbox"
-          value=""
-          id="remeberMe"
-        />
-        <label
-          className="form-check-label form-check-label"
-          htmlFor="remeberMe"
-        >
-          Remember me
-        </label>
+      <div className="form-group form-check custom-checkbox mb-4 d-flex justify-content-between align-items-center">
+        <div className="d-flex align-items-center">
+          <input
+            className="form-check-input me-2"
+            type="checkbox"
+            value=""
+            id="remeberMe"
+          />
+          <label
+            className="form-check-label"
+            htmlFor="remeberMe"
+          >
+            Remember me
+          </label>
+        </div>
 
-        <a className="btn-fpswd float-end" href="#">
+        <a className="btn-fpswd text-decoration-none" href="#">
           Forgot password?
         </a>
       </div>
       {/* End .form-group */}
 
-      <button type="submit" className="btn btn-log w-100 btn-thm">
+      <button type="submit" className="btn admin-login-btn w-100">
         Log In
       </button>
       <ToastContainer />
