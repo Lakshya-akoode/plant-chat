@@ -83,6 +83,36 @@ const login = asyncHandler(async (req, res) => {
   }
 });
 
+// admin login
+const adminLogin = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    res.status(404);
+    throw new Error("Admin not found");
+  }
+
+  if (user.role !== "admin") {
+    res.status(403);
+    throw new Error("Access denied. Not an admin");
+  }
+
+  if (user && (await user.matchPassword(password))) {
+    res.json({
+      _id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      token: generateToken(user._id),
+    });
+  } else {
+    res.status(401);
+    throw new Error("Invalid email or password");
+  }
+});
+
 // verify phn number
 const verifyPhone = asyncHandler(async (req, res) => {
   const { phone } = req.body;
@@ -254,6 +284,7 @@ const verifyUserByAdmin = asyncHandler(async (req, res) => {
 module.exports = {
   registerUser,
   login,
+  adminLogin,
   verifyPhone,
   confirmOtp,
   getUsers,

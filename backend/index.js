@@ -30,21 +30,21 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use("/api/users", userRoutes);
-app.use("/api/basic-identity", basicIdentityRoutes);
-app.use("/api/location-housing", locationHousingRoutes);
-app.use("/api/education-occupation", educationOccupationRoutes);
-app.use("/api/lifestyle-daily-habits", lifestyleAndDailyHabitsRoutes);
-app.use("/api/diet-nutrition", dietNutritionRoutes);
-app.use("/api/plant-interaction", plantInteractionRoutes);
-app.use("/api/social-consumer-substance-use", socialConsumerSubstanceUseRoutes);
-app.use("/api/technology-access", technologyAndAccessRoutes);
-app.use("/api/plant-growth-log", plantGrowthLogRoutes);
-app.use("/api/plant-extract-use-log", plantExtractUseLogRoutes);
-app.use("/api/diet-log", dietLogRoutes);
-app.use("/api/lifestyle-activity-log", lifestyleActivityLogRoutes);
-app.use("/api/wellness-symptom-log", wellnessSymptomLogRoutes);
-app.use("/api/parenting-family-log", parentingFamilyLogRoutes);
+app.use("/admin/api/users", userRoutes);
+app.use("/admin/api/basic-identity", basicIdentityRoutes);
+app.use("/admin/api/location-housing", locationHousingRoutes);
+app.use("/admin/api/education-occupation", educationOccupationRoutes);
+app.use("/admin/api/lifestyle-daily-habits", lifestyleAndDailyHabitsRoutes);
+app.use("/admin/api/diet-nutrition", dietNutritionRoutes);
+app.use("/admin/api/plant-interaction", plantInteractionRoutes);
+app.use("/admin/api/social-consumer-substance-use", socialConsumerSubstanceUseRoutes);
+app.use("/admin/api/technology-access", technologyAndAccessRoutes);
+app.use("/admin/api/plant-growth-log", plantGrowthLogRoutes);
+app.use("/admin/api/plant-extract-use-log", plantExtractUseLogRoutes);
+app.use("/admin/api/diet-log", dietLogRoutes);
+app.use("/admin/api/lifestyle-activity-log", lifestyleActivityLogRoutes);
+app.use("/admin/api/wellness-symptom-log", wellnessSymptomLogRoutes);
+app.use("/admin/api/parenting-family-log", parentingFamilyLogRoutes);
 
 // app.use(notFound);
 // app.use(errorHandler);

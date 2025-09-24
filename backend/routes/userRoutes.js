@@ -2,6 +2,7 @@ const express = require("express");
 const {
   registerUser,
   login,
+  adminLogin,
   verifyPhone,
   confirmOtp,
   getUsers,
@@ -16,6 +17,7 @@ const router = express.Router();
 // Public
 router.post("/register", registerUser);
 router.post("/login", login);
+router.post('/admin-login',adminLogin);
 
 // User verification
 router.post("/verify-phone", authMiddleware, verifyPhone);
