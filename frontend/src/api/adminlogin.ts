@@ -1,6 +1,6 @@
 export const addAdminLoginAPI = async (title) => {
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/user/admin-login", {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/users/admin-login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
