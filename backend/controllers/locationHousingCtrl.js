@@ -118,7 +118,9 @@ const updateLocationHousing = async (req, res) => {
 // delete
 const deleteLocationHousing = async (req, res) => {
   try {
-    const locationHousing = await LocationHousing.findByIdAndDelete(req.params.id);
+    const locationHousing = await LocationHousing.findByIdAndDelete(
+      req.params.id
+    );
     if (!locationHousing)
       return res.status(404).json({
         status: "error",

@@ -133,7 +133,7 @@ const adminLogin = asyncHandler(async (req, res) => {
 
   if (user && (await user.matchPassword(password))) {
     res.json({
-      status: "Success",
+      status: "success",
       message: "Admin login successful",
       data: {
         _id: user.id,
@@ -151,7 +151,7 @@ const adminLogin = asyncHandler(async (req, res) => {
       code: 500,
       errors: error.errors,
       timestamp: new Date().toISOString(),
-    })
+    });
   }
 });
 
@@ -162,13 +162,21 @@ const verifyPhone = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user.id);
 
   if (!user) {
-    res.status(404);
-    throw new Error("User not found");
+    res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (user.role !== "user") {
-    res.status(403);
-    throw new Error("Admins cannot add phone numbers");
+    res.status(403).json({
+      status: "error",
+      message: "Admins cannot add phone numbers",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   user.phone = phone;
@@ -179,7 +187,11 @@ const verifyPhone = asyncHandler(async (req, res) => {
 
   await user.save();
 
-  res.json({ message: "OTP sent to phone (mocked as 123456)" });
+  res.json({
+    status: "success",
+    message: "OTP sent to phone (mocked as 123456)",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // verify phone by email
@@ -187,15 +199,23 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const { email, phone } = req.body;
 
   if (!email || !phone) {
-    res.status(400);
-    throw new Error("Email and phone are required");
+    res.status(400).json({
+      status: "error",
+      message: "Email and phone are required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   const user = await User.findOne({ email });
 
   if (!user) {
-    res.status(404);
-    throw new Error("User not found");
+    res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   user.phone = phone;
@@ -206,8 +226,9 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   await user.save();
 
   res.json({
+    status: "success",
     message: "OTP sent to phone",
-    user: {
+    data: {
       _id: user._id,
       name: user.name,
       email: user.email,
@@ -226,21 +247,41 @@ const confirmOtp = asyncHandler(async (req, res) => {
   const { phone, otp } = req.body;
 
   if (!phone || !otp) {
-    return res.status(400).json({ message: "Phone and OTP are required" });
+    return res.status(400).json({
+      status: "error",
+      message: "Phone and OTP are required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   const user = await User.findOne({ phone });
 
   if (!user) {
-    return res.status(404).json({ message: "User not found" });
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (user.role !== "user") {
-    return res.status(403).json({ message: "Admins cannot confirm OTP" });
+    return res.status(403).json({
+      status: "error",
+      message: "Admins cannot confirm OTP",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (user.otp !== otp) {
-    return res.status(400).json({ message: "Invalid OTP" });
+    return res.status(400).json({
+      status: "error",
+      message: "Invalid OTP",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   user.phone = phone;
@@ -249,9 +290,10 @@ const confirmOtp = asyncHandler(async (req, res) => {
   await user.save();
 
   res.json({
+    status: "success",
     message: "Phone added and verified successfully",
     badge: user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
-    user: {
+    data: {
       _id: user._id,
       name: user.name,
       email: user.email,
@@ -260,6 +302,7 @@ const confirmOtp = asyncHandler(async (req, res) => {
       isPhoneVerified: user.isPhoneVerified,
       role: user.role,
     },
+    timestamp: new Date().toISOString(),
   });
 });
 
@@ -270,13 +313,21 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email });
 
   if (!user) {
-    res.status(404);
-    throw new Error("User not found");
+    res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   if (user.otp !== otp) {
-    res.status(400);
-    throw new Error("Invalid OTP");
+    res.status(400).json({
+      status: "error",
+      message: "Invalid OTP",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   user.isEmailVerified = true;
@@ -284,8 +335,13 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
   await user.save();
 
   res.json({
+    status: "success",
     message: "Email verified successfully",
-    badge: user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+    data: {
+      badge:
+        user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+    },
+    timestamp: new Date().toISOString(),
   });
 });
 
@@ -304,7 +360,12 @@ const getUsers = asyncHandler(async (req, res) => {
     updatedAt: user.updatedAt,
     badge: user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
   }));
-  res.json(usersWithBadge);
+  res.json({
+    status: "success",
+    message: "Users fetched successfully",
+    data: usersWithBadge,
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // verify user
@@ -313,14 +374,23 @@ const verifyUserByAdmin = asyncHandler(async (req, res) => {
   const user = await User.findById(id);
 
   if (!user) {
-    res.status(404);
-    throw new Error("User not found");
+    res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
   }
 
   user.isPhoneVerified = true;
   await user.save();
 
-  res.json({ message: "User verified by admin", user });
+  res.json({
+    status: "success",
+    message: "User verified by admin",
+    data: user,
+    timestamp: new Date().toISOString(),
+  });
 });
 
 module.exports = {
