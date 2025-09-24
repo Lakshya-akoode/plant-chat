@@ -30,12 +30,16 @@
     height: auto;
     border-right: 1px solid var(--light-color);
     box-shadow: none;
+    background: #2c3e50;
+    min-height: 100vh;
   }
   
   .dashboard_sidebar_menu {
     position: relative;
     width: 300px;
     flex-shrink: 0;
+    background: #2c3e50;
+    min-height: 100vh;
   }
   
   /* Hide mobile toggle button on desktop */
@@ -243,12 +247,16 @@
 .maxw100flex-992 {
   max-width: 100%;
   flex: 1;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 @media (max-width: 991px) {
   .maxw100flex-992 {
     max-width: 100%;
     flex: 1 1 100%;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 }
 
@@ -256,7 +264,25 @@
   .maxw100flex-992 {
     max-width: calc(100% - 300px);
     flex: 1;
+    padding-left: 30px;
+    padding-right: 30px;
   }
+}
+
+/* Dashboard section styling to match plantchatold */
+.our-dashbord {
+  padding: 40px 0;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.our-dashbord .container-fluid {
+  padding: 0;
+}
+
+.our-dashbord .row {
+  margin: 0;
+  height: 100%;
 }
 
 /* Responsive Design */
