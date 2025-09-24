@@ -1,46 +1,88 @@
 const DietLog = require("../models/dietLog");
 
-//create
+// create
 const createDietLog = async (req, res) => {
   try {
+    const { userId } = req.body;
+
+    const existing = await DietLog.findOne({ userId });
+    if (existing) {
+      return res.status(400).json({
+        status: "error",
+        message: "Diet Log for this user already exists",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
     const dietLog = await DietLog.create(req.body);
-    res.status(200).json(dietLog);
-  } catch (e) {
+    res.status(200).json({
+      status: "success",
+      message: "Diet Log created successfully",
+      data: dietLog,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
     res.status(500).json({
-      message: e.message,
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//get all
+// get all
 const getAllDietLog = async (req, res) => {
   try {
     const dietLog = await DietLog.find();
-    res.status(200).json(dietLog);
-  } catch (e) {
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: dietLog,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: e.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//get by id
+// get by id
 const getDietLogById = async (req, res) => {
   try {
     const dietLog = await DietLog.findById(req.params.id);
     if (!dietLog)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Diet Log not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(dietLog);
-  } catch (e) {
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: dietLog,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: e.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//update
+// update
 const updateDietLog = async (req, res) => {
   try {
     const dietLog = await DietLog.findByIdAndUpdate(req.params.id, req.body, {
@@ -48,28 +90,54 @@ const updateDietLog = async (req, res) => {
     });
     if (!dietLog)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Diet Log not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(dietLog);
-  } catch (e) {
+    res.status(200).json({
+      status: "success",
+      message: "Diet Log updated successfully",
+      data: dietLog,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: e.message,
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//delete
+// delete
 const deleteDietLog = async (req, res) => {
   try {
     const dietLog = await DietLog.findByIdAndDelete(req.params.id);
     if (!dietLog)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Diet Log not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(dietLog);
-  } catch (e) {
+    res.status(200).json({
+      status: "success",
+      message: "Diet Log deleted successfully",
+      data: dietLog,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: e.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: { general: err.message },
+      timestamp: new Date().toISOString(),
     });
   }
 };

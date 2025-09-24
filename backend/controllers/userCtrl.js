@@ -10,8 +10,13 @@ const registerUser = asyncHandler(async (req, res) => {
 
   const userExists = await User.findOne({ email });
   if (userExists) {
-    res.status(400);
-    throw new Error("User already exists");
+    res.status(400).json({
+      status: "error",
+      message: "User already exists",
+      code: 400,
+      errors: { email: "Email already registered" },
+      timestamp: new Date().toISOString(),
+    });
   }
 
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
@@ -42,20 +47,29 @@ const registerUser = asyncHandler(async (req, res) => {
       text: `Your OTP is: ${otp}`,
     });
     res.status(201).json({
+      status: "success",
       message: "User registered. Please verify your email using OTP sent.",
-      _id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      isEmailVerified: user.isEmailVerified,
-      isPhoneVerified: user.isPhoneVerified,
-      badge:
-        user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
-      token: generateToken(user._id),
+      data: {
+        _id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isEmailVerified: user.isEmailVerified,
+        isPhoneVerified: user.isPhoneVerified,
+        badge:
+          user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+        token: generateToken(user._id),
+      },
+      timestamp: new Date().toISOString(),
     });
   } else {
-    res.status(400);
-    throw new Error("Invalid user data");
+    res.status(500).json({
+      status: "error",
+      message: "Invalid user data",
+      code: 400,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
+    });
   }
 });
 
@@ -67,19 +81,77 @@ const login = asyncHandler(async (req, res) => {
 
   if (user && (await user.matchPassword(password))) {
     res.json({
-      _id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      isEmailVerified: user.isEmailVerified,
-      isPhoneVerified: user.isPhoneVerified,
-      badge:
-        user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
-      token: generateToken(user._id),
+      status: "success",
+      message: "Login successful",
+      data: {
+        _id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isEmailVerified: user.isEmailVerified,
+        isPhoneVerified: user.isPhoneVerified,
+        badge:
+          user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+        token: generateToken(user._id),
+      },
+      timestamp: new Date().toISOString(),
     });
   } else {
-    res.status(401);
-    throw new Error("Invalid email or password");
+    res.status(500).json({
+      status: "error",
+      message: "Invalid email or password",
+      code: 400,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
+// admin login
+const adminLogin = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    res.status(404).json({
+      status: "error",
+      message: "Admin Not Found",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.role !== "admin") {
+    res.status(403).json({
+      status: "error",
+      message: "Access denied, not an admin",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user && (await user.matchPassword(password))) {
+    res.json({
+      status: "Success",
+      message: "Admin login successful",
+      data: {
+        _id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        token: generateToken(user._id),
+      },
+      timestamp: new Date().toISOString(),
+    });
+  } else {
+    res.status(500).json({
+      status: "error",
+      message: "Invalid email or password",
+      code: 500,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
+    })
   }
 });
 
@@ -254,6 +326,7 @@ const verifyUserByAdmin = asyncHandler(async (req, res) => {
 module.exports = {
   registerUser,
   login,
+  adminLogin,
   verifyPhone,
   confirmOtp,
   getUsers,

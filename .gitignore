@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 frontend/node_modules/
+frontend/.next/
+plantchatnext/node_modules/
+plantchatnext/.next/
+backend/node_modules/
 /.pnp
 .pnp.*
 .yarn/*

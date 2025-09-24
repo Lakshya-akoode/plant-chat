@@ -36,12 +36,12 @@ const Form = () => {
            
             setUser("");
             setPassword("");
-            if (data.status=="success") {
+            if (data.status=="Success") {
               toast.success("Login successful!");
               // toast.success("Login successful!");
               localStorage.setItem("user", JSON.stringify(data.data));
               // alert(data.message);
-              router.push("/akoodeadmin/my-dashboard");
+              router.push("/cmsadminlogin/my-dashboard");
               const userData = JSON.parse(localStorage.getItem("user"));
               
             } else
