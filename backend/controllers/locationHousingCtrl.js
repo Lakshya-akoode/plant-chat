@@ -1,13 +1,33 @@
 const LocationHousing = require("../models/locationHousing");
 
-//create
+// create
 const createLocationHousing = async (req, res) => {
   try {
+    const { userId } = req.body;
+
+    const existing = await LocationHousing.findOne({ userId });
+    if (existing) {
+      return res.status(400).json({
+        status: "error",
+        message: "Location Housing for this user already exists",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
     const locationHousing = await LocationHousing.create(req.body);
-    res.status(200).json(locationHousing);
+    res.status(200).json({
+      status: "success",
+      message: "Location Housing created successfully",
+      data: locationHousing,
+      timestamp: new Date().toISOString(),
+    });
   } catch (error) {
     res.status(500).json({
-      message: error.message,
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
@@ -16,31 +36,53 @@ const createLocationHousing = async (req, res) => {
 const getAllLocationHousing = async (req, res) => {
   try {
     const locationHousing = await LocationHousing.find();
-    res.status(200).json(locationHousing);
-  } catch (error) {
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: locationHousing,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: error.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//get by id
+// get by id
 const getLocationHousingById = async (req, res) => {
   try {
     const locationHousing = await LocationHousing.findById(req.params.id);
     if (!locationHousing)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Location Housing not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(locationHousing);
-  } catch (error) {
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: locationHousing,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
     res.status(500).json({
-      message: error.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//update
+// update
 const updateLocationHousing = async (req, res) => {
   try {
     const locationHousing = await LocationHousing.findByIdAndUpdate(
@@ -50,29 +92,54 @@ const updateLocationHousing = async (req, res) => {
     );
     if (!locationHousing)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Location Housing not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(locationHousing);
+    res.status(200).json({
+      status: "success",
+      message: "Location Housing updated successfully",
+      data: locationHousing,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
 
-//delete
+// delete
 const deleteLocationHousing = async (req, res) => {
   try {
-    const locationHousing = await LocationHousing.findByIdAndDelete(
-      req.params.id
-    );
+    const locationHousing = await LocationHousing.findByIdAndDelete(req.params.id);
     if (!locationHousing)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Location Housing not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
+    res.status(200).json({
+      status: "success",
+      message: "Location Housing deleted successfully",
+      data: locationHousing,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: { general: err.message },
+      timestamp: new Date().toISOString(),
     });
   }
 };
@@ -82,5 +149,5 @@ module.exports = {
   getAllLocationHousing,
   getLocationHousingById,
   updateLocationHousing,
-  deleteLocationHousing
+  deleteLocationHousing,
 };
