@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
 import MyDashboard from "@/components/dashboard/my-dashboard";
-import { getPropertyTableData } from "@/api/property";
-import { getPropertyEnquiryTableData } from "@/api/propertyenquiry";
-import { getLandingEnquiryTableData } from "@/api/landingenquiry";
-import { getEnquiryTableData } from "@/api/enquiry";
+// import { getPropertyTableData } from "@/api/property";
+// import { getPropertyEnquiryTableData } from "@/api/propertyenquiry";
+// import { getLandingEnquiryTableData } from "@/api/landingenquiry";
+// import { getEnquiryTableData } from "@/api/enquiry";
 export const metadata = {
   title: 'Dashboard || akoode - Real Estate React Template',
   description:
@@ -16,17 +16,22 @@ export default async function MyDashboardPage() {
     limit: 1000,
     page:  1
   }
-    const [propertyRes, enqueryCountProperty, enqueryCountLanding, enqueryCount] = await Promise.all([
-      getPropertyTableData(filter),
-      getPropertyEnquiryTableData(filter),
-      getLandingEnquiryTableData(),
-      getEnquiryTableData(filter),
-    ]);
+    // const [propertyRes, enqueryCountProperty, enqueryCountLanding, enqueryCount] = await Promise.all([
+    //   getPropertyTableData(filter),
+    //   getPropertyEnquiryTableData(filter),
+    //   getLandingEnquiryTableData(),
+    //   getEnquiryTableData(filter),
+    // ]);
 
-    const properties = propertyRes?.items || [];
-    const enqueryProperty = enqueryCountProperty || [];
-    const enqueryLanding = enqueryCountLanding || [];
-    const enquery = enqueryCount || [];
+    // const properties = propertyRes?.items || [];
+    // const enqueryProperty = enqueryCountProperty || [];
+    // const enqueryLanding = enqueryCountLanding || [];
+    // const enquery = enqueryCount || [];
+
+    const properties =  [];
+    const enqueryProperty = [];
+    const enqueryLanding = [];
+    const enquery = [];
 
     return (
       <MyDashboard

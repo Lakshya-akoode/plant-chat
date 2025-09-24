@@ -16,7 +16,7 @@ export default function AdminLayout({ children }) {
         <link rel="stylesheet" href="/admin/css/main.css" />
         <link rel="stylesheet" href="/admin/css/dashbord_navitaion.css" />
         <link rel="stylesheet" href="/admin/css/flaticon.css" />
-        <link rel="stylesheet" href="/admin/css/dashboard-custom.css" />
+        {/* <link rel="stylesheet" href="/admin/css/dashboard-custom.css" /> */}
       </head>
       {children}
     </>
