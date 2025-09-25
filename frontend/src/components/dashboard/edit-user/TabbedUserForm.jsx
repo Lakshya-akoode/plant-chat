@@ -1,0 +1,1747 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter, useParams } from "next/navigation";
+import { getUserById, updateUserAPI } from "../../../api/user";
+import SocialSubstanceTab from "./SocialSubstanceTab";
+
+const TabbedUserForm = () => {
+  const params = useParams();
+  const id = params?.id;
+  const router = useRouter();
+  
+  const [activeTab, setActiveTab] = useState("profile");
+  const [agent, setAgent] = useState({ 
+    title: "", 
+    status: false,
+    name: "",
+    email: "",
+    phone: ""
+  });
+
+  const [basicIdentity, setBasicIdentity] = useState({
+    dateOfBirth: "",
+    genderIdentity: "",
+    genderOther: "",
+    ethnicity: [],
+    ethinicityOther: "",
+    maritalStatus: "",
+    maritalStatusOther: "",
+    numberOfChildren: "",
+    agesOfchildren: []
+  });
+
+  const [locationHousing, setLocationHousing] = useState({
+    country: "",
+    stateOrProvince: "",
+    cityOrZip: "",
+    livingEnvironment: "",
+    livingEnvironmentOther: "",
+    housingType: "",
+    housingTypeOther: "",
+    homeOwnership: "",
+    homeOwnershipOther: "",
+    householdSize: "",
+    petsInHousehold: "",
+    petsDetails: "",
+    petsOther: ""
+  });
+
+  const [educationOccupation, setEducationOccupation] = useState({
+    highestEducationLevel: "",
+    highestEducationLevelOther: "",
+    employmentStatus: "",
+    employmentStatusOther: "",
+    occupation: "",
+    occupationOther: "",
+    industry: [],
+    householdIncomeBracket: ""
+  });
+
+  const [lifestyleHabits, setLifestyleHabits] = useState({
+    exerciseType: "",
+    exerciseTypeOther: "",
+    durationMinutes: "",
+    perceivedExertion: "",
+    stressRatingBefore: "",
+    stressAfterExercise: "",
+    sleepQualityRating: "",
+    dreamJournal: "",
+    dreamJournalEntry: "",
+    activityLoadIndex: ""
+  });
+
+  const [dietNutrition, setDietNutrition] = useState({
+    dietStyle: "",
+    dietStyleOther: "",
+    primaryProteinSources: "",
+    proteinOther: "",
+    cookingHabits: "",
+    cookingOther: "",
+    caffeineIntake: "",
+    waterIntake: "",
+    favoriteFoodCategories: [],
+    favoriteFoodOther: "",
+    supplementUse: "",
+    supplementTypes: [],
+    supplementOther: ""
+  });
+
+  const [plantInteraction, setPlantInteraction] = useState({
+    extractType: "",
+    extractTypeOther: "",
+    doseSizeAndFrequency: "",
+    purpose: "",
+    purposeOther: "",
+    preuseSymptoms: "",
+    preuseSymptomsOther: "",
+    postuseSymptoms: "",
+    postuseSymptomsOther: "",
+    beforeAfterDeltaScores: ""
+  });
+
+  const [socialSubstance, setSocialSubstance] = useState({
+    supportSystemStrength: "",
+    religiousAffiliation: "",
+    religiousOther: "",
+    primaryTransportation: "",
+    transportOther: "",
+    accessToNature: "",
+    communityInvolvement: [],
+    communityOther: "",
+    shopsHealthProducts: "",
+    healthProducts: [],
+    healthProductOther: "",
+    tobaccoUse: "",
+    caffeineUse: "",
+    alcoholUse: "",
+    recoveringAlcoholic: "",
+    illicitDrugUse: "",
+    pharmaceuticalsUse: "",
+    pharmaceuticalDependence: "",
+    addictionHistory: "",
+    cannabisUse: ""
+  });
+
+  const [technologyAccess, setTechnologyAccess] = useState({
+    mostUsedDevice: "",
+    internetAccessType: "",
+    TechComfortLevel: ""
+  });
+  const [loading, setLoading] = useState(true);
+
+  const tabs = [
+    { id: "profile", label: "Profile" },
+    { id: "basic-identity", label: "Basic Identity" },
+    { id: "location-housing", label: "Location & Housing" },
+    { id: "education-occupation", label: "Education & Occupation" },
+    { id: "lifestyle-habits", label: "Lifestyle & Habits" },
+    { id: "diet-nutrition", label: "Diet & Nutrition" },
+    { id: "plant-interaction", label: "Plant Interaction" },
+    { id: "social-substance", label: "Social Consumer & Substance use behaviour" },
+    { id: "technology-access", label: "Technology & Access" }
+  ];
+
+  useEffect(() => {
+    if (!id) return;
+
+    const fetchAgent = async () => {
+      try {
+        const data = await getUserById(id);
+        setAgent({ 
+          title: data.data.title || "", 
+          status: data.data.status || false,
+          name: data.data.name || "",
+          email: data.data.email || "",
+          phone: data.data.phone || ""
+        });
+      } catch (error) {
+        console.error("Error fetching User:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchAgent();
+  }, [id]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const updateData = {
+        title: agent.title,
+        status: agent.status,
+        name: agent.name,
+        email: agent.email,
+        phone: agent.phone
+      };
+      await updateUserAPI(id, updateData);
+      alert("User updated successfully!");
+      router.push("/cmsadminlogin/my-user");
+    } catch (error) {
+      alert("Failed to update User.");
+      console.error(error);
+    }
+  };
+
+  const handleChange = (e) => {
+    setAgent((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleBasicIdentityChange = (e) => {
+    const { name, value } = e.target;
+    setBasicIdentity((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleLocationHousingChange = (e) => {
+    const { name, value } = e.target;
+    setLocationHousing((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleEducationOccupationChange = (e) => {
+    const { name, value } = e.target;
+    setEducationOccupation((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleLifestyleHabitsChange = (e) => {
+    const { name, value } = e.target;
+    setLifestyleHabits((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleDietNutritionChange = (e) => {
+    const { name, value } = e.target;
+    setDietNutrition((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handlePlantInteractionChange = (e) => {
+    const { name, value } = e.target;
+    setPlantInteraction((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSocialSubstanceChange = (e) => {
+    const { name, value } = e.target;
+    setSocialSubstance((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleTechnologyAccessChange = (e) => {
+    const { name, value } = e.target;
+    setTechnologyAccess((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleStatusChange = () => {
+    setAgent((prev) => ({ ...prev, status: !prev.status }));
+  };
+
+  const handleBack = () => {
+    const currentIndex = tabs.findIndex(tab => tab.id === activeTab);
+    if (currentIndex > 0) {
+      setActiveTab(tabs[currentIndex - 1].id);
+    }
+  };
+
+  const handleContinue = () => {
+    const currentIndex = tabs.findIndex(tab => tab.id === activeTab);
+    if (currentIndex < tabs.length - 1) {
+      setActiveTab(tabs[currentIndex + 1].id);
+    }
+  };
+
+  const handleBackToUserList = () => {
+    window.location.href = '/cmsadminlogin/my-user';
+  };
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "profile":
+        return (
+          <div className="row">
+            <div className="col-lg-12">
+              <div className="my_profile_setting_input form-group">
+                <label>User Profile Overview</label>
+                <p className="text-muted mb-4">This section provides a comprehensive overview of the user's profile information.</p>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="my_profile_setting_input form-group">
+                      <label htmlFor="userName">Name</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        id="userName"
+                        name="name"
+                        value={agent.name}
+                        onChange={handleChange}
+                        placeholder="Enter user name"
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="my_profile_setting_input form-group">
+                      <label htmlFor="userEmail">Email</label>
+                      <input
+                        type="email"
+                        className="form-control"
+                        id="userEmail"
+                        name="email"
+                        value={agent.email}
+                        onChange={handleChange}
+                        placeholder="Enter email address"
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="my_profile_setting_input form-group">
+                      <label htmlFor="userPhone">Phone</label>
+                      <input
+                        type="tel"
+                        className="form-control"
+                        id="userPhone"
+                        name="phone"
+                        value={agent.phone}
+                        onChange={handleChange}
+                        placeholder="Enter phone number"
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="my_profile_setting_input form-group">
+                      <label>User ID</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={id}
+                        disabled
+                        style={{ backgroundColor: '#f8f9fa', color: '#6c757d' }}
+                      />
+                    </div>
+                  </div>
+                </div>
+                {/* Action Buttons for Profile Tab - Back and Continue */}
+                <div className="row mt-4">
+                  <div className="col-12">
+                    <div className="d-flex justify-content-between">
+                      <button 
+                        type="button" 
+                        className="btn btn1" 
+                        onClick={handleBackToUserList}
+                      >
+                        Back
+                      </button>
+                      <button 
+                        type="button" 
+                        className="btn btn2" 
+                        onClick={handleContinue}
+                      >
+                        Continue
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "basic-identity":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="dateOfBirth">Date of Birth</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  id="dateOfBirth"
+                  name="dateOfBirth"
+                  value={basicIdentity.dateOfBirth}
+                  onChange={handleBasicIdentityChange}
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Gender Identity</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="genderIdentity"
+                  value={basicIdentity.genderIdentity}
+                  onChange={handleBasicIdentityChange}
+                >
+                  <option value="">Select Gender Identity</option>
+                  <option value="Male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {basicIdentity.genderIdentity === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="genderOther">Please specify gender</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="genderOther"
+                    name="genderOther"
+                    value={basicIdentity.genderOther}
+                    onChange={handleBasicIdentityChange}
+                    placeholder="Enter gender identity"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Marital Status</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="maritalStatus"
+                  value={basicIdentity.maritalStatus}
+                  onChange={handleBasicIdentityChange}
+                >
+                  <option value="">Select Marital Status</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                  <option value="Domestic Partnership">Domestic Partnership</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {basicIdentity.maritalStatus === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="maritalStatusOther">Please specify marital status</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="maritalStatusOther"
+                    name="maritalStatusOther"
+                    value={basicIdentity.maritalStatusOther}
+                    onChange={handleBasicIdentityChange}
+                    placeholder="Enter marital status"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Number of Children</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="numberOfChildren"
+                  value={basicIdentity.numberOfChildren}
+                  onChange={handleBasicIdentityChange}
+                >
+                  <option value="">Select Number of Children</option>
+                  <option value="None">None</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5+">5+</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Ethnicity</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="ethnicity"
+                  value={basicIdentity.ethnicity[0] || ""}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setBasicIdentity(prev => ({
+                      ...prev,
+                      ethnicity: value ? [value] : []
+                    }));
+                  }}
+                >
+                  <option value="">Select Ethnicity</option>
+                  <option value="White">White</option>
+                  <option value="Black / African descent">Black / African descent</option>
+                  <option value="Hispanic / Latino">Hispanic / Latino</option>
+                  <option value="Asian / Pacific Islander">Asian / Pacific Islander</option>
+                  <option value="Native American / Indigenous">Native American / Indigenous</option>
+                  <option value="Middle Eastern / North African">Middle Eastern / North African</option>
+                  <option value="Mixed race">Mixed race</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {basicIdentity.ethnicity[0] === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="ethinicityOther">Please specify ethnicity</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="ethinicityOther"
+                    name="ethinicityOther"
+                    value={basicIdentity.ethinicityOther}
+                    onChange={handleBasicIdentityChange}
+                    placeholder="Enter ethnicity"
+                  />
+                </div>
+              </div>
+            )}
+            {/* Action Buttons for Basic Identity Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "location-housing":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="country">Country</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="country"
+                  name="country"
+                  value={locationHousing.country}
+                  onChange={handleLocationHousingChange}
+                  placeholder="Enter country"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="stateOrProvince">State or Province</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="stateOrProvince"
+                  name="stateOrProvince"
+                  value={locationHousing.stateOrProvince}
+                  onChange={handleLocationHousingChange}
+                  placeholder="Enter state or province"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="cityOrZip">City or ZIP Code</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="cityOrZip"
+                  name="cityOrZip"
+                  value={locationHousing.cityOrZip}
+                  onChange={handleLocationHousingChange}
+                  placeholder="Enter city or ZIP code"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Living Environment</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="livingEnvironment"
+                  value={locationHousing.livingEnvironment}
+                  onChange={handleLocationHousingChange}
+                >
+                  <option value="">Select Living Environment</option>
+                  <option value="Urban">Urban</option>
+                  <option value="Suburban">Suburban</option>
+                  <option value="Rural">Rural</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {locationHousing.livingEnvironment === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="livingEnvironmentOther">Please specify living environment</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="livingEnvironmentOther"
+                    name="livingEnvironmentOther"
+                    value={locationHousing.livingEnvironmentOther}
+                    onChange={handleLocationHousingChange}
+                    placeholder="Enter living environment"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Housing Type</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="housingType"
+                  value={locationHousing.housingType}
+                  onChange={handleLocationHousingChange}
+                >
+                  <option value="">Select Housing Type</option>
+                  <option value="House">House</option>
+                  <option value="Apartment / Condo">Apartment / Condo</option>
+                  <option value="Shared Housing">Shared Housing</option>
+                  <option value="Transitional / Temporary">Transitional / Temporary</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {locationHousing.housingType === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="housingTypeOther">Please specify housing type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="housingTypeOther"
+                    name="housingTypeOther"
+                    value={locationHousing.housingTypeOther}
+                    onChange={handleLocationHousingChange}
+                    placeholder="Enter housing type"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Home Ownership</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="homeOwnership"
+                  value={locationHousing.homeOwnership}
+                  onChange={handleLocationHousingChange}
+                >
+                  <option value="">Select Home Ownership</option>
+                  <option value="Own">Own</option>
+                  <option value="Rent">Rent</option>
+                  <option value="Living with family / friends (no rent)">Living with family / friends (no rent)</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {locationHousing.homeOwnership === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="homeOwnershipOther">Please specify home ownership</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="homeOwnershipOther"
+                    name="homeOwnershipOther"
+                    value={locationHousing.homeOwnershipOther}
+                    onChange={handleLocationHousingChange}
+                    placeholder="Enter home ownership"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="householdSize">Household Size</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="householdSize"
+                  name="householdSize"
+                  value={locationHousing.householdSize}
+                  onChange={handleLocationHousingChange}
+                  placeholder="Enter number of people in household"
+                  min="1"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Pets in Household</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="petsInHousehold"
+                  value={locationHousing.petsInHousehold}
+                  onChange={handleLocationHousingChange}
+                >
+                  <option value="">Select Pets in Household</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+            {locationHousing.petsInHousehold === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>Pet Details</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="petsDetails"
+                    value={locationHousing.petsDetails}
+                    onChange={handleLocationHousingChange}
+                  >
+                    <option value="">Select Pet Type</option>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Bird">Bird</option>
+                    <option value="Reptile">Reptile</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            )}
+            {locationHousing.petsDetails === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="petsOther">Please specify pet type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="petsOther"
+                    name="petsOther"
+                    value={locationHousing.petsOther}
+                    onChange={handleLocationHousingChange}
+                    placeholder="Enter pet type"
+                  />
+                </div>
+              </div>
+            )}
+            {/* Action Buttons for Location & Housing Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "education-occupation":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Highest Education Level</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="highestEducationLevel"
+                  value={educationOccupation.highestEducationLevel}
+                  onChange={handleEducationOccupationChange}
+                >
+                  <option value="">Select Education Level</option>
+                  <option value="No formal education">No formal education</option>
+                  <option value="High school diploma / GED">High school diploma / GED</option>
+                  <option value="Vocational / Trade school">Vocational / Trade school</option>
+                  <option value="Some college, no degree">Some college, no degree</option>
+                  <option value="Associate's degree">Associate's degree</option>
+                  <option value="Bachelor's degree">Bachelor's degree</option>
+                  <option value="Master's degree">Master's degree</option>
+                  <option value="Doctorate / Professional degree">Doctorate / Professional degree</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {educationOccupation.highestEducationLevel === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="highestEducationLevelOther">Please specify education level</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="highestEducationLevelOther"
+                    name="highestEducationLevelOther"
+                    value={educationOccupation.highestEducationLevelOther}
+                    onChange={handleEducationOccupationChange}
+                    placeholder="Enter education level"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Employment Status</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="employmentStatus"
+                  value={educationOccupation.employmentStatus}
+                  onChange={handleEducationOccupationChange}
+                >
+                  <option value="">Select Employment Status</option>
+                  <option value="Full-time employed">Full-time employed</option>
+                  <option value="Part-time employed">Part-time employed</option>
+                  <option value="Self-employed">Self-employed</option>
+                  <option value="Unemployed">Unemployed</option>
+                  <option value="Student">Student</option>
+                  <option value="Retired">Retired</option>
+                  <option value="Disabled / Not Working">Disabled / Not Working</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {educationOccupation.employmentStatus === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="employmentStatusOther">Please specify employment status</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="employmentStatusOther"
+                    name="employmentStatusOther"
+                    value={educationOccupation.employmentStatusOther}
+                    onChange={handleEducationOccupationChange}
+                    placeholder="Enter employment status"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Occupation</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="occupation"
+                  value={educationOccupation.occupation}
+                  onChange={handleEducationOccupationChange}
+                >
+                  <option value="">Select Occupation</option>
+                  <option value="Healthcare / Medical">Healthcare / Medical</option>
+                  <option value="Agriculture / Farming">Agriculture / Farming</option>
+                  <option value="Service Industry">Service Industry</option>
+                  <option value="Education / Teaching">Education / Teaching</option>
+                  <option value="Tech / IT / Engineering">Tech / IT / Engineering</option>
+                  <option value="Business / Finance / Administration">Business / Finance / Administration</option>
+                  <option value="Government / Public Service">Government / Public Service</option>
+                  <option value="Arts / Entertainment / Media">Arts / Entertainment / Media</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {educationOccupation.occupation === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="occupationOther">Please specify occupation</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="occupationOther"
+                    name="occupationOther"
+                    value={educationOccupation.occupationOther}
+                    onChange={handleEducationOccupationChange}
+                    placeholder="Enter occupation"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="industry">Industry</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="industry"
+                  name="industry"
+                  value={educationOccupation.industry[0] || ""}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setEducationOccupation(prev => ({
+                      ...prev,
+                      industry: value ? [value] : []
+                    }));
+                  }}
+                  placeholder="Enter industry"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Household Income Bracket</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="householdIncomeBracket"
+                  value={educationOccupation.householdIncomeBracket}
+                  onChange={handleEducationOccupationChange}
+                >
+                  <option value="">Select Income Bracket</option>
+                  <option value="<$25,000">&lt;$25,000</option>
+                  <option value="$25,000 - $50,000">$25,000 - $50,000</option>
+                  <option value="$50,001 - $75,000">$50,001 - $75,000</option>
+                  <option value="$75,001 - $100,000">$75,001 - $100,000</option>
+                  <option value="$100,001 - $150,000">$100,001 - $150,000</option>
+                  <option value="$150,001 - $200,000">$150,001 - $200,000</option>
+                  <option value="$200,001+">$200,001+</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+            {/* Action Buttons for Education & Occupation Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "lifestyle-habits":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Exercise Type</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="exerciseType"
+                  value={lifestyleHabits.exerciseType}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Exercise Type</option>
+                  <option value="yoga">Yoga</option>
+                  <option value="gym">Gym</option>
+                  <option value="cardio">Cardio</option>
+                  <option value="walking">Walking</option>
+                  <option value="martial arts">Martial Arts</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {lifestyleHabits.exerciseType === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="exerciseTypeOther">Please specify exercise type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="exerciseTypeOther"
+                    name="exerciseTypeOther"
+                    value={lifestyleHabits.exerciseTypeOther}
+                    onChange={handleLifestyleHabitsChange}
+                    placeholder="Enter exercise type"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="durationMinutes">Duration (Minutes)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="durationMinutes"
+                  name="durationMinutes"
+                  value={lifestyleHabits.durationMinutes}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Enter duration in minutes"
+                  min="0"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="perceivedExertion">Perceived Exertion (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="perceivedExertion"
+                  name="perceivedExertion"
+                  value={lifestyleHabits.perceivedExertion}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="stressRatingBefore">Stress Rating Before (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="stressRatingBefore"
+                  name="stressRatingBefore"
+                  value={lifestyleHabits.stressRatingBefore}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="stressAfterExercise">Stress After Exercise (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="stressAfterExercise"
+                  name="stressAfterExercise"
+                  value={lifestyleHabits.stressAfterExercise}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="sleepQualityRating">Sleep Quality Rating (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="sleepQualityRating"
+                  name="sleepQualityRating"
+                  value={lifestyleHabits.sleepQualityRating}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Dream Journal</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="dreamJournal"
+                  value={lifestyleHabits.dreamJournal}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Dream Journal</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            {lifestyleHabits.dreamJournal === "yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="dreamJournalEntry">Dream Journal Entry</label>
+                  <textarea
+                    className="form-control"
+                    id="dreamJournalEntry"
+                    name="dreamJournalEntry"
+                    value={lifestyleHabits.dreamJournalEntry}
+                    onChange={handleLifestyleHabitsChange}
+                    placeholder="Enter dream journal entry"
+                    rows="3"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="activityLoadIndex">Activity Load Index (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="activityLoadIndex"
+                  name="activityLoadIndex"
+                  value={lifestyleHabits.activityLoadIndex}
+                  onChange={handleLifestyleHabitsChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            {/* Action Buttons for Lifestyle & Habits Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "diet-nutrition":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Diet Style</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="dietStyle"
+                  value={dietNutrition.dietStyle}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Diet Style</option>
+                  <option value="Omnivore">Omnivore</option>
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Vegan">Vegan</option>
+                  <option value="Pescatarian">Pescatarian</option>
+                  <option value="Paleo">Paleo</option>
+                  <option value="Keto">Keto</option>
+                  <option value="Mediterranean">Mediterranean</option>
+                  <option value="Gluten-free">Gluten-free</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {dietNutrition.dietStyle === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="dietStyleOther">Please specify diet style</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="dietStyleOther"
+                    name="dietStyleOther"
+                    value={dietNutrition.dietStyleOther}
+                    onChange={handleDietNutritionChange}
+                    placeholder="Enter diet style"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Primary Protein Sources</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="primaryProteinSources"
+                  value={dietNutrition.primaryProteinSources}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Protein Sources</option>
+                  <option value="Meat">Meat</option>
+                  <option value="Fish / Seafood">Fish / Seafood</option>
+                  <option value="Plant-based (tofu, legumes, soy, seitan)">Plant-based (tofu, legumes, soy, seitan)</option>
+                  <option value="Mixed">Mixed</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {dietNutrition.primaryProteinSources === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="proteinOther">Please specify protein sources</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="proteinOther"
+                    name="proteinOther"
+                    value={dietNutrition.proteinOther}
+                    onChange={handleDietNutritionChange}
+                    placeholder="Enter protein sources"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Cooking Habits</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="cookingHabits"
+                  value={dietNutrition.cookingHabits}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Cooking Habits</option>
+                  <option value="Mostly home-cooked">Mostly home-cooked</option>
+                  <option value="Mostly takeout / restaurant">Mostly takeout / restaurant</option>
+                  <option value="Balanced mix">Balanced mix</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            {dietNutrition.cookingHabits === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="cookingOther">Please specify cooking habits</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="cookingOther"
+                    name="cookingOther"
+                    value={dietNutrition.cookingOther}
+                    onChange={handleDietNutritionChange}
+                    placeholder="Enter cooking habits"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Caffeine Intake</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="caffeineIntake"
+                  value={dietNutrition.caffeineIntake}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Caffeine Intake</option>
+                  <option value="None">None</option>
+                  <option value="Occasionally (1-2x/week)">Occasionally (1-2x/week)</option>
+                  <option value="Daily (1-2 cups)">Daily (1-2 cups)</option>
+                  <option value="Daily (3+ cups)">Daily (3+ cups)</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Water Intake</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="waterIntake"
+                  value={dietNutrition.waterIntake}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Water Intake</option>
+                  <option value="<1L">&lt;1L</option>
+                  <option value="1-2L">1-2L</option>
+                  <option value="2-3L">2-3L</option>
+                  <option value="3L+">3L+</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="favoriteFoodCategories">Favorite Food Categories</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="favoriteFoodCategories"
+                  name="favoriteFoodCategories"
+                  value={dietNutrition.favoriteFoodCategories[0] || ""}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setDietNutrition(prev => ({
+                      ...prev,
+                      favoriteFoodCategories: value ? [value] : []
+                    }));
+                  }}
+                  placeholder="Enter favorite food categories"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Supplement Use</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="supplementUse"
+                  value={dietNutrition.supplementUse}
+                  onChange={handleDietNutritionChange}
+                >
+                  <option value="">Select Supplement Use</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+            {dietNutrition.supplementUse === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="supplementTypes">Supplement Types</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="supplementTypes"
+                    name="supplementTypes"
+                    value={dietNutrition.supplementTypes[0] || ""}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setDietNutrition(prev => ({
+                        ...prev,
+                        supplementTypes: value ? [value] : []
+                      }));
+                    }}
+                    placeholder="Enter supplement types"
+                  />
+                </div>
+              </div>
+            )}
+            {/* Action Buttons for Diet & Nutrition Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "plant-interaction":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Extract Type</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="extractType"
+                  value={plantInteraction.extractType}
+                  onChange={handlePlantInteractionChange}
+                >
+                  <option value="">Select Extract Type</option>
+                  <option value="plant extract">Plant Extract</option>
+                  <option value="cannabis tincture">Cannabis Tincture</option>
+                  <option value="CBD oil">CBD Oil</option>
+                  <option value="mushroom extract">Mushroom Extract</option>
+                  <option value="turmeric">Turmeric</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {plantInteraction.extractType === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="extractTypeOther">Please specify extract type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="extractTypeOther"
+                    name="extractTypeOther"
+                    value={plantInteraction.extractTypeOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter extract type"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="doseSizeAndFrequency">Dose Size and Frequency</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="doseSizeAndFrequency"
+                  name="doseSizeAndFrequency"
+                  value={plantInteraction.doseSizeAndFrequency}
+                  onChange={handlePlantInteractionChange}
+                  placeholder="Enter dose size and frequency"
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Purpose</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="purpose"
+                  value={plantInteraction.purpose}
+                  onChange={handlePlantInteractionChange}
+                >
+                  <option value="">Select Purpose</option>
+                  <option value="recreation">Recreation</option>
+                  <option value="stress">Stress</option>
+                  <option value="focus">Focus</option>
+                  <option value="sleep">Sleep</option>
+                  <option value="wellness">Wellness</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {plantInteraction.purpose === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="purposeOther">Please specify purpose</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="purposeOther"
+                    name="purposeOther"
+                    value={plantInteraction.purposeOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter purpose"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Pre-use Symptoms</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="preuseSymptoms"
+                  value={plantInteraction.preuseSymptoms}
+                  onChange={handlePlantInteractionChange}
+                >
+                  <option value="">Select Pre-use Symptoms</option>
+                  <option value="mood">Mood</option>
+                  <option value="pain">Pain</option>
+                  <option value="energy">Energy</option>
+                  <option value="lack of focus">Lack of Focus</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {plantInteraction.preuseSymptoms === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="preuseSymptomsOther">Please specify pre-use symptoms</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="preuseSymptomsOther"
+                    name="preuseSymptomsOther"
+                    value={plantInteraction.preuseSymptomsOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter pre-use symptoms"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Post-use Symptoms</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="postuseSymptoms"
+                  value={plantInteraction.postuseSymptoms}
+                  onChange={handlePlantInteractionChange}
+                >
+                  <option value="">Select Post-use Symptoms</option>
+                  <option value="relieved">Relieved</option>
+                  <option value="somewhat">Somewhat</option>
+                  <option value="didn't work">Didn't Work</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            {plantInteraction.postuseSymptoms === "other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="postuseSymptomsOther">Please specify post-use symptoms</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="postuseSymptomsOther"
+                    name="postuseSymptomsOther"
+                    value={plantInteraction.postuseSymptomsOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter post-use symptoms"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="beforeAfterDeltaScores">Before/After Delta Scores (1-10)</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  id="beforeAfterDeltaScores"
+                  name="beforeAfterDeltaScores"
+                  value={plantInteraction.beforeAfterDeltaScores}
+                  onChange={handlePlantInteractionChange}
+                  placeholder="Rate from 1-10"
+                  min="1"
+                  max="10"
+                />
+              </div>
+            </div>
+            {/* Action Buttons for Plant Interaction Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "social-substance":
+        return (
+          <div className="row">
+            <SocialSubstanceTab 
+              socialSubstance={socialSubstance} 
+              handleSocialSubstanceChange={handleSocialSubstanceChange}
+              setSocialSubstance={setSocialSubstance}
+            />
+            {/* Action Buttons for Social Consumer & Substance Tab - Back and Continue */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="button" 
+                      className="btn btn2" 
+                      onClick={handleContinue}
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case "technology-access":
+        return (
+          <div className="row">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Most Used Device</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="mostUsedDevice"
+                  value={technologyAccess.mostUsedDevice}
+                  onChange={handleTechnologyAccessChange}
+                >
+                  <option value="">Select Most Used Device</option>
+                  <option value="Phone">Phone</option>
+                  <option value="Tablet">Tablet</option>
+                  <option value="Laptop/Desktop">Laptop/Desktop</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Internet Access Type</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="internetAccessType"
+                  value={technologyAccess.internetAccessType}
+                  onChange={handleTechnologyAccessChange}
+                >
+                  <option value="">Select Internet Access Type</option>
+                  <option value="Home WiFi">Home WiFi</option>
+                  <option value="Mobile only">Mobile only</option>
+                  <option value="Public / Shared">Public / Shared</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Tech Comfort Level</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="TechComfortLevel"
+                  value={technologyAccess.TechComfortLevel}
+                  onChange={handleTechnologyAccessChange}
+                >
+                  <option value="">Select Tech Comfort Level</option>
+                  <option value="Low">Low</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+            </div>
+            {/* Action Buttons for Technology & Access Tab - Back and Submit */}
+            <div className="col-12">
+              <div className="row mt-4">
+                <div className="col-12">
+                  <div className="d-flex justify-content-between">
+                    <button 
+                      type="button" 
+                      className="btn btn1" 
+                      onClick={handleBack}
+                    >
+                      Back
+                    </button>
+                    <button 
+                      type="submit" 
+                      className="btn btn2" 
+                      onClick={handleSubmit}
+                    >
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  if (loading) return <p>Loading...</p>;
+
+  return (
+    <>
+      <form onSubmit={handleSubmit} className="row">
+        {/* Tab Navigation */}
+        <div className="col-lg-12">
+          <div className="user-tabs-container">
+            <ul className="nav nav-tabs user-tabs-nav" id="userTabs" role="tablist">
+              {tabs.map((tab) => (
+                <li className="nav-item" role="presentation" key={tab.id}>
+                  <button
+                    className={`nav-link ${activeTab === tab.id ? 'active' : ''}`}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            
+            {/* Tab Content */}
+            <div className="user-tabs-content">
+              {renderTabContent()}
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </>
+  );
+};
+
+export default TabbedUserForm;

@@ -1,31 +1,31 @@
-const AllStatistics = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
+const AllStatistics = ({properties = [], enqueryProperty = [], enqueryLanding = [], enquery = []}) => {
   const allStatistics = [
     {
       id: 1,
       blockStyle: "",
       icon: "flaticon-home",
-      timer: properties.length,
+      timer: properties?.length || 0,
       name: "All Properties",
     },
     {
       id: 2,
       blockStyle: "style2",
       icon: "flaticon-view",
-      timer: enqueryProperty.length,
+      timer: enqueryProperty?.length || 0,
       name: "Total Property Page Enquiry",
     },
     {
       id: 3,
       blockStyle: "style3",
       icon: "flaticon-chat",
-      timer: enqueryLanding.length,
+      timer: enqueryLanding?.length || 0,
       name: "Total Landing Page Enquiry",
     },
     {
       id: 4,
       blockStyle: "style4",
       icon: "flaticon-heart",
-      timer: enquery.length,
+      timer: enquery?.length || 0,
       name: "Total Contact Us Enquiry",
     },
   ];

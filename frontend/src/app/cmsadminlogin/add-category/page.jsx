@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddCategory from "@/components/dashboard/add-category";
+"use client";
 
-export const metadata = {
-  title: 'My Category || akoode',
-  description:
-    'akoode',
-}
+import AddCategory from "@/components/dashboard/add-category";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

@@ -1,12 +1,6 @@
-import dynamic from "next/dynamic";
+"use client";
+
 import MyFavourites from "@/components/dashboard/my-favourites";
-
-export const metadata = {
-  title: 'My Favourites || akoode - Real Estate ',
-  description:
-    'akoode - Real Estate ',
-}
-
 
 const index = () => {
   return (
@@ -16,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

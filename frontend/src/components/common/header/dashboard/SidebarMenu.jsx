@@ -73,9 +73,9 @@ const SidebarMenu = () => {
     { id: 1, name: "Add Builder", route: "/cmsadminlogin/add-builder" },
     { id: 2, name: "Builder List", route: "/cmsadminlogin/my-builder" }
   ];
-  const myAgent = [
-    { id: 1, name: "Add Agent", route: "/cmsadminlogin/add-agent" },
-    { id: 2, name: "Agent List", route: "/cmsadminlogin/my-agent" }
+  const myUser = [
+    { id: 1, name: "Add User", route: "/cmsadminlogin/add-user" },
+    { id: 2, name: "User List", route: "/cmsadminlogin/my-user" }
   ];
   const mySeller = [
     { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
@@ -368,17 +368,17 @@ const SidebarMenu = () => {
                 ))}
               </ul>
             </li> */}
-            {/* <li
+            <li
               className={`treeview ${
-                isParentPageActive(myAgent, pathname) ? "active" : ""
+                isParentPageActive(myUser, pathname) ? "active" : ""
               }`}
             >
-              <a data-bs-toggle="collapse" href="#my-agent">
-                <i className="flaticon-home"></i> <span>My Agent</span>
+              <a data-bs-toggle="collapse" href="#my-user">
+                <i className="flaticon-home"></i> <span>My User</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
-              <ul className="treeview-menu collapse" id="my-agent">
-                {myAgent.map((item) => (
+              <ul className="treeview-menu collapse" id="my-user">
+                {myUser.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
                       <i className="fa fa-circle"></i> {item.name}
@@ -386,7 +386,7 @@ const SidebarMenu = () => {
                   </li>
                 ))}
               </ul>
-            </li> */}
+            </li>
             {/* <li
               className={`treeview ${
                 isParentPageActive(mySeller, pathname) ? "active" : ""

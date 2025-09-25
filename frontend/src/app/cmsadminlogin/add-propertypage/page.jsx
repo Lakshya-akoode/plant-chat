@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddPropertypage from "@/components/dashboard/add-propertypage";
+"use client";
 
-export const metadata = {
-  title: 'Create Listing || akoode',
-  description:
-    'akoode',
-}
+import AddPropertypage from "@/components/dashboard/add-propertypage";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

@@ -1,14 +1,14 @@
-export const addAgentAPI = async (title: string) => {
+export const addUserAPI = async (title: string) => {
     
     const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
+    const token =userData.token
 
   
     if (!token) {
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/agent", {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/user", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -19,33 +19,53 @@ const token =userData.token
   
     if (!response.status) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add Agent");
+      throw new Error(errorData.message || "Failed to add User");
     }
   
     return response.json();
   };
   
 
-  export async function getAgentTableData() {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    
-  
+  export async function getUsersApi() {
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/agent"); // Replace with actual API endpoint
-      if (!response.ok) {
-        throw new Error("Failed to fetch products");
+      const userData = JSON.parse(localStorage.getItem("user"));
+      const token = userData?.token;
+
+      if (!token) {
+        throw new Error("User not authenticated!");
       }
+
+      const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/users";
+      console.log("Fetching users from:", url);
+      console.log("Token:", token ? "Present" : "Missing");
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      console.log("Response status:", response.status);
+      console.log("Response ok:", response.ok);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("Error response:", errorText);
+        throw new Error(`Failed to fetch users: ${response.status} ${errorText}`);
+      }
+
       return await response.json();
     } catch (error) {
-      console.error("Error fetching products:", error);
+      console.error("Error fetching users:", error);
       return []; // Return an empty array in case of an error
     }
   }
 
 
-  export const deleteAgentAPI = async (id: string) => {
-    // const token = localStorage.getItem("token"); // 🔹 Retrieve token
+  export const deleteUserAPI = async (id: string) => {
+    // const token = localStorage.getItem("token"); 
 
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
@@ -56,7 +76,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/agent/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/user/${id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -67,7 +87,7 @@ const token =userData.token
   
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to delete Agent");
+      throw new Error(errorData.message || "Failed to delete User");
     }
   
     return response.json();
@@ -77,7 +97,7 @@ const token =userData.token
   
   
 
-  export const getAgentById = async (id: string) => {
+  export const getUserById = async (id: string) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
 
@@ -89,7 +109,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/agent/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/user/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -100,14 +120,14 @@ const token =userData.token
   
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to get Agent");
+      throw new Error(errorData.message || "Failed to get User");
     }
   
     return response.json();
   };
 
 
-  export const updateAgentAPI = async (id,agent) => {
+  export const updateUserAPI = async (id,user) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
@@ -119,19 +139,19 @@ const token =userData.token
     if (!token) {
       throw new Error("User not authenticated!");
     }
-  
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/agent/${id}`, {
+
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/user/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(agent),
+      body: JSON.stringify(user),
     });
   
     if (!response.status) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add Agent");
+      throw new Error(errorData.message || "Failed to update User");
     }
   
     return response.json();

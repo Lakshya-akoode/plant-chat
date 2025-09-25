@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddLanding from "@/components/dashboard/add-landing";
+"use client";
 
-export const metadata = {
-  title: 'Create Listing || akoode - Real Estate',
-  description:
-    'akoode - Real Estate ',
-}
+import AddLanding from "@/components/dashboard/add-landing";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

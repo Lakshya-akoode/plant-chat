@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import MyBlog from "@/components/dashboard/my-blog";
+"use client";
 
-export const metadata = {
-  title: 'My Blogs || Akoode',
-  description:
-    'Akoode',
-}
+import MyBlog from "@/components/dashboard/my-blog";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddAmenities from "@/components/dashboard/add-amenities";
+"use client";
 
-export const metadata = {
-  title: 'My Properties || akoode',
-  description:
-    'akoode',
-}
+import AddAmenities from "@/components/dashboard/add-amenities";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

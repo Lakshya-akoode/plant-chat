@@ -1,18 +1,13 @@
-import dynamic from "next/dynamic";
-import MyAmenity from "@/components/dashboard/my-amenities";
+"use client";
 
-export const metadata = {
-  title: 'My Properties || akoode - Real Estate',
-  description:
-    'akoode - Real Estate',
-}
+import MyAmenities from "@/components/dashboard/my-amenities";
 
 const index = () => {
   return (
     <>
-      <MyAmenity />
+      <MyAmenities />
     </>
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

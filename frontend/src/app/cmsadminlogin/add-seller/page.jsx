@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddSeller from "@/components/dashboard/add-seller";
+"use client";
 
-export const metadata = {
-  title: 'My Seller || akoode',
-  description:
-    'akoode',
-}
+import AddSeller from "@/components/dashboard/add-seller";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

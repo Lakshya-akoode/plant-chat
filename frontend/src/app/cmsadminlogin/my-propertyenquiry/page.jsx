@@ -1,18 +1,13 @@
-import dynamic from "next/dynamic";
-import MyPropertyEnquiry from "@/components/dashboard/my-propertyenquiry";
+"use client";
 
-export const metadata = {
-  title: 'My Review || akoode - Real Estate ',
-  description:
-    'akoode - Real Estate ',
-}
+import MyPropertyenquiry from "@/components/dashboard/my-propertyenquiry";
 
 const index = () => {
   return (
     <>
-      <MyPropertyEnquiry/>
+      <MyPropertyenquiry />
     </>
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

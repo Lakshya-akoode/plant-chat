@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import AddCountry from "@/components/dashboard/add-country";
+"use client";
 
-export const metadata = {
-  title: 'My Properties || akoode',
-  description:
-    'akoode',
-}
+import AddCountry from "@/components/dashboard/add-country";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

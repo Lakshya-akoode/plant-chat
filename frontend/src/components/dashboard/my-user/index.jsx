@@ -14,7 +14,6 @@ const index = () => {
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
 
       <div className="dashboard_sidebar_menu">
         <div
@@ -24,6 +23,7 @@ const index = () => {
           data-bs-scroll="true"
         >
           <SidebarMenu />
+          <MobileMenu />
         </div>
       </div>
       {/* End sidebar_menu */}
@@ -53,8 +53,8 @@ const index = () => {
 
                 <div className="col-lg-4 col-xl-4 mb10">
                   <div className="breadcrumb_content style2 mb30-991">
-                    <h2 className="breadcrumb_title">My Agents List</h2>
-                    {/* <p>We are glad to see you again!</p> */}
+                    <h2 className="breadcrumb_title">My User List</h2>
+                    <p>We are glad to see you again!</p>
                   </div>
                 </div>
                 {/* End .col */}
@@ -85,7 +85,6 @@ const index = () => {
                         <TableData />
                       </div>
                       {/* End .table-responsive */}
-
                       {/* <div className="mbp_pagination">
                         <Pagination />
                       </div> */}
@@ -97,7 +96,7 @@ const index = () => {
                 {/* End .col */}
               </div>
               {/* End .row */}
-<CopyRight/>
+              <CopyRight />
               {/* <div className="row mt50">
                 <div className="col-lg-12">
                   <div className="copyright-widget text-center">

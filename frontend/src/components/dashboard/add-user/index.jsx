@@ -1,8 +1,8 @@
 import Header from "../../common/header/dashboard/Header";
 import SidebarMenu from "../../common/header/dashboard/SidebarMenu";
 import MobileMenu from "../../common/header/MobileMenu";
-import CreateList from "./CreateList";
 import CopyRight from "../../common/footer/CopyRight";
+import CreateList from "./CreateList";
 
 const index = () => {
   return (
@@ -11,7 +11,7 @@ const index = () => {
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
+      
 
       <div className="dashboard_sidebar_menu">
         <div
@@ -21,6 +21,7 @@ const index = () => {
           data-bs-scroll="true"
         >
           <SidebarMenu />
+          <MobileMenu />
         </div>
       </div>
       {/* End sidebar_menu */}
@@ -50,7 +51,7 @@ const index = () => {
 
                 <div className="col-lg-12 mb10">
                   <div className="breadcrumb_content style2">
-                    <h2 className="breadcrumb_title">Edit Agent</h2>
+                    <h2 className="breadcrumb_title">Add New Agent</h2>
                     <p>We are glad to see you again!</p>
                   </div>
                 </div>
@@ -70,11 +71,12 @@ const index = () => {
                 {/* End .col */}
               </div>
               {/* End .row */}
-<CopyRight/>
+              <CopyRight/>
+
               {/* <div className="row mt50">
                 <div className="col-lg-12">
                   <div className="copyright-widget text-center">
-                    <p>© 2020 Find House. Made with love.</p>
+                    <p>© 2025 Suemona bakery. All rights reserved | Made With  <a target="_blank" href="https://www.akoode.com/"> <i className="fa fa-heart"></i> </a></p>
                   </div>
                 </div>
               </div> */}

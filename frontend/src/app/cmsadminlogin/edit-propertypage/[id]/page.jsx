@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import EditPropertypage from "@/components/dashboard/edit-propertypage";
+"use client";
 
-export const metadata = {
-  title: 'My Properties || akoode - Real Estate',
-  description:
-    'akoode - Real Estate',
-}
+import EditPropertypage from "@/components/dashboard/edit-propertypage";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;

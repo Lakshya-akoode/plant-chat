@@ -1,11 +1,6 @@
-import dynamic from "next/dynamic";
-import MyPackage from "@/components/dashboard/my-package";
+"use client";
 
-export const metadata = {
-  title: 'My Package || akoode - Real Estate ',
-  description:
-    'akoode - Real Estate ',
-}
+import MyPackage from "@/components/dashboard/my-package";
 
 const index = () => {
   return (
@@ -15,4 +10,4 @@ const index = () => {
   );
 };
 
-export default dynamic(() => Promise.resolve(index), { ssr: false });
+export default index;
