@@ -401,6 +401,7 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      status: user.status,
       isEmailVerified: user.isEmailVerified,
       isPhoneVerified: user.isPhoneVerified,
       badge:
@@ -412,24 +413,106 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
 });
 
 // get all users
-const getUsers = asyncHandler(async (req, res) => {
-  const users = await User.find({ role: "user" }).select("-password -otp");
-  const usersWithBadge = users.map((user) => ({
-    _id: user._id,
-    name: user.name,
-    email: user.email,
-    phone: user.phone,
-    isEmailVerified: user.isEmailVerified,
-    isPhoneVerified: user.isPhoneVerified,
-    role: user.role,
-    createdAt: user.createdAt,
-    updatedAt: user.updatedAt,
-    badge: user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
-  }));
+const getAllUsers = asyncHandler(async (req, res) => {
+  try {
+    let limit = 10;
+    let page = 1;
+
+    if (req.query.limit) limit = parseInt(req.query.limit);
+    if (req.query.page) page = parseInt(req.query.page);
+
+    const filter = { role: "user" };
+
+    const [users, totalCount] = await Promise.all([
+      User.find(filter)
+        .select("-password -otp")
+        .sort({ _id: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      User.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+      items: users,
+      totalCount: totalCount,
+      currentPage: page,
+      totalPages: Math.ceil(totalCount / limit),
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: "Failed to fetch users",
+      code: 500,
+      errors: error.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
+// get user by id
+const getUserById = asyncHandler(async (req, res) => {
+  const userId = req.params.id;
+
+  const user = await User.findById(userId).select("-password -otp");
+  if (!user) {
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   res.json({
     status: "success",
-    message: "Users fetched successfully",
-    data: usersWithBadge,
+    message: "User fetched successfully",
+    data: user,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+//update user
+const updateUser = asyncHandler(async (req, res) => {
+  const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+    new: true,
+  });
+  if (!user) {
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+  res.status(200).json({
+    status: "success",
+    message: "User updated successfully",
+    data: user,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+//delete user
+const deleteUser = asyncHandler(async (req, res) => {
+  const userId = req.params.id;
+
+  const user = await User.findById(userId);
+  if (!user) {
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  await user.deleteOne();
+
+  res.json({
+    status: "success",
+    message: "User deleted successfully",
     timestamp: new Date().toISOString(),
   });
 });
@@ -465,8 +548,11 @@ module.exports = {
   adminLogin,
   verifyPhone,
   confirmOtp,
-  getUsers,
+  getAllUsers,
   verifyUserByAdmin,
   verifyPhoneByEmail,
   verifyEmailOtp,
+  getUserById,
+  updateUser,
+  deleteUser,
 };

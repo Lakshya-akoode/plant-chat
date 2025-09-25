@@ -27,6 +27,7 @@ const registerUser = asyncHandler(async (req, res) => {
     isPhoneVerified: false,
     registrationCompleted: true,
     otp,
+    status: true,
   });
 
   if (user) {
@@ -52,6 +53,7 @@ const registerUser = asyncHandler(async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        status: user.status,
         registrationCompleted: user.registrationCompleted,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
@@ -96,6 +98,15 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
     });
   }
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot verify email.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (user.isEmailVerified) {
     return res.status(400).json({
       status: "error",
@@ -126,6 +137,7 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      status: user.status,
       isEmailVerified: user.isEmailVerified,
       isPhoneVerified: user.isPhoneVerified,
       badge:
@@ -142,6 +154,15 @@ const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email });
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (user && (await user.matchPassword(password))) {
     res.json({
       status: "success",
@@ -151,6 +172,7 @@ const login = asyncHandler(async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        status: user.status,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
         badge:
@@ -181,6 +203,15 @@ const verifyPhone = asyncHandler(async (req, res) => {
       status: "error",
       message: "User not found",
       code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot verify phone.",
+      code: 403,
       timestamp: new Date().toISOString(),
     });
   }
@@ -233,6 +264,15 @@ const confirmOtp = asyncHandler(async (req, res) => {
     });
   }
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot confirm OTP.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (user.role !== "user") {
     return res.status(403).json({
       status: "error",
@@ -268,6 +308,7 @@ const confirmOtp = asyncHandler(async (req, res) => {
       isEmailVerified: user.isEmailVerified,
       isPhoneVerified: user.isPhoneVerified,
       role: user.role,
+      status: user.status,
     },
     timestamp: new Date().toISOString(),
   });
