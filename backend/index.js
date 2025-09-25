@@ -2,6 +2,11 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
+const morgan = require("morgan");
+const bodyParser = require("body-parser");
+const compression = require("compression");
+const helmet = require("helmet");
+const cookieParser = require("cookie-parser");
 // const { notFound, errorHandler } = require("./middlewares/errorHandler");
 
 const userRoutes = require("./routes/userRoutes");
@@ -28,6 +33,12 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(morgan("dev"));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(compression());
+app.use(cookieParser());
+app.use(helmet());
 
 // Routes
 app.use("/admin/api/users", userRoutes);
@@ -37,7 +48,10 @@ app.use("/admin/api/education-occupation", educationOccupationRoutes);
 app.use("/admin/api/lifestyle-daily-habits", lifestyleAndDailyHabitsRoutes);
 app.use("/admin/api/diet-nutrition", dietNutritionRoutes);
 app.use("/admin/api/plant-interaction", plantInteractionRoutes);
-app.use("/admin/api/social-consumer-substance-use", socialConsumerSubstanceUseRoutes);
+app.use(
+  "/admin/api/social-consumer-substance-use",
+  socialConsumerSubstanceUseRoutes
+);
 app.use("/admin/api/technology-access", technologyAndAccessRoutes);
 app.use("/admin/api/plant-growth-log", plantGrowthLogRoutes);
 app.use("/admin/api/plant-extract-use-log", plantExtractUseLogRoutes);

@@ -29,6 +29,7 @@ const registerUser = asyncHandler(async (req, res) => {
     isEmailVerified: false,
     isPhoneVerified: false,
     otp,
+    status: true,
   });
 
   if (user) {
@@ -54,6 +55,7 @@ const registerUser = asyncHandler(async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        status: user.status,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
         badge:
@@ -79,6 +81,15 @@ const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email });
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (user && (await user.matchPassword(password))) {
     res.json({
       status: "success",
@@ -88,6 +99,7 @@ const login = asyncHandler(async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        status: user.status,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
         badge:
@@ -170,6 +182,15 @@ const verifyPhone = asyncHandler(async (req, res) => {
     });
   }
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot verify phone.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (user.role !== "user") {
     res.status(403).json({
       status: "error",
@@ -218,6 +239,15 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
     });
   }
 
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot verify phone.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   user.phone = phone;
   user.isPhoneVerified = false;
 
@@ -236,6 +266,7 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
       isEmailVerified: user.isEmailVerified,
       isPhoneVerified: user.isPhoneVerified,
       role: user.role,
+      status: user.status,
       badge:
         user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
     },
@@ -262,6 +293,15 @@ const confirmOtp = asyncHandler(async (req, res) => {
       status: "error",
       message: "User not found",
       code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot confirm OTP.",
+      code: 403,
       timestamp: new Date().toISOString(),
     });
   }
@@ -301,6 +341,7 @@ const confirmOtp = asyncHandler(async (req, res) => {
       isEmailVerified: user.isEmailVerified,
       isPhoneVerified: user.isPhoneVerified,
       role: user.role,
+      status: user.status,
     },
     timestamp: new Date().toISOString(),
   });
@@ -317,6 +358,24 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
       status: "error",
       message: "User not found",
       code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot verify email.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.isEmailVerified) {
+    return res.status(400).json({
+      status: "error",
+      message: "Email already verified",
+      code: 400,
       timestamp: new Date().toISOString(),
     });
   }
@@ -338,8 +397,15 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
     status: "success",
     message: "Email verified successfully",
     data: {
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      isEmailVerified: user.isEmailVerified,
+      isPhoneVerified: user.isPhoneVerified,
       badge:
         user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+      token: generateToken(user._id),
     },
     timestamp: new Date().toISOString(),
   });

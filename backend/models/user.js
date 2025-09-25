@@ -3,37 +3,45 @@ const bcrypt = require("bcryptjs");
 
 const userSchema = mongoose.Schema(
   {
-    name: { 
-      type: String, 
-      required: true 
+    name: {
+      type: String,
+      required: true,
     },
-    email: { 
-      type: String, 
-      required: true, 
-      unique: true 
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    password: { 
-      type: String, 
-      required: true 
+    password: {
+      type: String,
+      required: true,
     },
-    phone: { 
-      type: String 
+    phone: {
+      type: String,
     },
-    otp: { 
-      type: String
+    otp: {
+      type: String,
     },
-    isEmailVerified: { 
-      type: Boolean, 
-      default: false 
+    isEmailVerified: {
+      type: Boolean,
+      default: false,
     },
-    isPhoneVerified: { 
-      type: Boolean, 
-      default: false 
+    isPhoneVerified: {
+      type: Boolean,
+      default: false,
     },
-    role: { 
-      type: String, 
-      enum: ["user", "admin"], 
-      default: "user" 
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+    registrationCompleted: {
+      type: Boolean,
+      default: false,
+    },
+    status: {
+      type: Boolean,
+      default: true,
     },
   },
   { timestamps: true }
