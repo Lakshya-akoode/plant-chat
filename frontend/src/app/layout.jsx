@@ -37,28 +37,28 @@ export default function RootLayout({ children }) {
         <link href="/css/animate.css" rel="stylesheet" />
         <link href="/css/custom.css" rel="stylesheet" media="screen" />
         {/* Admin Dashboard CSS - loaded for all pages but scoped */}
-        <link href="/admin/css/akoode/bootstrap.min.css" rel="stylesheet" media="screen" />
+        {/* <link href="/admin/css/akoode/bootstrap.min.css" rel="stylesheet" media="screen" />
         <link rel="stylesheet" href="/admin/css/akoode/swiper.min.css" />
         <link href="/admin/css/akoode/fontawesome.css" rel="stylesheet" media="screen" />
         <link href="/admin/css/akoode/animate.css" rel="stylesheet" />
         <link href="/admin/css/main.css" rel="stylesheet" media="screen" />
         <link href="/admin/css/dashbord_navitaion.css" rel="stylesheet" media="screen" />
         <link href="/admin/css/flaticon.css" rel="stylesheet" media="screen" />
-        <link href="/admin/css/dashboard-custom.css" rel="stylesheet" media="screen" />
+        <link href="/admin/css/dashboard-custom.css" rel="stylesheet" media="screen" /> */}
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
-        <Script
+        {/* <Script
           src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
           strategy="beforeInteractive"
-        />
+        /> */}
         <Script
           src="/js/bootstrap.min.js"
           strategy="afterInteractive"
         />
         <Script
           src="/js/swiper-bundle.min.js"
-          strategy="lazyOnload"
+          strategy="beforeInteractive"
         />
         <Script
           src="/js/gsap.min.js"

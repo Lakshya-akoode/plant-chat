@@ -1,5 +1,5 @@
 'use client';
-
+ 
 import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -10,20 +10,20 @@ import Blog from '@/components/Blog';
 import CTA from '@/components/CTA';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
-
+ 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
-
+ 
   useEffect(() => {
     setIsClient(true);
-    
+   
     // Initialize animations and sliders when component mounts
     if (typeof window !== 'undefined') {
       // Initialize WOW.js for animations
       if (window.WOW) {
         new window.WOW().init();
       }
-      
+     
       // Initialize Swiper for sliders
       if (window.Swiper) {
         // Hero slider
@@ -38,7 +38,7 @@ export default function Home() {
             clickable: true,
           },
         });
-
+ 
         // Process slider
         new window.Swiper('.home2-process-slider', {
           slidesPerView: 1,
@@ -60,8 +60,8 @@ export default function Home() {
       }
     }
   }, []);
-
-  
+ 
+ 
     return (
       <main className="main">
         <Header />
@@ -75,6 +75,8 @@ export default function Home() {
         <Footer />
       </main>
     );
-
-
+ 
+ 
 }
+ 
+ 

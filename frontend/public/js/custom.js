@@ -38,24 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-/* Hero Slider Layout JS */
-const hero_slider_layout = new Swiper('.hero-slider-layout .swiper', {
-  slidesPerView: 1,
-  speed: 2000,
-  spaceBetween: 0,
-  loop: true,
-  autoplay: {
-    delay: 4000,
-  },
-  pagination: {
-    el: '.hero-pagination',
-    clickable: true,
-  },
-  effect: "fade",
-  fadeEffect: {
-    crossFade: true, // enables smooth cross-fade
-  },
-});
+/* Hero Slider Layout JS - Moved to React component to prevent conflicts */
 
 
 
