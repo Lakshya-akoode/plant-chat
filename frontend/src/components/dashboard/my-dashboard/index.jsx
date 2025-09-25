@@ -13,7 +13,9 @@ const index = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
+      <div className="d-lg-none">
+        <MobileMenu />
+      </div>
 
       <div className="dashboard_sidebar_menu eati">
         <div

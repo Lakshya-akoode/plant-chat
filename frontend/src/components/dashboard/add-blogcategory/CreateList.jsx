@@ -15,7 +15,6 @@ const CreateList = () => {
     const handleTitleChange = (e) => {
       setTitle(e.target.value);
   
-      // ✅ Clear the error when user starts typing
       if (e.target.value.trim() !== "") {
         setError("");
       }
@@ -34,7 +33,7 @@ const CreateList = () => {
       setError("");
       
       try {
-        const data = await addBlogcategoryAPI(title); // 🔹 Call the API function
+        const data = await addBlogcategoryAPI(title); 
        
         toast.success(data.message);
       
@@ -44,9 +43,9 @@ const CreateList = () => {
           }, 1500); 
         }
   
-        setTitle(""); // ✅ Reset input after success
+        setTitle(""); 
       } catch (error) {
-        setError(error.message); // ❌ Show error if request fails
+        setError(error.message); 
       }
     };
   return (

@@ -15809,6 +15809,7 @@ section.property_detaill_view{
 .sidebar-menu li .treeview-menu {
   margin: 0;
   background-color: #172133;
+  display: none;
 }
 
 .sidebar-menu li .label,
@@ -15843,7 +15844,8 @@ section.property_detaill_view{
   transform: rotate(-180deg);
 }
 
-.sidebar-menu li.active .treeview-menu {
+.sidebar-menu li.active .treeview-menu,
+.sidebar-menu .treeview-menu.show {
   display: block;
 }
 
@@ -15891,6 +15893,17 @@ section.property_detaill_view{
 .sidebar-menu .treeview-menu li.active a,
 .sidebar-menu .treeview-menu li a:hover {
   color: #fff;
+}
+
+/* Bootstrap collapse arrow rotation */
+.sidebar-menu .treeview a[aria-expanded="true"] .fa-angle-down {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.sidebar-menu .treeview a[aria-expanded="false"] .fa-angle-down {
+  transform: rotate(0deg);
+  transition: transform 0.3s ease;
 }
 
 .sidebar-menu .title {
@@ -18875,10 +18888,10 @@ section.property_detaill_view{
   background-size: cover;
 }
 
-section {
+/* section {
   padding: 80px 0;
   position: relative;
-}
+} */
 
 .main-title {
   position: relative;

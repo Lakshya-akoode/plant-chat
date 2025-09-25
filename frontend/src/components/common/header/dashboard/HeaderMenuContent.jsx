@@ -474,7 +474,7 @@ const HeaderMenuContent = ({ float = "" }) => {
               width={45}
               height={45}
               className="rounded-circle"
-              src="/assets/images/property/man.png"
+              src="/admin/images/property/man.png"
               alt="e1.png"
             />
             <span className="dn-1199 ms-1">Admin</span>

@@ -13,7 +13,7 @@ const MyAccount = () => {
   const router = useRouter();
   const handleLogout = () => {
     localStorage.removeItem('user');
-    router.push('/akoodeadmin');
+    router.push('/cmsadminlogin');
   };
   const pathname = usePathname()
   const profileMenuItems = [
@@ -31,7 +31,7 @@ const MyAccount = () => {
           width={40}
           height={40}
           className="float-start"
-          src="/assets/images/property/man.png"
+          src="/admin/images/property/man.png"
           alt="e1.png"
         />
         {/* <p>

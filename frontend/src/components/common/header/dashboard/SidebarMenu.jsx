@@ -1,7 +1,7 @@
 'use client'
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import {
   isParentPageActive,
@@ -16,94 +16,111 @@ const SidebarMenu = () => {
   const toggleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? null : menu);
   };
-  
+
   const pathname = usePathname()
 
+  // Ensure submenu items are visible after component mounts
+  useEffect(() => {
+    const ensureSubmenuVisibility = () => {
+      // Force visibility of submenu items
+      const submenuItems = document.querySelectorAll('.sidebar-menu .treeview-menu li');
+      submenuItems.forEach(item => {
+        item.style.display = 'block';
+        item.style.visibility = 'visible';
+        item.style.opacity = '1';
+      });
+    };
+
+    // Run immediately and after a short delay
+    ensureSubmenuVisibility();
+    setTimeout(ensureSubmenuVisibility, 100);
+  }, []);
+
   const myCasestudy = [
-    { id: 1, name: "Add Casestudy", route: "/akoodeadmin/add-casestudy" },
-    { id: 2, name: "Casestudy List", route: "/akoodeadmin/my-casestudy" }
+    { id: 1, name: "Add Casestudy", route: "/cmsadminlogin/add-casestudy" },
+    { id: 2, name: "Casestudy List", route: "/cmsadminlogin/my-casestudy" }
   ];
   const myServices = [
-    { id: 1, name: "Add Services", route: "/akoodeadmin/add-services" },
-    { id: 2, name: "Services List", route: "/akoodeadmin/my-services" }
+    { id: 1, name: "Add Services", route: "/cmsadminlogin/add-services" },
+    { id: 2, name: "Services List", route: "/cmsadminlogin/my-services" }
   ];
   const myState = [
-    { id: 1, name: "Add State", route: "/akoodeadmin/add-state" },
-    { id: 2, name: "State List", route: "/akoodeadmin/my-state" }
+    { id: 1, name: "Add State", route: "/cmsadminlogin/add-state" },
+    { id: 2, name: "State List", route: "/cmsadminlogin/my-state" }
   ];
   const myCity = [
-    { id: 1, name: "Add City", route: "/akoodeadmin/add-city" },
-    { id: 2, name: "City List", route: "/akoodeadmin/my-cities" }
+    { id: 1, name: "Add City", route: "/cmsadminlogin/add-city" },
+    { id: 2, name: "City List", route: "/cmsadminlogin/my-cities" }
   ];
- 
+
   const myLocation = [
-    { id: 1, name: "Add Location", route: "/akoodeadmin/add-location" },
-    { id: 2, name: "Location List", route: "/akoodeadmin/my-location" }
+    { id: 1, name: "Add Location", route: "/cmsadminlogin/add-location" },
+    { id: 2, name: "Location List", route: "/cmsadminlogin/my-location" }
   ];
   const myAmenity = [
-    { id: 1, name: "Add Amenity", route: "/akoodeadmin/add-amenities" },
-    { id: 2, name: "Amenity List", route: "/akoodeadmin/my-amenities" }
+    { id: 1, name: "Add Amenity", route: "/cmsadminlogin/add-amenities" },
+    { id: 2, name: "Amenity List", route: "/cmsadminlogin/my-amenities" }
   ];
   const myCategory = [
-    { id: 1, name: "Add Category", route: "/akoodeadmin/add-category" },
-    { id: 2, name: "Category List", route: "/akoodeadmin/my-category" }
+    { id: 1, name: "Add Category", route: "/cmsadminlogin/add-category" },
+    { id: 2, name: "Category List", route: "/cmsadminlogin/my-category" }
   ];
   const myPropertytype = [
-    { id: 1, name: "Add Property type", route: "/akoodeadmin/add-propertytype" },
-    { id: 2, name: "Property type List", route: "/akoodeadmin/my-propertytype" }
+    { id: 1, name: "Add Property type", route: "/cmsadminlogin/add-propertytype" },
+    { id: 2, name: "Property type List", route: "/cmsadminlogin/my-propertytype" }
   ];
   const myBuilder = [
-    { id: 1, name: "Add Builder", route: "/akoodeadmin/add-builder" },
-    { id: 2, name: "Builder List", route: "/akoodeadmin/my-builder" }
+    { id: 1, name: "Add Builder", route: "/cmsadminlogin/add-builder" },
+    { id: 2, name: "Builder List", route: "/cmsadminlogin/my-builder" }
   ];
   const myAgent = [
-    { id: 1, name: "Add Agent", route: "/akoodeadmin/add-agent" },
-    { id: 2, name: "Agent List", route: "/akoodeadmin/my-agent" }
+    { id: 1, name: "Add Agent", route: "/cmsadminlogin/add-agent" },
+    { id: 2, name: "Agent List", route: "/cmsadminlogin/my-agent" }
   ];
   const mySeller = [
-    { id: 1, name: "Add Seller", route: "/akoodeadmin/add-seller" },
-    { id: 2, name: "Seller List", route: "/akoodeadmin/my-seller" }
+    { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
+    { id: 2, name: "Seller List", route: "/cmsadminlogin/my-seller" }
   ];
-  
-  
+
+
   const myProperties = [
-    { id: 1, name: "Add Property", route: "/akoodeadmin/create-listing" },
-    { id: 2, name: "Property List", route: "/akoodeadmin/my-properties" }
+    { id: 1, name: "Add Property", route: "/cmsadminlogin/create-listing" },
+    { id: 2, name: "Property List", route: "/cmsadminlogin/my-properties" }
   ];
   const myBlog = [
-    { id: 1, name: "Add Blog category", route: "/akoodeadmin/add-blogcategory" },
-    { id: 2, name: "Blog category List", route: "/akoodeadmin/my-blogcategory" },
-    { id: 3, name: "Add Blog", route: "/akoodeadmin/add-blog" },
-    { id: 4, name: "Blog List", route: "/akoodeadmin/my-blog" },
-    
+    { id: 1, name: "Add Blog category", route: "/cmsadminlogin/add-blogcategory" },
+    { id: 2, name: "Blog category List", route: "/cmsadminlogin/my-blogcategory" },
+    { id: 3, name: "Add Blog", route: "/cmsadminlogin/add-blog" },
+    { id: 4, name: "Blog List", route: "/cmsadminlogin/my-blog" },
+
   ];
   const myPropertypage = [
-    { id: 1, name: "Add Property page", route: "/akoodeadmin/add-propertypage" },
-    { id: 2, name: "Property page List", route: "/akoodeadmin/my-propertypage" }
+    { id: 1, name: "Add Property page", route: "/cmsadminlogin/add-propertypage" },
+    { id: 2, name: "Property page List", route: "/cmsadminlogin/my-propertypage" }
   ];
   const myTestimonial = [
-    { id: 1, name: "Add Testimonial", route: "/akoodeadmin/add-testimonial" },
-    { id: 2, name: "Testimonial List", route: "/akoodeadmin/my-testimonial" }
+    { id: 1, name: "Add Testimonial", route: "/cmsadminlogin/add-testimonial" },
+    { id: 2, name: "Testimonial List", route: "/cmsadminlogin/my-testimonial" }
   ];
-  
+
   const myFaq = [
-    { id: 1, name: "Add FAQ", route: "/akoodeadmin/add-faq" },
-    { id: 2, name: "FAQ List", route: "/akoodeadmin/my-faq" }
+    { id: 1, name: "Add FAQ", route: "/cmsadminlogin/add-faq" },
+    { id: 2, name: "FAQ List", route: "/cmsadminlogin/my-faq" }
   ];
   const myLandingpage = [
-    { id: 1, name: "Add Landing page", route: "/akoodeadmin/add-landing" },
-    { id: 2, name: "Landing page List", route: "/akoodeadmin/my-landing" }
+    { id: 1, name: "Add Landing page", route: "/cmsadminlogin/add-landing" },
+    { id: 2, name: "Landing page List", route: "/cmsadminlogin/my-landing" }
   ];
   const reviews = [
-    { id: 1, name: "My Reviews", route: "/akoodeadmin/my-review" },
-    { id: 2, name: "Visitor Reviews", route: "/akoodeadmin/my-review" },
+    { id: 1, name: "My Reviews", route: "/cmsadminlogin/my-review" },
+    { id: 2, name: "Visitor Reviews", route: "/cmsadminlogin/my-review" },
   ];
   const enquerylist = [
-    { id: 1, name: "My enquery list", route: "/akoodeadmin/my-enquiry" },
-    { id: 2, name: "My job enquery list", route: "/akoodeadmin/my-jobenquiry" },
-    // { id: 3, name: "My landing enquery list", route: "/akoodeadmin/my-landingenquiry" },
-    // { id: 4, name: "My Subscribe enquery list", route: "/akoodeadmin/my-subscribeenquiry" },
-    // { id: 5, name: "My brochure enquery list", route: "/akoodeadmin/my-brochureenquiry" },
+    { id: 1, name: "My enquery list", route: "/cmsadminlogin/my-enquiry" },
+    { id: 2, name: "My job enquery list", route: "/cmsadminlogin/my-jobenquiry" },
+    // { id: 3, name: "My landing enquery list", route: "/cmsadminlogin/my-landingenquiry" },
+    // { id: 4, name: "My Subscribe enquery list", route: "/cmsadminlogin/my-subscribeenquiry" },
+    // { id: 5, name: "My brochure enquery list", route: "/cmsadminlogin/my-brochureenquiry" },
   ];
   const manageAccount = [
     {
@@ -125,10 +142,10 @@ const SidebarMenu = () => {
     <>
       <ul className="sidebar-menu">
         <li className="sidebar_header header" >
-           <Link href="/akoodeadmin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
-            <div style={{ 
-              width: '200px', 
-              height: '70px', 
+          <Link href="/cmsadminlogin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
+            <div style={{
+              width: '200px',
+              height: '70px',
               // backgroundColor: 'white', 
               // border: '2px solid #3498db', 
               borderRadius: '5px',
@@ -142,29 +159,30 @@ const SidebarMenu = () => {
               <img
                 width={180}
                 height={50}
-                src="/images/logo.svg"
+                src="/admin/images/plant-chat-logo-transparent.svg"
                 alt="Akoode Logo"
                 onError={(e) => {
-                  console.log('Logo failed to load:', e.target.src);
                   e.target.style.display = 'none';
                   const fallback = e.target.nextSibling;
                   if (fallback) fallback.style.display = 'block';
                 }}
                 onLoad={() => {
-                  console.log('Logo loaded successfully');
                   const fallback = document.querySelector('.logo-fallback');
                   if (fallback) fallback.style.display = 'none';
                 }}
-                style={{ 
-                  maxWidth: '100%', 
+                style={{
+                  maxWidth: '100%',
                   height: 'auto',
                   display: 'block'
                 }}
               />
               {/* Fallback text logo */}
-              
+              <div className="logo-fallback" style={{ display: 'none', color: 'white', fontSize: '24px', fontWeight: 'bold' }}>
+                Akoode Logo
+              </div>
+
             </div>
-            
+
           </Link>
         </li>
         {/* End header */}
@@ -173,13 +191,12 @@ const SidebarMenu = () => {
           {/* <span>Main</span> */}
           <ul>
             <li
-              className={`treeview ${
-                isSinglePageActive("/my-dashboard", pathname)
+              className={`treeview ${isSinglePageActive("/my-dashboard", pathname)
                   ? "active"
                   : ""
-              }`}
+                }`}
             >
-              <Link href="/akoodeadmin/my-dashboard">
+              <Link href="/cmsadminlogin/my-dashboard">
                 <i className="flaticon-layers"></i>
                 <span> Dashboard</span>
               </Link>
@@ -215,7 +232,7 @@ const SidebarMenu = () => {
         <li className="title">
           <span>Manage Listings</span>
           <ul>
-         
+
             {/*
             <li
               className={`treeview ${
@@ -411,63 +428,72 @@ const SidebarMenu = () => {
             </li> */}
             {/* end properties */}
 
-            <li
-  className={`treeview ${isParentPageActive(myBlog, pathname) ? "active" : ""}`}
-  onClick={() => toggleMenu("blog")}
-  style={{ cursor: "pointer" }}
->
-  <a data-bs-toggle="collapse" href="#my-blog">
-    <i className="flaticon-home"></i> <span>My Blog</span>
-    <i className={`fa fa-angle-${openMenu === "blog" ? "up" : "down"} pull-right`}></i>
-  </a>
-  <ul className={`treeview-menu collapse ${openMenu === "blog" ? "show" : ""}`} id="my-blog">
-    {myBlog.map((item) => (
-      <li key={item.id}>
-        <Link href={item.route}>
-          <i className="fa fa-circle"></i> {item.name}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</li>
-<li
-  className={`treeview ${isParentPageActive(myServices, pathname) ? "active" : ""}`}
-  onClick={() => toggleMenu("services")}
-  style={{ cursor: "pointer" }}
->
-  <a data-bs-toggle="collapse" href="#my-services">
-    <i className="flaticon-home"></i> <span>My Services</span>
-    <i className={`fa fa-angle-${openMenu === "services" ? "up" : "down"} pull-right`}></i>
-  </a>
-  <ul className={`treeview-menu collapse ${openMenu === "services" ? "show" : ""}`} id="my-services">
-    {myServices.map((item) => (
-      <li key={item.id}>
-        <Link href={item.route}>
-          <i className="fa fa-circle"></i> {item.name}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</li>
-<li
-  className={`treeview ${isParentPageActive(myCasestudy, pathname) ? "active" : ""}`}
-  onClick={() => toggleMenu("casestudy")}
-  style={{ cursor: "pointer" }}
->
-  <a data-bs-toggle="collapse" href="#my-casestudy">
-    <i className="flaticon-home"></i> <span>My Casestudy</span>
-    <i className={`fa fa-angle-${openMenu === "casestudy" ? "up" : "down"} pull-right`}></i>
-  </a>
-  <ul className={`treeview-menu collapse ${openMenu === "casestudy" ? "show" : ""}`} id="my-casestudy">
-    {myCasestudy.map((item) => (
-      <li key={item.id}>
-        <Link href={item.route}>
-          <i className="fa fa-circle"></i> {item.name}
-        </Link>
-      </li>
-    ))}
-  </ul>
-</li>
+             <li
+               className={`treeview ${isParentPageActive(myBlog, pathname) ? "active" : ""}`}
+             >
+               <a 
+                 data-bs-toggle="collapse" 
+                 href="#my-blog"
+                 aria-expanded="false"
+                 aria-controls="my-blog"
+               >
+                 <i className="flaticon-home"></i> <span>My Blog</span>
+                 <i className="fa fa-angle-down pull-right"></i>
+               </a>
+               <ul className="treeview-menu collapse" id="my-blog" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                 {myBlog.map((item) => (
+                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                       <i className="fa fa-circle"></i> {item.name}
+                     </Link>
+                   </li>
+                 ))}
+               </ul>
+             </li>
+             <li
+               className={`treeview ${isParentPageActive(myServices, pathname) ? "active" : ""}`}
+             >
+               <a 
+                 data-bs-toggle="collapse" 
+                 href="#my-services"
+                 aria-expanded="false"
+                 aria-controls="my-services"
+               >
+                 <i className="flaticon-home"></i> <span>My Services</span>
+                 <i className="fa fa-angle-down pull-right"></i>
+               </a>
+               <ul className="treeview-menu collapse" id="my-services" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                 {myServices.map((item) => (
+                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                       <i className="fa fa-circle"></i> {item.name}
+                     </Link>
+                   </li>
+                 ))}
+               </ul>
+             </li>
+             <li
+               className={`treeview ${isParentPageActive(myCasestudy, pathname) ? "active" : ""}`}
+             >
+               <a 
+                 data-bs-toggle="collapse" 
+                 href="#my-casestudy"
+                 aria-expanded="false"
+                 aria-controls="my-casestudy"
+               >
+                 <i className="flaticon-home"></i> <span>My Casestudy</span>
+                 <i className="fa fa-angle-down pull-right"></i>
+               </a>
+               <ul className="treeview-menu collapse" id="my-casestudy" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                 {myCasestudy.map((item) => (
+                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                       <i className="fa fa-circle"></i> {item.name}
+                     </Link>
+                   </li>
+                 ))}
+               </ul>
+             </li>
 
 
             {/* <li
@@ -511,50 +537,56 @@ const SidebarMenu = () => {
               </ul>
             </li> */}
             {/* end Propertypage */}
-            <li
-              className={`treeview ${isParentPageActive(myFaq, pathname) ? "active" : ""}`}
-              onClick={() => toggleMenu("faq")}
-              style={{ cursor: "pointer" }}
-            >
-              <a data-bs-toggle="collapse" href="#my-faq">
-                <i className="flaticon-home"></i> <span>My FAQ</span>
-                <i className={`fa fa-angle-${openMenu === "faq" ? "up" : "down"} pull-right`}></i>
-              </a>
-              <ul className={`treeview-menu collapse ${openMenu === "faq" ? "show" : ""}`} id="my-faq">
-                {myFaq.map((item) => (
-                  <li key={item.id}>
-                    <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            
-            {/* end Propertypage */}
-            
-            <li
-               className={`treeview ${isParentPageActive(enquerylist, pathname) ? "active" : ""}`}
-               onClick={() => toggleMenu("enquiry")}
-               style={{ cursor: "pointer" }}
-            >
-              <a data-bs-toggle="collapse" href="#my-enquerylist">
-                <i className="flaticon-home"></i> <span>My enquery</span>
-                <i className={`fa fa-angle-${openMenu === "enquiry" ? "up" : "down"} pull-right`}></i>
-              </a>
-              <ul className={`treeview-menu collapse ${openMenu === "enquiry" ? "show" : ""}`} id="my-enquerylist">
-                {enquerylist.map((item) => (
-                  <li key={item.id}>
-                    <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            
+             <li
+               className={`treeview ${isParentPageActive(myFaq, pathname) ? "active" : ""}`}
+             >
+               <a 
+                 data-bs-toggle="collapse" 
+                 href="#my-faq"
+                 aria-expanded="false"
+                 aria-controls="my-faq"
+               >
+                 <i className="flaticon-home"></i> <span>My FAQ</span>
+                 <i className="fa fa-angle-down pull-right"></i>
+               </a>
+               <ul className="treeview-menu collapse" id="my-faq" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                 {myFaq.map((item) => (
+                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                       <i className="fa fa-circle"></i> {item.name}
+                     </Link>
+                   </li>
+                 ))}
+               </ul>
+             </li>
 
-            
+            {/* end Propertypage */}
+
+             <li
+               className={`treeview ${isParentPageActive(enquerylist, pathname) ? "active" : ""}`}
+             >
+               <a 
+                 data-bs-toggle="collapse" 
+                 href="#my-enquerylist"
+                 aria-expanded="false"
+                 aria-controls="my-enquerylist"
+               >
+                 <i className="flaticon-home"></i> <span>My enquery</span>
+                 <i className="fa fa-angle-down pull-right"></i>
+               </a>
+               <ul className="treeview-menu collapse" id="my-enquerylist" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                 {enquerylist.map((item) => (
+                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                       <i className="fa fa-circle"></i> {item.name}
+                     </Link>
+                   </li>
+                 ))}
+               </ul>
+             </li>
+
+
+
 
             {/* <li
               className={`treeview ${
