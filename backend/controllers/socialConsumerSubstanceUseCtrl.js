@@ -3,10 +3,34 @@ const SocialConsumerSubstanceUse = require("../models/socialConsumerSubstanceUse
 // create
 const createSocialConsumerSubstanceUse = async (req, res) => {
   try {
-    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.create(req.body);
-    res.status(200).json(socialConsumerSubstanceUse);
+    const { userId } = req.body;
+
+    const existing = await SocialConsumerSubstanceUse.findOne({ userId });
+    if (existing) {
+      return res.status(400).json({
+        status: "error",
+        message: "Social Consumer Substance Use for this user already exists",
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.create(
+      req.body
+    );
+    res.status(200).json({
+      status: "success",
+      message: "Social Consumer Substance Use created successfully",
+      data: socialConsumerSubstanceUse,
+      timestamp: new Date().toISOString(),
+    });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: error.errors,
+      timestamp: new Date().toISOString(),
+    });
   }
 };
 
@@ -14,10 +38,19 @@ const createSocialConsumerSubstanceUse = async (req, res) => {
 const getAllSocialConsumerSubstanceUse = async (req, res) => {
   try {
     const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.find();
-    res.status(200).json(socialConsumerSubstanceUse);
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: socialConsumerSubstanceUse,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
@@ -25,15 +58,29 @@ const getAllSocialConsumerSubstanceUse = async (req, res) => {
 // get by id
 const getSocialConsumerSubstanceUseById = async (req, res) => {
   try {
-    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.findById(req.params.id);
+    const socialConsumerSubstanceUse =
+      await SocialConsumerSubstanceUse.findById(req.params.id);
     if (!socialConsumerSubstanceUse)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Social Consumer Substance Use not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(socialConsumerSubstanceUse);
+    res.status(200).json({
+      status: "success",
+      message: "Data fetched successfully",
+      data: socialConsumerSubstanceUse,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
@@ -41,19 +88,33 @@ const getSocialConsumerSubstanceUseById = async (req, res) => {
 // update
 const updateSocialConsumerSubstanceUse = async (req, res) => {
   try {
-    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+    const socialConsumerSubstanceUse =
+      await SocialConsumerSubstanceUse.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        { new: true }
+      );
     if (!socialConsumerSubstanceUse)
       return res.status(404).json({
-        message: "Not Found",
+        status: "error",
+        message: "Social Consumer Substance Use not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(socialConsumerSubstanceUse);
+    res.status(200).json({
+      status: "success",
+      message: "Social Consumer Substance Use updated successfully",
+      data: socialConsumerSubstanceUse,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Invalid request parameters",
+      code: 400,
+      errors: err.errors,
+      timestamp: new Date().toISOString(),
     });
   }
 };
@@ -61,15 +122,29 @@ const updateSocialConsumerSubstanceUse = async (req, res) => {
 // delete
 const deleteSocialConsumerSubstanceUse = async (req, res) => {
   try {
-    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.findByIdAndDelete(req.params.id);
+    const socialConsumerSubstanceUse =
+      await SocialConsumerSubstanceUse.findByIdAndDelete(req.params.id);
     if (!socialConsumerSubstanceUse)
       return res.status(404).json({
-        message: "not found",
+        status: "error",
+        message: "Social Consumer Substance Use not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
       });
-    res.status(200).json(socialConsumerSubstanceUse);
+    res.status(200).json({
+      status: "success",
+      message: "Social Consumer Substance Use deleted successfully",
+      data: socialConsumerSubstanceUse,
+      timestamp: new Date().toISOString(),
+    });
   } catch (err) {
     res.status(500).json({
-      message: err.message,
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: { general: err.message },
+      timestamp: new Date().toISOString(),
     });
   }
 };
