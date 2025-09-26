@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { getUserById, updateUserAPI } from "../../../api/user";
+import { addBasicidentityAPI } from "../../../api/basicidentity";
 import SocialSubstanceTab from "./SocialSubstanceTab";
+import { toast } from 'react-toastify';
 
 const TabbedUserForm = () => {
   const params = useParams();
@@ -168,6 +170,7 @@ const TabbedUserForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // Update basic user data
       const updateData = {
         title: agent.title,
         status: agent.status,
@@ -176,10 +179,28 @@ const TabbedUserForm = () => {
         phone: agent.phone
       };
       await updateUserAPI(id, updateData);
-      alert("User updated successfully!");
+
+      // Send basicIdentity data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('dateOfBirth', basicIdentity.dateOfBirth);
+      formData.append('genderIdentity', basicIdentity.genderIdentity);
+      formData.append('genderOther', basicIdentity.genderOther);
+      formData.append('ethnicity', JSON.stringify(basicIdentity.ethnicity));
+      formData.append('ethinicityOther', basicIdentity.ethinicityOther);
+      formData.append('maritalStatus', basicIdentity.maritalStatus);
+      formData.append('maritalStatusOther', basicIdentity.maritalStatusOther);
+      formData.append('numberOfChildren', basicIdentity.numberOfChildren);
+      formData.append('agesOfchildren', JSON.stringify(basicIdentity.agesOfchildren));
+
+      const data = await addBasicidentityAPI(formData);
+      
+      // alert("User and Basic Identity updated successfully!");
+      toast.success(data.message);
       router.push("/cmsadminlogin/my-user");
     } catch (error) {
-      alert("Failed to update User.");
+      toast.error(data.message);
+      // alert("Failed to update User or Basic Identity.");
       console.error(error);
     }
   };
@@ -191,6 +212,42 @@ const TabbedUserForm = () => {
   const handleBasicIdentityChange = (e) => {
     const { name, value } = e.target;
     setBasicIdentity((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleBasicIdentityContinue = async () => {
+    try {
+      // Send basicIdentity data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('dateOfBirth', basicIdentity.dateOfBirth);
+      formData.append('genderIdentity', basicIdentity.genderIdentity);
+      formData.append('genderOther', basicIdentity.genderOther);
+      formData.append('ethnicity', JSON.stringify(basicIdentity.ethnicity));
+      if(basicIdentity.ethinicityOther){
+        formData.append('ethinicityOther', basicIdentity.ethinicityOther);
+      } 
+      
+      formData.append('maritalStatus', basicIdentity.maritalStatus);
+      formData.append('maritalStatusOther', basicIdentity.maritalStatusOther);
+      formData.append('numberOfChildren', basicIdentity.numberOfChildren);
+      formData.append('agesOfchildren', JSON.stringify(basicIdentity.agesOfchildren));
+
+      const data = await addBasicidentityAPI(formData);
+
+      toast.success(data.message);
+      // alert("Basic Identity saved successfully!");
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("location-housing");
+        }, 1500); 
+      }
+      
+    } catch (error) {
+      toast.error(data.message);
+      // alert("Failed to save Basic Identity data.");
+      console.error(error);
+    }
   };
 
   const handleLocationHousingChange = (e) => {
@@ -450,6 +507,37 @@ const TabbedUserForm = () => {
                 </select>
               </div>
             </div>
+            {/* Ages of Children - Show only if numberOfChildren is not "None" */}
+            {basicIdentity.numberOfChildren && basicIdentity.numberOfChildren !== "None" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label>Ages of Children (Select all that apply)</label>
+                  <select
+                    className="form-control"
+                    id="agesOfchildren"
+                    name="agesOfchildren"
+                    multiple
+                    value={basicIdentity.agesOfchildren || []}
+                    onChange={(e) => {
+                      const selectedOptions = Array.from(e.target.selectedOptions, option => option.value);
+                      setBasicIdentity(prev => ({
+                        ...prev,
+                        agesOfchildren: selectedOptions
+                      }));
+                    }}
+                    style={{ minHeight: '120px' }}
+                  >
+                    <option value="Infant (0-2)">Infant (0-2)</option>
+                    <option value="Child (3-12)">Child (3-12)</option>
+                    <option value="Teen (13-19)">Teen (13-19)</option>
+                    <option value="Adult (18+)">Adult (18+)</option>
+                  </select>
+                  <small className="form-text text-muted">
+                    Hold Ctrl (or Cmd on Mac) to select multiple age ranges
+                  </small>
+                </div>
+              </div>
+            )}
             <div className="col-lg-6">
               <div className="my_profile_setting_input ui_kit_select_search form-group">
                 <label>Ethnicity</label>
@@ -510,7 +598,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handleBasicIdentityContinue}
                     >
                       Continue
                     </button>
