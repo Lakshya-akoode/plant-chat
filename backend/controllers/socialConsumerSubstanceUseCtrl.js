@@ -5,19 +5,28 @@ const createSocialConsumerSubstanceUse = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await SocialConsumerSubstanceUse.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Social Consumer Substance Use for this user already exists",
+    let socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.findOne({
+      userId,
+    });
+    if (socialConsumerSubstanceUse) {
+      socialConsumerSubstanceUse =
+        await SocialConsumerSubstanceUse.findOneAndUpdate(
+          { userId },
+          req.body,
+          { new: true }
+        );
+      return res.status(200).json({
+        status: "success",
+        message: "Social Consumer Substance Use updated successfully",
+        data: socialConsumerSubstanceUse,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.create(
+    socialConsumerSubstanceUse = await SocialConsumerSubstanceUse.create(
       req.body
     );
-    res.status(200).json({
+    res.status(201).json({
       status: "success",
       message: "Social Consumer Substance Use created successfully",
       data: socialConsumerSubstanceUse,

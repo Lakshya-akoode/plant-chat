@@ -116,6 +116,10 @@ const dietNutritionSchema = new mongoose.Schema(
     supplementOther: {
       type: String,
     },
+    dietNutritionCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

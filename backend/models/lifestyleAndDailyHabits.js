@@ -84,6 +84,10 @@ const lifestyleAndDailyHabitsSchema = mongoose.Schema(
       type: String,
       enum: ["Poor", "Fair", "Good", "Excellent"],
     },
+    LifestyleAndDailyHabitsCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

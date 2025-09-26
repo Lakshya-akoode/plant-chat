@@ -5,17 +5,23 @@ const createPlantGrowthLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await PlantGrowthLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Plant Growth Log for this user already exists",
+    let plantGrowthLog = await PlantGrowthLog.findOne({ userId });
+    if (plantGrowthLog) {
+      plantGrowthLog = await PlantGrowthLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Plant growth log updated successfully",
+        data: plantGrowthLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const plantGrowthLog = await PlantGrowthLog.create(req.body);
-    res.status(200).json({
+    plantGrowthLog = await PlantGrowthLog.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Plant Growth Log created successfully",
       data: plantGrowthLog,

@@ -115,6 +115,10 @@ const socialConsumerSubstanceUseSchema = new mongoose.Schema(
         "No",
       ],
     },
+    socialConsumerSubstanceUseCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

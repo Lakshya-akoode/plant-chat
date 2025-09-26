@@ -25,6 +25,23 @@ const lifestyleActivityLogRoutes = require("./routes/lifestyleActivityLogRoutes"
 const wellnessSymptomLogRoutes = require("./routes/wellnessSymptomLogRoutes");
 const parentingFamilyLogRoutes = require("./routes/parentingFamilyLogRoutes");
 
+//frontend routes import
+const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
+const basicIdentityFrntRoutes = require("./routes/frontend/basicIdentityFrntRoutes");
+const locationHousingFrntRoutes = require("./routes/frontend/locationHousingFrntRoutes");
+const educationOccupationFrntRoutes = require("./routes/frontend/educationOccupationFrntRoutes");
+const lifestyleAndDailyHabitsFrntRoutes = require("./routes/frontend/lifestyleAndDailyHabitsFrntRoutes");
+const dietNutritionFrntRoutes = require("./routes/frontend/dietNutritionFrntRoutes");
+const plantInteractionFrntRoutes = require("./routes/frontend/plantInteractionFrntRoutes");
+const socialConsumerSubstanceUseFrntRoutes = require("./routes/frontend/socialConsumerSubstanceUseFrntRoutes");
+const technologyAndAccessFrntRoutes = require("./routes/frontend/technologyAndAccessFrntRoutes");
+const plantGrowthLogFrntRoutes = require("./routes/frontend/plantGrowthLogFrntRoutes");
+const plantExtractUseLogFrntRoutes = require("./routes/frontend/plantExtractUseLogFrntRoutes");
+const dietLogFrntRoutes = require("./routes/frontend/dietLogFrntRoutes");
+const lifestyleActivityLogFrntRoutes = require("./routes/frontend/lifestyleActivityLogFrntRoutes");
+const wellnessSymptomLogFrntRoutes = require("./routes/frontend/wellnessSymptomLogFrntRoutes");
+const parentingFamilyLogFrntRoutes = require("./routes/frontend/parentingFamilyLogFrntRoutes");
+
 dotenv.config();
 connectDB();
 
@@ -59,6 +76,26 @@ app.use("/admin/api/diet-log", dietLogRoutes);
 app.use("/admin/api/lifestyle-activity-log", lifestyleActivityLogRoutes);
 app.use("/admin/api/wellness-symptom-log", wellnessSymptomLogRoutes);
 app.use("/admin/api/parenting-family-log", parentingFamilyLogRoutes);
+
+//frontend routes
+app.use("/frontend/api/users", userFrntRoutes);
+app.use("/frontend/api/basic-identity", basicIdentityFrntRoutes);
+app.use("/frontend/api/location-housing", locationHousingFrntRoutes);
+app.use("/frontend/api/education-occupation", educationOccupationFrntRoutes);
+app.use("/frontend/api/lifestyle-daily-habits", lifestyleAndDailyHabitsFrntRoutes);
+app.use("/frontend/api/diet-nutrition", dietNutritionFrntRoutes);
+app.use("/frontend/api/plant-interaction", plantInteractionFrntRoutes);
+app.use(
+  "/frontend/api/social-consumer-substance-use",
+  socialConsumerSubstanceUseFrntRoutes
+);
+app.use("/frontend/api/technology-access", technologyAndAccessFrntRoutes);
+app.use("/frontend/api/plant-growth-log", plantGrowthLogFrntRoutes);
+app.use("/frontend/api/plant-extract-use-log", plantExtractUseLogFrntRoutes);
+app.use("/frontend/api/diet-log", dietLogRoutes);
+app.use("/frontend/api/lifestyle-activity-log", lifestyleActivityLogFrntRoutes);
+app.use("/frontend/api/wellness-symptom-log", wellnessSymptomLogFrntRoutes);
+app.use("/frontend/api/parenting-family-log", parentingFamilyLogFrntRoutes);
 
 // app.use(notFound);
 // app.use(errorHandler);

@@ -5,17 +5,23 @@ const createParentingFamilyLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await ParentingFamilyLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Parenting Family Log for this user already exists",
+    let parentingFamilyLog = await ParentingFamilyLog.findOne({ userId });
+    if (parentingFamilyLog) {
+      parentingFamilyLog = await ParentingFamilyLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Parenting Family log updated successfully",
+        data: parentingFamilyLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const parentingFamilyLog = await ParentingFamilyLog.create(req.body);
-    res.status(200).json({
+    parentingFamilyLog = await ParentingFamilyLog.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Parenting Family Log created successfully",
       data: parentingFamilyLog,

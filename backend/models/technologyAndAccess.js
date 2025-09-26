@@ -19,8 +19,15 @@ const technologyAndAccessSchema = new mongoose.Schema(
       type: String,
       enum: ["Low", "Moderate", "High"],
     },
+    technologyAndAccessCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model("TechnologyAndAccess", technologyAndAccessSchema);
+module.exports = mongoose.model(
+  "TechnologyAndAccess",
+  technologyAndAccessSchema
+);
