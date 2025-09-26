@@ -3,6 +3,8 @@ const BasicIdentity = require("../models/basicIdentity");
 // create
 const createBasicIdentity = async (req, res) => {
   try {
+    console.log("req.body");
+    console.log(req.body);
     const { userId } = req.body;
 
     let basicIdentity = await BasicIdentity.findOne({ userId });

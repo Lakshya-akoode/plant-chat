@@ -221,14 +221,20 @@ const TabbedUserForm = () => {
       formData.append('userId', id);
       formData.append('dateOfBirth', basicIdentity.dateOfBirth);
       formData.append('genderIdentity', basicIdentity.genderIdentity);
-      formData.append('genderOther', basicIdentity.genderOther);
+      if(basicIdentity.genderOther){
+        formData.append('genderOther', basicIdentity.genderOther);
+      } 
+     
       formData.append('ethnicity', JSON.stringify(basicIdentity.ethnicity));
       if(basicIdentity.ethinicityOther){
         formData.append('ethinicityOther', basicIdentity.ethinicityOther);
       } 
       
       formData.append('maritalStatus', basicIdentity.maritalStatus);
-      formData.append('maritalStatusOther', basicIdentity.maritalStatusOther);
+      if(basicIdentity.maritalStatusOther){
+        formData.append('maritalStatusOther', basicIdentity.maritalStatusOther);
+      } 
+      
       formData.append('numberOfChildren', basicIdentity.numberOfChildren);
       formData.append('agesOfchildren', JSON.stringify(basicIdentity.agesOfchildren));
 
