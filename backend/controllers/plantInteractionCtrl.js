@@ -5,17 +5,23 @@ const createPlantInteraction = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await PlantInteraction.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Plant Interaction for this user already exists",
+    let plantInteraction = await PlantInteraction.findOne({ userId });
+    if (plantInteraction) {
+      plantInteraction = await PlantInteraction.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Plant Interaction updated successfully",
+        data: plantInteraction,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const plantInteraction = await PlantInteraction.create(req.body);
-    res.status(200).json({
+    plantInteraction = await PlantInteraction.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Plant Interaction created successfully",
       data: plantInteraction,

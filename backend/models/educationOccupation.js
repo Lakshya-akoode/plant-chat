@@ -75,6 +75,10 @@ const educationOccupationSchema = mongoose.Schema(
         "Prefer not to say",
       ],
     },
+    educationOccupationCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

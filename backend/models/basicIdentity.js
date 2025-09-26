@@ -62,6 +62,10 @@ const basicIdentitySchema = mongoose.Schema(
         enum: ["Infant (0-2)", "child (3-12)", "Teen (13-19)", "Adult (18+)"],
       },
     ],
+    basicIdentityCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );
