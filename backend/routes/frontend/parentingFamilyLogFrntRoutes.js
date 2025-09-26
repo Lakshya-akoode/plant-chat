@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createParentingFamilyLog);
-router.get("/:id", getParentingFamilyLogById);
+router.get("/:userId", getParentingFamilyLogById);
 router.put("/:id", updateParentingFamilyLog);
 
 module.exports = router;

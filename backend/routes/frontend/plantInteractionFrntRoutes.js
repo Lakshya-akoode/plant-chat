@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createPlantInteraction);
-router.get("/:id", getPlantInteractionById);
+router.get("/:userId", getPlantInteractionById);
 router.put("/:id", updatePlantInteraction);
 
 module.exports = router;

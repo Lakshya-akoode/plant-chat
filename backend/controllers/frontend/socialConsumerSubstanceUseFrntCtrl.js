@@ -38,8 +38,9 @@ const createSocialConsumerSubstanceUse = async (req, res) => {
 // get by id
 const getSocialConsumerSubstanceUseById = async (req, res) => {
   try {
+    const { userId } = req.params;
     const socialConsumerSubstanceUse =
-      await SocialConsumerSubstanceUse.findById(req.params.id);
+      await SocialConsumerSubstanceUse.findOne({ userId });
     if (!socialConsumerSubstanceUse)
       return res.status(404).json({
         status: "error",

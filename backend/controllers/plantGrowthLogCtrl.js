@@ -62,7 +62,8 @@ const getAllPlantGrowthLog = async (req, res) => {
 // get by id
 const getPlantGrowthLogById = async (req, res) => {
   try {
-    const plantGrowthLog = await PlantGrowthLog.findById(req.params.id);
+    const { userId } = req.params;
+    const plantGrowthLog = await PlantGrowthLog.findOne({ userId });
     if (!plantGrowthLog)
       return res.status(404).json({
         status: "error",

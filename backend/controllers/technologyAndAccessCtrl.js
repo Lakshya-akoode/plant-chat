@@ -62,9 +62,8 @@ const getAllTechnologyAndAccess = async (req, res) => {
 // get by id
 const getTechnologyAndAccessById = async (req, res) => {
   try {
-    const technologyAndAccess = await TechnologyAndAccess.findById(
-      req.params.id
-    );
+    const { userId } = req.params;
+    const technologyAndAccess = await TechnologyAndAccess.findOne({ userId });
     if (!technologyAndAccess)
       return res.status(404).json({
         status: "error",

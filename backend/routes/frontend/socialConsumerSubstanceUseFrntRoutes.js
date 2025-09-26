@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createSocialConsumerSubstanceUse);
-router.get("/:id", getSocialConsumerSubstanceUseById);
+router.get("/:userId", getSocialConsumerSubstanceUseById);
 router.put("/:id", updateSocialConsumerSubstanceUse);
 
 module.exports = router;

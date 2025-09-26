@@ -38,7 +38,8 @@ const createWellnessSymptomLog = async (req, res) => {
 // get by id
 const getWellnessSymptomLogById = async (req, res) => {
   try {
-    const wellnessSymptomLog = await WellnessSymptomLog.findById(req.params.id);
+    const { userId } = req.params;
+    const wellnessSymptomLog = await WellnessSymptomLog.findOne({ userId });
     if (!wellnessSymptomLog)
       return res.status(404).json({
         status: "error",

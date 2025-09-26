@@ -62,9 +62,8 @@ const getAllLifestyleActivityLog = async (req, res) => {
 // get by id
 const getLifestyleActivityLogById = async (req, res) => {
   try {
-    const lifestyleActivityLog = await LifestyleActivityLog.findById(
-      req.params.id
-    );
+    const { userId } = req.params;
+    const lifestyleActivityLog = await LifestyleActivityLog.findOne({ userId });
     if (!lifestyleActivityLog)
       return res.status(404).json({
         status: "error",

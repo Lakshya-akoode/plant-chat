@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createDietNutrition);
-router.get("/:id", getDietNutritionById);
+router.get("/:userId", getDietNutritionById);
 router.put("/:id", updateDietNutrition);
 
 module.exports = router;

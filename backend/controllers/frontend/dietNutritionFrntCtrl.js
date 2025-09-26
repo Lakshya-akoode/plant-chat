@@ -38,7 +38,8 @@ const createDietNutrition = async (req, res) => {
 // get by id
 const getDietNutritionById = async (req, res) => {
   try {
-    const dietNutrition = await DietNutrition.findById(req.params.id);
+    const { userId } = req.params;
+    const dietNutrition = await DietNutrition.findOne({ userId });
     if (!dietNutrition)
       return res.status(404).json({
         status: "error",

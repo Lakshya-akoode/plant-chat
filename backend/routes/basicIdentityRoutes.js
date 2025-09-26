@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createBasicIdentity);
 router.get("/", authMiddleware, isAdmin, getAllBasicIdentity);
-router.get("/:id", authMiddleware, isAdmin, getBasicIdentityById);
+router.get("/:userId", authMiddleware, isAdmin, getBasicIdentityById);
 router.put("/:id", authMiddleware, isAdmin, updateBasicIdentity);
 router.delete("/:id", authMiddleware, isAdmin, deleteBasicIdentity);
 

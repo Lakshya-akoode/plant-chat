@@ -62,7 +62,8 @@ const getAllLocationHousing = async (req, res) => {
 // get by id
 const getLocationHousingById = async (req, res) => {
   try {
-    const locationHousing = await LocationHousing.findById(req.params.id);
+    const { userId } = req.params;
+    const locationHousing = await LocationHousing.findOne({ userId });
     if (!locationHousing)
       return res.status(404).json({
         status: "error",

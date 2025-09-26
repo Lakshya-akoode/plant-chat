@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createLifestyleActivityLog);
 router.get("/", authMiddleware, isAdmin, getAllLifestyleActivityLog);
-router.get("/:id", authMiddleware, isAdmin, getLifestyleActivityLogById);
+router.get("/:userId", authMiddleware, isAdmin, getLifestyleActivityLogById);
 router.put("/:id", authMiddleware, isAdmin, updateLifestyleActivityLog);
 router.delete("/:id", authMiddleware, isAdmin, deleteLifestyleActivityLog);
 
