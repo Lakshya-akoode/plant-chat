@@ -7,8 +7,10 @@ const bodyParser = require("body-parser");
 const compression = require("compression");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
+const path = require("path");
 const { notFound, errorHandler } = require("./middlewares/errorHandler");
 
+//admin routes import
 const userRoutes = require("./routes/userRoutes");
 const basicIdentityRoutes = require("./routes/basicIdentityRoutes");
 const locationHousingRoutes = require("./routes/locationHousingRoutes");
@@ -25,6 +27,9 @@ const dietLogRoutes = require("./routes/dietLogRoutes");
 const lifestyleActivityLogRoutes = require("./routes/lifestyleActivityLogRoutes");
 const wellnessSymptomLogRoutes = require("./routes/wellnessSymptomLogRoutes");
 const parentingFamilyLogRoutes = require("./routes/parentingFamilyLogRoutes");
+const blogRoutes = require("./routes/blogRoutes");
+const blogCategoryroutes = require("./routes/blogCategoryRoutes");
+const newsletterRoutes = require("./routes/newsletterRoutes");
 
 //frontend routes import
 const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
@@ -42,6 +47,8 @@ const dietLogFrntRoutes = require("./routes/frontend/dietLogFrntRoutes");
 const lifestyleActivityLogFrntRoutes = require("./routes/frontend/lifestyleActivityLogFrntRoutes");
 const wellnessSymptomLogFrntRoutes = require("./routes/frontend/wellnessSymptomLogFrntRoutes");
 const parentingFamilyLogFrntRoutes = require("./routes/frontend/parentingFamilyLogFrntRoutes");
+const newsletterFrntRoutes = require("./routes/frontend/newsletterFrntRoutes");
+const blogFrntRoutes = require("./routes/frontend/blogFrntRoutes");
 
 dotenv.config();
 connectDB();
@@ -58,7 +65,7 @@ app.use(compression());
 app.use(cookieParser());
 app.use(helmet());
 
-// Routes
+// admin routes
 app.use("/admin/api/users", userRoutes);
 app.use("/admin/api/basic-identity", basicIdentityRoutes);
 app.use("/admin/api/location-housing", locationHousingRoutes);
@@ -78,13 +85,19 @@ app.use("/admin/api/diet-log", dietLogRoutes);
 app.use("/admin/api/lifestyle-activity-log", lifestyleActivityLogRoutes);
 app.use("/admin/api/wellness-symptom-log", wellnessSymptomLogRoutes);
 app.use("/admin/api/parenting-family-log", parentingFamilyLogRoutes);
+app.use("/admin/api/blogs", blogRoutes);
+app.use("/admin/api/blog-category", blogCategoryroutes);
+app.use("/admin/api/newsletter", newsletterRoutes);
 
 //frontend routes
 app.use("/frontend/api/users", userFrntRoutes);
 app.use("/frontend/api/basic-identity", basicIdentityFrntRoutes);
 app.use("/frontend/api/location-housing", locationHousingFrntRoutes);
 app.use("/frontend/api/education-occupation", educationOccupationFrntRoutes);
-app.use("/frontend/api/lifestyle-daily-habits", lifestyleAndDailyHabitsFrntRoutes);
+app.use(
+  "/frontend/api/lifestyle-daily-habits",
+  lifestyleAndDailyHabitsFrntRoutes
+);
 app.use("/frontend/api/diet-nutrition", dietNutritionFrntRoutes);
 app.use("/frontend/api/plant-interaction", plantInteractionFrntRoutes);
 app.use(
@@ -98,6 +111,8 @@ app.use("/frontend/api/diet-log", dietLogRoutes);
 app.use("/frontend/api/lifestyle-activity-log", lifestyleActivityLogFrntRoutes);
 app.use("/frontend/api/wellness-symptom-log", wellnessSymptomLogFrntRoutes);
 app.use("/frontend/api/parenting-family-log", parentingFamilyLogFrntRoutes);
+app.use("/frontend/api/newsletter", newsletterFrntRoutes);
+app.use("/frontend/api/blogs", blogFrntRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
@@ -105,6 +120,8 @@ app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
   next();
 });
+
+app.use("/images", express.static(path.join(__dirname, "public/images")));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
