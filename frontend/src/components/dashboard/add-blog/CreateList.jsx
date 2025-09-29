@@ -32,6 +32,7 @@ useEffect(() => {
   };
 
   fetchBlogcategories();
+  setError(""); // Clear any existing error on component mount
 }, []);
     // upload profile
     const uploadLogo = (e) => {
@@ -40,22 +41,20 @@ useEffect(() => {
   
     const handleTitleChange = (e) => {
       setTitle(e.target.value);
-  
-      // ✅ Clear the error when user starts typing
-      if (e.target.value.trim() !== "") {
-        setError("");
-      }
+      setError("");
     };
     const handleSlugChange = (e) => {
       setSlug(e.target.value);
-  
-      // ✅ Clear the error when user starts typing
-      if (e.target.value.trim() !== "") {
-        setError("");
-      }
+      setError("");
     };
+    const handleDescriptionChange = (e) => {
+      setDescription(e.target.value);
+      setError("");
+    };
+    
     const handleBlogcategoryChange = (e) => {
       setSelectedBlogcategory(e.target.value);
+      setError("");
     };
     const addBlog = async (e) => {
       e.preventDefault();
@@ -69,21 +68,26 @@ useEffect(() => {
         setError("Slug is required");
         return;
       }
+      if (!description.trim()) {
+        setError("Description is required");
+        return;
+      }
+      if (!selectedBlogcategory) {
+        setError("Blog category is required");
+        return;
+      }
     
       setError("");
     
       try {
         const formData = new FormData();
         formData.append("title", title);
-        formData.append("slug", slug);
         formData.append("description", description);
-        formData.append("source", source);
-        formData.append("date", date);
+        formData.append("blogCategory", selectedBlogcategory);
         formData.append("metatitle", metatitle);
         formData.append("metadescription", metadescription);
-        formData.append("blogcategory", selectedBlogcategory);
         if (logo) {
-          formData.append("logo", logo);
+          formData.append("image", logo);
         }
         
     
@@ -93,7 +97,7 @@ useEffect(() => {
         
          if(data.status=="success"){
          setTimeout(() => {
-          router.push("/akoodeadmin/my-blog");
+          router.push("/cmsadminlogin/my-blog");
           }, 1500); 
         }
     
@@ -103,6 +107,8 @@ useEffect(() => {
         setLogo(null);
       } catch (error) {
         setError(error.message);
+      } finally {
+        setisSubmitting(false);
       }
     };
     
@@ -156,6 +162,7 @@ useEffect(() => {
                 </option>
               ))}
             </select>
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           </div>
         </div>
       <div className="col-lg-6 col-xl-6">
@@ -190,8 +197,8 @@ useEffect(() => {
       <div className="col-lg-12">
           <div className="my_profile_setting_textarea form-group">
             <label htmlFor="blogDescription">Description</label>
-            <textarea id="blogDescription" className="form-control" rows="7"  value={description} onChange={(e) => setDescription(e.target.value)}  placeholder="Enter blog description"></textarea>
-            {error.description && <span className="text-danger">{error.description}</span>}
+            <textarea id="blogDescription" className="form-control" rows="7"  value={description} onChange={handleDescriptionChange}  placeholder="Enter blog description"></textarea>
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           </div>
           
         </div>
@@ -247,7 +254,7 @@ useEffect(() => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-dashboard'}>Back</button>
+          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/cmsadminlogin/my-dashboard'}>Back</button>
           <button type="submit" className="btn btn2 float-end" disabled={isSubmitting} >{isSubmitting ? 'Sending...' : 'Submit'}</button>
         </div>
       </div>

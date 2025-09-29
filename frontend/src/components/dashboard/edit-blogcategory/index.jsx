@@ -11,7 +11,7 @@ const index = () => {
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      <MobileMenu />
+      
 
       <div className="dashboard_sidebar_menu">
         <div
@@ -21,6 +21,7 @@ const index = () => {
           data-bs-scroll="true"
         >
           <SidebarMenu />
+          <MobileMenu />
         </div>
       </div>
       {/* End sidebar_menu */}
