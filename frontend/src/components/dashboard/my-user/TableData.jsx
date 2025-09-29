@@ -10,6 +10,7 @@ const TableData = () => {
   
     const fetchUserData = async () => {
       const data = await getUsersApi();
+  
       setUserList(data);
     };
     
@@ -26,13 +27,13 @@ const TableData = () => {
     //       alert("Failed to delete User.");
     //     }
     //   };
-  let theadConent = [
+  const theadContent = [
     "Listing Title",
     "User Email",
     "Status",
     "Action",
   ];
-  let tbodyContent = userList?.map((item) => (
+  const tbodyContent = userList?.items?.map((item) => (
     <tr key={item._id}>
       <td scope="row" className="py-4 px-4 align-middle">
         <div className="d-flex align-items-center">
@@ -62,7 +63,7 @@ const TableData = () => {
         </div>
       </td>
     </tr>
-  ));
+  )) || [];
 useEffect(() => {
     fetchUserData();
   }, []); 
@@ -71,7 +72,7 @@ useEffect(() => {
       <table className="table">
         <thead className="thead-light">
           <tr>
-            {theadConent.map((value, i) => (
+            {theadContent.map((value, i) => (
               <th scope="col" key={i} className="py-4 px-4 align-middle">
                 {value}
               </th>

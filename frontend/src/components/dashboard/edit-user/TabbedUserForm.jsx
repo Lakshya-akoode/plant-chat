@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
-import { getUserById, updateUserAPI } from "../../../api/user";
-import { addBasicidentityAPI } from "../../../api/basicidentity";
+import { getUserById, updateUserAPI } from "../../../api/user"; 
+import { addBasicidentityAPI, getBasicidentityById } from "../../../api/basicidentity";
 import { addLocationHousingAPI } from "../../../api/locationHousing";
 import { addEducationOccupationAPI } from "../../../api/educationOccupation";
 import { addLifestyleHabitsAPI } from "../../../api/lifestyleHabits";
 import { addDietNutritionAPI } from "../../../api/dietNutrition";
 import { addPlantInteractionAPI } from "../../../api/plantInteraction";
+import { addTechnologyAccessAPI } from "../../../api/technologyAccess";
 import SocialSubstanceTab from "./SocialSubstanceTab";
 import { toast } from 'react-toastify';
 
@@ -138,7 +139,25 @@ const TabbedUserForm = () => {
     TechComfortLevel: ""
   });
   const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchBasicIdentity = async () => {
+      try {
+        const data = await getBasicidentityById(id) ;
+        console.log("data.data");
+        console.log(data);
+        
+        setBasicIdentity({ dateOfBirth: data.data.dateOfBirth,genderIdentity: data.data.genderIdentity,genderOther: data.data.genderOther,ethnicity: data.data.ethnicity,ethinicityOther: data.data.ethinicityOther,maritalStatus: data.data.maritalStatus,maritalStatusOther: data.data.maritalStatusOther,numberOfChildren: data.data.numberOfChildren,agesOfchildren: data.data.agesOfchildren });
+      } catch (error) {
+        console.error("Error fetching Basic Identity:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
+    fetchBasicIdentity();
+  }, [id]);
   const tabs = [
     { id: "profile", label: "Profile" },
     { id: "basic-identity", label: "Basic Identity" },
@@ -482,6 +501,30 @@ const TabbedUserForm = () => {
       if(data.status=="success"){
         setTimeout(() => {
           setActiveTab("social-substance");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
+      console.error(error);
+    }
+  };
+
+  const handleTechnologyAccessContinue = async () => {
+    try {
+      // Send technologyAccess data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('mostUsedDevice', technologyAccess.mostUsedDevice);
+      formData.append('internetAccessType', technologyAccess.internetAccessType);
+      formData.append('TechComfortLevel', technologyAccess.TechComfortLevel);
+
+      const data = await addTechnologyAccessAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab (this is the last tab, so show completion message)
+      if(data.status=="success"){
+        setTimeout(() => {
+          toast.success("All form data has been saved successfully!");
         }, 1500); 
       }
     } catch (error) {
@@ -2136,9 +2179,9 @@ const TabbedUserForm = () => {
                       Back
                     </button>
                     <button 
-                      type="submit" 
+                      type="button" 
                       className="btn btn2" 
-                      onClick={handleSubmit}
+                      onClick={handleTechnologyAccessContinue}
                     >
                       Submit
                     </button>

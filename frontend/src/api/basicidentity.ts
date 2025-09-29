@@ -80,7 +80,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/byid/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
