@@ -7,7 +7,7 @@ const bodyParser = require("body-parser");
 const compression = require("compression");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
-const path = require('path')
+const path = require("path");
 // const { notFound, errorHandler } = require("./middlewares/errorHandler");
 
 //admin routes import
@@ -28,6 +28,7 @@ const wellnessSymptomLogRoutes = require("./routes/wellnessSymptomLogRoutes");
 const parentingFamilyLogRoutes = require("./routes/parentingFamilyLogRoutes");
 const blogRoutes = require("./routes/blogRoutes");
 const blogCategoryroutes = require("./routes/blogCategoryRoutes");
+const newsletterRoutes = require("./routes/newsletterRoutes");
 
 //frontend routes import
 const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
@@ -45,6 +46,8 @@ const dietLogFrntRoutes = require("./routes/frontend/dietLogFrntRoutes");
 const lifestyleActivityLogFrntRoutes = require("./routes/frontend/lifestyleActivityLogFrntRoutes");
 const wellnessSymptomLogFrntRoutes = require("./routes/frontend/wellnessSymptomLogFrntRoutes");
 const parentingFamilyLogFrntRoutes = require("./routes/frontend/parentingFamilyLogFrntRoutes");
+const newsletterFrntRoutes = require("./routes/frontend/newsletterFrntRoutes");
+const blogFrntRoutes = require("./routes/frontend/blogFrntRoutes");
 
 dotenv.config();
 connectDB();
@@ -82,6 +85,7 @@ app.use("/admin/api/wellness-symptom-log", wellnessSymptomLogRoutes);
 app.use("/admin/api/parenting-family-log", parentingFamilyLogRoutes);
 app.use("/admin/api/blogs", blogRoutes);
 app.use("/admin/api/blog-category", blogCategoryroutes);
+app.use("/admin/api/newsletter", newsletterRoutes);
 
 //frontend routes
 app.use("/frontend/api/users", userFrntRoutes);
@@ -105,6 +109,8 @@ app.use("/frontend/api/diet-log", dietLogRoutes);
 app.use("/frontend/api/lifestyle-activity-log", lifestyleActivityLogFrntRoutes);
 app.use("/frontend/api/wellness-symptom-log", wellnessSymptomLogFrntRoutes);
 app.use("/frontend/api/parenting-family-log", parentingFamilyLogFrntRoutes);
+app.use("/frontend/api/newsletter", newsletterFrntRoutes);
+app.use("/frontend/api/blogs", blogFrntRoutes);
 
 // app.use(notFound);
 // app.use(errorHandler);
