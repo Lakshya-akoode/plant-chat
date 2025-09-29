@@ -36,7 +36,7 @@ const Form = () => {
            
             setUser("");
             setPassword("");
-            if (data.status=="Success") {
+            if (data.status=="success") {
               toast.success("Login successful!");
               // toast.success("Login successful!");
               localStorage.setItem("user", JSON.stringify(data.data));

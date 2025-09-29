@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 const router = express.Router();
 
 const {
@@ -8,10 +9,10 @@ const {
   updateLocationHousing,
   deleteLocationHousing,
 } = require("../controllers/locationHousingCtrl");
-
+const upload = multer();
 const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
 
-router.post("/", authMiddleware, isAdmin, createLocationHousing);
+router.post("/", authMiddleware, isAdmin, upload.none(),createLocationHousing);
 router.get("/", authMiddleware, isAdmin, getAllLocationHousing);
 router.get("/:userId", authMiddleware, isAdmin, getLocationHousingById);
 router.put("/:id", authMiddleware, isAdmin, updateLocationHousing);

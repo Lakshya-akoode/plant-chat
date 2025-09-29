@@ -7,8 +7,7 @@ const bodyParser = require("body-parser");
 const compression = require("compression");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
-const path = require('path')
-// const { notFound, errorHandler } = require("./middlewares/errorHandler");
+const { notFound, errorHandler } = require("./middlewares/errorHandler");
 
 //admin routes import
 const userRoutes = require("./routes/userRoutes");
@@ -18,6 +17,7 @@ const educationOccupationRoutes = require("./routes/educationOccupationRoutes");
 const lifestyleAndDailyHabitsRoutes = require("./routes/lifestyleAndDailyHabitsRoutes");
 const dietNutritionRoutes = require("./routes/dietNutritionRoutes");
 const plantInteractionRoutes = require("./routes/plantInteractionRoutes");
+const plantInteractionFormRoutes = require("./routes/plantInteractionFormRoutes");
 const socialConsumerSubstanceUseRoutes = require("./routes/socialConsumerSubstanceUseRoutes");
 const technologyAndAccessRoutes = require("./routes/technologyAndAccessRoutes");
 const plantGrowthLogRoutes = require("./routes/plantGrowthLogRoutes");
@@ -69,6 +69,7 @@ app.use("/admin/api/education-occupation", educationOccupationRoutes);
 app.use("/admin/api/lifestyle-daily-habits", lifestyleAndDailyHabitsRoutes);
 app.use("/admin/api/diet-nutrition", dietNutritionRoutes);
 app.use("/admin/api/plant-interaction", plantInteractionRoutes);
+app.use("/admin/api/plant-interaction-form", plantInteractionFormRoutes);
 app.use(
   "/admin/api/social-consumer-substance-use",
   socialConsumerSubstanceUseRoutes
@@ -106,14 +107,12 @@ app.use("/frontend/api/lifestyle-activity-log", lifestyleActivityLogFrntRoutes);
 app.use("/frontend/api/wellness-symptom-log", wellnessSymptomLogFrntRoutes);
 app.use("/frontend/api/parenting-family-log", parentingFamilyLogFrntRoutes);
 
-// app.use(notFound);
-// app.use(errorHandler);
-// app.use((req, res, next) => {
-//   res.header("Access-Control-Allow-Origin", "*");
-//   next();
-// });
-
-app.use("/images", express.static(path.join(__dirname, "public/images")));
+app.use(notFound);
+app.use(errorHandler);
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  next();
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
