@@ -16,8 +16,8 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, upload.none(), createTechnologyAndAccess);
 router.get("/", authMiddleware, isAdmin, getAllTechnologyAndAccess);
-router.get("/:id", authMiddleware, isAdmin, getTechnologyAndAccessById);
-router.put("/:id", authMiddleware, isAdmin, upload.none(), updateTechnologyAndAccess);
+router.get("/:userId", authMiddleware, isAdmin, getTechnologyAndAccessById);
+router.put("/:id", authMiddleware, isAdmin, updateTechnologyAndAccess);
 router.delete("/:id", authMiddleware, isAdmin, deleteTechnologyAndAccess);
 
 module.exports = router;

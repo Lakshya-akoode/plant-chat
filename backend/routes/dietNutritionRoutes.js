@@ -16,8 +16,8 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, upload.none(), createDietNutrition);
 router.get("/", authMiddleware, isAdmin, getAllDietNutrition);
-router.get("/:id", authMiddleware, isAdmin, getDietNutritionById);
-router.put("/:id", authMiddleware, isAdmin, upload.none(), updateDietNutrition);
+router.get("/:userId", authMiddleware, isAdmin, getDietNutritionById);
+router.put("/:id", authMiddleware, isAdmin,upload.none(), updateDietNutrition);
 router.delete("/:id", authMiddleware, isAdmin, deleteDietNutrition);
 
 module.exports = router;

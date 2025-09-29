@@ -8,7 +8,7 @@ const {
 } = require("../../controllers/frontend/locationHousingFrntCtrl");
 
 router.post("/", createLocationHousing);
-router.get(":id", getLocationHousingById);
+router.get("/:userId", getLocationHousingById);
 router.put("/:id", updateLocationHousing);
 
 module.exports = router;

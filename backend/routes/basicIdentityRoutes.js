@@ -16,7 +16,7 @@ const upload = multer();
 
 router.post("/", authMiddleware, isAdmin, upload.none(), createBasicIdentity);
 router.get("/", authMiddleware, isAdmin, getAllBasicIdentity);
-router.get("/:id", authMiddleware, isAdmin, getBasicIdentityById);
+router.get("/:userId", authMiddleware, isAdmin, getBasicIdentityById);
 router.put("/:id", authMiddleware, isAdmin, upload.none(), updateBasicIdentity);
 router.delete("/:id", authMiddleware, isAdmin, deleteBasicIdentity);
 

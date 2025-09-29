@@ -38,7 +38,8 @@ const createPlantExtractUseLog = async (req, res) => {
 // get by id
 const getPlantExtractUseLogById = async (req, res) => {
   try {
-    const plantExtractUseLog = await PlantExtractUseLog.findById(req.params.id);
+    const { userId } = req.params;
+    const plantExtractUseLog = await PlantExtractUseLog.findOne({ userId });
     if (!plantExtractUseLog)
       return res.status(404).json({
         status: "error",

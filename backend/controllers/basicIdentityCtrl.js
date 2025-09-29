@@ -99,7 +99,8 @@ const getAllBasicIdentity = async (req, res) => {
 // get by id
 const getBasicIdentityById = async (req, res) => {
   try {
-    const basicIdentity = await BasicIdentity.findById(req.params.id);
+    const { userId } = req.params;
+    const basicIdentity = await BasicIdentity.findOne({ userId });
     if (!basicIdentity)
       return res.status(404).json({
         status: "error",

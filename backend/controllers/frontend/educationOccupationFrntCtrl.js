@@ -38,9 +38,8 @@ const createEducationOccupation = async (req, res) => {
 // get by id
 const getEducationOccupationById = async (req, res) => {
   try {
-    const educationOccupation = await EducationOccupation.findById(
-      req.params.id
-    );
+    const { userId } = req.params;
+    const educationOccupation = await EducationOccupation.findOne({ userId });
     if (!educationOccupation)
       return res.status(404).json({
         status: "error",

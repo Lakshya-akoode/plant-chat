@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createPlantGrowthLog);
-router.get("/:id", getPlantGrowthLogById);
+router.get("/:userId", getPlantGrowthLogById);
 router.put("/:id", updatePlantGrowthLog);
 
 module.exports = router;

@@ -38,9 +38,10 @@ const createLifestyleAndDailyHabits = async (req, res) => {
 // get by id
 const getLifestyleAndDailyHabitsById = async (req, res) => {
   try {
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findById(
-      req.params.id
-    );
+    const { userId } = req.params;
+    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOne({
+      userId,
+    });
     if (!lifestyleAndDailyHabits)
       return res.status(404).json({
         status: "error",

@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createPlantGrowthLog);
 router.get("/", authMiddleware, isAdmin, getAllPlantGrowthLog);
-router.get("/:id", authMiddleware, isAdmin, getPlantGrowthLogById);
+router.get("/:userId", authMiddleware, isAdmin, getPlantGrowthLogById);
 router.put("/:id", authMiddleware, isAdmin, updatePlantGrowthLog);
 router.delete("/:id", authMiddleware, isAdmin, deletePlantGrowthLog);
 

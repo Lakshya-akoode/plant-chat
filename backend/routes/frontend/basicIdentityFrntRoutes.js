@@ -9,7 +9,7 @@ const {
 const router = express.Router();
 
 router.post("/", createBasicIdentity);
-router.get("/:id", getBasicIdentityById);
+router.get("/:userId", getBasicIdentityById);
 router.put("/:id", updateBasicIdentity);
 
 module.exports = router;

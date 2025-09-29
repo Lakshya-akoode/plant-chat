@@ -62,7 +62,8 @@ const getAllParentingFamilyLog = async (req, res) => {
 // get by id
 const getParentingFamilyLogById = async (req, res) => {
   try {
-    const parentingFamilyLog = await ParentingFamilyLog.findById(req.params.id);
+    const { userId } = req.params;
+    const parentingFamilyLog = await ParentingFamilyLog.findOne({ userId });
     if (!parentingFamilyLog)
       return res.status(404).json({
         status: "error",

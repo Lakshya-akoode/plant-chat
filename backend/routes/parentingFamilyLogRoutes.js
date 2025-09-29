@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createParentingFamilyLog);
 router.get("/", authMiddleware, isAdmin, getAllParentingFamilyLog);
-router.get("/:id", authMiddleware, isAdmin, getParentingFamilyLogById);
+router.get("/:userId", authMiddleware, isAdmin, getParentingFamilyLogById);
 router.put("/:id", authMiddleware, isAdmin, updateParentingFamilyLog);
 router.delete("/:id", authMiddleware, isAdmin, deleteParentingFamilyLog);
 

@@ -38,7 +38,8 @@ const createPlantInteraction = async (req, res) => {
 // get by id
 const getPlantInteractionById = async (req, res) => {
   try {
-    const plantInteraction = await PlantInteraction.findById(req.params.id);
+    const { userId } = req.params;
+    const plantInteraction = await PlantInteraction.findOne({ userId });
     if (!plantInteraction)
       return res.status(404).json({
         status: "error",
