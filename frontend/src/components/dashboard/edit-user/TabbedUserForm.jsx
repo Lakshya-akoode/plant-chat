@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { getUserById, updateUserAPI } from "../../../api/user";
 import { addBasicidentityAPI } from "../../../api/basicidentity";
+import { addLocationHousingAPI } from "../../../api/locationHousing";
+import { addEducationOccupationAPI } from "../../../api/educationOccupation";
+import { addLifestyleHabitsAPI } from "../../../api/lifestyleHabits";
+import { addDietNutritionAPI } from "../../../api/dietNutrition";
+import { addPlantInteractionAPI } from "../../../api/plantInteraction";
 import SocialSubstanceTab from "./SocialSubstanceTab";
 import { toast } from 'react-toastify';
 
@@ -61,16 +66,18 @@ const TabbedUserForm = () => {
   });
 
   const [lifestyleHabits, setLifestyleHabits] = useState({
+    physicalActivityLevel: "",
+    exerciseFrequency: "",
     exerciseType: "",
     exerciseTypeOther: "",
-    durationMinutes: "",
-    perceivedExertion: "",
-    stressRatingBefore: "",
-    stressAfterExercise: "",
-    sleepQualityRating: "",
-    dreamJournal: "",
-    dreamJournalEntry: "",
-    activityLoadIndex: ""
+    outdoorTime: "",
+    height: { value: "", unit: "" },
+    weight: { value: "", unit: "" },
+    sleepDuration: "",
+    sleepQuality: "",
+    stressLevel: "",
+    patienceLevel: "",
+    workLifeBalance: ""
   });
 
   const [dietNutrition, setDietNutrition] = useState({
@@ -238,6 +245,9 @@ const TabbedUserForm = () => {
       formData.append('numberOfChildren', basicIdentity.numberOfChildren);
       formData.append('agesOfchildren', JSON.stringify(basicIdentity.agesOfchildren));
 
+      
+
+
       const data = await addBasicidentityAPI(formData);
 
       toast.success(data.message);
@@ -252,6 +262,230 @@ const TabbedUserForm = () => {
     } catch (error) {
       toast.error(data.message);
       // alert("Failed to save Basic Identity data.");
+      console.error(error);
+    }
+  };
+
+  const handleLocationHousingContinue = async () => {
+    try {
+      // Send locationHousing data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('country', locationHousing.country);
+      formData.append('stateOrProvince', locationHousing.stateOrProvince);
+      formData.append('cityOrZip', locationHousing.cityOrZip);
+      formData.append('livingEnvironment', locationHousing.livingEnvironment);
+      
+      if(locationHousing.livingEnvironmentOther){
+        formData.append('livingEnvironmentOther', locationHousing.livingEnvironmentOther);
+      }
+      
+      formData.append('housingType', locationHousing.housingType);
+      
+      if(locationHousing.housingTypeOther){
+        formData.append('housingTypeOther', locationHousing.housingTypeOther);
+      }
+      
+      formData.append('homeOwnership', locationHousing.homeOwnership);
+      
+      if(locationHousing.homeOwnershipOther){
+        formData.append('homeOwnershipOther', locationHousing.homeOwnershipOther);
+      }
+      
+      formData.append('householdSize', locationHousing.householdSize);
+      formData.append('petsInHousehold', locationHousing.petsInHousehold);
+      
+      if(locationHousing.petsDetails){
+        formData.append('petsDetails', locationHousing.petsDetails);
+      }
+      
+      if(locationHousing.petsOther){
+        formData.append('petsOther', locationHousing.petsOther);
+      }
+
+      const data = await addLocationHousingAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("education-occupation");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
+      console.error(error);
+    }
+  };
+
+  const handleEducationOccupationContinue = async () => {
+    try {
+      // Send educationOccupation data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('highestEducationLevel', educationOccupation.highestEducationLevel);
+      
+      if(educationOccupation.highestEducationLevelOther){
+        formData.append('highestEducationLevelOther', educationOccupation.highestEducationLevelOther);
+      }
+      
+      formData.append('employmentStatus', educationOccupation.employmentStatus);
+      
+      if(educationOccupation.employmentStatusOther){
+        formData.append('employmentStatusOther', educationOccupation.employmentStatusOther);
+      }
+      
+      formData.append('occupation', educationOccupation.occupation);
+      
+      if(educationOccupation.occupationOther){
+        formData.append('occupationOther', educationOccupation.occupationOther);
+      }
+      
+      formData.append('industry', JSON.stringify(educationOccupation.industry));
+      formData.append('householdIncomeBracket', educationOccupation.householdIncomeBracket);
+
+      const data = await addEducationOccupationAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("lifestyle-habits");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
+      console.error(error);
+    }
+  };
+
+  const handleLifestyleHabitsContinue = async () => {
+    try {
+      // Send lifestyleHabits data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('physicalActivityLevel', lifestyleHabits.physicalActivityLevel);
+      formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
+      formData.append('exerciseType', JSON.stringify(lifestyleHabits.exerciseType));
+      
+      if(lifestyleHabits.exerciseTypeOther){
+        formData.append('exerciseTypeOther', lifestyleHabits.exerciseTypeOther);
+      }
+      
+      formData.append('outdoorTime', lifestyleHabits.outdoorTime);
+      formData.append('height', JSON.stringify(lifestyleHabits.height));
+      formData.append('weight', JSON.stringify(lifestyleHabits.weight));
+      formData.append('sleepDuration', lifestyleHabits.sleepDuration);
+      formData.append('sleepQuality', lifestyleHabits.sleepQuality);
+      formData.append('stressLevel', lifestyleHabits.stressLevel);
+      formData.append('patienceLevel', lifestyleHabits.patienceLevel);
+      formData.append('workLifeBalance', lifestyleHabits.workLifeBalance);
+
+      const data = await addLifestyleHabitsAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("diet-nutrition");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
+      console.error(error);
+    }
+  };
+
+  const handleDietNutritionContinue = async () => {
+    try {
+      // Send dietNutrition data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('dietStyle', dietNutrition.dietStyle);
+      
+      if(dietNutrition.dietStyleOther){
+        formData.append('dietStyleOther', dietNutrition.dietStyleOther);
+      }
+      
+      formData.append('primaryProteinSources', dietNutrition.primaryProteinSources);
+      
+      if(dietNutrition.proteinOther){
+        formData.append('proteinOther', dietNutrition.proteinOther);
+      }
+      
+      formData.append('cookingHabits', dietNutrition.cookingHabits);
+      
+      if(dietNutrition.cookingOther){
+        formData.append('cookingOther', dietNutrition.cookingOther);
+      }
+      
+      formData.append('caffeineIntake', dietNutrition.caffeineIntake);
+      formData.append('waterIntake', dietNutrition.waterIntake);
+      formData.append('favoriteFoodCategories', JSON.stringify(dietNutrition.favoriteFoodCategories));
+      formData.append('supplementUse', dietNutrition.supplementUse);
+      
+      if(dietNutrition.supplementTypes && dietNutrition.supplementTypes.length > 0){
+        formData.append('supplementTypes', JSON.stringify(dietNutrition.supplementTypes));
+      }
+
+      const data = await addDietNutritionAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("plant-interaction");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
+      console.error(error);
+    }
+  };
+
+  const handlePlantInteractionContinue = async () => {
+    try {
+      // Send plantInteraction data
+      const formData = new FormData();
+      formData.append('userId', id);
+      formData.append('extractType', plantInteraction.extractType);
+      
+      if(plantInteraction.extractTypeOther){
+        formData.append('extractTypeOther', plantInteraction.extractTypeOther);
+      }
+      
+      formData.append('doseSizeAndFrequency', plantInteraction.doseSizeAndFrequency);
+      formData.append('purpose', plantInteraction.purpose);
+      
+      if(plantInteraction.purposeOther){
+        formData.append('purposeOther', plantInteraction.purposeOther);
+      }
+      
+      formData.append('preuseSymptoms', plantInteraction.preuseSymptoms);
+      
+      if(plantInteraction.preuseSymptomsOther){
+        formData.append('preuseSymptomsOther', plantInteraction.preuseSymptomsOther);
+      }
+      
+      formData.append('postuseSymptoms', plantInteraction.postuseSymptoms);
+      
+      if(plantInteraction.postuseSymptomsOther){
+        formData.append('postuseSymptomsOther', plantInteraction.postuseSymptomsOther);
+      }
+      
+      formData.append('beforeAfterDeltaScores', plantInteraction.beforeAfterDeltaScores);
+
+      const data = await addPlantInteractionAPI(formData);
+      
+      toast.success(data.message);
+      // Continue to next tab
+      if(data.status=="success"){
+        setTimeout(() => {
+          setActiveTab("social-substance");
+        }, 1500); 
+      }
+    } catch (error) {
+      toast.error(error.message);
       console.error(error);
     }
   };
@@ -850,7 +1084,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handleLocationHousingContinue}
                     >
                       Continue
                     </button>
@@ -1040,7 +1274,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handleEducationOccupationContinue}
                     >
                       Continue
                     </button>
@@ -1055,6 +1289,44 @@ const TabbedUserForm = () => {
           <div className="row">
             <div className="col-lg-6">
               <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Physical Activity Level</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="physicalActivityLevel"
+                  value={lifestyleHabits.physicalActivityLevel}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Physical Activity Level</option>
+                  <option value="Sedentary">Sedentary</option>
+                  <option value="Light (walking, light chores)">Light (walking, light chores)</option>
+                  <option value="Moderate (exercise 2-3x/week)">Moderate (exercise 2-3x/week)</option>
+                  <option value="High / Intense (atheletic training or physical job)">High / Intense (atheletic training or physical job)</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Exercise Frequency</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="exerciseFrequency"
+                  value={lifestyleHabits.exerciseFrequency}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Exercise Frequency</option>
+                  <option value="Never">Never</option>
+                  <option value="1-2x per week ">1-2x per week</option>
+                  <option value="3-4x per week">3-4x per week</option>
+                  <option value="5+ per week">5+ per week</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                 <label>Exercise Type</label>
                 <select
                   className="selectpicker form-select"
@@ -1065,16 +1337,21 @@ const TabbedUserForm = () => {
                   onChange={handleLifestyleHabitsChange}
                 >
                   <option value="">Select Exercise Type</option>
-                  <option value="yoga">Yoga</option>
-                  <option value="gym">Gym</option>
-                  <option value="cardio">Cardio</option>
-                  <option value="walking">Walking</option>
-                  <option value="martial arts">Martial Arts</option>
-                  <option value="other">Other</option>
+                  <option value="Walking">Walking</option>
+                  <option value="Running / Jogging">Running / Jogging</option>
+                  <option value="Cycling">Cycling</option>
+                  <option value="Swimming">Swimming</option>
+                  <option value="Yoga / Pilates">Yoga / Pilates</option>
+                  <option value="Strength Training / weights">Strength Training / weights</option>
+                  <option value="Martial Arts / Boxing">Martial Arts / Boxing</option>
+                  <option value="Dance">Dance</option>
+                  <option value="Team Sports">Team Sports</option>
+                  <option value="Hiking / Outdoor Activities">Hiking / Outdoor Activities</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
             </div>
-            {lifestyleHabits.exerciseType === "other" && (
+            {lifestyleHabits.exerciseType === "Other" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label htmlFor="exerciseTypeOther">Please specify exercise type</label>
@@ -1091,131 +1368,203 @@ const TabbedUserForm = () => {
               </div>
             )}
             <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Outdoor Time</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="outdoorTime"
+                  value={lifestyleHabits.outdoorTime}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Outdoor Time</option>
+                  <option value="Rarely">Rarely</option>
+                  <option value="1-3 hours">1-3 hours</option>
+                  <option value="3-6 hours">3-6 hours</option>
+                  <option value="6-10 hours">6-10 hours</option>
+                  <option value="10+ hours">10+ hours</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
               <div className="my_profile_setting_input form-group">
-                <label htmlFor="durationMinutes">Duration (Minutes)</label>
+                <label htmlFor="heightValue">Height Value</label>
                 <input
                   type="number"
                   className="form-control"
-                  id="durationMinutes"
-                  name="durationMinutes"
-                  value={lifestyleHabits.durationMinutes}
-                  onChange={handleLifestyleHabitsChange}
-                  placeholder="Enter duration in minutes"
+                  id="heightValue"
+                  name="heightValue"
+                  value={lifestyleHabits.height?.value || ""}
+                  onChange={(e) => {
+                    setLifestyleHabits(prev => ({
+                      ...prev,
+                      height: { ...prev.height, value: e.target.value }
+                    }));
+                  }}
+                  placeholder="Enter height value"
                   min="0"
                 />
               </div>
             </div>
             <div className="col-lg-6">
               <div className="my_profile_setting_input form-group">
-                <label htmlFor="perceivedExertion">Perceived Exertion (1-10)</label>
+                <label htmlFor="heightUnit">Height Unit</label>
+                <select
+                  className="form-control"
+                  id="heightUnit"
+                  name="heightUnit"
+                  value={lifestyleHabits.height?.unit || ""}
+                  onChange={(e) => {
+                    setLifestyleHabits(prev => ({
+                      ...prev,
+                      height: { ...prev.height, unit: e.target.value }
+                    }));
+                  }}
+                >
+                  <option value="">Select Unit</option>
+                  <option value="cm">cm</option>
+                  <option value="ft">ft</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
+                <label htmlFor="weightValue">Weight Value</label>
                 <input
                   type="number"
                   className="form-control"
-                  id="perceivedExertion"
-                  name="perceivedExertion"
-                  value={lifestyleHabits.perceivedExertion}
-                  onChange={handleLifestyleHabitsChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
+                  id="weightValue"
+                  name="weightValue"
+                  value={lifestyleHabits.weight?.value || ""}
+                  onChange={(e) => {
+                    setLifestyleHabits(prev => ({
+                      ...prev,
+                      weight: { ...prev.weight, value: e.target.value }
+                    }));
+                  }}
+                  placeholder="Enter weight value"
+                  min="0"
                 />
               </div>
             </div>
             <div className="col-lg-6">
               <div className="my_profile_setting_input form-group">
-                <label htmlFor="stressRatingBefore">Stress Rating Before (1-10)</label>
-                <input
-                  type="number"
+                <label htmlFor="weightUnit">Weight Unit</label>
+                <select
                   className="form-control"
-                  id="stressRatingBefore"
-                  name="stressRatingBefore"
-                  value={lifestyleHabits.stressRatingBefore}
-                  onChange={handleLifestyleHabitsChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
-                />
-              </div>
-            </div>
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
-                <label htmlFor="stressAfterExercise">Stress After Exercise (1-10)</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  id="stressAfterExercise"
-                  name="stressAfterExercise"
-                  value={lifestyleHabits.stressAfterExercise}
-                  onChange={handleLifestyleHabitsChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
-                />
-              </div>
-            </div>
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
-                <label htmlFor="sleepQualityRating">Sleep Quality Rating (1-10)</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  id="sleepQualityRating"
-                  name="sleepQualityRating"
-                  value={lifestyleHabits.sleepQualityRating}
-                  onChange={handleLifestyleHabitsChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
-                />
+                  id="weightUnit"
+                  name="weightUnit"
+                  value={lifestyleHabits.weight?.unit || ""}
+                  onChange={(e) => {
+                    setLifestyleHabits(prev => ({
+                      ...prev,
+                      weight: { ...prev.weight, unit: e.target.value }
+                    }));
+                  }}
+                >
+                  <option value="">Select Unit</option>
+                  <option value="kg">kg</option>
+                  <option value="lbs">lbs</option>
+                </select>
               </div>
             </div>
             <div className="col-lg-6">
               <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Dream Journal</label>
+                <label>Sleep Duration</label>
                 <select
                   className="selectpicker form-select"
                   data-live-search="true"
                   data-width="100%"
-                  name="dreamJournal"
-                  value={lifestyleHabits.dreamJournal}
+                  name="sleepDuration"
+                  value={lifestyleHabits.sleepDuration}
                   onChange={handleLifestyleHabitsChange}
                 >
-                  <option value="">Select Dream Journal</option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
+                  <option value="">Select Sleep Duration</option>
+                  <option value="<5 hours">&lt;5 hours</option>
+                  <option value="5-6 hours">5-6 hours</option>
+                  <option value="7-8 hours">7-8 hours</option>
+                  <option value="9+ hours">9+ hours</option>
                 </select>
               </div>
             </div>
-            {lifestyleHabits.dreamJournal === "yes" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input form-group">
-                  <label htmlFor="dreamJournalEntry">Dream Journal Entry</label>
-                  <textarea
-                    className="form-control"
-                    id="dreamJournalEntry"
-                    name="dreamJournalEntry"
-                    value={lifestyleHabits.dreamJournalEntry}
-                    onChange={handleLifestyleHabitsChange}
-                    placeholder="Enter dream journal entry"
-                    rows="3"
-                  />
-                </div>
-              </div>
-            )}
             <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
-                <label htmlFor="activityLoadIndex">Activity Load Index (1-10)</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  id="activityLoadIndex"
-                  name="activityLoadIndex"
-                  value={lifestyleHabits.activityLoadIndex}
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Sleep Quality</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="sleepQuality"
+                  value={lifestyleHabits.sleepQuality}
                   onChange={handleLifestyleHabitsChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
-                />
+                >
+                  <option value="">Select Sleep Quality</option>
+                  <option value="Poor">Poor</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Good">Good</option>
+                  <option value="Excellent">Excellent</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Stress Level</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="stressLevel"
+                  value={lifestyleHabits.stressLevel}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Stress Level</option>
+                  <option value="Very Low">Very Low</option>
+                  <option value="Low">Low</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="High">High</option>
+                  <option value="Very High">Very High</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Patience Level</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="patienceLevel"
+                  value={lifestyleHabits.patienceLevel}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Patience Level</option>
+                  <option value="Very Impatient">Very Impatient</option>
+                  <option value="Somewhat Impatient">Somewhat Impatient</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Patient">Patient</option>
+                  <option value="Very Patient">Very Patient</option>
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Work Life Balance</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="workLifeBalance"
+                  value={lifestyleHabits.workLifeBalance}
+                  onChange={handleLifestyleHabitsChange}
+                >
+                  <option value="">Select Work Life Balance</option>
+                  <option value="Poor">Poor</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Good">Good</option>
+                  <option value="Excellent">Excellent</option>
+                </select>
               </div>
             </div>
             {/* Action Buttons for Lifestyle & Habits Tab - Back and Continue */}
@@ -1233,7 +1582,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handleLifestyleHabitsContinue}
                     >
                       Continue
                     </button>
@@ -1469,7 +1818,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handleDietNutritionContinue}
                     >
                       Continue
                     </button>
@@ -1672,7 +2021,7 @@ const TabbedUserForm = () => {
                     <button 
                       type="button" 
                       className="btn btn2" 
-                      onClick={handleContinue}
+                      onClick={handlePlantInteractionContinue}
                     >
                       Continue
                     </button>

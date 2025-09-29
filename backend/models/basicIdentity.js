@@ -59,7 +59,7 @@ const basicIdentitySchema = mongoose.Schema(
     agesOfchildren: [
       {
         type: String,
-        enum: ["Infant (0-2)", "child (3-12)", "Teen (13-19)", "Adult (18+)"],
+        enum: ["Infant (0-2)", "Child (3-12)", "Teen (13-19)", "Adult (18+)"],
       },
     ],
     basicIdentityCompleted: {
