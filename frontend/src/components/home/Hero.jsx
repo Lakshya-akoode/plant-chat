@@ -1,45 +1,88 @@
-import Image from "next/image";
-import HeroFilter from "./HeroFilter";
+'use client';
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="home-one home1-overlay home1_bgi1">
+    <div className="hero hero-slider-layout">
+      <div className="swiper hero-slider">
+        <div className="swiper-wrapper">
+          {/* Hero Slide Start */}
+          <div className="swiper-slide">
+            <div className="hero-slide">
+              {/* Slider Image Start */}
+              <div className="hero-slider-image">
+                <img src="/img/plant-science.webp" alt="image" className="img-fluid" />
+              </div>
+              {/* Slider Image End */}
 
-      <div className="video-wrapper d-none d-md-block">
-        <video
-          className="desktop-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src={`${process.env.NEXT_PUBLIC_API_URL}public/assets/images/background/myvideo-compressed.mp4`} type="video/mp4" />
-          {/* Your browser does not support the video tag. */}
-        </video>
-      </div>
-
-      <div className="container">
-        <div className="row posr">
-          <div className="col-lg-12">
-            <HeroFilter />
+              <div className="container">
+                <div className="row align-items-center">
+                  <div className="col-lg-6">
+                    {/* Hero Content Start */}
+                    <div className="hero-content">
+                      {/* Section Title Start */}
+                      <div className="section-title">
+                        <h1 className="text-anime-style-2" data-cursor="-opaque">Plant Chat®</h1>
+                        <p className="wow fadeInUp" data-wow-delay="0.2s">Nourishing the Master Regulator: Real-time, evidence-informed guidance on plant-based wellness.</p>
+                      </div>
+                      {/* Section Title End */}
+                      {/* Hero Content Body Start */}
+                      <div className="hero-body wow fadeInUp" data-wow-delay="0.4s">
+                        {/* Hero Button Start */}
+                        <div className="hero-btn">
+                          <a href="book-appointment.html" className="btn-default">Get Started</a>                                
+                        </div>
+                        {/* Hero Button End */}
+                      </div>
+                      {/* Hero Content Body End */}
+                    </div>
+                    {/* Hero Content End */}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+          {/* Hero Slide End */}
+
+          {/* Hero Slide Start */}
+          <div className="swiper-slide">
+            <div className="hero-slide">
+              {/* Slider Image Start */}
+              <div className="hero-slider-image">
+                <img src="/img/empowering-balance.webp" alt="image" className="img-fluid" />
+              </div>
+              {/* Slider Image End */}
+
+              <div className="container">
+                <div className="row align-items-center">
+                  <div className="col-lg-6">
+                    {/* Hero Content Start */}
+                    <div className="hero-content">
+                      {/* Section Title Start */}
+                      <div className="section-title">
+                        <h1 className="text-anime-style-2" data-cursor="-opaque">Plant Chat®</h1>
+                        <p className="wow fadeInUp" data-wow-delay="0.2s">Empowering balance and vitality: AI-driven insights for holistic, plant-based wellness and everyday harmony.</p>
+                      </div>
+                      {/* Section Title End */}
+                      {/* Hero Content Body Start */}
+                      <div className="hero-body wow fadeInUp" data-wow-delay="0.4s">
+                        {/* Hero Button Start */}
+                        <div className="hero-btn">
+                          <a href="book-appointment.html" className="btn-default">Get Started</a>                                
+                        </div>
+                        {/* Hero Button End */}
+                      </div>
+                      {/* Hero Content Body End */}
+                    </div>
+                    {/* Hero Content End */}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Hero Slide End */}
         </div>
-      </div>
-      {/* End .container */}
-
-      <div className="mouse_scroll">
-        <a href="#feature-property">
-          {/* <div className="icon">
-            <h4>Scroll Down</h4>
-            <p>to discover more</p>
-          </div> */}
-          <div className="thumb">
-            <i className="flaticon-download-arrow"></i>
-          </div>
-        </a>
-      </div>
-    </section>
+        <div className="hero-pagination"></div>
+      </div>       
+    </div>
   );
-};
-
-export default Hero;
+}

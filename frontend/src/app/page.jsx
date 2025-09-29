@@ -1,15 +1,15 @@
 'use client';
  
 import { useEffect, useState } from 'react';
-import Header from '@/components/Header';
-import Hero from '@/components/Hero';
-import HowItWorks from '@/components/HowItWorks';
-import AboutUs from '@/components/AboutUs';
-import WhatWeDo from '@/components/WhatWeDo';
-import Blog from '@/components/Blog';
-import CTA from '@/components/CTA';
-import FAQ from '@/components/FAQ';
-import Footer from '@/components/Footer';
+import Header from '@/components/home/Header';
+import Hero from '@/components/home/Hero';
+import HowItWorks from '@/components/home/HowItWorks';
+import AboutUs from '@/components/home/AboutUs';
+import WhatWeDo from '@/components/home/WhatWeDo';
+import Blog from '@/components/home/Blog';
+import CTA from '@/components/home/CTA';
+import FAQ from '@/components/home/FAQ';
+import Footer from '@/components/common/footer/Footer';
  
 export default function Home() {
   const [isClient, setIsClient] = useState(false);

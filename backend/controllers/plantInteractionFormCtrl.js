@@ -70,7 +70,8 @@ const getAllPlantInteractionForm = async (req, res) => {
 // get by id
 const getPlantInteractionFormById = async (req, res) => {
   try {
-    const plantInteractionForm = await PlantInteractionForm.findById(req.params.id);
+    const { userId } = req.params;
+    const plantInteractionForm = await PlantInteractionForm.findOne({ userId });
     if (!plantInteractionForm)
       return res.status(404).json({
         status: "error",

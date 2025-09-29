@@ -72,7 +72,7 @@ export const getLocationHousingById = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/location-housing/byid/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/location-housing/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -81,6 +81,10 @@ export const getLocationHousingById = async (id: string) => {
   });
 
   if (!response.ok) {
+    if (response.status === 404) {
+      // No location housing found for this user - this is expected for new users
+      throw new Error("Location housing not found");
+    }
     const errorData = await response.json();
     throw new Error(errorData.message || "Failed to get location housing");
   }

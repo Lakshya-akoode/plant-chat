@@ -72,7 +72,7 @@ export const getPlantInteractionById = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction/byid/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction-form/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -81,6 +81,10 @@ export const getPlantInteractionById = async (id: string) => {
   });
 
   if (!response.ok) {
+    if (response.status === 404) {
+      // No plant interaction found for this user - this is expected for new users
+      throw new Error("Plant interaction not found");
+    }
     const errorData = await response.json();
     throw new Error(errorData.message || "Failed to get plant interaction");
   }

@@ -1,6 +1,6 @@
-export const addBasicidentityAPI = async (formData) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
+export const addBasicidentityAPI = async (formData: FormData) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
 
   
     if (!token) {
@@ -45,8 +45,8 @@ const token =userData.token
 
   export const deleteBasicidentityAPI = async (id: string) => {
     
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
     if (!token) {
       throw new Error("User not authenticated!");
     }
@@ -73,9 +73,8 @@ const token =userData.token
   
 
   export const getBasicidentityById = async (id: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-
-const token =userData.token
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
     if (!token) {
       throw new Error("User not authenticated!");
     }
@@ -90,6 +89,10 @@ const token =userData.token
     });
   
     if (!response.ok) {
+      if (response.status === 404) {
+        // No basic identity found for this user - this is expected for new users
+        throw new Error("Basic identity not found");
+      }
       const errorData = await response.json();
       throw new Error(errorData.message || "Failed to get basicidentity");
     }
@@ -98,9 +101,9 @@ const token =userData.token
   };
 
 
-  export const updateBasicidentityAPI = async (id,basicidentity) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
+  export const updateBasicidentityAPI = async (id: string, basicidentity: any) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
 
   
     if (!token) {
