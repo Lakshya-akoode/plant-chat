@@ -34,7 +34,11 @@ export default function RootLayout({ children }) {
         <link href="/css/bootstrap.min.css" rel="stylesheet" media="screen" />
         <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
         <link href="/css/all.min.css" rel="stylesheet" media="screen" />
+        <link href="/css/choices.min.css" rel="stylesheet" media="screen" />
         <link href="/css/animate.css" rel="stylesheet" />
+        <link href="css/style-icon.css" rel="stylesheet" media="screen"/>
+        <link href="css/style.css" rel="stylesheet" media="screen"/>
+        <link href="css/responsive.css" rel="stylesheet" media="screen"/>
         <link href="/css/custom.css" rel="stylesheet" media="screen" />
         {/* Admin Dashboard CSS - loaded for all pages but scoped */}
         {/* <link href="/admin/css/akoode/bootstrap.min.css" rel="stylesheet" media="screen" />
