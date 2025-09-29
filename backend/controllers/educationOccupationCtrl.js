@@ -5,17 +5,23 @@ const createEducationOccupation = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await EducationOccupation.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Education Occupation for this user already exists",
+    let educationOccupation = await EducationOccupation.findOne({ userId });
+    if (educationOccupation) {
+      educationOccupation = await EducationOccupation.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Education Occupation updated successfully",
+        data: educationOccupation,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const educationOccupation = await EducationOccupation.create(req.body);
-    res.status(200).json({
+    educationOccupation = await EducationOccupation.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Education Occupation created successfully",
       data: educationOccupation,
@@ -56,7 +62,8 @@ const getAllEducationOccupation = async (req, res) => {
 // get by id
 const getEducationOccupationById = async (req, res) => {
   try {
-    const educationOccupation = await EducationOccupation.findById(req.params.id);
+    const { userId } = req.params;
+    const educationOccupation = await EducationOccupation.findOne({ userId });
     if (!educationOccupation)
       return res.status(404).json({
         status: "error",
@@ -118,7 +125,9 @@ const updateEducationOccupation = async (req, res) => {
 // delete
 const deleteEducationOccupation = async (req, res) => {
   try {
-    const educationOccupation = await EducationOccupation.findByIdAndDelete(req.params.id);
+    const educationOccupation = await EducationOccupation.findByIdAndDelete(
+      req.params.id
+    );
     if (!educationOccupation)
       return res.status(404).json({
         status: "error",

@@ -57,11 +57,9 @@ const educationOccupationSchema = mongoose.Schema(
     occupationOther: {
       type: String,
     },
-    industry: [
-      {
-        type: String,
-      },
-    ],
+    industry: {
+      type: String,
+    },
     householdIncomeBracket: {
       type: String,
       enum: [
@@ -74,6 +72,10 @@ const educationOccupationSchema = mongoose.Schema(
         "$200,001+",
         "Prefer not to say",
       ],
+    },
+    educationOccupationCompleted: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

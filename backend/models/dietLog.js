@@ -42,6 +42,10 @@ const dietLogSchema = mongoose.Schema(
       min: 1,
       max: 10,
     },
+    dietLogCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

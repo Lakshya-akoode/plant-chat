@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createWellnessSymptomLog);
 router.get("/", authMiddleware, isAdmin, getAllWellnessSymptomLog);
-router.get("/:id", authMiddleware, isAdmin, getWellnessSymptomLogById);
+router.get("/:userId", authMiddleware, isAdmin, getWellnessSymptomLogById);
 router.put("/:id", authMiddleware, isAdmin, updateWellnessSymptomLog);
 router.delete("/:id", authMiddleware, isAdmin, deleteWellnessSymptomLog);
 

@@ -5,17 +5,23 @@ const createPlantExtractUseLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await PlantExtractUseLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Plant Extract Use Log for this user already exists",
+    let plantExtractUseLog = await PlantExtractUseLog.findOne({ userId });
+    if (plantExtractUseLog) {
+      plantExtractUseLog = await PlantExtractUseLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Plant extract use log updated successfully",
+        data: plantExtractUseLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const plantExtractUseLog = await PlantExtractUseLog.create(req.body);
-    res.status(200).json({
+    plantExtractUseLog = await PlantExtractUseLog.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Plant Extract Use Log created successfully",
       data: plantExtractUseLog,
@@ -56,7 +62,8 @@ const getAllPlantExtractUseLog = async (req, res) => {
 // get by id
 const getPlantExtractUseLogById = async (req, res) => {
   try {
-    const plantExtractUseLog = await PlantExtractUseLog.findById(req.params.id);
+    const { userId } = req.params;
+    const plantExtractUseLog = await PlantExtractUseLog.findOne({ userId });
     if (!plantExtractUseLog)
       return res.status(404).json({
         status: "error",

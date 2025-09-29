@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createSocialConsumerSubstanceUse);
 router.get("/", authMiddleware, isAdmin, getAllSocialConsumerSubstanceUse);
-router.get("/:id", authMiddleware, isAdmin, getSocialConsumerSubstanceUseById);
+router.get("/:userId", authMiddleware, isAdmin, getSocialConsumerSubstanceUseById);
 router.put("/:id", authMiddleware, isAdmin, updateSocialConsumerSubstanceUse);
 router.delete(
   "/:id",

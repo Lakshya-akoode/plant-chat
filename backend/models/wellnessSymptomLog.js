@@ -46,6 +46,10 @@ const wellnessSymptomLogSchema = mongoose.Schema(
       min: 1,
       max: 10,
     },
+    wellnessSymptomLogCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

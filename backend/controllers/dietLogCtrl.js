@@ -1,21 +1,26 @@
 const DietLog = require("../models/dietLog");
+const dietNutrition = require("../models/dietNutrition");
 
 // create
 const createDietLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await DietLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Diet Log for this user already exists",
+    let dietLog = await DietLog.findOne({ userId });
+    if (dietLog) {
+      dietLog = await DietLog.findOneAndUpdate({ userId }, req.body, {
+        new: true,
+      });
+      return res.status(200).json({
+        status: "success",
+        message: "Diet Log updated successfully",
+        data: dietNutrition,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const dietLog = await DietLog.create(req.body);
-    res.status(200).json({
+    dietLog = await DietLog.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Diet Log created successfully",
       data: dietLog,
@@ -56,7 +61,8 @@ const getAllDietLog = async (req, res) => {
 // get by id
 const getDietLogById = async (req, res) => {
   try {
-    const dietLog = await DietLog.findById(req.params.id);
+    const { userId } = req.params;
+    const dietLog = await DietLog.findOne({ userId });
     if (!dietLog)
       return res.status(404).json({
         status: "error",

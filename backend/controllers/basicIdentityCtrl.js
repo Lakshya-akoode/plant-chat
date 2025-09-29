@@ -5,17 +5,23 @@ const createBasicIdentity = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await BasicIdentity.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Basic identity for this user already exists",
+    let basicIdentity = await BasicIdentity.findOne({ userId });
+    if (basicIdentity) {
+      basicIdentity = await BasicIdentity.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Basic identity updated successfully",
+        data: basicIdentity,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const basicIdentity = await BasicIdentity.create(req.body);
-    res.status(200).json({
+    basicIdentity = await BasicIdentity.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Basic identity created successfully",
       data: basicIdentity,
@@ -56,7 +62,8 @@ const getAllBasicIdentity = async (req, res) => {
 // get by id
 const getBasicIdentityById = async (req, res) => {
   try {
-    const basicIdentity = await BasicIdentity.findById(req.params.id);
+    const { userId } = req.params;
+    const basicIdentity = await BasicIdentity.findOne({ userId });
     if (!basicIdentity)
       return res.status(404).json({
         status: "error",

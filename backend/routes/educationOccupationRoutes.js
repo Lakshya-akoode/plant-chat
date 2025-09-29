@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createEducationOccupation);
 router.get("/", authMiddleware, isAdmin, getAllEducationOccupation);
-router.get("/:id", authMiddleware, isAdmin, getEducationOccupationById);
+router.get("/:userId", authMiddleware, isAdmin, getEducationOccupationById);
 router.put("/:id", authMiddleware, isAdmin, updateEducationOccupation);
 router.delete("/:id", authMiddleware, isAdmin, deleteEducationOccupation);
 

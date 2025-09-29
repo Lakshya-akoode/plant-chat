@@ -17,6 +17,10 @@ const parentingFamilyLogSchema = mongoose.Schema(
     parentingSpecificNotes: {
       type: String,
     },
+    parentingFamilyLogCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

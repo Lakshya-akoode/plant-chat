@@ -8,7 +8,7 @@ const locationHousingSchema = mongoose.Schema(
       required: true,
     },
     country: {
-        type: String,
+      type: String,
     },
     stateOrProvince: {
       type: String,
@@ -56,6 +56,10 @@ const locationHousingSchema = mongoose.Schema(
     },
     petsOther: {
       type: String,
+    },
+    locationHousingCompleted: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

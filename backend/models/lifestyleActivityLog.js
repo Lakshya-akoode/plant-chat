@@ -49,6 +49,10 @@ const lifestyleActivityLogSchema = mongoose.Schema(
       min: 1,
       max: 10,
     },
+    lifestyleActivityLogCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

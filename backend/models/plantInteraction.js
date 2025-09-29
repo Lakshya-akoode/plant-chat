@@ -105,6 +105,10 @@ const plantInteractionSchema = new mongoose.Schema(
     sourceOther: {
       type: String,
     },
+    plantInteractionCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

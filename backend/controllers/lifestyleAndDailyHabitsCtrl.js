@@ -5,17 +5,25 @@ const createLifestyleAndDailyHabits = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await LifestyleAndDailyHabits.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Lifestyle And Daily Habits for this user already exists",
+    let lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOne({
+      userId,
+    });
+    if (lifestyleAndDailyHabits) {
+      lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Lifestyle and Daily Habits updated successfully",
+        data: lifestyleAndDailyHabits,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.create(req.body);
-    res.status(200).json({
+    lifestyleAndDailyHabits = await LifestyleAndDailyHabits.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Lifestyle And Daily Habits created successfully",
       data: lifestyleAndDailyHabits,
@@ -56,7 +64,10 @@ const getAllLifestyleAndDailyHabits = async (req, res) => {
 // get by id
 const getLifestyleAndDailyHabitsById = async (req, res) => {
   try {
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findById(req.params.id);
+    const { userId } = req.params;
+    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOne({
+      userId,
+    });
     if (!lifestyleAndDailyHabits)
       return res.status(404).json({
         status: "error",
@@ -85,11 +96,10 @@ const getLifestyleAndDailyHabitsById = async (req, res) => {
 // update
 const updateLifestyleAndDailyHabits = async (req, res) => {
   try {
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+    const lifestyleAndDailyHabits =
+      await LifestyleAndDailyHabits.findByIdAndUpdate(req.params.id, req.body, {
+        new: true,
+      });
     if (!lifestyleAndDailyHabits)
       return res.status(404).json({
         status: "error",
@@ -118,7 +128,8 @@ const updateLifestyleAndDailyHabits = async (req, res) => {
 // delete
 const deleteLifestyleAndDailyHabits = async (req, res) => {
   try {
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findByIdAndDelete(req.params.id);
+    const lifestyleAndDailyHabits =
+      await LifestyleAndDailyHabits.findByIdAndDelete(req.params.id);
     if (!lifestyleAndDailyHabits)
       return res.status(404).json({
         status: "error",

@@ -14,7 +14,7 @@ const router = express.Router();
 
 router.post("/", authMiddleware, isAdmin, createDietLog);
 router.get("/", authMiddleware, isAdmin, getAllDietLog);
-router.get("/:id", authMiddleware, isAdmin, getDietLogById);
+router.get("/:userId", authMiddleware, isAdmin, getDietLogById);
 router.put("/:id", authMiddleware, isAdmin, updateDietLog);
 router.delete("/:id", authMiddleware, isAdmin, deleteDietLog);
 

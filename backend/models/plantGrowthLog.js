@@ -51,6 +51,10 @@ const plantGrowthLogSchema = mongoose.Schema(
       min: 1,
       max: 10,
     },
+    plantGrowthLogCompleted: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

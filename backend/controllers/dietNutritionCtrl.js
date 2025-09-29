@@ -5,17 +5,23 @@ const createDietNutrition = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await DietNutrition.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Diet Nutrition for this user already exists",
+    let dietNutrition = await DietNutrition.findOne({ userId });
+    if (DietNutrition) {
+      dietNutrition = await DietNutrition.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Diet Nutrition updated successfully",
+        data: dietNutrition,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const dietNutrition = await DietNutrition.create(req.body);
-    res.status(200).json({
+    dietNutrition = await DietNutrition.create(req.body);
+    res.status(201).json({
       status: "success",
       message: "Diet Nutrition created successfully",
       data: dietNutrition,
@@ -56,7 +62,8 @@ const getAllDietNutrition = async (req, res) => {
 // get by id
 const getDietNutritionById = async (req, res) => {
   try {
-    const dietNutrition = await DietNutrition.findById(req.params.id);
+    const { userId } = req.params;
+    const dietNutrition = await DietNutrition.findOne({ userId });
     if (!dietNutrition)
       return res.status(404).json({
         status: "error",
