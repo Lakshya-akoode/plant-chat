@@ -7,6 +7,7 @@ import HowItWorks from '@/components/home/HowItWorks';
 import AboutUs from '@/components/home/AboutUs';
 import WhatWeDo from '@/components/home/WhatWeDo';
 import Blog from '@/components/home/Blog';
+import GetNewsletter from '@/components/home/GetNewsletter';
 import CTA from '@/components/home/CTA';
 import FAQ from '@/components/home/FAQ';
 import Footer from '@/components/common/footer/Footer';
@@ -48,6 +49,10 @@ export default function Home() {
             delay: 3000,
             disableOnInteraction: false,
           },
+          navigation: {
+            nextEl: ".service-slider-next",
+            prevEl: ".service-slider-prev",
+          },
           breakpoints: {
             768: {
               slidesPerView: 2,
@@ -70,6 +75,7 @@ export default function Home() {
         <AboutUs />
         <WhatWeDo />
         <Blog />
+        <GetNewsletter />
         <CTA />
         <FAQ />
         <Footer />
