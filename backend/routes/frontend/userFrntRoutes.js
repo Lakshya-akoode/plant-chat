@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 
 const {
   registerUser,
@@ -10,10 +11,13 @@ const {
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/verify-email-otp", verifyEmailOtp);
-router.post("/login", login);
-router.post("/verify-phone-by-email", verifyPhoneByEmail);
-router.post("/confirm-otp", confirmOtp);
+// Configure multer for handling form data
+const upload = multer();
+
+router.post("/register", upload.none(), registerUser);
+router.post("/verify-email-otp", upload.none(), verifyEmailOtp);
+router.post("/login", upload.none(), login);
+router.post("/verify-phone-by-email", upload.none(), verifyPhoneByEmail);
+router.post("/confirm-otp", upload.none(), confirmOtp);
 
 module.exports = router;

@@ -1,6 +1,7 @@
 const User = require("../../models/user");
 const asyncHandler = require("express-async-handler");
 const generateToken = require("../../config/jwtToken");
+const nodemailer = require("nodemailer");
 
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password, role } = req.body;

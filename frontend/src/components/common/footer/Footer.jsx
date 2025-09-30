@@ -1,7 +1,9 @@
 'use client';
+import { toast, ToastContainer } from 'react-toastify';
 
 export default function Footer() {
   return (
+    <>
     <footer className="footer-main">
       <div className="container">
         <div className="row">
@@ -110,5 +112,7 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    <ToastContainer />
+    </>
   );
 }

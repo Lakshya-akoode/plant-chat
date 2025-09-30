@@ -1,7 +1,7 @@
 export const addUserAPI = async (formData: FormData) => {
 
 
-  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/user/register", {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/register", {
     method: "POST",
     headers: {
       // "Content-Type": "application/json",

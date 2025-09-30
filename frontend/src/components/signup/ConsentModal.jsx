@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { addUserAPI } from "../../api/frontend/user";
+import { toast } from 'react-toastify';
 
 const ConsentModal = ({ show, onClose, formData }) => {
   const router = useRouter();
@@ -87,21 +88,20 @@ const ConsentModal = ({ show, onClose, formData }) => {
       submitData.append('name', formData.name);
       submitData.append('email', formData.email);
       submitData.append('password', formData.password);
+      submitData.append('role', 'user'); // Add default role
       submitData.append('consent', 'true');
       submitData.append('consentDate', new Date().toISOString());
-      alert("submitData");
       // TODO: Replace with actual API endpoint
       // const response = await fetch('/api/signup', {
       //   method: 'POST',
       //   body: submitData
       // });
      const response = await addUserAPI(submitData);
-     console.log("rest")
-     console.log(response)
+     console.log("response:", response);
       
-      if (response.status=="success") {
-        const result = await response.json();
-        console.log('Account created successfully:', result);
+      if (response.status === "success") {
+        toast.success(response.message);
+        console.log('Account created successfully:', response);
         
         // Hide modal
         const modalElement = document.getElementById('consentModal');
@@ -113,12 +113,15 @@ const ConsentModal = ({ show, onClose, formData }) => {
         // Redirect to master profile questionnaire
         router.push('/master-profile-questionnaire');
       } else {
+        console.log('Failed to create account')
+        toast.error(response.message || 'Failed to create account');
         throw new Error('Failed to create account');
       }
       
     } catch (error) {
       console.error('Error creating account:', error);
-      alert('Account creation failed. Please try again.');
+      toast.error(error.message || 'Account creation failed. Please try again.');
+      // alert('Account creation failed. Please try again.');
     } finally {
       setLoading(false);
     }
