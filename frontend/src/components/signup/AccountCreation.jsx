@@ -121,7 +121,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                   placeholder="Enter your name" 
                   value={formData.name}
                   onChange={handleInputChange}
-                  required 
+                   
                 />
                 {errors.name && <p className="text-danger">{errors.name.message}</p>}
               </div>
@@ -139,7 +139,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                   placeholder="Enter your email address" 
                   value={formData.email}
                   onChange={handleInputChange}
-                  required 
+                   
                 />
                 {errors.email && <p className="text-danger">{errors.email.message}</p>}
               </div>
@@ -158,7 +158,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                     name="password" 
                     value={formData.password}
                     onChange={handleInputChange}
-                    required 
+                     
                   />
                   <span className="plant-forms__icon plant-forms__toggle" onClick={togglePasswordVisibility}>
                     <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
@@ -181,7 +181,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                     name="confirmPassword" 
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
-                    required 
+                     
                   />
                   <span className="plant-forms__icon plant-forms__toggle" onClick={toggleConfirmPasswordVisibility}>
                     <i className={`fas ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
@@ -197,12 +197,8 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
               <div className="plant-forms__button">
                 <button 
                   className="btn-default" 
-                  type="button"
+                  type="submit"
                   disabled={loading}
-                  onClick={() => {
-                    // console.log('Test button clicked - manually triggering modal');
-                    onShowConsentModal();
-                  }}
                 >
                   {loading ? 'Processing...' : 'Continue'}
                 </button>

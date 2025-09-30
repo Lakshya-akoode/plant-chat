@@ -17,7 +17,7 @@ export default function SigninAccountCreationPage() {
   };
 
   const handleShowConsentModal = (data) => {
-    console.log('Opening consent modal with data:', data);
+    console.log('Opening consent modal with data popup:', data);
     setFormData(data);
     setShowConsentModal(true);
   };

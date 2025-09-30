@@ -88,7 +88,7 @@ const ConsentModal = ({ show, onClose, formData }) => {
       submitData.append('password', formData.password);
       submitData.append('consent', 'true');
       submitData.append('consentDate', new Date().toISOString());
-      
+      alert("submitData");
       // TODO: Replace with actual API endpoint
       const response = await fetch('/api/signup', {
         method: 'POST',
