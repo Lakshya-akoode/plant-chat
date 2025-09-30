@@ -12,6 +12,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
     password: '',
     confirmPassword: ''
   });
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -22,6 +23,14 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
       ...prev,
       [name]: value
     }));
+    
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: null
+      }));
+    }
   };
 
   const togglePasswordVisibility = () => {
@@ -34,13 +43,42 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
 
   const validateForm = () => {
     console.log('Validating form data:', formData);
+    const newErrors = {};
     
-    if (formData.password !== formData.confirmPassword) {
-      toast.error('Passwords do not match');
-      return false;
+    // Name validation
+    if (!formData.name.trim()) {
+      newErrors.name = { message: 'Name is required' };
+    } else if (formData.name.trim().length < 2) {
+      newErrors.name = { message: 'Name must be at least 2 characters long' };
     }
-    if (formData.password.length < 8) {
-      toast.error('Password must be at least 8 characters long');
+    
+    // Email validation
+    if (!formData.email.trim()) {
+      newErrors.email = { message: 'Email is required' };
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = { message: 'Please enter a valid email address' };
+    }
+    
+    // Password validation
+    if (!formData.password) {
+      newErrors.password = { message: 'Password is required' };
+    } else if (formData.password.length < 8) {
+      newErrors.password = { message: 'Password must be at least 8 characters long' };
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
+      newErrors.password = { message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number' };
+    }
+    
+    // Confirm password validation
+    if (!formData.confirmPassword) {
+      newErrors.confirmPassword = { message: 'Please confirm your password' };
+    } else if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = { message: 'Passwords do not match' };
+    }
+    
+    setErrors(newErrors);
+    
+    if (Object.keys(newErrors).length > 0) {
+      console.log('Form validation failed:', newErrors);
       return false;
     }
     
@@ -57,26 +95,11 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
       return;
     }
 
-    console.log('Form validation passed, starting account creation...');
-    setLoading(true);
-
-    try {
-      // TODO: Implement actual account creation API call
-      console.log('Account creation data:', formData);
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Show consent modal instead of directly creating account
-      console.log('Calling onShowConsentModal...');
-      onShowConsentModal();
-      
-    } catch (error) {
-      console.error('Account creation error:', error);
-      toast.error('Account creation failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
+    console.log('Form validation passed, showing consent modal...');
+    
+    // Show consent modal with form data instead of submitting immediately
+    console.log('Calling onShowConsentModal with data:', formData);
+    onShowConsentModal(formData);
   };
 
   return (
@@ -94,12 +117,13 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                 <input 
                   type="text" 
                   name="name" 
-                  className="form-control" 
+                  className={`form-control ${errors.name ? 'is-invalid' : ''}`}
                   placeholder="Enter your name" 
                   value={formData.name}
                   onChange={handleInputChange}
                   required 
                 />
+                {errors.name && <p className="text-danger">{errors.name.message}</p>}
               </div>
             </div>
           </div>
@@ -111,12 +135,13 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                 <input 
                   type="email" 
                   name="email" 
-                  className="form-control" 
+                  className={`form-control ${errors.email ? 'is-invalid' : ''}`}
                   placeholder="Enter your email address" 
                   value={formData.email}
                   onChange={handleInputChange}
                   required 
                 />
+                {errors.email && <p className="text-danger">{errors.email.message}</p>}
               </div>
             </div>
           </div>
@@ -128,10 +153,9 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                 <div className="form-group__label">
                   <input 
                     placeholder="Enter your password" 
-                    className="form-control" 
+                    className={`form-control ${errors.password ? 'is-invalid' : ''}`}
                     type={showPassword ? "text" : "password"} 
                     name="password" 
-                    maxLength="8" 
                     value={formData.password}
                     onChange={handleInputChange}
                     required 
@@ -140,6 +164,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                     <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                   </span>
                 </div>
+                {errors.password && <p className="text-danger">{errors.password.message}</p>}
               </div>
             </div>
           </div>
@@ -151,10 +176,9 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                 <div className="form-group__label">
                   <input 
                     placeholder="Confirm your password" 
-                    className="form-control" 
+                    className={`form-control ${errors.confirmPassword ? 'is-invalid' : ''}`}
                     type={showConfirmPassword ? "text" : "password"} 
                     name="confirmPassword" 
-                    maxLength="8" 
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
                     required 
@@ -163,6 +187,7 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
                     <i className={`fas ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                   </span>
                 </div>
+                {errors.confirmPassword && <p className="text-danger">{errors.confirmPassword.message}</p>}
               </div>
             </div>
           </div>

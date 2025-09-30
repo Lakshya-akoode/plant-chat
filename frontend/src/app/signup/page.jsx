@@ -10,18 +10,21 @@ import Footer from '../../components/common/footer/Footer';
 export default function SigninAccountCreationPage() {
   const [activeTab, setActiveTab] = useState('register'); // 'signin' or 'register'
   const [showConsentModal, setShowConsentModal] = useState(false);
+  const [formData, setFormData] = useState(null);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
   };
 
-  const handleShowConsentModal = () => {
-    console.log('Opening consent modal...');
+  const handleShowConsentModal = (data) => {
+    console.log('Opening consent modal with data:', data);
+    setFormData(data);
     setShowConsentModal(true);
   };
 
   const handleCloseConsentModal = () => {
     setShowConsentModal(false);
+    setFormData(null);
   };
 
   return (
@@ -71,6 +74,7 @@ export default function SigninAccountCreationPage() {
       <ConsentModal 
         show={showConsentModal}
         onClose={handleCloseConsentModal}
+        formData={formData}
       />
 
       {/* Footer Main Start */}

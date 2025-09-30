@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-const ConsentModal = ({ show, onClose }) => {
+const ConsentModal = ({ show, onClose, formData }) => {
   const router = useRouter();
   const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -78,24 +78,43 @@ const ConsentModal = ({ show, onClose }) => {
     setLoading(true);
 
     try {
-      // TODO: Implement actual account creation API call with consent
-      console.log('User agreed to terms and consent');
+      // Submit the signup form data with consent
+      console.log('User agreed to terms and consent, submitting form data:', formData);
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Create FormData object for API submission
+      const submitData = new FormData();
+      submitData.append('name', formData.name);
+      submitData.append('email', formData.email);
+      submitData.append('password', formData.password);
+      submitData.append('consent', 'true');
+      submitData.append('consentDate', new Date().toISOString());
       
-      // Hide modal and redirect
-      const modalElement = document.getElementById('consentModal');
-      if (modalElement) {
-        const modal = window.bootstrap.Modal.getInstance(modalElement);
-        modal.hide();
+      // TODO: Replace with actual API endpoint
+      const response = await fetch('/api/signup', {
+        method: 'POST',
+        body: submitData
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        console.log('Account created successfully:', result);
+        
+        // Hide modal
+        const modalElement = document.getElementById('consentModal');
+        if (modalElement) {
+          const modal = window.bootstrap.Modal.getInstance(modalElement);
+          modal.hide();
+        }
+        
+        // Redirect to master profile questionnaire
+        router.push('/master-profile-questionnaire');
+      } else {
+        throw new Error('Failed to create account');
       }
-      
-      // Redirect to master profile questionnaire
-      router.push('/master-profile-questionnaire');
       
     } catch (error) {
       console.error('Error creating account:', error);
+      alert('Account creation failed. Please try again.');
     } finally {
       setLoading(false);
     }
