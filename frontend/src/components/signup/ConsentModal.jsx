@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { addUserAPI } from "../../api/frontend/user";
 
 const ConsentModal = ({ show, onClose, formData }) => {
   const router = useRouter();
@@ -90,12 +91,15 @@ const ConsentModal = ({ show, onClose, formData }) => {
       submitData.append('consentDate', new Date().toISOString());
       alert("submitData");
       // TODO: Replace with actual API endpoint
-      const response = await fetch('/api/signup', {
-        method: 'POST',
-        body: submitData
-      });
+      // const response = await fetch('/api/signup', {
+      //   method: 'POST',
+      //   body: submitData
+      // });
+     const response = await addUserAPI(submitData);
+     console.log("rest")
+     console.log(response)
       
-      if (response.ok) {
+      if (response.status=="success") {
         const result = await response.json();
         console.log('Account created successfully:', result);
         
