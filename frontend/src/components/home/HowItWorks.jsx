@@ -2,7 +2,7 @@
 
 export default function HowItWorks() {
   return (
-    <section className="how-it-works mb-120">
+    <section className="how-it-works bg-light mb-120">
       <div className="container">
         <div className="row justify-content-center mb-70 wow animate fadeInDown" data-wow-delay="200ms" data-wow-duration="1500ms">
           <div className="col-xl-12 col-lg-12">
