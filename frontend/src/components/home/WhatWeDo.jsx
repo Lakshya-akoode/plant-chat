@@ -2,7 +2,7 @@
 
 export default function WhatWeDo() {
   return (
-    <section className="what-we-do">
+    <section className="what-we-do bg-light">
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-12 order-3">
