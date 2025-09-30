@@ -40,7 +40,7 @@ export default function HowItWorks() {
                             <p>Start by signing up and building your wellness profile. 
                               Share a little about your lifestyle, goals, and health priorities.</p>
                             <div className="icon">
-                              <img src="/img/plant-chat-logo.svg" alt="image" className="img-fluid" />
+                              <img src="/img/plant-logo.svg" alt="image" className="img-fluid" />
                             </div>
                           </div>
                         </div>
@@ -64,7 +64,7 @@ export default function HowItWorks() {
                             <h4>Join Quick Surveys</h4>
                             <p>Participate in short, engaging surveys that capture your experiences with plant-based wellness and therapies.</p>
                             <div className="icon">
-                              <img src="/img/plant-chat-logo.svg" alt="image" className="img-fluid" />
+                              <img src="/img/plant-logo.svg" alt="image" className="img-fluid" />
                             </div>
                           </div>
                         </div>
@@ -88,7 +88,7 @@ export default function HowItWorks() {
                             <h4>Receive Insights</h4>
                             <p>Get personalized, AI-informed guidance built from real data, global research, and community knowledge.</p>
                             <div className="icon">
-                              <img src="/img/plant-chat-logo.svg" alt="image" className="img-fluid" />
+                              <img src="/img/plant-logo.svg" alt="image" className="img-fluid" />
                             </div>
                           </div>
                         </div>
@@ -113,7 +113,7 @@ export default function HowItWorks() {
                             <p>Monitor your progress, discover what works best for you, 
                               and connect with others on the same journey.</p>
                             <div className="icon">
-                              <img src="/img/plant-chat-logo.svg" alt="image" className="img-fluid" />
+                              <img src="/img/plant-logo.svg" alt="image" className="img-fluid" />
                             </div>
                           </div>
                         </div>
@@ -124,8 +124,10 @@ export default function HowItWorks() {
                 </div>
               </div>
             </div>
+            <div className="swiper-button-prev service-slider-prev"></div>
+            <div className="swiper-button-next service-slider-next"></div>
           </div>
-          <p>Be Part Of Our <a href="javascript:void(0)">Journey!</a></p>
+          <p><a href="javascript:void(0)" className="btn-default">Be Part Of Our Journey!</a></p>
         </div>
       </div>
     </section>
