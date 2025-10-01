@@ -18,6 +18,87 @@ export const addUserAPI = async (formData: FormData) => {
   return response.json();
 };
 
+export const verifyEmailOtpAPI = async (email: string, otp: string) => {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/verify-email-otp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      otp
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "OTP verification failed");
+  }
+
+  return response.json();
+};
+
+export const resendOtpAPI = async (email: string) => {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/resend-otp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to resend OTP");
+  }
+
+  return response.json();
+};
+
+export const verifyPhoneByEmailAPI = async (phone: string) => {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const email = userData.email
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/verify-phone-by-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      phone
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to verify phone number");
+  }
+
+  return response.json();
+};
+
+export const confirmOtpAPI = async (phone: string, otp: string) => {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/confirm-otp", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      phone,
+      otp
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to confirm OTP");
+  }
+
+  return response.json();
+};
+
 
 export async function getUserTableData() {
   // Fake delay
@@ -25,7 +106,7 @@ export async function getUserTableData() {
   
 
   try {
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/basic-identity"); // Replace with actual API endpoint
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/basic-identity"); // Replace with actual API endpoint
     if (!response.ok) {
       throw new Error("Failed to fetch products");
     }
@@ -45,7 +126,7 @@ export const deleteUserAPI = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
@@ -73,7 +154,7 @@ export const getUserById = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -104,7 +185,7 @@ export const updateUserAPI = async (id: string, basicidentity: any) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
     method: "PUT",
     headers: {
       // "Content-Type": "application/json",
@@ -126,7 +207,7 @@ export const  getUserByStateTableData = async (id: string) => {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/basic-identity/bystate/${id}`); // Replace with actual API endpoint
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/bystate/${id}`); // Replace with actual API endpoint
     
     if (!response.ok) {
       throw new Error("Failed to fetch state");

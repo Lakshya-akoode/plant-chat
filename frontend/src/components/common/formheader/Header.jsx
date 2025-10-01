@@ -43,7 +43,7 @@ export default function Header() {
               
               {/* Header Contact Btn Start */}
               <div className="header-contact-btn">
-                <a href="book-appointment.html" className="btn-default">Sign In / Create Account</a>
+                <a href="signup" className="btn-default">Sign In / Create Account</a>
               </div>
               {/* Header Contact Btn End */}
             </div>

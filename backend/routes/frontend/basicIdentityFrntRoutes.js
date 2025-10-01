@@ -1,5 +1,6 @@
 const express = require("express");
-
+const multer = require("multer");
+const upload = multer();
 const {
   createBasicIdentity,
   getBasicIdentityById,
@@ -8,8 +9,8 @@ const {
 
 const router = express.Router();
 
-router.post("/", createBasicIdentity);
+router.post("/", upload.none(), createBasicIdentity);
 router.get("/:userId", getBasicIdentityById);
-router.put("/:id", updateBasicIdentity);
+router.put("/:id",upload.none(), updateBasicIdentity);
 
 module.exports = router;

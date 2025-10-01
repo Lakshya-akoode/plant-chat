@@ -109,9 +109,9 @@ const ConsentModal = ({ show, onClose, formData }) => {
           const modal = window.bootstrap.Modal.getInstance(modalElement);
           modal.hide();
         }
-        
+        localStorage.setItem("user", JSON.stringify(response.data));
         // Redirect to master profile questionnaire
-        router.push('/master-profile-questionnaire');
+        router.push('/email-otp');
       } else {
         console.log('Failed to create account')
         toast.error(response.message || 'Failed to create account');
