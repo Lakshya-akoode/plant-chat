@@ -208,13 +208,12 @@ const AccountCreation = ({ onSwitchToSignIn, onShowConsentModal }) => {
               </div>
               <p className="plant-forms__text plant-mg-top-10">
                 Already have a Plant Chat account?{' '}
-                <button 
-                  type="button" 
+                <a 
+                  href="/signin"
                   className="switch-link"
-                  onClick={onSwitchToSignIn}
                 >
                   Sign in now!
-                </button>
+                </a>
               </p>
             </div>
           </div>

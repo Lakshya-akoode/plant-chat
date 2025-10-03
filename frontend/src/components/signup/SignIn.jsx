@@ -10,6 +10,7 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
     email: '',
     password: ''
   });
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -19,14 +20,53 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
       ...prev,
       [name]: value
     }));
+    
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: null
+      }));
+    }
   };
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
   };
 
+  const validateForm = () => {
+    const newErrors = {};
+    
+    // Email validation
+    if (!formData.email.trim()) {
+      newErrors.email = { message: 'Email is required' };
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = { message: 'Please enter a valid email address' };
+    }
+    
+    // Password validation
+    if (!formData.password) {
+      newErrors.password = { message: 'Password is required' };
+    } else if (formData.password.length < 6) {
+      newErrors.password = { message: 'Password must be at least 6 characters long' };
+    }
+    
+    setErrors(newErrors);
+    
+    if (Object.keys(newErrors).length > 0) {
+      return false;
+    }
+    
+    return true;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+    
     setLoading(true);
 
     try {
@@ -48,7 +88,7 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
   };
 
   return (
-    <div className="signin-form">
+    <div className="account-creation-form">
       <div className="section-title">
         <h2>Welcome Back</h2>
         <p>Sign in to your account to continue</p>
@@ -63,12 +103,13 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
                 <input 
                   type="email" 
                   name="email" 
-                  className="form-control" 
+                  className={`form-control ${errors.email ? 'is-invalid' : ''}`}
                   placeholder="Enter your email address" 
                   value={formData.email}
                   onChange={handleInputChange}
                   required 
                 />
+                {errors.email && <p className="text-danger">{errors.email.message}</p>}
               </div>
             </div>
           </div>
@@ -80,10 +121,9 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
                 <div className="form-group__label">
                   <input 
                     placeholder="Enter your password" 
-                    className="form-control" 
+                    className={`form-control ${errors.password ? 'is-invalid' : ''}`}
                     type={showPassword ? "text" : "password"} 
                     name="password" 
-                    maxLength="8" 
                     value={formData.password}
                     onChange={handleInputChange}
                     required 
@@ -92,6 +132,7 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
                     <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
                   </span>
                 </div>
+                {errors.password && <p className="text-danger">{errors.password.message}</p>}
               </div>
             </div>
           </div>
@@ -109,13 +150,12 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
               </div>
               <p className="plant-forms__text plant-mg-top-10">
                 Don't have a Plant Chat account?{' '}
-                <button 
-                  type="button" 
+                <a 
+                  href="/signup"
                   className="switch-link"
-                  onClick={onSwitchToRegister}
                 >
                   Create Account
-                </button>
+                </a>
               </p>
             </div>
           </div>

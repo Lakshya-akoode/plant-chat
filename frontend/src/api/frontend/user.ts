@@ -26,7 +26,7 @@ export const verifyEmailOtpAPI = async (email: string, otp: string) => {
     },
     body: JSON.stringify({
       email,
-      otp
+      emailotp: otp
     }),
   });
 

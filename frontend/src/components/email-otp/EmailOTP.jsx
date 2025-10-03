@@ -5,7 +5,7 @@ import { toast } from 'react-toastify';
 import { verifyEmailOtpAPI, resendOtpAPI } from '../../api/frontend/user';
 
 const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
-  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [otp, setOtp] = useState(['', '', '', '']);
   const [errors, setErrors] = useState({});
   const [resendTimer, setResendTimer] = useState(0);
   const [canResend, setCanResend] = useState(false);
@@ -42,12 +42,12 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
     }
 
     // Auto-focus next input
-    if (value && index < 5) {
+    if (value && index < 3) {
       inputRefs.current[index + 1]?.focus();
     }
 
     // Auto-submit when all fields are filled
-    if (newOtp.every(digit => digit !== '') && newOtp.length === 6) {
+    if (newOtp.every(digit => digit !== '') && newOtp.length === 4) {
       handleSubmit(newOtp.join(''));
     }
   };
@@ -62,14 +62,14 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
   const handlePaste = (e) => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text');
-    const pastedDigits = pastedData.replace(/\D/g, '').slice(0, 6);
+    const pastedDigits = pastedData.replace(/\D/g, '').slice(0, 4);
     
-    if (pastedDigits.length === 6) {
+    if (pastedDigits.length === 4) {
       const newOtp = pastedDigits.split('');
       setOtp(newOtp);
       
       // Focus last input
-      inputRefs.current[5]?.focus();
+      inputRefs.current[3]?.focus();
       
       // Auto-submit
       setTimeout(() => {
@@ -81,12 +81,12 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
   const validateOTP = () => {
     const otpString = otp.join('');
     
-    if (!otpString || otpString.length !== 6) {
-      setErrors({ otp: 'Please enter the complete 6-digit OTP' });
+    if (!otpString || otpString.length !== 4) {
+      setErrors({ otp: 'Please enter the complete 4-digit OTP' });
       return false;
     }
 
-    if (!/^\d{6}$/.test(otpString)) {
+    if (!/^\d{4}$/.test(otpString)) {
       setErrors({ otp: 'OTP must contain only numbers' });
       return false;
     }
@@ -152,7 +152,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
       <div className="section-title">
         <h2>Verify Your Email</h2>
         <p className="subtitle">
-          We've sent a 6-digit verification code to<br />
+          We've sent a 4-digit verification code to<br />
           <strong>{formatEmail(email)}</strong>
         </p>
       </div>
