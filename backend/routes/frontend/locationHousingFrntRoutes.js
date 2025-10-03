@@ -7,8 +7,10 @@ const {
   updateLocationHousing,
 } = require("../../controllers/frontend/locationHousingFrntCtrl");
 
-router.post("/", createLocationHousing);
-router.get("/:userId", getLocationHousingById);
-router.put("/:id", updateLocationHousing);
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
+router.post("/", authMiddleware, isUser, createLocationHousing);
+router.get("/:userId", authMiddleware, isUser, getLocationHousingById);
+router.put("/:id", authMiddleware, isUser, updateLocationHousing);
 
 module.exports = router;

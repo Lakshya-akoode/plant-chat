@@ -30,4 +30,11 @@ const isAdmin = (req, res, next) => {
   next();
 };
 
-module.exports = { authMiddleware, isAdmin };
+const isUser = (req, res, next) => {
+  if (req.user.role !== "user") {
+    return res.status(403).json({ message: "Access denied. Users only." });
+  }
+  next();
+};
+
+module.exports = { authMiddleware, isAdmin, isUser };

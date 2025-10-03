@@ -19,8 +19,17 @@ const userSchema = mongoose.Schema(
     phone: {
       type: String,
     },
-    otp: {
+    emailOtp: {
       type: String,
+    },
+    phoneOtp: {
+      type: String,
+    },
+    emailOtpExpires: {
+      type: Date,
+    },
+    phoneOtpExpires: {
+      type: Date,
     },
     isEmailVerified: {
       type: Boolean,

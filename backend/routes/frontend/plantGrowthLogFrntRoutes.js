@@ -6,10 +6,12 @@ const {
   updatePlantGrowthLog,
 } = require("../../controllers/frontend/plantGrowthLogFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createPlantGrowthLog);
-router.get("/:userId", getPlantGrowthLogById);
-router.put("/:id", updatePlantGrowthLog);
+router.post("/", authMiddleware, isUser, createPlantGrowthLog);
+router.get("/:userId", authMiddleware, isUser, getPlantGrowthLogById);
+router.put("/:id", authMiddleware, isUser, updatePlantGrowthLog);
 
 module.exports = router;

@@ -8,12 +8,16 @@ const locationHousingSchema = mongoose.Schema(
       required: true,
     },
     country: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Country",
     },
     stateOrProvince: {
       type: String,
     },
-    cityOrZip: {
+    city: {
+      type: String,
+    },
+    zipCode: {
       type: String,
     },
     livingEnvironment: {

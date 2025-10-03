@@ -6,10 +6,12 @@ const {
   updatePlantInteraction,
 } = require("../../controllers/frontend/plantInteractionFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createPlantInteraction);
-router.get("/:userId", getPlantInteractionById);
-router.put("/:id", updatePlantInteraction);
+router.post("/", authMiddleware, isUser, createPlantInteraction);
+router.get("/:userId", authMiddleware, isUser, getPlantInteractionById);
+router.put("/:id", authMiddleware, isUser, updatePlantInteraction);
 
 module.exports = router;

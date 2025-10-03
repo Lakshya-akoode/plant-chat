@@ -17,7 +17,8 @@ const registerUser = asyncHandler(async (req, res) => {
     });
   }
 
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  const emailOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  const emailOtpExpires = new Date(Date.now() + 2 * 60 * 1000);
 
   const user = await User.create({
     name,
@@ -27,7 +28,8 @@ const registerUser = asyncHandler(async (req, res) => {
     isEmailVerified: false,
     isPhoneVerified: false,
     registrationCompleted: true,
-    otp,
+    emailOtp,
+    emailOtpExpires,
     status: true,
   });
 
@@ -44,7 +46,7 @@ const registerUser = asyncHandler(async (req, res) => {
       from: `"PlantChat" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Verify your email",
-      text: `Your OTP is: ${otp}`,
+      text: `Your OTP is: ${emailOtp}`,
     });
     res.status(201).json({
       status: "success",
@@ -61,6 +63,8 @@ const registerUser = asyncHandler(async (req, res) => {
         badge:
           user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
         token: generateToken(user._id),
+        emailOtp,
+        expiresIn: "2 minutes",
       },
       timestamp: new Date().toISOString(),
     });
@@ -77,7 +81,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
 //verify email otp
 const verifyEmailOtp = asyncHandler(async (req, res) => {
-  const { email, otp } = req.body;
+  const { email, emailOtp } = req.body;
 
   const user = await User.findOne({ email });
 
@@ -117,8 +121,21 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
     });
   }
 
-  if (user.otp !== otp) {
-    res.status(400).json({
+  if (
+    !user.emailOtp ||
+    !user.emailOtpExpires ||
+    user.emailOtpExpires < new Date()
+  ) {
+    return res.status(400).json({
+      status: "error",
+      message: "OTP has expired. Please request a new one.",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.emailOtp !== emailOtp) {
+    return res.status(400).json({
       status: "error",
       message: "Invalid OTP",
       code: 400,
@@ -127,7 +144,8 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
   }
 
   user.isEmailVerified = true;
-  user.otp = undefined;
+  user.emailOtp = undefined;
+  user.emailOtpExpires = undefined;
   await user.save();
 
   res.json({
@@ -144,6 +162,81 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
       badge:
         user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
       token: generateToken(user._id),
+    },
+    timestamp: new Date().toISOString(),
+  });
+});
+
+//resend email otp
+const resendEmailOtp = asyncHandler(async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({
+      status: "error",
+      message: "Email is required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot resend OTP.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.isEmailVerified) {
+    return res.status(400).json({
+      status: "error",
+      message: "Email is already verified. No need to resend OTP.",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const emailOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  const emailOtpExpires = new Date(Date.now() + 2 * 60 * 1000);
+
+  user.emailOtp = emailOtp;
+  user.emailOtpExpires = emailOtpExpires;
+  await user.save();
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
+    },
+  });
+
+  await transporter.sendMail({
+    from: `"PlantChat" <${process.env.EMAIL_USER}>`,
+    to: email,
+    subject: "Resend Email Verification OTP",
+    text: `Your new email OTP is: ${emailOtp}. It will expire in 2 minutes.`,
+  });
+
+  res.json({
+    status: "success",
+    message: "A new OTP has been sent to your email.",
+    data: {
+      email: user.email,
+      expiresIn: "2 minutes",
     },
     timestamp: new Date().toISOString(),
   });
@@ -193,7 +286,7 @@ const login = asyncHandler(async (req, res) => {
   }
 });
 
-//verify phone 
+//verify phone
 const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const { email, phone } = req.body;
 
@@ -229,8 +322,11 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   user.phone = phone;
   user.isPhoneVerified = false;
 
-  const otp = Math.floor(1000 + Math.random() * 9000).toString();
-  user.otp = otp;
+  const phoneOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  const phoneOtpExpires = new Date(Date.now() + 2 * 60 * 1000);
+
+  user.phoneOtp = phoneOtp;
+  user.phoneOtpExpires = phoneOtpExpires;
   await user.save();
 
   res.json({
@@ -247,15 +343,18 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
       status: user.status,
       badge:
         user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
+      phoneOtp,
+      expiresIn: "2 minutes",
     },
+    timestamp: new Date().toISOString(),
   });
 });
 
 //confirm phone otp
 const confirmOtp = asyncHandler(async (req, res) => {
-  const { phone, otp } = req.body;
+  const { phone, phoneOtp } = req.body;
 
-  if (!phone || !otp) {
+  if (!phone || !phoneOtp) {
     return res.status(400).json({
       status: "error",
       message: "Phone and OTP are required",
@@ -293,7 +392,20 @@ const confirmOtp = asyncHandler(async (req, res) => {
     });
   }
 
-  if (user.otp !== otp) {
+  if (
+    !user.phoneOtp ||
+    !user.phoneOtpExpires ||
+    user.phoneOtpExpires < new Date()
+  ) {
+    return res.status(400).json({
+      status: "error",
+      message: "OTP has expired. Please request a new one.",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.phoneOtp !== phoneOtp) {
     return res.status(400).json({
       status: "error",
       message: "Invalid OTP",
@@ -302,9 +414,9 @@ const confirmOtp = asyncHandler(async (req, res) => {
     });
   }
 
-  user.phone = phone;
   user.isPhoneVerified = true;
-  user.otp = undefined;
+  user.phoneOtp = undefined;
+  user.phoneOtpExpires = undefined;
   await user.save();
 
   res.json({
@@ -325,10 +437,73 @@ const confirmOtp = asyncHandler(async (req, res) => {
   });
 });
 
+//resend phone otp
+const resendPhoneOtp = asyncHandler(async (req, res) => {
+  const { phone } = req.body;
+
+  if (!phone) {
+    return res.status(400).json({
+      status: "error",
+      message: "Phone is required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const user = await User.findOne({ phone });
+
+  if (!user) {
+    return res.status(404).json({
+      status: "error",
+      message: "User not found",
+      code: 404,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated. Cannot resend OTP.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (user.isPhoneVerified) {
+    return res.status(400).json({
+      status: "error",
+      message: "Phone is already verified. No need to resend OTP.",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const phoneOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  const phoneOtpExpires = new Date(Date.now() + 2 * 60 * 1000);
+
+  user.phoneOtp = phoneOtp;
+  user.phoneOtpExpires = phoneOtpExpires;
+  await user.save();
+
+  res.json({
+    status: "success",
+    message: "A new OTP has been sent.",
+    data: {
+      phone: user.phone,
+      phoneOtp: user.phoneOtp,
+      expiresIn: "2 minutes",
+    },
+    timestamp: new Date().toISOString(),
+  });
+});
+
 module.exports = {
   registerUser,
   verifyEmailOtp,
+  resendEmailOtp,
   login,
   verifyPhoneByEmail,
   confirmOtp,
+  resendPhoneOtp,
 };

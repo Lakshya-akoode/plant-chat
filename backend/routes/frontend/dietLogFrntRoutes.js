@@ -6,10 +6,12 @@ const {
   updateDietLog,
 } = require("../../controllers/frontend/dietLogFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createDietLog);
-router.get("/:userId", getDietLogById);
-router.put("/:id", updateDietLog);
+router.post("/", authMiddleware, isUser, createDietLog);
+router.get("/:userId", authMiddleware, isUser, getDietLogById);
+router.put("/:id", authMiddleware, isUser, updateDietLog);
 
 module.exports = router;
