@@ -6,11 +6,59 @@ import { toast } from 'react-toastify';
 const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
     physicalActivityLevel: '',
-    sleepHours: '',
+    exerciseFrequency: '',
+    exerciseType: [],
+    exerciseTypeOther: '',
+    outdoorTime: '',
+    height: { value: '', unit: 'cm' },
+    weight: { value: '', unit: 'kg' },
+    sleepDuration: '',
+    sleepQuality: '',
     stressLevel: '',
-    hobbies: []
+    patienceLevel: '',
+    workLifeBalance: ''
   });
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  // Fetch lifestyle habits data on component mount
+  useEffect(() => {
+    const fetchLifestyleHabits = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          // TODO: Add API call when lifestyle habits API is ready
+          // const response = await getLifestyleHabitsById(userId);
+          // if (response.status === 'success' && response.data) {
+          //   const apiData = response.data;
+          //   setFormData({
+          //     physicalActivityLevel: apiData.physicalActivityLevel || '',
+          //     exerciseFrequency: apiData.exerciseFrequency || '',
+          //     exerciseType: apiData.exerciseType ? (Array.isArray(apiData.exerciseType) ? apiData.exerciseType : JSON.parse(apiData.exerciseType || '[]')) : [],
+          //     exerciseTypeOther: apiData.exerciseTypeOther || '',
+          //     outdoorTime: apiData.outdoorTime || '',
+          //     height: apiData.height || { value: '', unit: 'cm' },
+          //     weight: apiData.weight || { value: '', unit: 'kg' },
+          //     sleepDuration: apiData.sleepDuration || '',
+          //     sleepQuality: apiData.sleepQuality || '',
+          //     stressLevel: apiData.stressLevel || '',
+          //     patienceLevel: apiData.patienceLevel || '',
+          //     workLifeBalance: apiData.workLifeBalance || ''
+          //   });
+          // }
+        }
+      } catch (error) {
+        console.log('No lifestyle habits found for user, using default values:', error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLifestyleHabits();
+  }, []);
 
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
@@ -33,11 +81,64 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  const handleHeightWeightChange = (field, subField, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: {
+        ...prev[field],
+        [subField]: value
+      }
+    }));
+  };
+
+  const handleMultiSelectChange = (name, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+    
+    // Clear error when user makes selection
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: null
+      }));
+    }
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
     if (!formData.physicalActivityLevel) {
       newErrors.physicalActivityLevel = 'Physical activity level is required';
+    }
+
+    if (!formData.exerciseFrequency) {
+      newErrors.exerciseFrequency = 'Exercise frequency is required';
+    }
+
+    if (!formData.outdoorTime) {
+      newErrors.outdoorTime = 'Outdoor time is required';
+    }
+
+    if (!formData.sleepDuration) {
+      newErrors.sleepDuration = 'Sleep duration is required';
+    }
+
+    if (!formData.sleepQuality) {
+      newErrors.sleepQuality = 'Sleep quality is required';
+    }
+
+    if (!formData.stressLevel) {
+      newErrors.stressLevel = 'Stress level is required';
+    }
+
+    if (!formData.patienceLevel) {
+      newErrors.patienceLevel = 'Patience level is required';
+    }
+
+    if (!formData.workLifeBalance) {
+      newErrors.workLifeBalance = 'Work-life balance is required';
     }
 
     setErrors(newErrors);
@@ -55,6 +156,22 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="tab-pane fade show active" id="Four" role="tabpanel" aria-labelledby="Four-tab">
+        <div className="plant_box">
+          <h4 className="form_title">Lifestyle & <span>Daily Habits</span></h4>
+          <div className="text-center py-5">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">Loading your information...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="tab-pane fade show active" id="Four" role="tabpanel" aria-labelledby="Four-tab">
       <div className="plant_box">
@@ -70,12 +187,247 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
             >
               <option value="">Select Activity Level</option>
               <option value="Sedentary">Sedentary</option>
-              <option value="Lightly Active">Lightly Active</option>
-              <option value="Moderately Active">Moderately Active</option>
-              <option value="Very Active">Very Active</option>
-              <option value="Extremely Active">Extremely Active</option>
+              <option value="Light (walking, light chores)">Light (walking, light chores)</option>
+              <option value="Moderate (exercise 2-3x/week)">Moderate (exercise 2-3x/week)</option>
+              <option value="High / Intense (atheletic training or physical job)">High / Intense (atheletic training or physical job)</option>
             </select>
             {errors.physicalActivityLevel && <p className="text-danger">{errors.physicalActivityLevel}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Exercise Frequency</label>
+            <select 
+              className={`form-select ${errors.exerciseFrequency ? 'is-invalid' : ''}`}
+              name="exerciseFrequency"
+              value={formData.exerciseFrequency}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Exercise Frequency</option>
+              <option value="Never">Never</option>
+              <option value="1-2x per week">1-2x per week</option>
+              <option value="3-4x per week">3-4x per week</option>
+              <option value="5+ per week">5+ per week</option>
+            </select>
+            {errors.exerciseFrequency && <p className="text-danger">{errors.exerciseFrequency}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Exercise Types</label>
+            <div className={`custom-multiselect ${errors.exerciseType ? 'is-invalid' : ''}`}>
+              <div className="multiselect-container">
+                <div className="selected-items">
+                  {formData.exerciseType.length > 0 ? (
+                    <div className="selected-tags">
+                      {formData.exerciseType.map((item, index) => (
+                        <span key={index} className="selected-tag">
+                          {item}
+                          <button
+                            type="button"
+                            className="remove-tag"
+                            onClick={() => {
+                              const newExerciseType = formData.exerciseType.filter((_, i) => i !== index);
+                              handleMultiSelectChange('exerciseType', newExerciseType);
+                            }}
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="placeholder">Select exercise types</span>
+                  )}
+                </div>
+                <div className="multiselect-dropdown">
+                  {['Walking', 'Running / Jogging', 'Cycling', 'Swimming', 'Yoga / Pilates', 'Strength Training / weights', 'Martial Arts / Boxing', 'Dance', 'Team Sports', 'Hiking / Outdoor Activities', 'Other'].map(option => (
+                    <label key={option} className="multiselect-option">
+                      <input
+                        type="checkbox"
+                        value={option}
+                        checked={formData.exerciseType.includes(option)}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          const isChecked = e.target.checked;
+                          let newExerciseType;
+                          
+                          if (isChecked) {
+                            newExerciseType = [...formData.exerciseType, value];
+                          } else {
+                            newExerciseType = formData.exerciseType.filter(item => item !== value);
+                          }
+                          
+                          handleMultiSelectChange('exerciseType', newExerciseType);
+                        }}
+                      />
+                      <span className="checkmark"></span>
+                      <span className="option-text">{option}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
+            {errors.exerciseType && <p className="text-danger">{errors.exerciseType}</p>}
+            
+            {formData.exerciseType.includes('Other') && (
+              <div className="mb-3 mt-2">
+                <label className="form-label">Please specify</label>
+                <input 
+                  type="text" 
+                  className="form-control" 
+                  name="exerciseTypeOther" 
+                  placeholder="Enter exercise type"
+                  value={formData.exerciseTypeOther}
+                  onChange={handleInputChange}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Outdoor Time (per week)</label>
+            <select 
+              className={`form-select ${errors.outdoorTime ? 'is-invalid' : ''}`}
+              name="outdoorTime"
+              value={formData.outdoorTime}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Outdoor Time</option>
+              <option value="Rarely">Rarely</option>
+              <option value="1-3 hours">1-3 hours</option>
+              <option value="3-6 hours">3-6 hours</option>
+              <option value="6-10 hours">6-10 hours</option>
+              <option value="10+ hours">10+ hours</option>
+            </select>
+            {errors.outdoorTime && <p className="text-danger">{errors.outdoorTime}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Height</label>
+            <div className="input-group">
+              <input 
+                type="number" 
+                className="form-control"
+                placeholder="Enter height"
+                value={formData.height.value}
+                onChange={(e) => handleHeightWeightChange('height', 'value', e.target.value)}
+              />
+              <select 
+                className="form-select"
+                value={formData.height.unit}
+                onChange={(e) => handleHeightWeightChange('height', 'unit', e.target.value)}
+              >
+                <option value="cm">cm</option>
+                <option value="ft">ft</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Weight</label>
+            <div className="input-group">
+              <input 
+                type="number" 
+                className="form-control"
+                placeholder="Enter weight"
+                value={formData.weight.value}
+                onChange={(e) => handleHeightWeightChange('weight', 'value', e.target.value)}
+              />
+              <select 
+                className="form-select"
+                value={formData.weight.unit}
+                onChange={(e) => handleHeightWeightChange('weight', 'unit', e.target.value)}
+              >
+                <option value="kg">kg</option>
+                <option value="lbs">lbs</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Sleep Duration (per night)</label>
+            <select 
+              className={`form-select ${errors.sleepDuration ? 'is-invalid' : ''}`}
+              name="sleepDuration"
+              value={formData.sleepDuration}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Sleep Duration</option>
+              <option value="<5 hours">Less than 5 hours</option>
+              <option value="5-6 hours">5-6 hours</option>
+              <option value="7-8 hours">7-8 hours</option>
+              <option value="9+ hours">9+ hours</option>
+            </select>
+            {errors.sleepDuration && <p className="text-danger">{errors.sleepDuration}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Sleep Quality</label>
+            <select 
+              className={`form-select ${errors.sleepQuality ? 'is-invalid' : ''}`}
+              name="sleepQuality"
+              value={formData.sleepQuality}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Sleep Quality</option>
+              <option value="Poor">Poor</option>
+              <option value="Fair">Fair</option>
+              <option value="Good">Good</option>
+              <option value="Excellent">Excellent</option>
+            </select>
+            {errors.sleepQuality && <p className="text-danger">{errors.sleepQuality}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Stress Level</label>
+            <select 
+              className={`form-select ${errors.stressLevel ? 'is-invalid' : ''}`}
+              name="stressLevel"
+              value={formData.stressLevel}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Stress Level</option>
+              <option value="Very Low">Very Low</option>
+              <option value="Low">Low</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High</option>
+              <option value="Very High">Very High</option>
+            </select>
+            {errors.stressLevel && <p className="text-danger">{errors.stressLevel}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Patience Level</label>
+            <select 
+              className={`form-select ${errors.patienceLevel ? 'is-invalid' : ''}`}
+              name="patienceLevel"
+              value={formData.patienceLevel}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Patience Level</option>
+              <option value="Very Impatient">Very Impatient</option>
+              <option value="Somewhat Impatient">Somewhat Impatient</option>
+              <option value="Neutral">Neutral</option>
+              <option value="Patient">Patient</option>
+              <option value="Very Patient">Very Patient</option>
+            </select>
+            {errors.patienceLevel && <p className="text-danger">{errors.patienceLevel}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Work-Life Balance</label>
+            <select 
+              className={`form-select ${errors.workLifeBalance ? 'is-invalid' : ''}`}
+              name="workLifeBalance"
+              value={formData.workLifeBalance}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Work-Life Balance</option>
+              <option value="Poor">Poor</option>
+              <option value="Fair">Fair</option>
+              <option value="Good">Good</option>
+              <option value="Excellent">Excellent</option>
+            </select>
+            {errors.workLifeBalance && <p className="text-danger">{errors.workLifeBalance}</p>}
           </div>
 
           <div className="col-12">

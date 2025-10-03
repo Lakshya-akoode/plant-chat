@@ -5,12 +5,42 @@ import { toast } from 'react-toastify';
 
 const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
-    deviceTypes: [],
-    internetAccess: '',
-    appUsage: '',
-    technologyComfort: ''
+    mostUsedDevice: '',
+    internetAccessType: '',
+    TechComfortLevel: ''
   });
   const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  // Fetch technology access data on component mount
+  useEffect(() => {
+    const fetchTechnologyAccess = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          // TODO: Add API call when technology access API is ready
+          // const response = await getTechnologyAccessById(userId);
+          // if (response.status === 'success' && response.data) {
+          //   const apiData = response.data;
+          //   setFormData({
+          //     mostUsedDevice: apiData.mostUsedDevice || '',
+          //     internetAccessType: apiData.internetAccessType || '',
+          //     TechComfortLevel: apiData.TechComfortLevel || ''
+          //   });
+          // }
+        }
+      } catch (error) {
+        console.log('No technology access data found for user, using default values:', error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTechnologyAccess();
+  }, []);
 
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
@@ -36,8 +66,16 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.internetAccess) {
-      newErrors.internetAccess = 'Internet access is required';
+    if (!formData.mostUsedDevice) {
+      newErrors.mostUsedDevice = 'Most used device is required';
+    }
+
+    if (!formData.internetAccessType) {
+      newErrors.internetAccessType = 'Internet access type is required';
+    }
+
+    if (!formData.TechComfortLevel) {
+      newErrors.TechComfortLevel = 'Technology comfort level is required';
     }
 
     setErrors(newErrors);
@@ -55,27 +93,75 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="tab-pane fade show active" id="Eight" role="tabpanel" aria-labelledby="Eight-tab">
+        <div className="plant_box">
+          <h4 className="form_title">Technology & <span>Access</span></h4>
+          <div className="text-center py-5">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">Loading your information...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="tab-pane fade show active" id="Eight" role="tabpanel" aria-labelledby="Eight-tab">
       <div className="plant_box">
         <h4 className="form_title">Technology & <span>Access</span></h4>
         <form onSubmit={handleSubmit} className="signup_form row">
           <div className="form-group col-md-6">
-            <label className="input_title">Internet Access</label>
+            <label className="input_title">Most Used Device</label>
             <select 
-              className={`form-select ${errors.internetAccess ? 'is-invalid' : ''}`}
-              name="internetAccess"
-              value={formData.internetAccess}
+              className={`form-select ${errors.mostUsedDevice ? 'is-invalid' : ''}`}
+              name="mostUsedDevice"
+              value={formData.mostUsedDevice}
               onChange={handleInputChange}
             >
-              <option value="">Select Internet Access</option>
-              <option value="High-speed broadband">High-speed broadband</option>
-              <option value="Basic broadband">Basic broadband</option>
-              <option value="Mobile data only">Mobile data only</option>
-              <option value="Limited access">Limited access</option>
-              <option value="No access">No access</option>
+              <option value="">Select Most Used Device</option>
+              <option value="Phone">Phone</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Laptop/Desktop">Laptop/Desktop</option>
+              <option value="Other">Other</option>
             </select>
-            {errors.internetAccess && <p className="text-danger">{errors.internetAccess}</p>}
+            {errors.mostUsedDevice && <p className="text-danger">{errors.mostUsedDevice}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Internet Access Type</label>
+            <select 
+              className={`form-select ${errors.internetAccessType ? 'is-invalid' : ''}`}
+              name="internetAccessType"
+              value={formData.internetAccessType}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Internet Access Type</option>
+              <option value="Home WiFi">Home WiFi</option>
+              <option value="Mobile only">Mobile only</option>
+              <option value="Public / Shared">Public / Shared</option>
+              <option value="Other">Other</option>
+            </select>
+            {errors.internetAccessType && <p className="text-danger">{errors.internetAccessType}</p>}
+          </div>
+
+          <div className="form-group col-md-6">
+            <label className="input_title">Technology Comfort Level</label>
+            <select 
+              className={`form-select ${errors.TechComfortLevel ? 'is-invalid' : ''}`}
+              name="TechComfortLevel"
+              value={formData.TechComfortLevel}
+              onChange={handleInputChange}
+            >
+              <option value="">Select Technology Comfort Level</option>
+              <option value="Low">Low</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High</option>
+            </select>
+            {errors.TechComfortLevel && <p className="text-danger">{errors.TechComfortLevel}</p>}
           </div>
 
           <div className="col-12">
