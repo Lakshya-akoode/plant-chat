@@ -5,16 +5,22 @@ const createPlantExtractUseLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await PlantExtractUseLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Plant Extract Use Log for this user already exists",
+    let plantExtractUseLog = await PlantExtractUseLog.findOne({ userId });
+    if (plantExtractUseLog) {
+      plantExtractUseLog = await PlantExtractUseLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Plant extract use log updated successfully",
+        data: plantExtractUseLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const plantExtractUseLog = await PlantExtractUseLog.create({
+    plantExtractUseLog = await PlantExtractUseLog.create({
       ...req.body,
       plantExtractUseLogCompleted: true,
     });

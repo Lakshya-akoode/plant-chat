@@ -5,16 +5,22 @@ const createWellnessSymptomLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await WellnessSymptomLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Wellness Symptom Log for this user already exists",
+    let wellnessSymptomLog = await WellnessSymptomLog.findOne({ userId });
+    if (wellnessSymptomLog) {
+      wellnessSymptomLog = await WellnessSymptomLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Wellness Symptom log updated successfully",
+        data: wellnessSymptomLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const wellnessSymptomLog = await WellnessSymptomLog.create({
+    wellnessSymptomLog = await WellnessSymptomLog.create({
       ...req.body,
       wellnessSymptomLogCompleted: true,
     });

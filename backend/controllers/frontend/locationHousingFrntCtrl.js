@@ -5,16 +5,22 @@ const createLocationHousing = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await LocationHousing.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Location Housing for this user already exists",
+    let locationHousing = await LocationHousing.findOne({ userId });
+    if (locationHousing) {
+      locationHousing = await LocationHousing.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Location Housing updated successfully",
+        data: locationHousing,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const locationHousing = await LocationHousing.create({
+    locationHousing = await LocationHousing.create({
       ...req.body,
       locationHousingCompleted: true,
     });

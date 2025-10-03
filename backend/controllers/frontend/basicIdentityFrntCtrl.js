@@ -1,9 +1,20 @@
 const BasicIdentity = require("../../models/basicIdentity");
 
+const safeParse = (value) => {
+  if (typeof value === "string") {
+    try {
+      return JSON.parse(value);
+    } catch (err) {
+      return value;
+    }
+  }
+  return value;
+};
+
 // create
 const createBasicIdentity = async (req, res) => {
   try {
-    console.log('Received request body:', req.body);
+    console.log("Received request body:", req.body);
     const { userId } = req.body;
 
     if (!userId) {
@@ -14,33 +25,39 @@ const createBasicIdentity = async (req, res) => {
       });
     }
 
-    const existing = await BasicIdentity.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Basic identity for this user already exists",
-        timestamp: new Date().toISOString(),
-      });
-    }
-
     // Process the data before creating
     const basicIdentityData = {
       userId,
       dateOfBirth: req.body.dateOfBirth,
       genderIdentity: req.body.genderIdentity,
       genderOther: req.body.genderOther,
-      ethnicity: req.body.ethnicity ? JSON.parse(req.body.ethnicity) : [],
+      ethnicity: safeParse(req.body.ethnicity) || [],
       ethinicityOther: req.body.ethinicityOther,
       maritalStatus: req.body.maritalStatus,
       maritalStatusOther: req.body.maritalStatusOther,
       numberOfChildren: req.body.numberOfChildren,
-      agesOfchildren: req.body.agesOfchildren ? JSON.parse(req.body.agesOfchildren) : [],
+      agesOfchildren: safeParse(req.body.agesOfchildren) || [],
       basicIdentityCompleted: true,
     };
 
-    console.log('Processed data:', basicIdentityData);
+    console.log("Processed data:", basicIdentityData);
 
-    const basicIdentity = await BasicIdentity.create(basicIdentityData);
+    let basicIdentity = await BasicIdentity.findOne({ userId });
+    if (basicIdentity) {
+      basicIdentity = await BasicIdentity.findOneAndUpdate(
+        { userId },
+        basicIdentityData,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Basic identity updated successfully",
+        data: basicIdentity,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    basicIdentity = await BasicIdentity.create(basicIdentityData);
     res.status(201).json({
       status: "success",
       message: "Basic identity created successfully",
@@ -48,15 +65,15 @@ const createBasicIdentity = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error('Error creating basic identity:', error);
-    
+    console.error("Error creating basic identity:", error);
+
     // Handle validation errors specifically
-    if (error.name === 'ValidationError') {
+    if (error.name === "ValidationError") {
       const validationErrors = {};
-      Object.keys(error.errors).forEach(key => {
+      Object.keys(error.errors).forEach((key) => {
         validationErrors[key] = error.errors[key].message;
       });
-      
+
       return res.status(400).json({
         status: "error",
         message: "Validation failed",
@@ -65,7 +82,7 @@ const createBasicIdentity = async (req, res) => {
         timestamp: new Date().toISOString(),
       });
     }
-    
+
     res.status(500).json({
       status: "error",
       message: "Server error",
