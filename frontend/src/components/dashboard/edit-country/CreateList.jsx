@@ -11,7 +11,14 @@ const CreateList = () => {
     const id = params?.id;
   
     const router = useRouter();
-    const [country, setCountry] = useState({ title: "", status: false });
+    const [country, setCountry] = useState({ 
+      name: "", 
+      phonecode: "",
+      currency: "",
+      currency_name: "",
+      currency_symbol: "",
+      status: false 
+    });
     const [loading, setLoading] = useState(true);
   
     useEffect(() => {
@@ -20,7 +27,14 @@ const CreateList = () => {
       const fetchCountry = async () => {
         try {
           const data = await getCountryById(id);
-          setCountry({ title: data.data.title, status: data.data.status });
+          setCountry({ 
+            name: data.data.name || data.data.title || "", 
+            phonecode: data.data.phonecode || "",
+            currency: data.data.currency || "",
+            currency_name: data.data.currency_name || "",
+            currency_symbol: data.data.currency_symbol || "",
+            status: data.data.status || false 
+          });
         } catch (error) {
           console.error("Error fetching Country:", error);
         } finally {
@@ -39,7 +53,7 @@ const CreateList = () => {
         toast.success(data.message);
         if(data.status=="success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-country");
+          router.push("/cmsadminlogin/my-country");
           }, 1500); 
         }
       } catch (error) {
@@ -62,15 +76,79 @@ const CreateList = () => {
     <form onSubmit={handleSubmit} className="row">
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input form-group">
-          <label htmlFor="countryTitle">Country Title</label>
+          <label htmlFor="countryName">Country Name</label>
           <input
-        type="text"
-        className="form-control"
-        id="countryTitle"
-        name="title"
-        value={country.title}
-        onChange={handleChange}
-      />
+            type="text"
+            className="form-control"
+            id="countryName"
+            name="name"
+            value={country.name}
+            onChange={handleChange}
+          />
+        </div>
+      </div>
+      {/* End .col */}
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="phonecode">Phone Code</label>
+          <input
+            type="text"
+            className="form-control"
+            id="phonecode"
+            name="phonecode"
+            value={country.phonecode}
+            onChange={handleChange}
+            placeholder="e.g., +1, +44"
+          />
+        </div>
+      </div>
+      {/* End .col */}
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="currency">Currency Code</label>
+          <input
+            type="text"
+            className="form-control"
+            id="currency"
+            name="currency"
+            value={country.currency}
+            onChange={handleChange}
+            placeholder="e.g., USD, EUR"
+          />
+        </div>
+      </div>
+      {/* End .col */}
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="currency_name">Currency Name</label>
+          <input
+            type="text"
+            className="form-control"
+            id="currency_name"
+            name="currency_name"
+            value={country.currency_name}
+            onChange={handleChange}
+            placeholder="e.g., US Dollar, Euro"
+          />
+        </div>
+      </div>
+      {/* End .col */}
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="currency_symbol">Currency Symbol</label>
+          <input
+            type="text"
+            className="form-control"
+            id="currency_symbol"
+            name="currency_symbol"
+            value={country.currency_symbol}
+            onChange={handleChange}
+            placeholder="e.g., $, €"
+          />
         </div>
       </div>
       {/* End .col */}
@@ -79,20 +157,20 @@ const CreateList = () => {
         <div className="my_profile_setting_input ui_kit_select_search form-group">
           <label>Status</label>
           <select
-        className="selectpicker form-select"
-        data-live-search="true"
-        data-width="100%"
-        value={country.status ? "active" : "deactive"}
-        onChange={(e) =>
-          setCountry((prev) => ({
-            ...prev,
-            status: e.target.value === "active",
-          }))
-        }
-      >
-        <option value="active">Active</option>
-        <option value="deactive">Deactive</option>
-      </select>
+            className="selectpicker form-select"
+            data-live-search="true"
+            data-width="100%"
+            value={country.status ? "active" : "inactive"}
+            onChange={(e) =>
+              setCountry((prev) => ({
+                ...prev,
+                status: e.target.value === "active",
+              }))
+            }
+          >
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
         </div>
       </div>
       {/* End .col */}
@@ -102,7 +180,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-country'}>Back</button>
+          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/cmsadminlogin/my-country'}>Back</button>
           <button className="btn btn2 float-end">Submit</button>
         </div>
       </div>

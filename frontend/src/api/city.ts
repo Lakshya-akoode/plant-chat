@@ -1,7 +1,6 @@
-export const addCityAPI = async (formData) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
-
+export const addCityAPI = async (cityData) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData?.token;
   
     if (!token) {
       throw new Error("User not authenticated!");
@@ -10,13 +9,13 @@ const token =userData.token
     const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/city", {
       method: "POST",
       headers: {
-        // "Content-Type": "application/json",
+        "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: formData,
+      body: JSON.stringify(cityData),
     });
   
-    if (!response.status) {
+    if (!response.ok) {
       const errorData = await response.json();
       throw new Error(errorData.message || "Failed to add city");
     }
@@ -29,24 +28,37 @@ const token =userData.token
     // Fake delay
     await new Promise((resolve) => setTimeout(resolve, 10));
     
-  
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/city"); // Replace with actual API endpoint
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const token = userData?.token;
+      
+      if (!token) {
+        throw new Error("User not authenticated!");
+      }
+
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/city", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      
       if (!response.ok) {
-        throw new Error("Failed to fetch products");
+        throw new Error("Failed to fetch cities");
       }
       return await response.json();
     } catch (error) {
-      console.error("Error fetching products:", error);
-      return []; // Return an empty array in case of an error
+      console.error("Error fetching cities:", error);
+      return [];
     }
   }
 
 
   export const deleteCityAPI = async (id: string) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData?.token;
     
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
     if (!token) {
       throw new Error("User not authenticated!");
     }
@@ -73,20 +85,19 @@ const token =userData.token
   
 
   export const getCityById = async (id: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-
-const token =userData.token
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData?.token;
+    
     if (!token) {
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/byid/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      // body: JSON.stringify({ id }),
     });
   
     if (!response.ok) {
@@ -98,10 +109,9 @@ const token =userData.token
   };
 
 
-  export const updateCityAPI = async (id,city) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
-const token =userData.token
-
+  export const updateCityAPI = async (id: string, city: any) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData?.token;
   
     if (!token) {
       throw new Error("User not authenticated!");
@@ -110,33 +120,45 @@ const token =userData.token
     const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/${id}`, {
       method: "PUT",
       headers: {
-        // "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
       body: city,
     });
   
-    if (!response.status) {
+    if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add city");
+      throw new Error(errorData.message || "Failed to update city");
     }
   
     return response.json();
   };
 
-  export const  getCityByStateTableData = async (id: string) => {
+  export const getCityByStateTableData = async (id: string) => {
     // Fake delay
     await new Promise((resolve) => setTimeout(resolve, 10));
   
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/bystate/${id}`); // Replace with actual API endpoint
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const token = userData?.token;
+      
+      if (!token) {
+        throw new Error("User not authenticated!");
+      }
+
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/bystate/${id}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
       
       if (!response.ok) {
-        throw new Error("Failed to fetch state");
+        throw new Error("Failed to fetch cities by state");
       }
       return await response.json();
     } catch (error) {
-      console.error("Error fetching state:", error);
-      return []; // Return an empty array in case of an error
+      console.error("Error fetching cities by state:", error);
+      return [];
     }
   };

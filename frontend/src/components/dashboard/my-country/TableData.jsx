@@ -11,8 +11,12 @@ const TableData = () => {
     const router = useRouter();
   
     const fetchCountryData = async () => {
-      const data = await getCountryTableData();
-      setCountryList(data);
+      const response = await getCountryTableData();
+      if (response && response.data) {
+        setCountryList(response.data);
+      } else {
+        setCountryList(response || []);
+      }
     };
     const deleteCountry = async (id) => {
         const isConfirmed = window.confirm("Are you sure you want to delete this Country?");
@@ -32,49 +36,50 @@ const TableData = () => {
       };
   let theadConent = [
     "Listing Title",
-    "Date published",
+    "Phone Code",
+    "Currency Code",
     "Status",
     "Action",
   ];
   let tbodyContent = countryList?.map((item) => (
     <tr key={item._id}>
-      <td scope="row">
-        <div className="feat_property list favorite_page style2">
-          <div className="details">
-            <div className="tc_content">
-              <h4>{item.title}</h4>
-              
-            </div>
-          </div>
+      <td scope="row" className="align-middle">
+        <div className="d-flex align-items-center">
+          <h4 className="mb-0">{item.name || item.title}</h4>
         </div>
       </td>
       {/* End td */}
 
-      <td>{new Date(item.createdAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-  })}</td>
-      {/* End td */}
-
-      <td>
-      
-        <span className={`status_tag ${item.status ? 'badge2' : 'badge'}`}>{item.status ? "Active" : "Deactive"}</span>
-
+      <td className="align-middle">
+        <div className="d-flex align-items-center">
+          <h4 className="mb-0">{item.phonecode || '-'}</h4>
+        </div>
       </td>
       {/* End td */}
 
-     
+      <td className="align-middle">
+        <div className="d-flex align-items-center">
+          <h4 className="mb-0">{item.currency || '-'}</h4>
+        </div>
+      </td>
+      {/* End td */}
 
-      <td>
-        <ul className="view_edit_delete_list mb0">
+      <td className="align-middle">
+        <span className={`status_tag ${item.status ? 'badge2' : 'badge'}`}>
+          {item.status ? "Active" : "Inactive"}
+        </span>
+      </td>
+      {/* End td */}
+
+      <td className="align-middle">
+        <ul className="view_edit_delete_list mb0 d-flex align-items-center">
           <li
             className="list-inline-item"
             data-toggle="tooltip"
             data-placement="top"
             title="Edit"
           >
-            <button  onClick={() => router.push(`/akoodeadmin/edit-country/${item._id}`)}>
+            <button onClick={() => router.push(`/cmsadminlogin/edit-country/${item._id}`)}>
               <span className="flaticon-edit"></span>
             </button>
           </li>
@@ -86,7 +91,7 @@ const TableData = () => {
             data-placement="top"
             title="Delete"
           >
-            <a href="#"  onClick={() => deleteCountry(item._id)}>
+            <a href="#" onClick={() => deleteCountry(item._id)}>
               <span className="flaticon-garbage"></span>
             </a>
           </li>
