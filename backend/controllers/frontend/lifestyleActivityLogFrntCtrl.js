@@ -5,16 +5,22 @@ const createLifestyleActivityLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await LifestyleActivityLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Lifestyle Activity Log for this user already exists",
+    let lifestyleActivityLog = await LifestyleActivityLog.findOne({ userId });
+    if (lifestyleActivityLog) {
+      lifestyleActivityLog = await LifestyleActivityLog.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Lifestyle Activity log updated successfully",
+        data: lifestyleActivityLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const lifestyleActivityLog = await LifestyleActivityLog.create({
+    lifestyleActivityLog = await LifestyleActivityLog.create({
       ...req.body,
       lifestyleActivityLogCompleted: true,
     });

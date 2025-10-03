@@ -3,18 +3,64 @@ const LifestyleAndDailyHabits = require("../../models/lifestyleAndDailyHabits");
 // create
 const createLifestyleAndDailyHabits = async (req, res) => {
   try {
-    const { userId } = req.body;
+    console.log("req.body");
+    console.log(req.body);
 
-    const existing = await LifestyleAndDailyHabits.findOne({ userId });
-    if (existing) {
+    // Parse JSON strings for arrays and objects
+    const processedBody = { ...req.body };
+
+    try {
+      // Handle exerciseType field (array)
+      if (
+        processedBody.exerciseType &&
+        typeof processedBody.exerciseType === "string"
+      ) {
+        processedBody.exerciseType = JSON.parse(processedBody.exerciseType);
+      }
+
+      // Handle height field (object)
+      if (processedBody.height && typeof processedBody.height === "string") {
+        processedBody.height = JSON.parse(processedBody.height);
+      }
+
+      // Handle weight field (object)
+      if (processedBody.weight && typeof processedBody.weight === "string") {
+        processedBody.weight = JSON.parse(processedBody.weight);
+      }
+    } catch (parseError) {
+      console.log("JSON Parse Error:", parseError);
       return res.status(400).json({
         status: "error",
-        message: "Lifestyle And Daily Habits for this user already exists",
+        message: "Invalid JSON format in request data",
+        code: 400,
+        errors: parseError.message,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const lifestyleAndDailyHabits = await LifestyleAndDailyHabits.create({
+    console.log("processedBody after parsing:");
+    console.log(processedBody);
+
+    const { userId } = processedBody;
+
+    let lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOne({
+      userId,
+    });
+    if (lifestyleAndDailyHabits) {
+      lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOneAndUpdate(
+        { userId },
+        processedBody,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Lifestyle and Daily Habits updated successfully",
+        data: lifestyleAndDailyHabits,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    lifestyleAndDailyHabits = await LifestyleAndDailyHabits.create({
       ...req.body,
       lifestyleAndDailyHabitsCompleted: true,
     });
