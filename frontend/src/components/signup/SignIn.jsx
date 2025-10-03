@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
+import { loginUserAPI } from '../../api/frontend/user';
 
 const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
   const router = useRouter();
@@ -70,18 +71,29 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
     setLoading(true);
 
     try {
-      // TODO: Implement actual signin API call
       console.log('Sign in data:', formData);
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Call the actual login API
+      const response = await loginUserAPI(formData.email, formData.password);
+      
+      // Store user data in localStorage
+      localStorage.setItem("user", JSON.stringify(response.data));
       
       toast.success('Successfully signed in!');
-      router.push('/dashboard'); // Redirect to dashboard after successful signin
+      if(!response.data.isEmailVerified){
+        router.push('/email-otp');
+      } else if(!response.data.isPhoneVerified){
+        router.push('/phone-signup');
+      } else if(!response.data.registrationCompleted){
+        router.push('/phone-signup');
+      }
+      else {
+        router.push('/dashboard'); // Redirect to dashboard after successful signin
+      }
       
     } catch (error) {
       console.error('Sign in error:', error);
-      toast.error('Sign in failed. Please check your credentials.');
+      toast.error(error.message || 'Sign in failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }

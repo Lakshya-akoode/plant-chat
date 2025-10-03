@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import { addBasicidentityAPI,getBasicidentityById } from "../../../api/frontend/basicidentity.ts";
 
 const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
+  
   const [formData, setFormData] = useState({
     // fullName: '',
     dateOfBirth: '',
@@ -21,49 +22,12 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
   const [loading, setLoading] = useState(false);
 
   // Fetch basic identity data on component mount
-  useEffect(() => {
-    const fetchBasicIdentity = async () => {
-      setLoading(true);
-      try {
-        const userData = JSON.parse(localStorage.getItem("user") || "{}");
-        const userId = userData._id;
-        
-        if (userId) {
-          const response = await getBasicidentityById(userId);
-          
-          if (response.status === 'success' && response.data) {
-            const apiData = response.data;
-            
-            // Map API data to form data structure
-            setFormData({
-              // fullName: apiData.fullName || '',
-              dateOfBirth: apiData.dateOfBirth ? new Date(apiData.dateOfBirth).toISOString().split('T')[0] : '',
-              gender: apiData.genderIdentity || '',
-              genderOther: apiData.genderOther || '',
-              ethnicity: apiData.ethnicity ? (Array.isArray(apiData.ethnicity) ? apiData.ethnicity.map(eth => eth.replace('–', '-')) : JSON.parse(apiData.ethnicity || '[]').map(eth => eth.replace('–', '-'))) : [],
-              ethnicityOther: apiData.ethinicityOther || '',
-              maritalStatus: apiData.maritalStatus || '',
-              statusOther: apiData.maritalStatusOther || '',
-              numberOfChildren: apiData.numberOfChildren || 'None',
-              agesOfChildren: apiData.agesOfchildren ? (Array.isArray(apiData.agesOfchildren) ? apiData.agesOfchildren.map(age => age.replace('–', '-')) : JSON.parse(apiData.agesOfchildren || '[]').map(age => age.replace('–', '-'))) : []
-            });
-            
-            console.log('Basic identity data loaded:', apiData);
-          }
-        }
-      } catch (error) {
-        console.log('No basic identity found for user, using default values:', error.message);
-        // Don't show error to user as this is expected for new users
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBasicIdentity();
-  }, []);
+  
 
   useEffect(() => {
+    console.log('BasicIdentityTab received data:', data);
     if (data && Object.keys(data).length > 0) {
+      console.log('Setting formData with:', data);
       setFormData(data);
     }
   }, [data]);

@@ -3,20 +3,26 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 
+import { addLocationHousingAPI } from "../../../api/frontend/locationhousing.ts";
+
+
+
 const LocationHousingTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
     country: '',
     state: '',
     city: '',
     zipCode: '',
+    livingEnvironment: '',
+    livingEnvironmentOther: '',
     housingType: '',
     housingTypeOther: '',
-    livingArrangement: '',
-    livingArrangementOther: '',
     homeOwnership: '',
+    homeOwnershipOther: '',
     householdSize: '',
-    householdIncome: '',
-    householdIncomeOther: ''
+    petsInHousehold: '',
+    petsDetails: '',
+    petsOther: ''
   });
   const [errors, setErrors] = useState({});
 
@@ -65,8 +71,8 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
       newErrors.housingType = 'Housing type is required';
     }
 
-    if (!formData.livingArrangement) {
-      newErrors.livingArrangement = 'Living arrangement is required';
+    if (!formData.livingEnvironment) {
+      newErrors.livingEnvironment = 'Living environment is required';
     }
 
     if (!formData.homeOwnership) {
@@ -77,20 +83,67 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
       newErrors.householdSize = 'Household size is required';
     }
 
-    if (!formData.householdIncome) {
-      newErrors.householdIncome = 'Household income is required';
-    }
+    // if (!formData.householdIncome) {
+    //   newErrors.householdIncome = 'Household income is required';
+    // }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
+      try {
+        
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        // Create FormData for API submission
+        const apiFormData = new FormData();
+        apiFormData.append('userId', userId);
+        apiFormData.append('country', formData.country);
+        apiFormData.append('stateOrProvince', formData.state);
+        apiFormData.append('city', formData.city);
+        apiFormData.append('zipCode', formData.zipCode);
+        apiFormData.append('livingEnvironment', formData.livingEnvironment);
+        apiFormData.append('livingEnvironmentOther', formData.livingEnvironmentOther);
+        apiFormData.append('housingType', formData.housingType);
+        apiFormData.append('housingTypeOther', formData.housingTypeOther);
+        apiFormData.append('homeOwnership', formData.homeOwnership);
+        apiFormData.append('homeOwnershipOther', formData.homeOwnershipOther);
+        apiFormData.append('householdSize', formData.householdSize);
+        apiFormData.append('petsInHousehold', formData.petsInHousehold || '');
+        apiFormData.append('petsDetails', formData.petsDetails || '');
+        apiFormData.append('petsOther', formData.petsOther || '');
+        apiFormData.append('locationHousingCompleted', 'true');
+        
+        console.log('Submitting form data:', {
+          userId,
+          country: formData.country,
+          stateOrProvince: formData.state,
+          city: formData.city,
+          zipCode: formData.zipCode,
+          housingType: formData.housingType,
+          housingTypeOther: formData.housingTypeOther,
+          homeOwnership: formData.homeOwnership,
+          homeOwnershipOther: formData.homeOwnershipOther,
+          householdSize: formData.householdSize,
+          petsInHousehold: formData.petsInHousehold,
+          petsDetails: formData.petsDetails,
+          petsOther: formData.petsOther,
+        });
+        
+        const response = await addLocationHousingAPI(apiFormData);
+        // const response = await addLocationHousingAPI(formData);
+        onNext(formData);
       toast.success('Location & Housing information saved!');
+      } catch (error) {
+        console.error('Error saving location & housing:', error);
+      }
+    
+      
     } else {
       toast.error('Please fill in all required fields');
     }
@@ -105,20 +158,17 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     'Other'
   ];
 
-  const livingArrangementOptions = [
-    'Alone',
-    'With spouse/partner',
-    'With family',
-    'With roommates',
-    'With friends',
+  const livingEnvironmentOptions = [
+    'Urban',
+    'Suburban', 
+    'Rural',
     'Other'
   ];
 
   const homeOwnershipOptions = [
-    'Own (with mortgage)',
-    'Own (without mortgage)',
+    'Own',
     'Rent',
-    'Live with family/friends',
+    'Living with family / friends (no rent)',
     'Other'
   ];
 
@@ -247,27 +297,27 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
           <div className="form-group col-md-6">
             <label className="input_title">Living Arrangement</label>
             <select 
-              className={`form-select ${errors.livingArrangement ? 'is-invalid' : ''}`}
-              name="livingArrangement"
-              value={formData.livingArrangement}
+              className={`form-select ${errors.livingEnvironment ? 'is-invalid' : ''}`}
+              name="livingEnvironment"
+              value={formData.livingEnvironment}
               onChange={handleInputChange}
             >
               <option value="">Select Living Arrangement</option>
-              {livingArrangementOptions.map(option => (
+              {livingEnvironmentOptions.map(option => (
                 <option key={option} value={option}>{option}</option>
               ))}
             </select>
-            {errors.livingArrangement && <p className="text-danger">{errors.livingArrangement}</p>}
+            {errors.livingEnvironment && <p className="text-danger">{errors.livingEnvironment}</p>}
             
-            {formData.livingArrangement === 'Other' && (
+            {formData.livingEnvironment === 'Other' && (
               <div className="mb-3 mt-2">
                 <label className="form-label">Please specify</label>
                 <input 
                   type="text" 
                   className="form-control" 
-                  name="livingArrangementOther" 
+                  name="livingEnvironmentOther" 
                   placeholder="Enter living arrangement"
-                  value={formData.livingArrangementOther}
+                  value={formData.livingEnvironmentOther}
                   onChange={handleInputChange}
                 />
               </div>
@@ -292,35 +342,75 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
 
           <div className="form-group col-md-6">
             <label className="input_title">Household Size</label>
-            <select 
-              className={`form-select ${errors.householdSize ? 'is-invalid' : ''}`}
-              name="householdSize"
-              value={formData.householdSize}
-              onChange={handleInputChange}
-            >
-              <option value="">Select Household Size</option>
-              {householdSizeOptions.map(option => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
+            <input
+                  type="number"
+                  className="form-control"
+                  id="householdSize"
+                  name="householdSize"
+                  value={formData.householdSize}
+                  onChange={handleInputChange}
+                  placeholder="Enter number of people in household"
+                  min="1"
+                />
             {errors.householdSize && <p className="text-danger">{errors.householdSize}</p>}
           </div>
+          <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Pets in Household</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="petsInHousehold"
+                  value={formData.petsInHousehold}
+                  onChange={handleInputChange}
+                >
+                  <option value="">Select Pets in Household</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+            {formData.petsInHousehold === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>Pet Details</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="petsDetails"
+                    value={formData.petsDetails}
+                    onChange={handleInputChange}
+                  >
+                    <option value="">Select Pet Type</option>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Bird">Bird</option>
+                    <option value="Reptile">Reptile</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            )}
+            {formData.petsDetails === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="petsOther">Please specify pet type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="petsOther"
+                    name="petsOther"
+                    value={formData.petsOther}
+                    onChange={handleInputChange}
+                    placeholder="Enter pet type"
+                  />
+                </div>
+              </div>
+            )}
 
-          <div className="form-group col-md-6">
-            <label className="input_title">Household Income</label>
-            <select 
-              className={`form-select ${errors.householdIncome ? 'is-invalid' : ''}`}
-              name="householdIncome"
-              value={formData.householdIncome}
-              onChange={handleInputChange}
-            >
-              <option value="">Select Household Income</option>
-              {householdIncomeOptions.map(option => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
-            {errors.householdIncome && <p className="text-danger">{errors.householdIncome}</p>}
-          </div>
+         
 
           <div className="col-12">
             <div className="form-group plant-mg-top-20">

@@ -11,11 +11,21 @@ import PlantInteractionTab from './tabs/PlantInteractionTab';
 import SocialSubstanceTab from './tabs/SocialSubstanceTab';
 import TechnologyAccessTab from './tabs/TechnologyAccessTab';
 import FinalStepTab from './tabs/FinalStepTab';
+import { getBasicidentityById } from "../../api/frontend/basicidentity.ts";
+import { getLocationHousingById } from "../../api/frontend/locationhousing.ts";
+import { getEducationOccupationById } from "../../api/frontend/educationoccupation.ts";
+import { getLifestyleHabitsById } from "../../api/frontend/lifestylehabits.ts";
+import { getDietNutritionById } from "../../api/frontend/dietnutrition.ts";
+import { getPlantInteractionById } from "../../api/frontend/plantinteraction.ts";
+import { getSocialSubstanceById } from "../../api/frontend/socialsubstance.ts";
+import { getTechnologyAccessById } from "../../api/frontend/technologyaccess.ts";
+
 
 const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState(currentTab || 'One');
   const [completedTabs, setCompletedTabs] = useState(new Set());
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     basicIdentity: {},
     locationHousing: {},
@@ -73,6 +83,362 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
       handleTabClick(prevTabId);
     }
   };
+  useEffect(() => {
+    const fetchBasicIdentity = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getBasicidentityById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const basicIdentityData = {
+              // fullName: apiData.fullName || '',
+              dateOfBirth: apiData.dateOfBirth ? new Date(apiData.dateOfBirth).toISOString().split('T')[0] : '',
+              gender: apiData.genderIdentity || '',
+              genderOther: apiData.genderOther || '',
+              ethnicity: apiData.ethnicity ? (Array.isArray(apiData.ethnicity) ? apiData.ethnicity.map(eth => eth.replace('–', '-')) : JSON.parse(apiData.ethnicity || '[]').map(eth => eth.replace('–', '-'))) : [],
+              ethnicityOther: apiData.ethinicityOther || '',
+              maritalStatus: apiData.maritalStatus || '',
+              statusOther: apiData.maritalStatusOther || '',
+              numberOfChildren: apiData.numberOfChildren || 'None',
+              agesOfChildren: apiData.agesOfchildren ? (Array.isArray(apiData.agesOfchildren) ? apiData.agesOfchildren.map(age => age.replace('–', '-')) : JSON.parse(apiData.agesOfchildren || '[]').map(age => age.replace('–', '-'))) : [],
+              basicIdentityCompleted: apiData.basicIdentityCompleted || false,
+            };
+
+            console.log('Setting basicIdentity data:', basicIdentityData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              basicIdentity: basicIdentityData
+            }));
+            
+            console.log('Basic identity data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No basic identity found for user, using default values:', error.message);
+        // Don't show error to user as this is expected for new users
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBasicIdentity();
+    const fetchLocationHousing = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getLocationHousingById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const locationHousingData = {
+              // fullName: apiData.fullName || '',
+              country: apiData.country || '',
+              stateOrProvince: apiData.stateOrProvince || '',
+              city: apiData.city || '',
+              zipCode: apiData.zipCode || '',
+              livingEnvironment: apiData.livingEnvironment || '',
+                 livingEnvironmentOther: apiData.livingEnvironmentOther || '',
+              housingType: apiData.housingType || '',
+              housingTypeOther: apiData.housingTypeOther || '', 
+              homeOwnership: apiData.homeOwnership || '',
+              homeOwnershipOther: apiData.homeOwnershipOther || '',   
+              householdSize: apiData.householdSize || '',
+              petsInHousehold: apiData.petsInHousehold || '',
+              petsDetails: apiData.petsDetails || '',
+              petsOther: apiData.petsOther || '',
+              locationHousingCompleted: apiData.locationHousingCompleted || false,
+            };
+
+            console.log('Setting locationHousing data:', locationHousingData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              locationHousing: locationHousingData
+            }));
+            
+            console.log('Location housing data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No location housing found for user, using default values:', error.message);
+        // Don't show error to user as this is expected for new users
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLocationHousing();
+    const fetchEducationOccupation = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getEducationOccupationById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const educationOccupationData = {
+              // fullName: apiData.fullName || '',
+              educationLevel: apiData.educationLevel || '',
+              educationLevelOther: apiData.educationLevelOther || '',
+              occupation: apiData.occupation || '',
+              occupationOther: apiData.occupationOther || '',
+              educationOccupationCompleted: apiData.educationOccupationCompleted || false,
+            };
+
+            console.log('Setting educationOccupation data:', educationOccupationData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              educationOccupation: educationOccupationData
+            }));
+            
+            console.log('Education occupation data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No education occupation found for user, using default values:', error.message);
+        // Don't show error to user as this is expected for new users
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchEducationOccupation();
+    const fetchLifestyleHabits = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getLifestyleHabitsById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const lifestyleHabitsData = {
+              // fullName: apiData.fullName || '',
+              lifestyleHabitsCompleted: apiData.lifestyleHabitsCompleted || false,
+              physicalActivityLevel: apiData.physicalActivityLevel || '',
+              physicalActivityLevelOther: apiData.physicalActivityLevelOther || '',
+              exerciseFrequency: apiData.exerciseFrequency || '',
+              exerciseFrequencyOther: apiData.exerciseFrequencyOther || '', 
+              exerciseType: apiData.exerciseType || '', 
+              exerciseTypeOther: apiData.exerciseTypeOther || '',
+              outdoorTime: apiData.outdoorTime || '', 
+              outdoorTimeOther: apiData.outdoorTimeOther || '',
+              height: apiData.height || '',
+              heightOther: apiData.heightOther || '',
+              weight: apiData.weight || '',
+              weightOther: apiData.weightOther || '',
+              sleepDuration: apiData.sleepDuration || '',
+              sleepDurationOther: apiData.sleepDurationOther || '',
+              sleepQuality: apiData.sleepQuality || '',
+              sleepQualityOther: apiData.sleepQualityOther || '',
+              stressLevel: apiData.stressLevel || '',
+              patienceLevel: apiData.patienceLevel || '',
+              workLifeBalance: apiData.workLifeBalance || '',
+              workLifeBalanceOther: apiData.workLifeBalanceOther || '',
+              lifestyleHabitsCompleted: apiData.lifestyleHabitsCompleted || false,
+             
+            };
+
+            console.log('Setting lifestyleHabits data:', lifestyleHabitsData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              lifestyleHabits: lifestyleHabitsData
+            }));
+            
+            console.log('Lifestyle habits data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No lifestyle habits found for user, using default values:', error.message);
+        // Don't show error to user as this is expected for new users
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLifestyleHabits(); 
+    const fetchDietNutrition = async () => {     
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getDietNutritionById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const dietNutritionData = {
+              // fullName: apiData.fullName || '',
+              dietStyle: apiData.dietStyle || '',
+              dietStyleOther: apiData.dietStyleOther || '',
+              primaryProteinSources: apiData.primaryProteinSources || '',
+              proteinOther: apiData.proteinOther || '',
+              cookingHabits: apiData.cookingHabits || '',
+              cookingOther: apiData.cookingOther || '',
+              caffeineIntake: apiData.caffeineIntake || '',
+              waterIntake: apiData.waterIntake || '',
+              favoriteFoodCategories: apiData.favoriteFoodCategories || '',
+              favoriteFoodOther: apiData.favoriteFoodOther || '',
+              supplementUse: apiData.supplementUse || '',
+              supplementTypes: apiData.supplementTypes || '',
+              supplementOther: apiData.supplementOther || '',
+              dietNutritionCompleted: apiData.dietNutritionCompleted || false,
+            };
+
+            console.log('Setting dietNutrition data:', dietNutritionData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              dietNutrition: dietNutritionData
+            }));
+            
+            console.log('Diet nutrition data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No diet nutrition found for user, using default values:', error.message);
+        // Don't show error to user as this is expected for new users
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDietNutrition();
+    const fetchPlantInteraction = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getPlantInteractionById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+             const plantInteractionData = {
+               // fullName: apiData.fullName || '',
+               plantInteractionCompleted: apiData.plantInteractionCompleted || false,
+               growPlants: apiData.growPlants || '',
+               plantTypes: apiData.plantTypes || '',
+               plantTypesOther: apiData.plantTypesOther || '',
+             };
+
+             console.log('Setting plantInteraction data:', plantInteractionData);
+             
+             setFormData(prevFormData => ({
+               ...prevFormData,
+               plantInteraction: plantInteractionData
+             }));
+             
+             console.log('Plant interaction data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No plant interaction found for user, using default values:', error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPlantInteraction();
+    const fetchSocialSubstance = async () => {
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getSocialSubstanceById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const socialSubstanceData = {
+              // fullName: apiData.fullName || '',
+              socialSubstanceCompleted: apiData.socialSubstanceCompleted || false,
+              supportSystemStrength: apiData.supportSystemStrength || '',
+              religiousAffiliation: apiData.religiousAffiliation || '',
+              religiousOther: apiData.religiousOther || '',
+            };
+
+            console.log('Setting socialSubstance data:', socialSubstanceData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              socialSubstance: socialSubstanceData
+            }));
+
+            console.log('Social substance data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No social substance found for user, using default values:', error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchSocialSubstance();
+    const fetchTechnologyAccess = async () => {   
+      setLoading(true);
+      try {
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        const userId = userData._id;
+        
+        if (userId) {
+          const response = await getTechnologyAccessById(userId);
+          
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            const technologyAccessData = {
+              // fullName: apiData.fullName || '',
+              technologyAccessCompleted: apiData.technologyAccessCompleted || false,
+              mostUsedDevice: apiData.mostUsedDevice || '',
+              internetAccessType: apiData.internetAccessType || '',
+              TechComfortLevel: apiData.TechComfortLevel || '',
+            };
+
+            console.log('Setting technologyAccess data:', technologyAccessData);
+            
+            setFormData(prevFormData => ({
+              ...prevFormData,
+              technologyAccess: technologyAccessData
+            }));
+
+            console.log('Technology access data loaded:', apiData);
+          }
+        }
+      } catch (error) {
+        console.log('No technology access found for user, using default values:', error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTechnologyAccess();
+  }, []);
 
   const renderTabContent = () => {
     switch (activeTab) {

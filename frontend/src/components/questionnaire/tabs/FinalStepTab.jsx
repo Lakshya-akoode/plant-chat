@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 
 const FinalStepTab = ({ data, onComplete, onPrevious }) => {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   const handleComplete = async () => {
@@ -16,8 +18,48 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      toast.success('Questionnaire completed successfully!');
-      onComplete();
+      // 
+      // console.log("data")
+      // console.log(data)
+      // console.log(data.basicIdentity)
+      if(data.basicIdentity.basicIdentityCompleted){  // true
+        if(data.locationHousing.locationHousingCompleted){
+          if(data.educationOccupation.educationOccupationCompleted){ // true
+            if(data.lifestyleHabits.lifestyleHabitsCompleted){
+              if(data.dietNutrition.dietNutritionCompleted){
+                if(data.plantInteraction.plantInteractionCompleted){ // true
+                  if(data.socialSubstance.socialSubstanceCompleted){
+                    if(data.technologyAccess.technologyAccessCompleted){
+                      toast.success('Questionnaire completed successfully!');
+                      onComplete();
+                      router.push('/dashboard');
+                    } else {
+                      toast.error('Please complete the Technology & Access section.');
+                    }
+                  } else {
+                    toast.error('Please complete the Social, Consumer & Substance Use Behavior section.');
+                  }
+                } else {
+                  toast.error('Please complete the Plant Interaction section.');
+                }
+                  
+                } else {
+                  toast.error('Please complete the Diet & Nutrition section.');
+                }
+              } else {
+                toast.error('Please complete the Lifestyle & Daily Habits section.');
+              }
+            } else {
+              toast.error('Please complete the Education & Occupation section.');
+            }
+          } else {
+            toast.error('Please complete the Location & Housing section.');
+          }      
+                      
+      }
+      else {
+        toast.error('Please complete the Basic Identity section.');
+      }
     } catch (error) {
       console.error('Error completing questionnaire:', error);
       toast.error('Failed to complete questionnaire. Please try again.');

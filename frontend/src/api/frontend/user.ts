@@ -18,6 +18,26 @@ export const addUserAPI = async (formData: FormData) => {
   return response.json();
 };
 
+export const loginUserAPI = async (email: string, password: string) => {
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      password
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Login failed");
+  }
+
+  return response.json();
+};
+
 export const verifyEmailOtpAPI = async (email: string, otp: string) => {
   const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/verify-email-otp", {
     method: "POST",
