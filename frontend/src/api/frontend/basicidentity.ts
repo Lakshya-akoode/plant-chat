@@ -1,9 +1,15 @@
 export const addBasicidentityAPI = async (formData: FormData) => {
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"frontend/api/basic-identity", {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/basic-identity", {
       method: "POST",
       headers: {
         // "Content-Type": "application/json",
         // No authentication required for frontend endpoint
+        Authorization: `Bearer ${token}`,
       },
       body: formData,
     });
@@ -23,7 +29,7 @@ export const addBasicidentityAPI = async (formData: FormData) => {
     
   
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"frontend/api/basic-identity"); // Replace with actual API endpoint
+      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/basic-identity"); // Replace with actual API endpoint
       if (!response.ok) {
         throw new Error("Failed to fetch products");
       }
@@ -43,7 +49,7 @@ export const addBasicidentityAPI = async (formData: FormData) => {
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`frontend/api/basic-identity/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -65,10 +71,16 @@ export const addBasicidentityAPI = async (formData: FormData) => {
   
 
   export const getBasicidentityById = async (id: string) => {
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`frontend/api/basic-identity/${id}`, {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
         // No authentication required for frontend endpoint
       },
     });
@@ -87,7 +99,7 @@ export const addBasicidentityAPI = async (formData: FormData) => {
 
 
   export const updateBasicidentityAPI = async (id: string, basicidentity: any) => {
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`frontend/api/basic-identity/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
       method: "PUT",
       headers: {
         // "Content-Type": "application/json",
@@ -104,19 +116,4 @@ export const addBasicidentityAPI = async (formData: FormData) => {
     return response.json();
   };
 
-  export const  getBasicidentityByStateTableData = async (id: string) => {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
   
-    try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`frontend/api/basic-identity/bystate/${id}`); // Replace with actual API endpoint
-      
-      if (!response.ok) {
-        throw new Error("Failed to fetch state");
-      }
-      return await response.json();
-    } catch (error) {
-      console.error("Error fetching state:", error);
-      return []; // Return an empty array in case of an error
-    }
-  };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-// import SignIn from '../../components/signup/SignIn';
+import SignIn from '../../components/signup/SignIn';
 import AccountCreation from '../../components/signup/AccountCreation';
 import ConsentModal from '../../components/signup/ConsentModal';
 import SigninHeader from '../../components/common/formheader/Header';
@@ -52,17 +52,17 @@ export default function SigninAccountCreationPage() {
           <div className="plant_right_fullwidth d-flex align-items-center justify-content-center">
             <div className="form_tab_two">
               <div className="plant_box">
-                {/* {activeTab === 'signin' ? (
+                {activeTab === 'signin' ? (
                   <SignIn 
                     onSwitchToRegister={() => setActiveTab('register')}
                     onShowConsentModal={handleShowConsentModal}
                   />
-                ) : ( */}
+                ) : (
                   <AccountCreation 
                     onSwitchToSignIn={() => setActiveTab('signin')}
                     onShowConsentModal={handleShowConsentModal}
                   />
-                {/* )} */}
+                )}
               </div>
             </div>
           </div>
