@@ -82,6 +82,13 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     if (!formData.householdSize) {
       newErrors.householdSize = 'Household size is required';
     }
+    if (!formData.petsInHousehold) {
+      newErrors.petsInHousehold = 'Pets in household is required';
+    }
+    if (!formData.petsDetails) {
+      newErrors.petsDetails = 'Pets details is required';
+    }
+    
 
     // if (!formData.householdIncome) {
     //   newErrors.householdIncome = 'Household income is required';
@@ -100,43 +107,30 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
         const userData = JSON.parse(localStorage.getItem("user") || "{}");
         const userId = userData._id;
         
-        // Create FormData for API submission
-        const apiFormData = new FormData();
-        apiFormData.append('userId', userId);
-        apiFormData.append('country', formData.country);
-        apiFormData.append('stateOrProvince', formData.state);
-        apiFormData.append('city', formData.city);
-        apiFormData.append('zipCode', formData.zipCode);
-        apiFormData.append('livingEnvironment', formData.livingEnvironment);
-        apiFormData.append('livingEnvironmentOther', formData.livingEnvironmentOther);
-        apiFormData.append('housingType', formData.housingType);
-        apiFormData.append('housingTypeOther', formData.housingTypeOther);
-        apiFormData.append('homeOwnership', formData.homeOwnership);
-        apiFormData.append('homeOwnershipOther', formData.homeOwnershipOther);
-        apiFormData.append('householdSize', formData.householdSize);
-        apiFormData.append('petsInHousehold', formData.petsInHousehold || '');
-        apiFormData.append('petsDetails', formData.petsDetails || '');
-        apiFormData.append('petsOther', formData.petsOther || '');
-        apiFormData.append('locationHousingCompleted', 'true');
-        
-        console.log('Submitting form data:', {
-          userId,
+        // Create data object for API submission
+        const apiData = {
+          userId: userId,
           country: formData.country,
           stateOrProvince: formData.state,
           city: formData.city,
           zipCode: formData.zipCode,
+          livingEnvironment: formData.livingEnvironment,
+          livingEnvironmentOther: formData.livingEnvironmentOther,
           housingType: formData.housingType,
           housingTypeOther: formData.housingTypeOther,
           homeOwnership: formData.homeOwnership,
           homeOwnershipOther: formData.homeOwnershipOther,
-          householdSize: formData.householdSize,
-          petsInHousehold: formData.petsInHousehold,
-          petsDetails: formData.petsDetails,
-          petsOther: formData.petsOther,
-        });
+          householdSize: parseInt(formData.householdSize) || 0,
+          petsInHousehold: formData.petsInHousehold || '',
+          petsDetails: formData.petsDetails || '',
+          petsOther: formData.petsOther || '',
+          locationHousingCompleted: true
+        };
         
-        const response = await addLocationHousingAPI(apiFormData);
-        // const response = await addLocationHousingAPI(formData);
+        console.log('API Data:', apiData);
+        
+        const response = await addLocationHousingAPI(apiData);
+        console.log('API Response:', response);
         onNext(formData);
       toast.success('Location & Housing information saved!');
       } catch (error) {

@@ -1,22 +1,22 @@
-export const addLocationHousingAPI = async (formData: FormData) => {
+export const addLocationHousingAPI = async (data: any) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData.token;
     if (!token) {
       throw new Error("User not authenticated!");
     }
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/location-housing", {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/location-housing", {
       method: "POST",
       headers: {
-        // "Content-Type": "application/json",
-        // No authentication required for frontend endpoint
+        "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: formData,
+      body: JSON.stringify(data),
     });
   
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add basicidentity");
+      console.error('API Error Response:', errorData);
+      throw new Error(errorData.message || "Failed to add location housing");
     }
   
     return response.json();
