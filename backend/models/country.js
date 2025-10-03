@@ -1,0 +1,31 @@
+const mongoose = require("mongoose");
+
+const countrySchema = new mongoose.Schema(
+  {
+    id: {
+      type: Number,
+    },
+    name: {
+      type: String,
+    },
+    phonecode: {
+      type: String,
+    },
+    currency: {
+      type: String,
+    },
+    currency_name: {
+      type: String,
+    },
+    currency_symbol: {
+      type: String,
+    },
+    status: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Country", countrySchema);

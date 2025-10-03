@@ -1,62 +1,67 @@
-'use client'
+'use client';
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import HeaderMenuContent from "../common/header/HeaderMenuContent";
-import Image from "next/image";
+import { useState, useEffect } from 'react';
 
-const Header = () => {
-  const [navbar, setNavbar] = useState(false);
-
-  const changeBackground = () => {
-    if (window.scrollY >= 95) {
-      setNavbar(true);
-    } else {
-      setNavbar(false);
-    }
-  };
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    window.addEventListener("scroll", changeBackground);
+    setIsClient(true);
   }, []);
 
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
   return (
-    <header
-      className={`header-nav menu_style_home_one navbar-scrolltofixed stricky main-menu  ${
-        navbar ? "stricky-fixed " : ""
-      }`}
-    >
-      <div className="container-fluid p0">
-        {/* <!-- Ace Responsive Menu --> */}
+    <header className="main-header">
+      <div className="header-sticky">
+        <nav className="navbar navbar-expand-lg">
+          <div className="container-fluid">
+            {/* Logo Start */}
+            <a className="navbar-brand" href="javascript:void(0)">
+              <img src="/img/plant-chat-logo-transparent.svg" alt="Logo" className="img-fluid" />
+            </a>
+            {/* Logo End */}
 
-        <Link href="/" className="navbar_brand float-start dn-smd">
-        <Image
-            width={170}
-            height={65}
-            className="logo1 contain"
-            src={`${process.env.NEXT_PUBLIC_API_URL}public/assets/images/logo.svg`}
-            alt="logo.svg"
-          />
-
-          <Image
-            width={170}
-            height={65}
-            className="logo2 contain"
-            src="/assets/images/logo2.png"
-            alt="logo2.png"
-          />
-          {/* <span>akoode</span> */}
-        </Link>
-        {/* site logo brand */}
-
-        <nav>
-          <HeaderMenuContent />
+            {/* Main Menu Start */}
+            <div className={`navbar-collapse main-menu ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
+              <div className="nav-menu-wrapper">
+                <ul className="navbar-nav mr-auto" id="menu">
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Home</a></li> 
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">How to Use</a></li>       
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">About</a></li>
+                  
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Research Mission</a></li>
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">PC News Blog</a></li>
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Advanced Education</a></li>
+                 
+                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Contact</a></li>         
+                </ul>
+              </div>
+              
+              {/* Header Contact Btn Start */}
+              <div className="header-contact-btn">
+                <a href="signup" className="btn-default">Sign In / Create Account</a>
+              </div>
+              {/* Header Contact Btn End */}
+            </div>
+            {/* Main Menu End */}
+            <button 
+              className="navbar-toggler navbar-toggle" 
+              type="button" 
+              onClick={toggleMenu}
+              aria-controls="navbarNav" 
+              aria-expanded={isMenuOpen}
+              aria-label="Toggle navigation"
+            >
+              <span className="navbar-toggler-icon"></span>
+            </button>
+          </div>
         </nav>
-        {/* End .navbar */}
+        <div className={`responsive-menu ${isMenuOpen ? 'active' : ''}`}></div>
       </div>
     </header>
-    // {/* <!-- /.theme-main-menu --> */}
   );
-};
-
-export default Header;
+}

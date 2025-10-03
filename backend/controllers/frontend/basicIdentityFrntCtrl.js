@@ -3,7 +3,16 @@ const BasicIdentity = require("../../models/basicIdentity");
 // create
 const createBasicIdentity = async (req, res) => {
   try {
+    console.log('Received request body:', req.body);
     const { userId } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({
+        status: "error",
+        message: "User ID is required",
+        timestamp: new Date().toISOString(),
+      });
+    }
 
     const existing = await BasicIdentity.findOne({ userId });
     if (existing) {
@@ -14,10 +23,24 @@ const createBasicIdentity = async (req, res) => {
       });
     }
 
-    const basicIdentity = await BasicIdentity.create({
-      ...req.body,
+    // Process the data before creating
+    const basicIdentityData = {
+      userId,
+      dateOfBirth: req.body.dateOfBirth,
+      genderIdentity: req.body.genderIdentity,
+      genderOther: req.body.genderOther,
+      ethnicity: req.body.ethnicity ? JSON.parse(req.body.ethnicity) : [],
+      ethinicityOther: req.body.ethinicityOther,
+      maritalStatus: req.body.maritalStatus,
+      maritalStatusOther: req.body.maritalStatusOther,
+      numberOfChildren: req.body.numberOfChildren,
+      agesOfchildren: req.body.agesOfchildren ? JSON.parse(req.body.agesOfchildren) : [],
       basicIdentityCompleted: true,
-    });
+    };
+
+    console.log('Processed data:', basicIdentityData);
+
+    const basicIdentity = await BasicIdentity.create(basicIdentityData);
     res.status(201).json({
       status: "success",
       message: "Basic identity created successfully",
@@ -25,11 +48,29 @@ const createBasicIdentity = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error('Error creating basic identity:', error);
+    
+    // Handle validation errors specifically
+    if (error.name === 'ValidationError') {
+      const validationErrors = {};
+      Object.keys(error.errors).forEach(key => {
+        validationErrors[key] = error.errors[key].message;
+      });
+      
+      return res.status(400).json({
+        status: "error",
+        message: "Validation failed",
+        code: 400,
+        errors: validationErrors,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    
     res.status(500).json({
       status: "error",
-      message: "Invalid request parameters",
-      code: 400,
-      errors: error.errors,
+      message: "Server error",
+      code: 500,
+      errors: error.errors || error.message,
       timestamp: new Date().toISOString(),
     });
   }

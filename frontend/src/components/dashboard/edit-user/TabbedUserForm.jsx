@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { getUserById, updateUserAPI } from "../../../api/user"; 
 import { addBasicidentityAPI, getBasicidentityById } from "../../../api/basicidentity";
-import { addLocationHousingAPI } from "../../../api/locationHousing";
-import { addEducationOccupationAPI } from "../../../api/educationOccupation";
-import { addLifestyleHabitsAPI } from "../../../api/lifestyleHabits";
-import { addDietNutritionAPI } from "../../../api/dietNutrition";
-import { addPlantInteractionAPI } from "../../../api/plantInteraction";
-import { addTechnologyAccessAPI } from "../../../api/technologyAccess";
+import { addLocationHousingAPI, getLocationHousingById } from "../../../api/locationHousing";
+import { addEducationOccupationAPI, getEducationOccupationById } from "../../../api/educationOccupation";
+import { addLifestyleHabitsAPI, getLifestyleHabitsById } from "../../../api/lifestyleHabits";
+import { addDietNutritionAPI, getDietNutritionById } from "../../../api/dietNutrition";
+import { addPlantInteractionAPI, getPlantInteractionById } from "../../../api/plantInteraction";
+import { addTechnologyAccessAPI, getTechnologyAccessById } from "../../../api/technologyAccess";
+import { addSocialSubstanceAPI, getSocialSubstanceById } from "../../../api/socialSubstance";
 import SocialSubstanceTab from "./SocialSubstanceTab";
 import { toast } from 'react-toastify';
 
@@ -144,20 +145,262 @@ const TabbedUserForm = () => {
     
     const fetchBasicIdentity = async () => {
       try {
-        const data = await getBasicidentityById(id) ;
-        console.log("data.data");
-        console.log(data);
+        const data = await getBasicidentityById(id);
+        console.log("Basic Identity data:", data);
         
-        setBasicIdentity({ dateOfBirth: data.data.dateOfBirth,genderIdentity: data.data.genderIdentity,genderOther: data.data.genderOther,ethnicity: data.data.ethnicity,ethinicityOther: data.data.ethinicityOther,maritalStatus: data.data.maritalStatus,maritalStatusOther: data.data.maritalStatusOther,numberOfChildren: data.data.numberOfChildren,agesOfchildren: data.data.agesOfchildren });
+        if (data.data) {
+          setBasicIdentity({
+            dateOfBirth: data.data.dateOfBirth || "",
+            genderIdentity: data.data.genderIdentity || "",
+            genderOther: data.data.genderOther || "",
+            ethnicity: data.data.ethnicity || [],
+            ethinicityOther: data.data.ethinicityOther || "",
+            maritalStatus: data.data.maritalStatus || "",
+            maritalStatusOther: data.data.maritalStatusOther || "",
+            numberOfChildren: data.data.numberOfChildren || "",
+            agesOfchildren: data.data.agesOfchildren || []
+          });
+        }
       } catch (error) {
-        console.error("Error fetching Basic Identity:", error);
-      } finally {
-        setLoading(false);
+        console.log("No basic identity found for user, using default values:", error.message);
+        // If no basic identity exists yet, keep the default empty values
       }
     };
 
     fetchBasicIdentity();
   }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchLocationHousing = async () => {
+      try {
+        const data = await getLocationHousingById(id);
+        console.log("Location Housing data:", data);
+        
+        if (data.data) {
+          setLocationHousing({
+            country: data.data.country || "",
+            stateOrProvince: data.data.stateOrProvince || "",
+            cityOrZip: data.data.cityOrZip || "",
+            livingEnvironment: data.data.livingEnvironment || "",
+            livingEnvironmentOther: data.data.livingEnvironmentOther || "",
+            housingType: data.data.housingType || "",
+            housingTypeOther: data.data.housingTypeOther || "",
+            homeOwnership: data.data.homeOwnership || "",
+            homeOwnershipOther: data.data.homeOwnershipOther || "",
+            householdSize: data.data.householdSize || "",
+            petsInHousehold: data.data.petsInHousehold || "",
+            petsDetails: data.data.petsDetails || "",
+            petsOther: data.data.petsOther || ""
+          });
+        }
+      } catch (error) {
+        console.log("No location housing found for user, using default values:", error.message);
+        // If no location housing exists yet, keep the default empty values
+      }
+    };
+
+    fetchLocationHousing();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchEducationOccupation = async () => {
+      try {
+        const data = await getEducationOccupationById(id);
+        console.log("Education Occupation data:", data);
+        
+        if (data.data) {
+          setEducationOccupation({
+            highestEducationLevel: data.data.highestEducationLevel || "",
+            highestEducationLevelOther: data.data.highestEducationLevelOther || "",
+            employmentStatus: data.data.employmentStatus || "",
+            employmentStatusOther: data.data.employmentStatusOther || "",
+            occupation: data.data.occupation || "",
+            occupationOther: data.data.occupationOther || "",
+            industry: data.data.industry || [],
+            householdIncomeBracket: data.data.householdIncomeBracket || ""
+          });
+        }
+      } catch (error) {
+        console.log("No education occupation found for user, using default values:", error.message);
+        // If no education occupation exists yet, keep the default empty values
+      }
+    };
+
+    fetchEducationOccupation();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchLifestyleHabits = async () => {
+      try {
+        const data = await getLifestyleHabitsById(id);
+        console.log("Lifestyle Habits data:", data);
+        
+        if (data.data) {
+          setLifestyleHabits({
+            physicalActivityLevel: data.data.physicalActivityLevel || "",
+            exerciseFrequency: data.data.exerciseFrequency || "",
+            exerciseType: data.data.exerciseType || "",
+            exerciseTypeOther: data.data.exerciseTypeOther || "",
+            outdoorTime: data.data.outdoorTime || "",
+            height: data.data.height || { value: "", unit: "" },
+            weight: data.data.weight || { value: "", unit: "" },
+            sleepDuration: data.data.sleepDuration || "",
+            sleepQuality: data.data.sleepQuality || "",
+            stressLevel: data.data.stressLevel || "",
+            patienceLevel: data.data.patienceLevel || "",
+            workLifeBalance: data.data.workLifeBalance || ""
+          });
+        }
+      } catch (error) {
+        console.log("No lifestyle habits found for user, using default values:", error.message);
+        // If no lifestyle habits exists yet, keep the default empty values
+      }
+    };
+
+    fetchLifestyleHabits();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchDietNutrition = async () => {
+      try {
+        const data = await getDietNutritionById(id);
+        console.log("Diet Nutrition data:", data);
+        
+        if (data.data) {
+          setDietNutrition({
+            dietaryRestrictions: data.data.dietaryRestrictions || [],
+            dietaryRestrictionsOther: data.data.dietaryRestrictionsOther || "",
+            mealFrequency: data.data.mealFrequency || "",
+            mealFrequencyOther: data.data.mealFrequencyOther || "",
+            primaryCookingMethod: data.data.primaryCookingMethod || "",
+            primaryCookingMethodOther: data.data.primaryCookingMethodOther || "",
+            supplementUse: data.data.supplementUse || "",
+            supplementDetails: data.data.supplementDetails || "",
+            waterIntake: data.data.waterIntake || "",
+            caffeineIntake: data.data.caffeineIntake || "",
+            alcoholConsumption: data.data.alcoholConsumption || "",
+            alcoholFrequency: data.data.alcoholFrequency || "",
+            alcoholQuantity: data.data.alcoholQuantity || "",
+            eatingOutFrequency: data.data.eatingOutFrequency || "",
+            foodPreferences: data.data.foodPreferences || [],
+            foodPreferencesOther: data.data.foodPreferencesOther || "",
+            nutritionKnowledge: data.data.nutritionKnowledge || "",
+            healthGoals: data.data.healthGoals || [],
+            healthGoalsOther: data.data.healthGoalsOther || ""
+          });
+        }
+      } catch (error) {
+        console.log("No diet nutrition found for user, using default values:", error.message);
+        // If no diet nutrition exists yet, keep the default empty values
+      }
+    };
+
+    fetchDietNutrition();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchPlantInteraction = async () => {
+      try {
+        const data = await getPlantInteractionById(id);
+        console.log("Plant Interaction data:", data);
+        
+        if (data.data) {
+          setPlantInteraction({
+            extractType: data.data.extractType || "",
+            doseSizeAndFrequency: data.data.doseSizeAndFrequency || "",
+            purpose: data.data.purpose || "",
+            preuseSymptoms: data.data.preuseSymptoms || "",
+            postuseSymptoms: data.data.postuseSymptoms || "",
+            beforeAfterDeltaScores: data.data.beforeAfterDeltaScores || ""
+          });
+        }
+      } catch (error) {
+        console.log("No plant interaction found for user, using default values:", error.message);
+        // If no plant interaction exists yet, keep the default empty values
+      }
+    };
+
+    fetchPlantInteraction();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchSocialSubstance = async () => {
+      try {
+        const data = await getSocialSubstanceById(id);
+        console.log("Social Substance data:", data);
+        
+        if (data.data) {
+          setSocialSubstance({
+            supportSystemStrength: data.data.supportSystemStrength || "",
+            religiousAffiliation: data.data.religiousAffiliation || "",
+            religiousOther: data.data.religiousOther || "",
+            primaryTransportation: data.data.primaryTransportation || "",
+            transportOther: data.data.transportOther || "",
+            accessToNature: data.data.accessToNature || "",
+            communityInvolvement: data.data.communityInvolvement || [],
+            communityOther: data.data.communityOther || "",
+            shopsHealthProducts: data.data.shopsHealthProducts || "",
+            healthProducts: data.data.healthProducts || [],
+            healthProductOther: data.data.healthProductOther || "",
+            tobaccoUse: data.data.tobaccoUse || "",
+            caffeineUse: data.data.caffeineUse || "",
+            alcoholUse: data.data.alcoholUse || "",
+            recoveringAlcoholic: data.data.recoveringAlcoholic || "",
+            illicitDrugUse: data.data.illicitDrugUse || "",
+            pharmaceuticalsUse: data.data.pharmaceuticalsUse || "",
+            pharmaceuticalDependence: data.data.pharmaceuticalDependence || "",
+            addictionHistory: data.data.addictionHistory || "",
+            cannabisUse: data.data.cannabisUse || ""
+          });
+        }
+      } catch (error) {
+        console.log("No social substance found for user, using default values:", error.message);
+        // If no social substance exists yet, keep the default empty values
+      }
+    };
+
+    fetchSocialSubstance();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchTechnologyAccess = async () => {
+      try {
+        const data = await getTechnologyAccessById(id);
+        console.log("Technology Access data:", data);
+        
+        if (data.data) {
+          setTechnologyAccess({
+            internetAccess: data.data.internetAccess || "",
+            deviceOwnership: data.data.deviceOwnership || "",
+            socialMediaUsage: data.data.socialMediaUsage || "",
+            appUsage: data.data.appUsage || "",
+            digitalLiteracy: data.data.digitalLiteracy || "",
+            technologyComfort: data.data.technologyComfort || ""
+          });
+        }
+      } catch (error) {
+        console.log("No technology access found for user, using default values:", error.message);
+        // If no technology access exists yet, keep the default empty values
+      }
+    };
+
+    fetchTechnologyAccess();
+  }, [id]);
+
   const tabs = [
     { id: "profile", label: "Profile" },
     { id: "basic-identity", label: "Basic Identity" },
@@ -691,7 +934,11 @@ const TabbedUserForm = () => {
                   className="form-control"
                   id="dateOfBirth"
                   name="dateOfBirth"
-                  value={basicIdentity.dateOfBirth}
+                  value={
+                    basicIdentity.dateOfBirth
+                      ? new Date(basicIdentity.dateOfBirth).toISOString().split("T")[0]
+                      : ""
+                  }
                   onChange={handleBasicIdentityChange}
                 />
               </div>

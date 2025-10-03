@@ -6,10 +6,12 @@ const {
   updateWellnessSymptomLog,
 } = require("../../controllers/frontend/wellnessSymptomLogFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createWellnessSymptomLog);
-router.get("/:userId", getWellnessSymptomLogById);
-router.put("/:id", updateWellnessSymptomLog);
+router.post("/", authMiddleware, isUser, createWellnessSymptomLog);
+router.get("/:userId", authMiddleware, isUser, getWellnessSymptomLogById);
+router.put("/:id", authMiddleware, isUser, updateWellnessSymptomLog);
 
 module.exports = router;

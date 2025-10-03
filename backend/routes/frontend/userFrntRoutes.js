@@ -1,19 +1,34 @@
 const express = require("express");
+const multer = require("multer");
 
 const {
   registerUser,
   verifyEmailOtp,
+  resendEmailOtp,
   login,
   verifyPhoneByEmail,
   confirmOtp,
+  resendPhoneOtp,
 } = require("../../controllers/frontend/userFrntCtrl");
+
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/verify-email-otp", verifyEmailOtp);
-router.post("/login", login);
-router.post("/verify-phone-by-email", verifyPhoneByEmail);
-router.post("/confirm-otp", confirmOtp);
+// Configure multer for handling form data
+const upload = multer();
+
+router.post("/register", upload.none(), registerUser);
+router.post("/verify-email-otp", upload.none(), authMiddleware, isUser, verifyEmailOtp);
+router.post("/resend-email-otp", authMiddleware, isUser, resendEmailOtp);
+router.post("/login", upload.none(), login);
+router.post(
+  "/verify-phone-by-email", upload.none(),
+  authMiddleware,
+  isUser,
+  verifyPhoneByEmail
+);
+router.post("/confirm-otp", upload.none(), authMiddleware, isUser, confirmOtp);
+router.post("/resend-phone-otp", authMiddleware, isUser, resendPhoneOtp);
 
 module.exports = router;

@@ -7,6 +7,7 @@ const bodyParser = require("body-parser");
 const compression = require("compression");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
+const path = require("path");
 const { notFound, errorHandler } = require("./middlewares/errorHandler");
 
 //admin routes import
@@ -28,6 +29,10 @@ const wellnessSymptomLogRoutes = require("./routes/wellnessSymptomLogRoutes");
 const parentingFamilyLogRoutes = require("./routes/parentingFamilyLogRoutes");
 const blogRoutes = require("./routes/blogRoutes");
 const blogCategoryroutes = require("./routes/blogCategoryRoutes");
+const newsletterRoutes = require("./routes/newsletterRoutes");
+const countryRoutes = require("./routes/countryRoutes");
+const stateRoutes = require("./routes/stateRoutes");
+const cityRoutes = require("./routes/cityRoutes");
 
 //frontend routes import
 const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
@@ -45,6 +50,11 @@ const dietLogFrntRoutes = require("./routes/frontend/dietLogFrntRoutes");
 const lifestyleActivityLogFrntRoutes = require("./routes/frontend/lifestyleActivityLogFrntRoutes");
 const wellnessSymptomLogFrntRoutes = require("./routes/frontend/wellnessSymptomLogFrntRoutes");
 const parentingFamilyLogFrntRoutes = require("./routes/frontend/parentingFamilyLogFrntRoutes");
+const newsletterFrntRoutes = require("./routes/frontend/newsletterFrntRoutes");
+const blogFrntRoutes = require("./routes/frontend/blogFrntRoutes");
+const countryFrntRoutes = require("./routes/frontend/countryFrntRoutes");
+const stateFrntRoutes = require("./routes/frontend/stateFrntRoutes");
+const cityFrntRoutes = require("./routes/frontend/cityFrntRoutes");
 
 dotenv.config();
 connectDB();
@@ -83,6 +93,10 @@ app.use("/admin/api/wellness-symptom-log", wellnessSymptomLogRoutes);
 app.use("/admin/api/parenting-family-log", parentingFamilyLogRoutes);
 app.use("/admin/api/blogs", blogRoutes);
 app.use("/admin/api/blog-category", blogCategoryroutes);
+app.use("/admin/api/newsletter", newsletterRoutes);
+app.use("/admin/api/country", countryRoutes);
+app.use("/admin/api/state", stateRoutes);
+app.use("/admin/api/city", cityRoutes);
 
 //frontend routes
 app.use("/frontend/api/users", userFrntRoutes);
@@ -102,10 +116,15 @@ app.use(
 app.use("/frontend/api/technology-access", technologyAndAccessFrntRoutes);
 app.use("/frontend/api/plant-growth-log", plantGrowthLogFrntRoutes);
 app.use("/frontend/api/plant-extract-use-log", plantExtractUseLogFrntRoutes);
-app.use("/frontend/api/diet-log", dietLogRoutes);
+app.use("/frontend/api/diet-log", dietLogFrntRoutes);
 app.use("/frontend/api/lifestyle-activity-log", lifestyleActivityLogFrntRoutes);
 app.use("/frontend/api/wellness-symptom-log", wellnessSymptomLogFrntRoutes);
 app.use("/frontend/api/parenting-family-log", parentingFamilyLogFrntRoutes);
+app.use("/frontend/api/newsletter", newsletterFrntRoutes);
+app.use("/frontend/api/blogs", blogFrntRoutes);
+app.use("/frontend/api/country", countryFrntRoutes);
+app.use("/frontend/api/state", stateFrntRoutes);
+app.use("/frontend/api/city", cityFrntRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

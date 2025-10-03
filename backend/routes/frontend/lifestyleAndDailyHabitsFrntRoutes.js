@@ -6,10 +6,12 @@ const {
   updateLifestyleAndDailyHabits,
 } = require("../../controllers/frontend/lifestyleAndDailyHabitsFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createLifestyleAndDailyHabits);
-router.get("/:userId", getLifestyleAndDailyHabitsById);
-router.put("/:id", updateLifestyleAndDailyHabits);
+router.post("/", authMiddleware, isUser, createLifestyleAndDailyHabits);
+router.get("/:userId", authMiddleware, isUser, getLifestyleAndDailyHabitsById);
+router.put("/:id", authMiddleware, isUser, updateLifestyleAndDailyHabits);
 
 module.exports = router;

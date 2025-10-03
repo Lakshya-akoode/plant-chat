@@ -6,10 +6,12 @@ const {
   updateTechnologyAndAccess,
 } = require("../../controllers/frontend/technologyAndAccessFrntCtrl");
 
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
+
 const router = express.Router();
 
-router.post("/", createTechnologyAndAccess);
-router.get("/:userId", getTechnologyAndAccessById);
-router.put("/:id", updateTechnologyAndAccess);
+router.post("/", authMiddleware, isUser, createTechnologyAndAccess);
+router.get("/:userId", authMiddleware, isUser, getTechnologyAndAccessById);
+router.put("/:id", authMiddleware, isUser, updateTechnologyAndAccess);
 
 module.exports = router;
