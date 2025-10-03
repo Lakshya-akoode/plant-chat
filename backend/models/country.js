@@ -3,13 +3,10 @@ const mongoose = require("mongoose");
 const countrySchema = new mongoose.Schema(
   {
     id: {
-      type: String,
-      required: true,
-      unique: true,
+      type: Number,
     },
     name: {
       type: String,
-      required: true,
     },
     phonecode: {
       type: String,
@@ -22,6 +19,10 @@ const countrySchema = new mongoose.Schema(
     },
     currency_symbol: {
       type: String,
+    },
+    status: {
+      type: Boolean,
+      default: true,
     },
   },
   { timestamps: true }
