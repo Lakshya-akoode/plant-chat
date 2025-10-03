@@ -32,18 +32,34 @@ const createCity = async (req, res) => {
 //get all
 const getAllCity = async (req, res) => {
   try {
-    const cities = await City.find();
+    let limit = 10;
+    let page = 1;
+
+    if (req.query.limit) limit = parseInt(req.query.limit);
+    if (req.query.page) page = parseInt(req.query.page);
+
+    const [cities, totalCount] = await Promise.all([
+      City.find()
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      City.countDocuments(),
+    ]);
+
     res.status(200).json({
-      status: "success",
-      message: "cities fetched successfully",
-      data: cities,
+      items: cities,
+      totalCount: totalCount,
+      currentPage: page,
+      totalPages: Math.ceil(totalCount / limit),
       timestamp: new Date().toISOString(),
     });
   } catch (e) {
     res.status(500).json({
       status: "error",
-      message: e.message,
+      message: "Failed to fetch cities",
       code: 500,
+      errors: e.message,
       timestamp: new Date().toISOString(),
     });
   }

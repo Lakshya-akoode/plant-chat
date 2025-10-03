@@ -5,16 +5,22 @@ const createTechnologyAndAccess = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await TechnologyAndAccess.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Technology And Access for this user already exists",
+    let technologyAndAccess = await TechnologyAndAccess.findOne({ userId });
+    if (technologyAndAccess) {
+      technologyAndAccess = await TechnologyAndAccess.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Technology and Access updated successfully",
+        data: technologyAndAccess,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const technologyAndAccess = await TechnologyAndAccess.create({
+    technologyAndAccess = await TechnologyAndAccess.create({
       ...req.body,
       technologyAndAccessCompleted: true,
     });
@@ -39,7 +45,7 @@ const createTechnologyAndAccess = async (req, res) => {
 const getTechnologyAndAccessById = async (req, res) => {
   try {
     const { userId } = req.params;
-    const technologyAndAccess = await TechnologyAndAccess.findOne({userId});
+    const technologyAndAccess = await TechnologyAndAccess.findOne({ userId });
     if (!technologyAndAccess)
       return res.status(404).json({
         status: "error",

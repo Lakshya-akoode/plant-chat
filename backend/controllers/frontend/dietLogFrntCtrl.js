@@ -5,16 +5,20 @@ const createDietLog = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await DietLog.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Diet Log for this user already exists",
+    let dietLog = await DietLog.findOne({ userId });
+    if (dietLog) {
+      dietLog = await DietLog.findOneAndUpdate({ userId }, req.body, {
+        new: true,
+      });
+      return res.status(200).json({
+        status: "success",
+        message: "Diet Log updated successfully",
+        data: dietLog,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const dietLog = await DietLog.create({
+    dietLog = await DietLog.create({
       ...req.body,
       dietLogCompleted: true,
     });
