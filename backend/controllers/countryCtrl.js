@@ -32,18 +32,34 @@ const createCountry = async (req, res) => {
 //get all
 const getAllCountry = async (req, res) => {
   try {
-    const countries = await Country.find();
+    let limit = 10;
+    let page = 1;
+
+    if (req.query.limit) limit = parseInt(req.query.limit);
+    if (req.query.page) page = parseInt(req.query.page);
+
+    const [countries, totalCount] = await Promise.all([
+      Country.find()
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      Country.countDocuments(),
+    ]);
+
     res.status(200).json({
-      status: "success",
-      message: "countries fetched successfully",
-      data: countries,
+      items: countries,
+      totalCount: totalCount,
+      currentPage: page,
+      totalPages: Math.ceil(totalCount / limit),
       timestamp: new Date().toISOString(),
     });
   } catch (e) {
     res.status(500).json({
       status: "error",
-      message: e.message,
+      message: "Failed to fetch countries",
       code: 500,
+      errors: e.message,
       timestamp: new Date().toISOString(),
     });
   }
