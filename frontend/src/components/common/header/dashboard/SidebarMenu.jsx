@@ -36,13 +36,17 @@ const SidebarMenu = () => {
     setTimeout(ensureSubmenuVisibility, 100);
   }, []);
 
-  const myCasestudy = [
-    { id: 1, name: "Add Casestudy", route: "/cmsadminlogin/add-casestudy" },
-    { id: 2, name: "Casestudy List", route: "/cmsadminlogin/my-casestudy" }
-  ];
-  const myServices = [
-    { id: 1, name: "Add Services", route: "/cmsadminlogin/add-services" },
-    { id: 2, name: "Services List", route: "/cmsadminlogin/my-services" }
+  // const myCasestudy = [
+  //   { id: 1, name: "Add Casestudy", route: "/cmsadminlogin/add-casestudy" },
+  //   { id: 2, name: "Casestudy List", route: "/cmsadminlogin/my-casestudy" }
+  // ];
+  // const myServices = [
+  //   { id: 1, name: "Add Services", route: "/cmsadminlogin/add-services" },
+  //   { id: 2, name: "Services List", route: "/cmsadminlogin/my-services" }
+  // ];
+   const myCountry = [
+    { id: 1, name: "Add Country", route: "/cmsadminlogin/add-country" },
+    { id: 2, name: "Country List", route: "/cmsadminlogin/my-country" }
   ];
   const myState = [
     { id: 1, name: "Add State", route: "/cmsadminlogin/add-state" },
@@ -57,36 +61,36 @@ const SidebarMenu = () => {
     { id: 1, name: "Add Location", route: "/cmsadminlogin/add-location" },
     { id: 2, name: "Location List", route: "/cmsadminlogin/my-location" }
   ];
-  const myAmenity = [
-    { id: 1, name: "Add Amenity", route: "/cmsadminlogin/add-amenities" },
-    { id: 2, name: "Amenity List", route: "/cmsadminlogin/my-amenities" }
-  ];
+  // const myAmenity = [
+  //   { id: 1, name: "Add Amenity", route: "/cmsadminlogin/add-amenities" },
+  //   { id: 2, name: "Amenity List", route: "/cmsadminlogin/my-amenities" }
+  // ];
   const myCategory = [
     { id: 1, name: "Add Category", route: "/cmsadminlogin/add-category" },
     { id: 2, name: "Category List", route: "/cmsadminlogin/my-category" }
   ];
-  const myPropertytype = [
-    { id: 1, name: "Add Property type", route: "/cmsadminlogin/add-propertytype" },
-    { id: 2, name: "Property type List", route: "/cmsadminlogin/my-propertytype" }
-  ];
-  const myBuilder = [
-    { id: 1, name: "Add Builder", route: "/cmsadminlogin/add-builder" },
-    { id: 2, name: "Builder List", route: "/cmsadminlogin/my-builder" }
-  ];
+  // const myPropertytype = [
+  //   { id: 1, name: "Add Property type", route: "/cmsadminlogin/add-propertytype" },
+  //   { id: 2, name: "Property type List", route: "/cmsadminlogin/my-propertytype" }
+  // ];
+  // const myBuilder = [
+  //   { id: 1, name: "Add Builder", route: "/cmsadminlogin/add-builder" },
+  //   { id: 2, name: "Builder List", route: "/cmsadminlogin/my-builder" }
+  // ];
   const myUser = [
     { id: 1, name: "Add User", route: "/cmsadminlogin/add-user" },
     { id: 2, name: "User List", route: "/cmsadminlogin/my-user" }
   ];
-  const mySeller = [
-    { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
-    { id: 2, name: "Seller List", route: "/cmsadminlogin/my-seller" }
-  ];
+  // const mySeller = [
+  //   { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
+  //   { id: 2, name: "Seller List", route: "/cmsadminlogin/my-seller" }
+  // ];
 
 
-  const myProperties = [
-    { id: 1, name: "Add Property", route: "/cmsadminlogin/create-listing" },
-    { id: 2, name: "Property List", route: "/cmsadminlogin/my-properties" }
-  ];
+  // const myProperties = [
+  //   { id: 1, name: "Add Property", route: "/cmsadminlogin/create-listing" },
+  //   { id: 2, name: "Property List", route: "/cmsadminlogin/my-properties" }
+  // ];
   const myBlog = [
     { id: 1, name: "Add Blog category", route: "/cmsadminlogin/add-blogcategory" },
     { id: 2, name: "Blog category List", route: "/cmsadminlogin/my-blogcategory" },
@@ -94,10 +98,10 @@ const SidebarMenu = () => {
     { id: 4, name: "Blog List", route: "/cmsadminlogin/my-blog" },
 
   ];
-  const myPropertypage = [
-    { id: 1, name: "Add Property page", route: "/cmsadminlogin/add-propertypage" },
-    { id: 2, name: "Property page List", route: "/cmsadminlogin/my-propertypage" }
-  ];
+  // const myPropertypage = [
+  //   { id: 1, name: "Add Property page", route: "/cmsadminlogin/add-propertypage" },
+  //   { id: 2, name: "Property page List", route: "/cmsadminlogin/my-propertypage" }
+  // ];
   const myTestimonial = [
     { id: 1, name: "Add Testimonial", route: "/cmsadminlogin/add-testimonial" },
     { id: 2, name: "Testimonial List", route: "/cmsadminlogin/my-testimonial" }
@@ -107,10 +111,10 @@ const SidebarMenu = () => {
     { id: 1, name: "Add FAQ", route: "/cmsadminlogin/add-faq" },
     { id: 2, name: "FAQ List", route: "/cmsadminlogin/my-faq" }
   ];
-  const myLandingpage = [
-    { id: 1, name: "Add Landing page", route: "/cmsadminlogin/add-landing" },
-    { id: 2, name: "Landing page List", route: "/cmsadminlogin/my-landing" }
-  ];
+  // const myLandingpage = [
+  //   { id: 1, name: "Add Landing page", route: "/cmsadminlogin/add-landing" },
+  //   { id: 2, name: "Landing page List", route: "/cmsadminlogin/my-landing" }
+  // ];
   const reviews = [
     { id: 1, name: "My Reviews", route: "/cmsadminlogin/my-review" },
     { id: 2, name: "Visitor Reviews", route: "/cmsadminlogin/my-review" },
@@ -232,7 +236,63 @@ const SidebarMenu = () => {
         <li className="title">
           <span>Manage Listings</span>
           <ul>
-
+               <li
+              className={`treeview ${
+                isParentPageActive(myCountry, pathname) ? "active" : ""
+              }`}
+            >
+              <a data-bs-toggle="collapse" href="#my-country">
+                <i className="flaticon-home"></i> <span>My Country</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-country">
+                {myCountry.map((item) => (
+                  <li key={item.id}>
+                    <Link href={item.route}>
+                      <i className="fa fa-circle"></i> {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li
+              className={`treeview ${
+                isParentPageActive(myState, pathname) ? "active" : ""
+              }`}
+            >
+              <a data-bs-toggle="collapse" href="#my-state">
+                <i className="flaticon-home"></i> <span>My State</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-state">
+                {myState.map((item) => (
+                  <li key={item.id}>
+                    <Link href={item.route}>
+                      <i className="fa fa-circle"></i> {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li
+              className={`treeview ${
+                isParentPageActive(myCity, pathname) ? "active" : ""
+              }`}
+            >
+              <a data-bs-toggle="collapse" href="#my-city">
+                <i className="flaticon-home"></i> <span>My Cities</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-city">
+                {myCity.map((item) => (
+                  <li key={item.id}>
+                    <Link href={item.route}>
+                      <i className="fa fa-circle"></i> {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
             {/*
             <li
               className={`treeview ${
@@ -450,7 +510,7 @@ const SidebarMenu = () => {
                  ))}
                </ul>
              </li>
-             <li
+             {/* <li
                className={`treeview ${isParentPageActive(myServices, pathname) ? "active" : ""}`}
              >
                <a 
@@ -493,7 +553,7 @@ const SidebarMenu = () => {
                    </li>
                  ))}
                </ul>
-             </li>
+             </li> */}
 
 
             {/* <li
