@@ -12,7 +12,7 @@ const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 const router = express.Router();
 
 router.post("/", authMiddleware, isUser, upload.none(), createBasicIdentity);
-router.get("/:userId", authMiddleware, isUser, getBasicIdentityById);
+router.get("/:userId", authMiddleware,isUser, upload.none(),  getBasicIdentityById);
 router.put("/:id",authMiddleware, isUser, upload.none(), updateBasicIdentity);
 
 module.exports = router;

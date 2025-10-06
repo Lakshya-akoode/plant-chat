@@ -3,6 +3,7 @@ const LocationHousing = require("../../models/locationHousing");
 // create
 const createLocationHousing = async (req, res) => {
   try {
+     console.log("Received request body location:", req.body);
     const { userId } = req.body;
 
     let locationHousing = await LocationHousing.findOne({ userId });

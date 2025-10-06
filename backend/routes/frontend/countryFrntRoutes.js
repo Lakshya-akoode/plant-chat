@@ -5,6 +5,6 @@ const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.get("/", authMiddleware, isUser, getAllCountry);
+router.get("/", getAllCountry);
 
 module.exports = router;

@@ -4,7 +4,7 @@ export const addLocationHousingAPI = async (data: any) => {
     if (!token) {
       throw new Error("User not authenticated!");
     }
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/location-housing", {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/location-housing", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

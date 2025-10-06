@@ -4,6 +4,9 @@ import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 
 import { addLocationHousingAPI } from "../../../api/frontend/locationhousing.ts";
+import { getCountryTableData } from "../../../api/frontend/country";
+import { getStateByCountryTableData } from "../../../api/frontend/state";
+import { getCityByStateTableData } from "../../../api/frontend/city";
 
 
 
@@ -25,13 +28,34 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     petsOther: ''
   });
   const [errors, setErrors] = useState({});
-
+  const [countries, setCountries] = useState([]);
+  const [selectedCountry, setSelectedCountry] = useState("");
+  const [states, setStates] = useState([]);
+  const [selectedState, setSelectedState] = useState("");
+  const [cities, setCities] = useState([]);
+  const [selectedCity, setSelectedCity] = useState("");
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
       setFormData(data);
+      setSelectedCountry(data.country || '');
+      setSelectedState(data.state || '');
+      setSelectedCity(data.city || '');
     }
   }, [data]);
+  useEffect(() => {
+    const fetchCountries = async () => {
+      try {
+        const response = await getCountryTableData();
+      
+        setCountries(response.data || []);
+      } catch (err) {
+        console.error("Error fetching Country:", err);
+      }
+    };
 
+    fetchCountries();
+    
+  }, []);
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -48,18 +72,72 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  const handleCountryChange = async (e) => {
+    const countryId = e.target.key;
+    setSelectedCountry(countryId);
+    setFormData(prev => ({
+      ...prev,
+      country: countryId,
+      state: '',
+      city: ''
+    }));
+    setSelectedState('');
+    setSelectedCity('');
+    setStates([]);
+    setCities([]);
+
+    if (countryId) {
+      try {
+        const response = await getStateByCountryTableData(countryId);
+        setStates(response || []);
+      } catch (err) {
+        console.error("Error fetching states:", err);
+      }
+    }
+  };
+
+  const handleStateChange = async (e) => {
+    const stateId = e.target.value;
+    setSelectedState(stateId);
+    setFormData(prev => ({
+      ...prev,
+      state: stateId,
+      city: ''
+    }));
+    setSelectedCity('');
+    setCities([]);
+
+    if (stateId) {
+      try {
+        const response = await getCityByStateTableData(stateId);
+        setCities(response || []);
+      } catch (err) {
+        console.error("Error fetching cities:", err);
+      }
+    }
+  };
+
+  const handleCityChange = (e) => {
+    const cityId = e.target.value;
+    setSelectedCity(cityId);
+    setFormData(prev => ({
+      ...prev,
+      city: cityId
+    }));
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.country) {
+    if (!selectedCountry) {
       newErrors.country = 'Country is required';
     }
 
-    if (!formData.state) {
+    if (!selectedState) {
       newErrors.state = 'State/Province is required';
     }
 
-    if (!formData.city.trim()) {
+    if (!selectedCity) {
       newErrors.city = 'City is required';
     }
 
@@ -110,9 +188,9 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
         // Create data object for API submission
         const apiData = {
           userId: userId,
-          country: formData.country,
-          stateOrProvince: formData.state,
-          city: formData.city,
+          country: selectedCountry,
+          stateOrProvince: selectedState,
+          city: selectedCity,
           zipCode: formData.zipCode,
           livingEnvironment: formData.livingEnvironment,
           livingEnvironmentOther: formData.livingEnvironmentOther,
@@ -196,18 +274,16 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
             <select 
               className={`form-select ${errors.country ? 'is-invalid' : ''}`}
               name="country"
-              value={formData.country}
-              onChange={handleInputChange}
+              value={selectedCountry}
+              onChange={handleCountryChange}
             >
-              <option value="">Select Country</option>
-              <option value="USA">United States</option>
-              <option value="India">India</option>
-              <option value="Canada">Canada</option>
-              <option value="UK">United Kingdom</option>
-              <option value="Australia">Australia</option>
-              <option value="Germany">Germany</option>
-              <option value="France">France</option>
-              <option value="Other">Other</option>
+                  <option value="">Select Country</option>
+                  {countries?.map((country) => (
+                    <option key={country.id} value={country._id}>
+                      {country.name}
+                    </option>
+                  ))}
+                  
             </select>
             {errors.country && <p className="text-danger">{errors.country}</p>}
           </div>
@@ -217,16 +293,16 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
             <select 
               className={`form-select ${errors.state ? 'is-invalid' : ''}`}
               name="state"
-              value={formData.state}
-              onChange={handleInputChange}
+              value={selectedState}
+              onChange={handleStateChange}
             >
               <option value="">Select State / Province</option>
-              <option value="haryana">Haryana</option>
-              <option value="delhi">Delhi</option>
-              <option value="punjab">Punjab</option>
-              <option value="rajastan">Rajastan</option>
-              <option value="uttar pradesh">Uttar Pradesh</option>
-              <option value="other">Other</option>
+              {states?.map((state) => (
+                <option key={state._id} value={state._id}>
+                  {state.name}
+                </option>
+              ))}
+              
               {/* Add state options based on country selection */}
             </select>
             {errors.state && <p className="text-danger">{errors.state}</p>}
@@ -234,14 +310,19 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
 
           <div className="form-group col-md-6">
             <label className="input_title">City</label>
-            <input 
-              type="text" 
-              className={`form-control ${errors.city ? 'is-invalid' : ''}`}
+            <select 
+              className={`form-select ${errors.city ? 'is-invalid' : ''}`}
               name="city"
-              placeholder="Enter City" 
-              value={formData.city}
-              onChange={handleInputChange}
-            />
+              value={selectedCity}
+              onChange={handleCityChange}
+            >
+              <option value="">Select City</option>
+              {cities?.map((city) => (
+                <option key={city._id} value={city._id}>
+                  {city.name}
+                </option>
+              ))}
+            </select>
             {errors.city && <p className="text-danger">{errors.city}</p>}
           </div>
 
