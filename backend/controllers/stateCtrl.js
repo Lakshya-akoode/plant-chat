@@ -33,18 +33,34 @@ const createState = async (req, res) => {
 //get all
 const getAllState = async (req, res) => {
   try {
-    const states = await State.find();
+    let limit = 10;
+    let page = 1;
+
+    if (req.query.limit) limit = parseInt(req.query.limit);
+    if (req.query.page) page = parseInt(req.query.page);
+
+    const [states, totalCount] = await Promise.all([
+      State.find()
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      State.countDocuments(),
+    ]);
+
     res.status(200).json({
-      status: "success",
-      message: "States fetched successfully",
-      data: states,
+      items: states,
+      totalCount: totalCount,
+      currentPage: page,
+      totalPages: Math.ceil(totalCount / limit),
       timestamp: new Date().toISOString(),
     });
   } catch (e) {
     res.status(500).json({
       status: "error",
-      message: e.message,
+      message: "Failed to fetch states",
       code: 500,
+      errors: e.message,
       timestamp: new Date().toISOString(),
     });
   }

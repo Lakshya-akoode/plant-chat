@@ -8,7 +8,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         throw new Error("User not authenticated!");
       }
     
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blogcategory", {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blog-category", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -17,7 +17,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         body: JSON.stringify({ title }),
       });
     
-      if (!response.status) {
+      if (!response.ok) {
         const errorData = await response.json();
         throw new Error(errorData.message || "Failed to add blogcategory");
       }
@@ -27,19 +27,28 @@ export const addBlogcategoryAPI = async (title: string) => {
     
   
     export async function getBlogcategoryTableData() {
-      // Fake delay
-      await new Promise((resolve) => setTimeout(resolve, 10));
+      const userData = JSON.parse(localStorage.getItem("user"));
+      const token = userData?.token;
       
+      if (!token) {
+        throw new Error("User not authenticated!");
+      }
     
       try {
-        const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blogcategory"); // Replace with actual API endpoint
+        const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blog-category", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
         if (!response.ok) {
-          throw new Error("Failed to fetch products");
+          throw new Error("Failed to fetch blog categories");
         }
-        return await response.json();
+        const result = await response.json();
+        return result.data || [];
       } catch (error) {
-        console.error("Error fetching products:", error);
-        return []; // Return an empty array in case of an error
+        return [];
       }
     }
   
@@ -52,7 +61,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         throw new Error("User not authenticated!");
       }
     
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogcategory/${id}`, {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog-category/${id}`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -68,11 +77,7 @@ export const addBlogcategoryAPI = async (title: string) => {
     
       return response.json();
     };
-  
-  
     
-    
-  
     export const getBlogcategoryById = async (id: string) => {
       const userData = JSON.parse(localStorage.getItem("user"));
   
@@ -81,7 +86,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         throw new Error("User not authenticated!");
       }
     
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogcategory/${id}`, {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog-category/${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -108,7 +113,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         throw new Error("User not authenticated!");
       }
     
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogcategory/${id}`, {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog-category/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -117,9 +122,9 @@ export const addBlogcategoryAPI = async (title: string) => {
         body: JSON.stringify(blogcategory),
       });
     
-      if (!response.status) {
+      if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to add blogcategory");
+        throw new Error(errorData.message || "Failed to update blogcategory");
       }
     
       return response.json();

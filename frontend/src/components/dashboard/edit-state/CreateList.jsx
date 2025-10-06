@@ -12,10 +12,14 @@ const CreateList = () => {
     const id = params?.id;
   
     const router = useRouter();
-    const [state, setState] = useState({ title: "", status: false });
+    const [state, setState] = useState({ 
+      name: "", 
+      country_id: "",
+      country_name: "",
+      status: false 
+    });
     const [loading, setLoading] = useState(true);
     const [countries, setCountries] = useState([]);
-  const [selectedCountry, setSelectedCountry] = useState("");
   
     useEffect(() => {
       if (!id) return;
@@ -24,8 +28,12 @@ const CreateList = () => {
         try {
           const data = await getStateById(id);
          
-          setState({ title: data.data.title, status: data.data.status });
-          setSelectedCountry(data.data.countryid);
+          setState({ 
+            name: data.data.name || data.data.title, 
+            country_id: data.data.country_id || data.data.countryid,
+            country_name: data.data.country_name || "",
+            status: data.data.status 
+          });
         } catch (error) {
           console.error("Error fetching State:", error);
         } finally {
@@ -37,10 +45,14 @@ const CreateList = () => {
       const fetchCountries = async () => {
         try {
           const response = await getCountryTableData();
-  
-          setCountries(response || []);
+          if (response && response.data) {
+            setCountries(response.data);
+          } else {
+            setCountries(response || []);
+          }
         } catch (err) {
           console.error("Error fetching Country:", err);
+          setCountries([]);
         }
       };
   
@@ -52,15 +64,14 @@ const CreateList = () => {
       try {
         const updatedState = {
           ...state,
-          countryid: selectedCountry,
         };
         const data = await updateStateAPI(id, updatedState);
         // alert("State updated successfully!");
-        // router.push("/akoodeadmin/my-state");
+        // router.push("/cmsadminlogin/my-state");
         toast.success(data.message);
         if(data.status=="success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-state");
+          router.push("/cmsadminlogin/my-state");
           }, 1500); 
         }
       } catch (error) {
@@ -77,7 +88,13 @@ const CreateList = () => {
       setState((prev) => ({ ...prev, status: !prev.status }));
     };
     const handleCountryChange = (e) => {
-      setSelectedCountry(e.target.value);
+      const selectedCountryId = e.target.value;
+      const selectedCountry = countries.find(country => country._id === selectedCountryId);
+      setState(prev => ({
+        ...prev,
+        country_id: selectedCountryId,
+        country_name: selectedCountry ? selectedCountry.name || selectedCountry.title : ""
+      }));
     };
   
     if (loading) return <p>Loading...</p>;
@@ -90,15 +107,15 @@ const CreateList = () => {
             <select
               id="countrySelect"
               className="selectpicker form-select"
-              value={selectedCountry}
+              value={state.country_id}
               onChange={handleCountryChange}
               data-live-search="true"
               data-width="100%"
             >
               <option value="">-- Select Country --</option>
-              {countries.map((country) => (
+              {countries && Array.isArray(countries) && countries.map((country) => (
                 <option key={country._id} value={country._id}>
-                  {country.title}
+                  {country.name || country.title}
                 </option>
               ))}
             </select>
@@ -106,15 +123,32 @@ const CreateList = () => {
         </div>
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input form-group">
-          <label htmlFor="stateTitle">State Title</label>
+          <label htmlFor="stateName">State Name</label>
           <input
         type="text"
         className="form-control"
-        id="stateTitle"
-        name="title"
-        value={state.title}
+        id="stateName"
+        name="name"
+        value={state.name}
         onChange={handleChange}
       />
+        </div>
+      </div>
+      {/* End .col */}
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="countryName">Country Name</label>
+          <input
+            type="text"
+            className="form-control"
+            id="countryName"
+            name="country_name"
+            value={state.country_name}
+            onChange={handleChange}
+            placeholder="Auto-filled when country is selected"
+            readOnly
+          />
         </div>
       </div>
       {/* End .col */}
@@ -147,7 +181,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button"  onClick={() => window.location.href = '/akoodeadmin/my-state'}>Back</button>
+          <button className="btn btn1 float-start" type="button"  onClick={() => window.location.href = '/cmsadminlogin/my-state'}>Back</button>
           <button className="btn btn2 float-end">Submit</button>
         </div>
       </div>

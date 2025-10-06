@@ -34,10 +34,10 @@ export default function Header() {
                   <li className="nav-item"><a className="nav-link" href="javascript:void(0)">About</a></li>
                   
                   <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Research Mission</a></li>
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">PC News Blog</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/blog">PC News Blog</a></li>
                   <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Advanced Education</a></li>
                  
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Contact</a></li>         
+                  <li className="nav-item"><a className="nav-link" href="/contact-us">Contact</a></li>         
                 </ul>
               </div>
               

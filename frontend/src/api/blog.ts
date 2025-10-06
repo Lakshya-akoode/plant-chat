@@ -18,7 +18,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
 
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blog", {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blogs", {
       method: "POST",
       headers: {
         // "Content-Type": "application/json",
@@ -27,7 +27,7 @@ const token =userData.token
       body: formData
     });
   
-    if (!response.status) {
+    if (!response.ok) {
       const errorData = await response.json();
       throw new Error(errorData.message || "Failed to add Blog");
     }
@@ -37,20 +37,29 @@ const token =userData.token
   
 
   export async function getBlogTableData() {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    const userData = JSON.parse(localStorage.getItem("user"));
+    const token = userData?.token;
     
-  
-    try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blog"); // Replace with actual API endpoint
-      if (!response.ok) {
-        throw new Error("Failed to fetch products");
-      }
-      return await response.json();
-    } catch (error) {
-      console.error("Error fetching products:", error);
-      return []; // Return an empty array in case of an error
+    if (!token) {
+      throw new Error("User not authenticated!");
     }
+  
+      try {
+        const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/blogs", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (!response.ok) {
+          throw new Error("Failed to fetch blogs");
+        }
+        const result = await response.json();
+        return result.data || [];
+      } catch (error) {
+        return [];
+      }
   }
 
 
@@ -66,7 +75,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogs/${id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -95,7 +104,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
   
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogs/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -122,7 +131,7 @@ const token =userData.token
       throw new Error("User not authenticated!");
     }
  
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blog/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/blogs/${id}`, {
       method: "PUT",
       headers: {
         // "Content-Type": "application/json",
@@ -131,9 +140,9 @@ const token =userData.token
       body: blog,
     });
   
-    if (!response.status) {
+    if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add Blog");
+      throw new Error(errorData.message || "Failed to update Blog");
     }
   
     return response.json();

@@ -35,23 +35,23 @@ const TableData = () => {
   ];
   const tbodyContent = userList?.items?.map((item) => (
     <tr key={item._id}>
-      <td scope="row" className="py-4 px-4 align-middle">
+      <td scope="row" className="py-2 px-3 align-middle">
         <div className="d-flex align-items-center">
           <h4 className="mb-0 fw-normal">{item.name}</h4>
         </div>
       </td>
 
-      <td className="py-4 px-4 align-middle">
+      <td className="py-2 px-3 align-middle">
         <span className="text-dark">{item.email}</span>
       </td>
 
-      <td className="py-4 px-4 align-middle">
+      <td className="py-2 px-3 align-middle">
         <span className={`status_tag ${item.isEmailVerified && item.isPhoneVerified ? 'badge2' : 'badge'}`}>
           {item.isEmailVerified && item.isPhoneVerified ? "Verified" : "Basic"}
         </span>
       </td>
 
-      <td className="py-4 px-4 align-middle">
+      <td className="py-2 px-3 align-middle">
         <div className="d-flex align-items-center">
           <button 
             className="btn btn-sm btn-outline-secondary"
@@ -73,7 +73,7 @@ useEffect(() => {
         <thead className="thead-light">
           <tr>
             {theadContent.map((value, i) => (
-              <th scope="col" key={i} className="py-4 px-4 align-middle">
+              <th scope="col" key={i} className="py-2 px-3 align-middle">
                 {value}
               </th>
             ))}

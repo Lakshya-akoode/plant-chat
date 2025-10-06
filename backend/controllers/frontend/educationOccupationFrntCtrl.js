@@ -5,16 +5,22 @@ const createEducationOccupation = async (req, res) => {
   try {
     const { userId } = req.body;
 
-    const existing = await EducationOccupation.findOne({ userId });
-    if (existing) {
-      return res.status(400).json({
-        status: "error",
-        message: "Education Occupation for this user already exists",
+    let educationOccupation = await EducationOccupation.findOne({ userId });
+    if (educationOccupation) {
+      educationOccupation = await EducationOccupation.findOneAndUpdate(
+        { userId },
+        req.body,
+        { new: true }
+      );
+      return res.status(200).json({
+        status: "success",
+        message: "Education Occupation updated successfully",
+        data: educationOccupation,
         timestamp: new Date().toISOString(),
       });
     }
 
-    const educationOccupation = await EducationOccupation.create({
+    educationOccupation = await EducationOccupation.create({
       ...req.body,
       educationOccupationCompleted: true,
     });

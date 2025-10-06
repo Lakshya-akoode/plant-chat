@@ -36,11 +36,11 @@ const CreateList = () => {
       try {
         const data =await updateBlogcategoryAPI(id, blogcategory);
         // alert("Blogcategory updated successfully!");
-        // router.push("/akoodeadmin/my-blogcategory");
+        // router.push("/cmsadminlogin/my-blogcategory");
         toast.success(data.message);
         if(data.status=="success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-blogcategory");
+          router.push("/cmsadminlogin/my-blogcategory");
           }, 1500); 
         }
       } catch (error) {
@@ -103,7 +103,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-blogcategory'}>Back</button>
+          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/cmsadminlogin/my-blogcategory'}>Back</button>
           <button className="btn btn2 float-end">Submit</button>
         </div>
       </div>

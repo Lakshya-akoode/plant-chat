@@ -12,18 +12,23 @@ const CreateList = () => {
   const params = useParams();  
     const id = params?.id;  
     const router = useRouter();
-    const [title, setTitle] = useState("");
-    const [status, setStatus] = useState("");
+    const [formData, setFormData] = useState({
+      name: "",
+      country_id: "",
+      country_name: "",
+      state_id: "",
+      state_name: "",
+      latitude: "",
+      longitude: "",
+      status: false
+    });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");  
     const [citylogo, setCityLogo] = useState(null);
     const [citylogoimage, setCityLogoImage] = useState(null);
 
     const [countries, setCountries] = useState([]);
-    const [selectedCountry, setSelectedCountry] = useState("");
     const [states, setStates] = useState([]);
-    const [selectedState, setSelectedState] = useState("");
-    const [city, setCity] = useState({ title: "", status: false });
     const uploadLogo = (e) => {
       setCityLogo(e.target.files[0]);
       setCityLogoImage("")
@@ -61,23 +66,28 @@ const CreateList = () => {
               ]);
         
               const cityData = cityRes.data;
-              setCity({
-                title: cityData.title,
-                status: cityData.status,
-                countryid: cityData.countryid,
-                stateid: cityData.stateid,
-              });
+          setFormData({
+            name: cityData.name || cityData.title,
+            country_id: cityData.country_id || cityData.countryid,
+            country_name: cityData.country_name || "",
+            state_id: cityData.state_id || cityData.stateid,
+            state_name: cityData.state_name || "",
+            latitude: cityData.latitude || "",
+            longitude: cityData.longitude || "",
+            status: cityData.status
+          });
 
-              if(cityData.citylogoimage) {
-                setCityLogoImage(process.env.NEXT_PUBLIC_API_URL+cityData.citylogoimage)
-                }
+          if(cityData.citylogoimage) {
+            setCityLogoImage(process.env.NEXT_PUBLIC_API_URL+cityData.citylogoimage)
+            }
+              if (countriesRes && countriesRes.data) {
+                setCountries(countriesRes.data);
+              } else {
+                setCountries(countriesRes || []);
+              }
         
-              setSelectedCountry(cityData.countryid);
-              setSelectedState(cityData.stateid);
-              setCountries(countriesRes || []);
-        
-              // ✅ Fetch states AFTER setting selectedCountry
-              const statesRes = await getStateByCountryTableData(cityData.countryid);
+              // ✅ Fetch states AFTER setting country_id
+              const statesRes = await getStateByCountryTableData(cityData.country_id || cityData.countryid);
               setStates(statesRes.data || []);
             } catch (error) {
               console.error("Error fetching city/country/state data:", error);
@@ -92,22 +102,25 @@ const CreateList = () => {
     const handleSubmit = async (e) => {
       e.preventDefault();
       try {
-        const formData = new FormData();
-        formData.append("title", title);
-        formData.append("countryid", selectedCountry);
-        formData.append("stateid", selectedState);
-
-        formData.append("status", status);
+        const submitData = new FormData();
+        submitData.append("name", formData.name);
+        submitData.append("country_id", formData.country_id);
+        submitData.append("country_name", formData.country_name);
+        submitData.append("state_id", formData.state_id);
+        submitData.append("state_name", formData.state_name);
+        submitData.append("latitude", formData.latitude);
+        submitData.append("longitude", formData.longitude);
+        submitData.append("status", formData.status);
         if (citylogo) {
-          formData.append("citylogo", citylogo);
+          submitData.append("citylogo", citylogo);
         }
-        const data =await updateCityAPI(id, formData);
+        const data = await updateCityAPI(id, submitData);
         // alert("City updated successfully!");
-        // router.push("/akoodeadmin/my-cities");
+        // router.push("/cmsadminlogin/my-cities");
         toast.success(data.message);
         if(data.status=="success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-cities");
+          router.push("/cmsadminlogin/my-cities");
           }, 1500); 
         }
       } catch (error) {
@@ -116,23 +129,45 @@ const CreateList = () => {
       }
     };
   const handleCountryChange = (e) => {
-            setSelectedCountry(e.target.value);
+            const selectedCountryId = e.target.value;
+            const selectedCountry = countries.find(country => country.id == selectedCountryId);
+            setFormData(prev => ({
+              ...prev,
+              country_id: selectedCountryId,
+              country_name: selectedCountry ? selectedCountry.name || selectedCountry.title : "",
+              state_id: "",
+              state_name: ""
+            }));
            
-            const fetchState = async (countryid) => {
+            const fetchState = async () => {
               try {
-                const response = await getStateByCountryTableData(countryid);
-                
-        
-                setStates(response.data || []);
+                if (selectedCountryId) {
+                  const response = await getStateByCountryTableData(selectedCountryId);
+                  setStates(response.data || []);
+                }
               } catch (err) {
                 console.error("Error fetching state:", err);
               }
             };
-            fetchState(e.target.value)
+            fetchState();
           };
   
           const handleStateChange = (e) => {
-            setSelectedState(e.target.value);
+            const selectedStateId = e.target.value;
+            const selectedState = states.find(state => state._id === selectedStateId);
+            setFormData(prev => ({
+              ...prev,
+              state_id: selectedStateId,
+              state_name: selectedState ? selectedState.name || selectedState.title : ""
+            }));
+          };
+
+          const handleInputChange = (e) => {
+            const { name, value } = e.target;
+            setFormData(prev => ({
+              ...prev,
+              [name]: value
+            }));
           };
     // const handleChange = (e) => {
     //   setBlog((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -178,15 +213,15 @@ const CreateList = () => {
             <select
               id="countrySelect"
               className="selectpicker form-select"
-              value={selectedCountry}
+              value={formData.country_id}
               onChange={handleCountryChange}
               data-live-search="true"
               data-width="100%"
             >
               <option value="">-- Select Country --</option>
-              {countries.map((country) => (
-                <option key={country._id} value={country._id}>
-                  {country.title}
+              {countries && Array.isArray(countries) && countries.map((country) => (
+                <option key={country._id} value={country.id}>
+                  {country.name || country.title}
                 </option>
               ))}
             </select>
@@ -198,15 +233,15 @@ const CreateList = () => {
             <select
               id="stateSelect"
               className="selectpicker form-select"
-              value={selectedState}
+              value={formData.state_id}
               onChange={handleStateChange}
               data-live-search="true"
               data-width="100%"
             >
               <option value="">-- Select State --</option>
-               {states.map((state) => (
+               {states && Array.isArray(states) && states.map((state) => (
                 <option key={state._id} value={state._id}>
-                  {state.title}
+                  {state.name || state.title}
                 </option>
               ))}
             </select>
@@ -214,35 +249,94 @@ const CreateList = () => {
         </div>
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input form-group">
-          <label htmlFor="cityTitle">City Title</label>
+          <label htmlFor="cityName">City Name</label>
           <input
-        type="text"
-        className="form-control"
-        id="cityTitle"
-        name="title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
+            type="text"
+            className="form-control"
+            id="cityName"
+            name="name"
+            value={formData.name}
+            onChange={handleInputChange}
+          />
         </div>
       </div>
-    
-        
 
-      {/* End .col */}
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="countryName">Country Name</label>
+          <input
+            type="text"
+            className="form-control"
+            id="countryName"
+            name="country_name"
+            value={formData.country_name}
+            onChange={handleInputChange}
+            placeholder="Auto-filled when country is selected"
+            readOnly
+          />
+        </div>
+      </div>
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="stateName">State Name</label>
+          <input
+            type="text"
+            className="form-control"
+            id="stateName"
+            name="state_name"
+            value={formData.state_name}
+            onChange={handleInputChange}
+            placeholder="Auto-filled when state is selected"
+            readOnly
+          />
+        </div>
+      </div>
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="latitude">Latitude</label>
+          <input
+            type="text"
+            className="form-control"
+            id="latitude"
+            name="latitude"
+            value={formData.latitude}
+            onChange={handleInputChange}
+            placeholder="e.g., 40.7128"
+          />
+        </div>
+      </div>
+
+      <div className="col-lg-6 col-xl-6">
+        <div className="my_profile_setting_input form-group">
+          <label htmlFor="longitude">Longitude</label>
+          <input
+            type="text"
+            className="form-control"
+            id="longitude"
+            name="longitude"
+            value={formData.longitude}
+            onChange={handleInputChange}
+            placeholder="e.g., -74.0060"
+          />
+        </div>
+      </div>
 
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input ui_kit_select_search form-group">
           <label>Status</label>
           <select
-  className="selectpicker form-select"
-  data-live-search="true"
-  data-width="100%"
-  value={status ? "active" : "deactive"}
-  onChange={(e) => setStatus(e.target.value === "active")}
->
-        <option value="active">Active</option>
-        <option value="deactive">Deactive</option>
-      </select>
+            className="selectpicker form-select"
+            data-live-search="true"
+            data-width="100%"
+            name="status"
+            value={formData.status ? "active" : "inactive"}
+            onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value === "active" }))}
+          >
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
         </div>
       </div>
       {/* End .col */}
@@ -252,7 +346,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button"  onClick={() => window.location.href = '/akoodeadmin/my-cities'}>Back</button>
+          <button className="btn btn1 float-start" type="button"  onClick={() => window.location.href = '/cmsadminlogin/my-cities'}>Back</button>
           <button className="btn btn2 float-end">Submit</button>
         </div>
       </div>

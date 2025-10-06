@@ -1,5 +1,4 @@
 const DietLog = require("../models/dietLog");
-const dietNutrition = require("../models/dietNutrition");
 
 // create
 const createDietLog = async (req, res) => {
@@ -14,7 +13,7 @@ const createDietLog = async (req, res) => {
       return res.status(200).json({
         status: "success",
         message: "Diet Log updated successfully",
-        data: dietNutrition,
+        data: dietLog,
         timestamp: new Date().toISOString(),
       });
     }
