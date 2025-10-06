@@ -4,7 +4,7 @@ const State = require("../../models/state");
 //get all
 const getAllCity = async (req, res) => {
   try {
-    const cities = await City.find();
+    const cities = await City.find({status: true});
     res.status(200).json({
       status: "success",
       message: "cities fetched successfully",

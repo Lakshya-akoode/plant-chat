@@ -3,7 +3,7 @@ const Blog = require("../../models/blog");
 //get all blogs
 const getAllBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find()
+    const blogs = await Blog.find({ status: true })
       .select("title description image")
       .sort({ createdAt: -1 })
       .limit(3);
