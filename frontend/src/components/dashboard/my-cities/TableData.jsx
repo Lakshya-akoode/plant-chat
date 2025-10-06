@@ -7,17 +7,38 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 // import moment from 'moment';
 import { toast } from 'react-toastify';
+import Pagination from "./Pagination";
 
 const TableData = () => {
    const [cityList, setCityList] = useState([]);
+   const [currentPage, setCurrentPage] = useState(1);
+   const [totalCount, setTotalCount] = useState(0);
+   const [totalPages, setTotalPages] = useState(0);
+   const [loading, setLoading] = useState(false);
+   const pageSize = 10;
     const router = useRouter();
   
-    const fetchCityData = async () => {
-      const response = await getCityTableData();
-      if (response && response.data) {
-        setCityList(response.data);
-      } else {
-        setCityList(response || []);
+    const fetchCityData = async (page = 1) => {
+      setLoading(true);
+      try {
+        const response = await getCityTableData(page, pageSize);
+        if (response && response.items) {
+          setCityList(response.items || []);
+          setTotalCount(response.totalCount || 0);
+          setTotalPages(response.totalPages || 0);
+          setCurrentPage(response.currentPage || 1);
+        } else {
+          setCityList([]);
+          setTotalCount(0);
+          setTotalPages(0);
+        }
+      } catch (error) {
+        console.error("Error fetching cities:", error);
+        setCityList([]);
+        setTotalCount(0);
+        setTotalPages(0);
+      } finally {
+        setLoading(false);
       }
     };
     const deleteCity = async (id) => {
@@ -29,13 +50,18 @@ const TableData = () => {
           
           // alert(data.message);
            toast.success(data.message);
-          setCityList((prevCityList) => prevCityList.filter((city) => city._id !== id));
-          //setTitle(""); // ✅ Reset input after success
+          // Refresh the current page data after deletion
+          fetchCityData(currentPage);
         } catch (error) {
           alert("Failed to delete city.");
           //setError(error.message); // ❌ Show error if request fails
         }
       };
+
+    const handlePageChange = (page) => {
+      setCurrentPage(page);
+      fetchCityData(page);
+    };
   let theadConent = [
     "City Name",
     "Country",
@@ -46,36 +72,38 @@ const TableData = () => {
   ];
   let tbodyContent = cityList?.map((item) => (
     <tr key={item._id}>
-      <td scope="row" className="align-middle">
+      <td scope="row" className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <div className="d-flex align-items-center">
-          <h4 className="mb-0">{item.name || item.title}</h4>
+          <h4 className="mb-0" style={{overflow: 'hidden', textOverflow: 'ellipsis'}}>{item.name || item.title}</h4>
         </div>
       </td>
-      <td className="align-middle">
+      <td className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <div className="d-flex align-items-center">
           <h4 className="mb-0">{item.country_name || item.countryid?.title || item.countryid?.name || '-'}</h4>
         </div>
       </td>
-      <td className="align-middle">
+      <td className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <div className="d-flex align-items-center">
           <h4 className="mb-0">{item.state_name || item.stateid?.title || item.stateid?.name || '-'}</h4>
         </div>
       </td>
-      <td className="align-middle">
+      <td className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <div className="d-flex align-items-center">
-          <h4 className="mb-0">{new Date(item.createdAt).toLocaleDateString('en-US', {
-            month: 'short',
-            day: '2-digit',
-            year: 'numeric',
-          })}</h4>
+          <h4 className="mb-0">
+            {item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-US', {
+              month: 'short',
+              day: '2-digit',
+              year: 'numeric',
+            }) : '-'}
+          </h4>
         </div>
       </td>
-      <td className="align-middle">
+      <td className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <span className={`status_tag ${item.status ? 'badge2' : 'badge'}`}>
           {item.status ? "Active" : "Inactive"}
         </span>
       </td>
-      <td className="align-middle">
+      <td className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
         <ul className="view_edit_delete_list mb0 d-flex align-items-center">
           <li
             className="list-inline-item"
@@ -102,24 +130,45 @@ const TableData = () => {
     </tr>
   ));
 useEffect(() => {
-    fetchCityData();
+    fetchCityData(1);
   }, []); 
   return (
     <>
-      <table className="table">
-        <thead className="thead-light">
-          <tr>
-            {theadConent.map((value, i) => (
-              <th scope="col" key={i}>
-                {value}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        {/* End theaad */}
+      {loading ? (
+        <div className="text-center py-4">
+          <div className="spinner-border" role="status">
+            <span className="sr-only">Loading...</span>
+          </div>
+        </div>
+      ) : (
+        <>
+          <table className="table" style={{border: 'none', borderCollapse: 'separate', borderSpacing: '0', width: '100%', tableLayout: 'fixed'}}>
+            <thead className="thead-light">
+              <tr>
+                {theadConent.map((value, i) => (
+                  <th scope="col" key={i} className="py-2 px-3 align-middle" style={{border: 'none', overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                    {value}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {/* End theaad */}
 
-        <tbody>{tbodyContent}</tbody>
-      </table>
+            <tbody>{tbodyContent}</tbody>
+          </table>
+          
+          {totalPages > 1 && (
+            <div className="mbp_pagination">
+              <Pagination
+                totalCount={totalCount}
+                pageSize={pageSize}
+                currentPage={currentPage}
+                onPageChange={handlePageChange}
+              />
+            </div>
+          )}
+        </>
+      )}
     </>
   );
 };

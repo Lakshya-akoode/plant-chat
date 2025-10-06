@@ -24,7 +24,7 @@ export const addStateAPI = async (stateData: any) => {
   };
   
 
-  export async function getStateTableData() {
+  export async function getStateTableData(page = 1, limit = 10) {
     // Fake delay
     await new Promise((resolve) => setTimeout(resolve, 10));
     
@@ -36,7 +36,7 @@ export const addStateAPI = async (stateData: any) => {
         throw new Error("User not authenticated!");
       }
 
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/state", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_API_URL}api/state?page=${page}&limit=${limit}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -50,7 +50,7 @@ export const addStateAPI = async (stateData: any) => {
       return await response.json();
     } catch (error) {
       console.error("Error fetching states:", error);
-      return []; // Return an empty array in case of an error
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 }; // Return proper structure in case of an error
     }
   }
 

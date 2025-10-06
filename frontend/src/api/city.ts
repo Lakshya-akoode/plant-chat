@@ -1,4 +1,4 @@
-export const addCityAPI = async (cityData) => {
+export const addCityAPI = async (cityData: any) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
   
@@ -24,7 +24,7 @@ export const addCityAPI = async (cityData) => {
   };
   
 
-  export async function getCityTableData() {
+  export async function getCityTableData(page = 1, limit = 10) {
     // Fake delay
     await new Promise((resolve) => setTimeout(resolve, 10));
     
@@ -36,7 +36,7 @@ export const addCityAPI = async (cityData) => {
         throw new Error("User not authenticated!");
       }
 
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/city", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_ADMIN_API_URL}api/city?page=${page}&limit=${limit}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -50,7 +50,7 @@ export const addCityAPI = async (cityData) => {
       return await response.json();
     } catch (error) {
       console.error("Error fetching cities:", error);
-      return [];
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 }; // Return proper structure in case of an error
     }
   }
 
