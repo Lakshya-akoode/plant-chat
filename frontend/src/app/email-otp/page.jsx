@@ -13,8 +13,11 @@ export default function EmailOTPPage() {
   const [loading, setLoading] = useState(false);
   
   // Get email from URL parameters (passed from signup)
-  const email = searchParams.get('email') || '';
-  const userId = searchParams.get('userId') || '';
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const email = userData.email;
+  // const email = searchParams.get('email') || '';
+  const userId = userData._id;
+  // const userId = searchParams.get('userId') || '';
 
   const handleOTPVerification = async (otpCode) => {
     setLoading(true);

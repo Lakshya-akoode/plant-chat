@@ -39,10 +39,16 @@ export const loginUserAPI = async (email: string, password: string) => {
 };
 
 export const verifyEmailOtpAPI = async (email: string, otp: string) => {
+   const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
   const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/verify-email-otp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       email,
@@ -59,10 +65,16 @@ export const verifyEmailOtpAPI = async (email: string, otp: string) => {
 };
 
 export const resendOtpAPI = async (email: string) => {
-  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/resend-otp", {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/resend-email-otp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       email

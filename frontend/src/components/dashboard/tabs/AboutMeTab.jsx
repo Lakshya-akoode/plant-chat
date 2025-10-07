@@ -3,10 +3,22 @@
 import { useState, useEffect } from 'react';
 import { getBasicidentityById } from '../../../api/frontend/basicidentity';
 import { getLocationHousingById } from '../../../api/frontend/locationhousing';
+import { getEducationOccupationById } from '../../../api/frontend/educationoccupation';
+import { getLifestyleHabitsById } from '../../../api/frontend/lifestylehabits';
+import { getDietNutritionById } from '../../../api/frontend/dietnutrition';
+import { getPlantInteractionById } from '../../../api/frontend/plantinteraction';
+import { getSocialSubstanceById } from '../../../api/frontend/socialsubstance';
+import { getTechnologyAccessById } from '../../../api/frontend/technologyaccess';
 
 const AboutMeTab = ({ userProfile }) => {
   const [basicIdentityData, setBasicIdentityData] = useState(null);
   const [locationHousingData, setLocationHousingData] = useState(null);
+  const [educationOccupationData, setEducationOccupationData] = useState(null);
+  const [lifestyleHabitsData, setLifestyleHabitsData] = useState(null);
+  const [dietNutritionData, setDietNutritionData] = useState(null);
+  const [plantInteractionData, setPlantInteractionData] = useState(null);
+  const [socialSubstanceData, setSocialSubstanceData] = useState(null);
+  const [technologyAccessData, setTechnologyAccessData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -38,6 +50,72 @@ const AboutMeTab = ({ userProfile }) => {
             console.error('Error fetching location housing data:', err);
             // Don't set error for location housing, as it might not exist yet
           }
+
+          // Fetch education occupation data
+          try {
+            const educationOccupationResponse = await getEducationOccupationById(userId);
+            if (educationOccupationResponse.status === 'success' && educationOccupationResponse.data) {
+              setEducationOccupationData(educationOccupationResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching education occupation data:', err);
+            // Don't set error for education occupation, as it might not exist yet
+          }
+
+          // Fetch lifestyle habits data
+          try {
+            const lifestyleHabitsResponse = await getLifestyleHabitsById(userId);
+            if (lifestyleHabitsResponse.status === 'success' && lifestyleHabitsResponse.data) {
+              setLifestyleHabitsData(lifestyleHabitsResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching lifestyle habits data:', err);
+            // Don't set error for lifestyle habits, as it might not exist yet
+          }
+
+          // Fetch diet nutrition data
+          try {
+            const dietNutritionResponse = await getDietNutritionById(userId);
+            if (dietNutritionResponse.status === 'success' && dietNutritionResponse.data) {
+              setDietNutritionData(dietNutritionResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching diet nutrition data:', err);
+            // Don't set error for diet nutrition, as it might not exist yet
+          }
+
+          // Fetch plant interaction data
+          try {
+            const plantInteractionResponse = await getPlantInteractionById(userId);
+            if (plantInteractionResponse.status === 'success' && plantInteractionResponse.data) {
+              setPlantInteractionData(plantInteractionResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching plant interaction data:', err);
+            // Don't set error for plant interaction, as it might not exist yet
+          }
+
+          // Fetch social substance data
+          try {
+            const socialSubstanceResponse = await getSocialSubstanceById(userId);
+            if (socialSubstanceResponse.status === 'success' && socialSubstanceResponse.data) {
+              setSocialSubstanceData(socialSubstanceResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching social substance data:', err);
+            // Don't set error for social substance, as it might not exist yet
+          }
+
+          // Fetch technology access data
+          try {
+            const technologyAccessResponse = await getTechnologyAccessById(userId);
+            if (technologyAccessResponse.status === 'success' && technologyAccessResponse.data) {
+              setTechnologyAccessData(technologyAccessResponse.data);
+            }
+          } catch (err) {
+            console.error('Error fetching technology access data:', err);
+            // Don't set error for technology access, as it might not exist yet
+          }
         }
       } catch (err) {
         console.error('Error fetching data:', err);
@@ -51,13 +129,16 @@ const AboutMeTab = ({ userProfile }) => {
   }, []);
 
   const getDemographicsData = () => {
-    if (!basicIdentityData && !locationHousingData) return {};
+    if (!basicIdentityData && !locationHousingData && !educationOccupationData && !lifestyleHabitsData && !dietNutritionData && !plantInteractionData && !socialSubstanceData && !technologyAccessData) return {};
 
     const basicIdentity = basicIdentityData || {};
     const locationHousing = locationHousingData || {};
-    const lifestyleHabits = userProfile?.lifestyleHabits || {};
-    const dietNutrition = userProfile?.dietNutrition || {};
-    const plantInteraction = userProfile?.plantInteraction || {};
+    const educationOccupation = educationOccupationData || {};
+    const lifestyleHabits = lifestyleHabitsData || {};
+    const dietNutrition = dietNutritionData || {};
+    const plantInteraction = plantInteractionData || {};
+    const socialSubstance = socialSubstanceData || {};
+    const technologyAccess = technologyAccessData || {};
 
     return {
       // Basic Demographics - Updated to match BasicIdentityTab fields
@@ -71,8 +152,15 @@ const AboutMeTab = ({ userProfile }) => {
       maritalStatusOther: basicIdentity.maritalStatusOther || '',
       numberOfChildren: basicIdentity.numberOfChildren || 'Not specified',
       agesOfChildren: Array.isArray(basicIdentity.agesOfChildren) ? basicIdentity.agesOfChildren.join(', ') : (basicIdentity.agesOfChildren || ''),
-      educationLevel: basicIdentity.educationLevel || 'Not specified',
-      occupation: basicIdentity.occupation || 'Not specified',
+      // Education & Occupation - Updated to match EducationOccupationTab fields
+      educationLevel: educationOccupation.highestEducationLevel || basicIdentity.educationLevel || 'Not specified',
+      educationLevelOther: educationOccupation.highestEducationLevelOther || '',
+      employmentStatus: educationOccupation.employmentStatus || 'Not specified',
+      employmentStatusOther: educationOccupation.employmentStatusOther || '',
+      occupation: educationOccupation.occupation || basicIdentity.occupation || 'Not specified',
+      occupationOther: educationOccupation.occupationOther || '',
+      industry: educationOccupation.industry || 'Not specified',
+      householdIncomeBracket: educationOccupation.householdIncomeBracket || 'Not specified',
       
       // Location & Housing - Updated to match LocationHousingTab fields
       country: locationHousing.country || 'Not specified',
@@ -90,23 +178,73 @@ const AboutMeTab = ({ userProfile }) => {
       petsDetails: locationHousing.petsDetails || '',
       petsOther: locationHousing.petsOther || '',
       
-      // Lifestyle
-      activityLevel: lifestyleHabits.activityLevel || 'Not specified',
-      sleepHours: lifestyleHabits.sleepHours || 'Not specified',
+      // Lifestyle & Daily Habits - Updated to match LifestyleHabitsTab fields
+      physicalActivityLevel: lifestyleHabits.physicalActivityLevel || 'Not specified',
+      exerciseFrequency: lifestyleHabits.exerciseFrequency || 'Not specified',
+      exerciseType: Array.isArray(lifestyleHabits.exerciseType) ? lifestyleHabits.exerciseType.join(', ') : (lifestyleHabits.exerciseType || 'Not specified'),
+      exerciseTypeOther: lifestyleHabits.exerciseTypeOther || '',
+      outdoorTime: lifestyleHabits.outdoorTime || 'Not specified',
+      height: lifestyleHabits.height ? `${lifestyleHabits.height.value || ''} ${lifestyleHabits.height.unit || ''}`.trim() : 'Not specified',
+      weight: lifestyleHabits.weight ? `${lifestyleHabits.weight.value || ''} ${lifestyleHabits.weight.unit || ''}`.trim() : 'Not specified',
+      sleepDuration: lifestyleHabits.sleepDuration || 'Not specified',
+      sleepQuality: lifestyleHabits.sleepQuality || 'Not specified',
       stressLevel: lifestyleHabits.stressLevel || 'Not specified',
-      socialActivity: lifestyleHabits.socialActivity || 'Not specified',
+      patienceLevel: lifestyleHabits.patienceLevel || 'Not specified',
+      workLifeBalance: lifestyleHabits.workLifeBalance || 'Not specified',
       
-      // Diet
+      // Diet & Nutrition - Updated to match DietNutritionTab fields
       dietStyle: dietNutrition.dietStyle || 'Not specified',
-      mealFrequency: dietNutrition.mealFrequency || 'Not specified',
+      dietStyleOther: dietNutrition.dietStyleOther || '',
+      primaryProteinSources: dietNutrition.primaryProteinSources || 'Not specified',
+      proteinOther: dietNutrition.proteinOther || '',
+      cookingHabits: dietNutrition.cookingHabits || 'Not specified',
+      cookingOther: dietNutrition.cookingOther || '',
+      caffeineIntake: dietNutrition.caffeineIntake || 'Not specified',
       waterIntake: dietNutrition.waterIntake || 'Not specified',
+      favoriteFoodCategories: Array.isArray(dietNutrition.favoriteFoodCategories) ? dietNutrition.favoriteFoodCategories.join(', ') : (dietNutrition.favoriteFoodCategories || 'Not specified'),
+      favoriteFoodOther: dietNutrition.favoriteFoodOther || '',
       supplementUse: dietNutrition.supplementUse || 'Not specified',
+      supplementTypes: Array.isArray(dietNutrition.supplementTypes) ? dietNutrition.supplementTypes.join(', ') : (dietNutrition.supplementTypes || ''),
+      supplementOther: dietNutrition.supplementOther || '',
       
-      // Plant Interaction
-      plantGrower: plantInteraction.plantGrower || 'Not specified',
-      herbalExtractUser: plantInteraction.herbalExtractUser || 'Not specified',
-      plantKnowledge: plantInteraction.plantKnowledge || 'Not specified',
-      gardeningExperience: plantInteraction.gardeningExperience || 'Not specified'
+      // Plant Interaction - Updated to match PlantInteractionTab fields
+      extractType: plantInteraction.extractType || 'Not specified',
+      extractTypeOther: plantInteraction.extractTypeOther || '',
+      doseSizeAndFrequency: plantInteraction.doseSizeAndFrequency || 'Not specified',
+      purpose: plantInteraction.purpose || 'Not specified',
+      purposeOther: plantInteraction.purposeOther || '',
+      preuseSymptoms: plantInteraction.preuseSymptoms || 'Not specified',
+      preuseSymptomsOther: plantInteraction.preuseSymptomsOther || '',
+      postuseSymptoms: plantInteraction.postuseSymptoms || 'Not specified',
+      postuseSymptomsOther: plantInteraction.postuseSymptomsOther || '',
+      beforeAfterDeltaScores: plantInteraction.beforeAfterDeltaScores || 'Not specified',
+      
+      // Social, Consumer & Substance Use - Updated to match SocialSubstanceTab fields
+      supportSystemStrength: socialSubstance.supportSystemStrength || 'Not specified',
+      religiousAffiliation: socialSubstance.religiousAffiliation || 'Not specified',
+      religiousOther: socialSubstance.religiousOther || '',
+      primaryTransportation: socialSubstance.primaryTransportation || 'Not specified',
+      transportOther: socialSubstance.transportOther || '',
+      accessToNature: socialSubstance.accessToNature || 'Not specified',
+      communityInvolvement: Array.isArray(socialSubstance.communityInvolvement) ? socialSubstance.communityInvolvement.join(', ') : (socialSubstance.communityInvolvement || 'Not specified'),
+      communityOther: socialSubstance.communityOther || '',
+      shopsHealthProducts: socialSubstance.shopsHealthProducts || 'Not specified',
+      healthProducts: Array.isArray(socialSubstance.healthProducts) ? socialSubstance.healthProducts.join(', ') : (socialSubstance.healthProducts || ''),
+      healthProductOther: socialSubstance.healthProductOther || '',
+      tobaccoUse: socialSubstance.tobaccoUse || 'Not specified',
+      caffeineUse: socialSubstance.caffeineUse || 'Not specified',
+      alcoholUse: socialSubstance.alcoholUse || 'Not specified',
+      recoveringAlcoholic: socialSubstance.recoveringAlcoholic || 'Not specified',
+      illicitDrugUse: socialSubstance.illicitDrugUse || 'Not specified',
+      pharmaceuticalsUse: socialSubstance.pharmaceuticalsUse || 'Not specified',
+      pharmaceuticalDependence: socialSubstance.pharmaceuticalDependence || 'Not specified',
+      addictionHistory: socialSubstance.addictionHistory || 'Not specified',
+      cannabisUse: socialSubstance.cannabisUse || 'Not specified',
+      
+      // Technology & Access - Updated to match TechnologyAccessTab fields
+      mostUsedDevice: technologyAccess.mostUsedDevice || 'Not specified',
+      internetAccessType: technologyAccess.internetAccessType || 'Not specified',
+      techComfortLevel: technologyAccess.TechComfortLevel || 'Not specified'
     };
   };
 
@@ -186,17 +324,31 @@ const AboutMeTab = ({ userProfile }) => {
       icon: '🎓',
       fields: [
         { label: 'Education Level', value: demographics.educationLevel },
-        { label: 'Occupation', value: demographics.occupation }
+        ...(demographics.educationLevelOther ? [{ label: 'Education Level (Other)', value: demographics.educationLevelOther }] : []),
+        { label: 'Employment Status', value: demographics.employmentStatus },
+        ...(demographics.employmentStatusOther ? [{ label: 'Employment Status (Other)', value: demographics.employmentStatusOther }] : []),
+        { label: 'Occupation', value: demographics.occupation },
+        ...(demographics.occupationOther ? [{ label: 'Occupation (Other)', value: demographics.occupationOther }] : []),
+        { label: 'Industry', value: demographics.industry },
+        { label: 'Household Income Bracket', value: demographics.householdIncomeBracket }
       ]
     },
     {
       title: 'Lifestyle & Habits',
       icon: '🏃‍♂️',
       fields: [
-        { label: 'Activity Level', value: demographics.activityLevel },
-        { label: 'Sleep Hours', value: demographics.sleepHours },
+        { label: 'Physical Activity Level', value: demographics.physicalActivityLevel },
+        { label: 'Exercise Frequency', value: demographics.exerciseFrequency },
+        { label: 'Exercise Type', value: demographics.exerciseType },
+        ...(demographics.exerciseTypeOther ? [{ label: 'Exercise Type (Other)', value: demographics.exerciseTypeOther }] : []),
+        { label: 'Outdoor Time', value: demographics.outdoorTime },
+        { label: 'Height', value: demographics.height },
+        { label: 'Weight', value: demographics.weight },
+        { label: 'Sleep Duration', value: demographics.sleepDuration },
+        { label: 'Sleep Quality', value: demographics.sleepQuality },
         { label: 'Stress Level', value: demographics.stressLevel },
-        { label: 'Social Activity', value: demographics.socialActivity }
+        { label: 'Patience Level', value: demographics.patienceLevel },
+        { label: 'Work-Life Balance', value: demographics.workLifeBalance }
       ]
     },
     {
@@ -204,19 +356,69 @@ const AboutMeTab = ({ userProfile }) => {
       icon: '🥗',
       fields: [
         { label: 'Diet Style', value: demographics.dietStyle },
-        { label: 'Meal Frequency', value: demographics.mealFrequency },
+        ...(demographics.dietStyleOther ? [{ label: 'Diet Style (Other)', value: demographics.dietStyleOther }] : []),
+        { label: 'Primary Protein Sources', value: demographics.primaryProteinSources },
+        ...(demographics.proteinOther ? [{ label: 'Protein Sources (Other)', value: demographics.proteinOther }] : []),
+        { label: 'Cooking Habits', value: demographics.cookingHabits },
+        ...(demographics.cookingOther ? [{ label: 'Cooking Habits (Other)', value: demographics.cookingOther }] : []),
+        { label: 'Caffeine Intake', value: demographics.caffeineIntake },
         { label: 'Water Intake', value: demographics.waterIntake },
-        { label: 'Supplement Use', value: demographics.supplementUse }
+        { label: 'Favorite Food Categories', value: demographics.favoriteFoodCategories },
+        ...(demographics.favoriteFoodOther ? [{ label: 'Favorite Food (Other)', value: demographics.favoriteFoodOther }] : []),
+        { label: 'Supplement Use', value: demographics.supplementUse },
+        ...(demographics.supplementTypes ? [{ label: 'Supplement Types', value: demographics.supplementTypes }] : []),
+        ...(demographics.supplementOther ? [{ label: 'Supplement (Other)', value: demographics.supplementOther }] : [])
       ]
     },
     {
       title: 'Plant Interaction',
       icon: '🌱',
       fields: [
-        { label: 'Plant Grower', value: demographics.plantGrower },
-        { label: 'Herbal Extract User', value: demographics.herbalExtractUser },
-        { label: 'Plant Knowledge', value: demographics.plantKnowledge },
-        { label: 'Gardening Experience', value: demographics.gardeningExperience }
+        { label: 'Extract Type', value: demographics.extractType },
+        ...(demographics.extractTypeOther ? [{ label: 'Extract Type (Other)', value: demographics.extractTypeOther }] : []),
+        { label: 'Dose Size and Frequency', value: demographics.doseSizeAndFrequency },
+        { label: 'Purpose', value: demographics.purpose },
+        ...(demographics.purposeOther ? [{ label: 'Purpose (Other)', value: demographics.purposeOther }] : []),
+        { label: 'Pre-use Symptoms', value: demographics.preuseSymptoms },
+        ...(demographics.preuseSymptomsOther ? [{ label: 'Pre-use Symptoms (Other)', value: demographics.preuseSymptomsOther }] : []),
+        { label: 'Post-use Symptoms', value: demographics.postuseSymptoms },
+        ...(demographics.postuseSymptomsOther ? [{ label: 'Post-use Symptoms (Other)', value: demographics.postuseSymptomsOther }] : []),
+        { label: 'Before/After Delta Scores', value: demographics.beforeAfterDeltaScores }
+      ]
+    },
+    {
+      title: 'Social, Consumer & Substance Use Behavior',
+      icon: '👥',
+      fields: [
+        { label: 'Support System Strength', value: demographics.supportSystemStrength },
+        { label: 'Religious Affiliation', value: demographics.religiousAffiliation },
+        ...(demographics.religiousOther ? [{ label: 'Religious Affiliation (Other)', value: demographics.religiousOther }] : []),
+        { label: 'Primary Transportation', value: demographics.primaryTransportation },
+        ...(demographics.transportOther ? [{ label: 'Transportation (Other)', value: demographics.transportOther }] : []),
+        { label: 'Access to Nature', value: demographics.accessToNature },
+        { label: 'Community Involvement', value: demographics.communityInvolvement },
+        ...(demographics.communityOther ? [{ label: 'Community Involvement (Other)', value: demographics.communityOther }] : []),
+        { label: 'Shops Health Products', value: demographics.shopsHealthProducts },
+        ...(demographics.healthProducts ? [{ label: 'Health Products', value: demographics.healthProducts }] : []),
+        ...(demographics.healthProductOther ? [{ label: 'Health Products (Other)', value: demographics.healthProductOther }] : []),
+        { label: 'Tobacco Use', value: demographics.tobaccoUse },
+        { label: 'Caffeine Use', value: demographics.caffeineUse },
+        { label: 'Alcohol Use', value: demographics.alcoholUse },
+        { label: 'Recovering Alcoholic', value: demographics.recoveringAlcoholic },
+        { label: 'Illicit Drug Use', value: demographics.illicitDrugUse },
+        { label: 'Pharmaceuticals Use', value: demographics.pharmaceuticalsUse },
+        { label: 'Pharmaceutical Dependence', value: demographics.pharmaceuticalDependence },
+        { label: 'Addiction History', value: demographics.addictionHistory },
+        { label: 'Cannabis Use', value: demographics.cannabisUse }
+      ]
+    },
+    {
+      title: 'Technology & Access',
+      icon: '💻',
+      fields: [
+        { label: 'Most Used Device', value: demographics.mostUsedDevice },
+        { label: 'Internet Access Type', value: demographics.internetAccessType },
+        { label: 'Technology Comfort Level', value: demographics.techComfortLevel }
       ]
     }
   ];
