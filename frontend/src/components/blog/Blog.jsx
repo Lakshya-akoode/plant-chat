@@ -84,47 +84,53 @@ export default function Blog() {
   return (
     <section className="blog-section" style={{ 
       background: 'white',
-      padding: '80px 0',
+      padding: '0',
       minHeight: '100vh'
     }}>
-      <div className="container">
-        {/* Hero Section */}
-        <div className="text-center mb-5">
-          <div style={{
-            display: 'inline-block',
-            backgroundColor: '#f8f9fa',
-            color: '#6c757d',
-            padding: '8px 16px',
-            borderRadius: '20px',
-            fontSize: '0.9rem',
-            fontWeight: '500',
-            marginBottom: '20px'
-          }}>
-            Blog
+      {/* Hero Section with Green Background */}
+      <div style={{
+        // background: 'linear-gradient(135deg,rgba(10, 168, 47, 0.96) 100%, #20c997 0%)',
+        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(0, 100, 0, 0.8) 100%), url("/img/plant-leaf-forest.svg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed',
+        padding: '120px 0 80px',
+        position: 'relative'
+        // padding: '80px 0',
+        // color: 'white'
+      }}>
+        <div className="container">
+          <div className="text-center">
+            <h1 style={{
+              fontSize: 'clamp(2.5rem, 8vw, 4rem)',
+              fontWeight: 'bold',
+              color: 'white',
+              marginBottom: '20px',
+              letterSpacing: '-0.02em',
+              textShadow: '0 2px 4px rgba(0,0,0,0.1)'
+            }}>
+              Insight and Updates
+            </h1>
+            <p style={{
+              fontSize: 'clamp(1rem, 4vw, 1.2rem)',
+              color: 'rgba(255, 255, 255, 0.9)',
+              maxWidth: '800px',
+              margin: '0 auto',
+              lineHeight: '1.6',
+              textShadow: '0 1px 2px rgba(0,0,0,0.1)'
+            }}>
+              A collection of hand-picked articles for plant enthusiasts, by plant enthusiasts. 
+              Deep dives, insights, and honest advice to navigate the plant-based lifestyle.
+            </p>
           </div>
-          <h1 style={{
-            fontSize: 'clamp(2.5rem, 8vw, 4rem)',
-            fontWeight: 'bold',
-            color: '#333',
-            marginBottom: '20px',
-            letterSpacing: '-0.02em'
-          }}>
-            Insight and Updates
-          </h1>
-          <p style={{
-            fontSize: 'clamp(1rem, 4vw, 1.2rem)',
-            color: '#666',
-            maxWidth: '800px',
-            margin: '0 auto',
-            lineHeight: '1.6'
-          }}>
-            A collection of hand-picked articles for plant enthusiasts, by plant enthusiasts. 
-            Deep dives, insights, and honest advice to navigate the plant-based lifestyle.
-          </p>
         </div>
+      </div>
+
+      {/* Main Content Section */}
+      <div className="container" style={{ padding: '80px 0' }}>
 
         {/* All Articles Section */}
-        <div className="mt-5">
+        <div>
           <div className="row">
             <div className="col-lg-8">
               <h2 style={{
