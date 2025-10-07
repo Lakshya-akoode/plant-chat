@@ -16,17 +16,20 @@ export default function HowToUse() {
   }, []);
 
   return (
-    <main className="main">
+    <main className="main" style={{ marginBottom: 0, paddingBottom: 0 }}>
       <Header />
       
       {/* Hero Section */}
       <section className="hero-section" style={{
-        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(0, 100, 0, 0.8) 100%), url("/img/plant-leaf-forest.svg")',
+        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.4) 0%, rgba(0, 100, 0, 0.3) 100%), url("/img/plant-science.webp")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
         padding: '120px 0 80px',
-        position: 'relative'
+        position: 'relative',
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center'
       }}>
         <div className="container">
           <div className="row justify-content-center text-center">
@@ -38,16 +41,20 @@ export default function HowToUse() {
                   color: '#ffffff',
                   marginBottom: '1.5rem',
                   fontFamily: 'var(--accent-font)',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.3)'
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
+                  lineHeight: '1.2'
                 }}>
                   How To Use PlantChat®
                 </h1>
                 <p className="hero-subtitle" style={{
-                  fontSize: '1.25rem',
-                  color: '#f0f8f0',
+                  fontSize: '1.3rem',
+                  color: '#ffffff',
                   marginBottom: '2rem',
                   lineHeight: '1.6',
-                  fontWeight: '400'
+                  fontWeight: '400',
+                  textShadow: '0 2px 4px rgba(0,0,0,0.4)',
+                  maxWidth: '700px',
+                  margin: '0 auto 2rem'
                 }}>
                   Your comprehensive guide to maximizing plant-based wellness with our AI-powered platform
                 </p>
@@ -495,7 +502,7 @@ export default function HowToUse() {
       </section>
 
       {/* FAQ Section */}
-      <section className="faq-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
+      {/* <section className="faq-section sec-pad" style={{ backgroundColor: '#f8f9fa', marginBottom: 0, paddingBottom: '50px' }}>
         <div className="container">
           <div className="row">
             <div className="col-lg-12 text-center mb-5">
@@ -685,10 +692,115 @@ export default function HowToUse() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+
+
+        {/* <!-- Page FAQs Catagery Start --> */}
+                    <div className="page-faqs-catagery">
+                        {/* <!-- FAQs section start --> */}
+                        <div className="page-single-faqs page-faq-accordion" id="faq_1">
+                            <div className="section-title">
+                                <h2 className="text-anime-style-2" data-cursor="-opaque">Treatment <span>options</span></h2>
+                            </div>
+                            {/* <!-- FAQ Accordion Start --> */}
+                            <div className="faq-accordion" id="accordion">
+                                {/* <!-- FAQ Item Start --> */}
+                                <div className="accordion-item wow fadeInUp">
+                                    <h2 className="accordion-header" id="heading1">
+                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                            What dermatology treatments do you offer?
+                                        </button>                                                                                                                                                                                                                                                                                                                                                            
+                                    </h2>
+                                    <div id="collapse1" className="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#accordion">
+                                        <div className="accordion-body">
+                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* <!-- FAQ Item End --> */}
+
+                                {/* <!-- FAQ Item Start --> */}
+                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.2s">
+                                    <h2 className="accordion-header" id="heading2">
+                                        <button className="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                            How do I know which treatment is right for me?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse2" className="accordion-collapse collapse show" aria-labelledby="heading2" data-bs-parent="#accordion">
+                                        <div className="accordion-body">
+                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* <!-- FAQ Item End --> */}
+
+                                {/* <!-- FAQ Item Start --> */}
+                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.4s">
+                                    <h2 className="accordion-header" id="heading3">
+                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                            Are the treatments safe for all skin types?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse3" className="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#accordion">
+                                        <div className="accordion-body">
+                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* <!-- FAQ Item End --> */}
+
+                                {/* <!-- FAQ Item Start --> */}
+                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.6s">
+                                    <h2 className="accordion-header" id="heading4">
+                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                            How long does a typical treatment session take?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse4" className="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#accordion">
+                                        <div className="accordion-body">
+                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* <!-- FAQ Item End --> */}
+
+                                {/* <!-- FAQ Item Start --> */}
+                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.8s">
+                                    <h2 className="accordion-header" id="heading5">
+                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                            What is the recovery time after a procedure?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse5" className="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#accordion">
+                                        <div className="accordion-body">
+                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {/* <!-- FAQ Item End --> */}
+                            </div>
+                            {/* <!-- FAQ Accordion End --> */}
+                        </div>
+                    </div>
+                        {/* <!-- FAQs section End --> */}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
       {/* CTA Section */}
-      <section className="cta-section sec-pad" style={{
+      {/* <section className="cta-section sec-pad" style={{
         background: 'linear-gradient(135deg, #228b22 0%, #32cd32 100%)',
         color: '#ffffff'
       }}>
@@ -745,7 +857,7 @@ export default function HowToUse() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <Footer />
     </main>
