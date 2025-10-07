@@ -29,13 +29,13 @@ export default function Header() {
             <div className={`navbar-collapse main-menu ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
               <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto" id="menu">
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Home</a></li> 
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">How to Use</a></li>       
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">About</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/">Home</a></li> 
+                  <li className="nav-item"><a className="nav-link" href="/how-to-use">How to Use</a></li>       
+                  <li className="nav-item"><a className="nav-link" href="/about">About</a></li>
                   
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Research Mission</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/research-mission">Research Mission</a></li>
                   <li className="nav-item"><a className="nav-link" href="/blog">PC News Blog</a></li>
-                  <li className="nav-item"><a className="nav-link" href="javascript:void(0)">Advanced Education</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/advanced-education">Advanced Education</a></li>
                  
                   <li className="nav-item"><a className="nav-link" href="/contact-us">Contact</a></li>         
                 </ul>

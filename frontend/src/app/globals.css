@@ -246,3 +246,139 @@
     max-width: 120px;
   }
 }
+
+/* How To Use Page Styles */
+.step-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+.faq-item:hover {
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* About Page Styles */
+.value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* Research Mission Page Styles */
+.research-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.process-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.publication-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+/* Advanced Education Page Styles */
+.program-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.curriculum-module:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+.faculty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cta-buttons .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Smooth transitions for all interactive elements */
+.step-card,
+.feature-card,
+.faq-item,
+.value-card,
+.team-card,
+.research-card,
+.process-card,
+.publication-card,
+.program-card,
+.curriculum-module,
+.faculty-card,
+.btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive adjustments for How To Use, About, Research Mission, and Advanced Education pages */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem !important;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem !important;
+  }
+  
+  .section-title {
+    font-size: 2rem !important;
+  }
+  
+  .step-card,
+  .feature-card,
+  .value-card,
+  .team-card,
+  .research-card,
+  .process-card,
+  .publication-card,
+  .program-card,
+  .curriculum-module,
+  .faculty-card {
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons .btn {
+    display: block !important;
+    margin: 0.5rem auto !important;
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .mission-stats .stat-item,
+  .research-stats .stat-item,
+  .education-stats .stat-item {
+    margin-bottom: 1.5rem;
+  }
+  
+  .publication-meta {
+    flex-direction: column !important;
+    gap: 0.5rem;
+    text-align: center !important;
+  }
+  
+  .module-credits {
+    text-align: center !important;
+    margin-top: 1rem;
+  }
+}
