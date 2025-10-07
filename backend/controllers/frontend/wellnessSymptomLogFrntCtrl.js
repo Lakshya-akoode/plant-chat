@@ -1,4 +1,5 @@
 const WellnessSymptomLog = require("../../models/wellnessSymptomLog");
+const WellnessSymptomLogHistory = require("../../models/wellnessSymptomLogHistory");
 
 // create
 const createWellnessSymptomLog = async (req, res) => {
@@ -7,10 +8,18 @@ const createWellnessSymptomLog = async (req, res) => {
 
     let wellnessSymptomLog = await WellnessSymptomLog.findOne({ userId });
     if (wellnessSymptomLog) {
+      const oldData = wellnessSymptomLog.toObject();
+      delete oldData._id;
+      await WellnessSymptomLogHistory.create({
+        ...oldData,
+      });
+
       wellnessSymptomLog = await WellnessSymptomLog.findOneAndUpdate(
         { userId },
         req.body,
-        { new: true }
+        {
+          new: true,
+        }
       );
       return res.status(200).json({
         status: "success",
