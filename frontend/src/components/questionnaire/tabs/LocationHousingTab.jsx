@@ -34,11 +34,14 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
   const [selectedState, setSelectedState] = useState("");
   const [cities, setCities] = useState([]);
   const [selectedCity, setSelectedCity] = useState("");
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
+      // console.log("data eati")
+      // console.log(data)
       setFormData(data);
       setSelectedCountry(data.country || '');
-      setSelectedState(data.state || '');
+      setSelectedState(data.stateOrProvince || '');
       setSelectedCity(data.city || '');
     }
   }, [data]);
@@ -73,11 +76,21 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
   };
 
   const handleCountryChange = async (e) => {
-    const countryId = e.target.key;
-    setSelectedCountry(countryId);
+    const selectedValue = e.target.value;
+    const selectedOption = e.target.options[e.target.selectedIndex];
+    const dataId = selectedOption.getAttribute('data-id');
+    
+    // Use data-id if available, otherwise use the value
+    const countryId = dataId || selectedValue;
+    
+    // console.log("selected value:", selectedValue);
+    // console.log("data-id:", dataId);
+    // console.log("selected countryId:", countryId);
+    
+    setSelectedCountry(selectedValue);
     setFormData(prev => ({
       ...prev,
-      country: countryId,
+      country: selectedValue,
       state: '',
       city: ''
     }));
@@ -86,10 +99,10 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     setStates([]);
     setCities([]);
 
-    if (countryId) {
+    if (dataId) {
       try {
-        const response = await getStateByCountryTableData(countryId);
-        setStates(response || []);
+        const response = await getStateByCountryTableData(dataId);
+        setStates(response.data || []);
       } catch (err) {
         console.error("Error fetching states:", err);
       }
@@ -98,6 +111,8 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
 
   const handleStateChange = async (e) => {
     const stateId = e.target.value;
+    const selectedOption = e.target.options[e.target.selectedIndex];
+    const dataId = selectedOption.getAttribute('data-id');
     setSelectedState(stateId);
     setFormData(prev => ({
       ...prev,
@@ -107,10 +122,10 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     setSelectedCity('');
     setCities([]);
 
-    if (stateId) {
+    if (dataId) {
       try {
-        const response = await getCityByStateTableData(stateId);
-        setCities(response || []);
+        const response = await getCityByStateTableData(dataId);
+        setCities(response.data || []);
       } catch (err) {
         console.error("Error fetching cities:", err);
       }
@@ -180,42 +195,65 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     e.preventDefault();
     
     if (validateForm()) {
+      setLoading(true);
       try {
-        
         const userData = JSON.parse(localStorage.getItem("user") || "{}");
         const userId = userData._id;
-        
+         
         // Create data object for API submission
-        const apiData = {
-          userId: userId,
-          country: selectedCountry,
-          stateOrProvince: selectedState,
-          city: selectedCity,
-          zipCode: formData.zipCode,
-          livingEnvironment: formData.livingEnvironment,
-          livingEnvironmentOther: formData.livingEnvironmentOther,
-          housingType: formData.housingType,
-          housingTypeOther: formData.housingTypeOther,
-          homeOwnership: formData.homeOwnership,
-          homeOwnershipOther: formData.homeOwnershipOther,
-          householdSize: parseInt(formData.householdSize) || 0,
-          petsInHousehold: formData.petsInHousehold || '',
-          petsDetails: formData.petsDetails || '',
-          petsOther: formData.petsOther || '',
-          locationHousingCompleted: true
-        };
+        // const apiData = {
+        //   userId: userId,
+        //   country: selectedCountry,
+        //   stateOrProvince: selectedState,
+        //   city: selectedCity,
+        //   zipCode: formData.zipCode,
+        //   livingEnvironment: formData.livingEnvironment,
+        //   livingEnvironmentOther: formData.livingEnvironmentOther,
+        //   housingType: formData.housingType,
+        //   housingTypeOther: formData.housingTypeOther,
+        //   homeOwnership: formData.homeOwnership,
+        //   homeOwnershipOther: formData.homeOwnershipOther,
+        //   householdSize: parseInt(formData.householdSize) || 0,
+        //   petsInHousehold: formData.petsInHousehold || '',
+        //   petsDetails: formData.petsDetails || '',
+        //   petsOther: formData.petsOther || '',
+        //   locationHousingCompleted: true
+        // };
+        const apiFormData = new FormData();
+        apiFormData.append('userId', userId);
+        apiFormData.append('country', selectedCountry);
+        apiFormData.append('stateOrProvince', selectedState);
+        apiFormData.append('city', selectedCity);
+        apiFormData.append('zipCode', formData.zipCode);
+        apiFormData.append('livingEnvironment', formData.livingEnvironment);
+        apiFormData.append('livingEnvironmentOther', formData.livingEnvironmentOther);
+        apiFormData.append('housingType', formData.housingType);
+        apiFormData.append('housingTypeOther', formData.housingTypeOther);
+        apiFormData.append('homeOwnership', formData.homeOwnership);
+        apiFormData.append('homeOwnershipOther', formData.homeOwnershipOther);
+        apiFormData.append('householdSize', parseInt(formData.householdSize) || 0);
+        apiFormData.append('petsInHousehold', formData.petsInHousehold || '');
+        apiFormData.append('petsDetails', formData.petsDetails || '');
+        apiFormData.append('petsOther', formData.petsOther || '');
+        apiFormData.append('locationHousingCompleted', true);
+
+        console.log('API Data:', apiFormData);
         
-        console.log('API Data:', apiData);
-        
-        const response = await addLocationHousingAPI(apiData);
+        const response = await addLocationHousingAPI(apiFormData);
         console.log('API Response:', response);
-        onNext(formData);
-      toast.success('Location & Housing information saved!');
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Location & Housing information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
       } catch (error) {
         console.error('Error saving location & housing:', error);
+        toast.error(error.message || 'Failed to save Location & Housing information. Please try again.');
+      } finally {
+        setLoading(false);
       }
-    
-      
     } else {
       toast.error('Please fill in all required fields');
     }
@@ -279,7 +317,7 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
             >
                   <option value="">Select Country</option>
                   {countries?.map((country) => (
-                    <option key={country.id} value={country._id}>
+                    <option key={country.id} value={country._id} data-id={country.id}>
                       {country.name}
                     </option>
                   ))}
@@ -298,7 +336,7 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
             >
               <option value="">Select State / Province</option>
               {states?.map((state) => (
-                <option key={state._id} value={state._id}>
+                <option key={state._id} value={state._id} data-id={state.id}>
                   {state.name}
                 </option>
               ))}

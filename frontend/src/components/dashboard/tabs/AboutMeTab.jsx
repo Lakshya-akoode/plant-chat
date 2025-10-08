@@ -35,6 +35,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (basicIdentityResponse.status === 'success' && basicIdentityResponse.data) {
               setBasicIdentityData(basicIdentityResponse.data);
             }
+            console.log("basicIdentityResponse");
+            console.log(basicIdentityResponse.data.basicIdentityCompleted);
           } catch (err) {
             console.error('Error fetching basic identity data:', err);
             // Don't set error for basic identity, as it might not exist yet
@@ -46,6 +48,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (locationHousingResponse.status === 'success' && locationHousingResponse.data) {
               setLocationHousingData(locationHousingResponse.data);
             }
+            console.log("locationHousingResponse");
+            console.log(locationHousingResponse.data.locationHousingCompleted);
           } catch (err) {
             console.error('Error fetching location housing data:', err);
             // Don't set error for location housing, as it might not exist yet
@@ -57,6 +61,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (educationOccupationResponse.status === 'success' && educationOccupationResponse.data) {
               setEducationOccupationData(educationOccupationResponse.data);
             }
+            console.log("educationOccupationResponse");
+            console.log(educationOccupationResponse.data.educationOccupationCompleted);
           } catch (err) {
             console.error('Error fetching education occupation data:', err);
             // Don't set error for education occupation, as it might not exist yet
@@ -68,6 +74,9 @@ const AboutMeTab = ({ userProfile }) => {
             if (lifestyleHabitsResponse.status === 'success' && lifestyleHabitsResponse.data) {
               setLifestyleHabitsData(lifestyleHabitsResponse.data);
             }
+            console.log("lifestyleHabitsResponse");
+            console.log(lifestyleHabitsResponse.data);
+            console.log(lifestyleHabitsResponse.data.LifestyleAndDailyHabitsCompleted);
           } catch (err) {
             console.error('Error fetching lifestyle habits data:', err);
             // Don't set error for lifestyle habits, as it might not exist yet
@@ -79,6 +88,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (dietNutritionResponse.status === 'success' && dietNutritionResponse.data) {
               setDietNutritionData(dietNutritionResponse.data);
             }
+            console.log("dietNutritionResponse");
+            console.log(dietNutritionResponse.data.dietNutritionCompleted);
           } catch (err) {
             console.error('Error fetching diet nutrition data:', err);
             // Don't set error for diet nutrition, as it might not exist yet
@@ -90,6 +101,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (plantInteractionResponse.status === 'success' && plantInteractionResponse.data) {
               setPlantInteractionData(plantInteractionResponse.data);
             }
+            console.log("plantInteractionResponse");
+            console.log(plantInteractionResponse.data.plantInteractionCompleted);
           } catch (err) {
             console.error('Error fetching plant interaction data:', err);
             // Don't set error for plant interaction, as it might not exist yet
@@ -101,6 +114,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (socialSubstanceResponse.status === 'success' && socialSubstanceResponse.data) {
               setSocialSubstanceData(socialSubstanceResponse.data);
             }
+            console.log("socialSubstanceResponse");
+            console.log(socialSubstanceResponse.data.socialConsumerSubstanceUseCompleted);
           } catch (err) {
             console.error('Error fetching social substance data:', err);
             // Don't set error for social substance, as it might not exist yet
@@ -112,6 +127,8 @@ const AboutMeTab = ({ userProfile }) => {
             if (technologyAccessResponse.status === 'success' && technologyAccessResponse.data) {
               setTechnologyAccessData(technologyAccessResponse.data);
             }
+            console.log("technologyAccessResponse");
+            console.log(technologyAccessResponse.data.technologyAndAccessCompleted);
           } catch (err) {
             console.error('Error fetching technology access data:', err);
             // Don't set error for technology access, as it might not exist yet
@@ -152,8 +169,10 @@ const AboutMeTab = ({ userProfile }) => {
       maritalStatusOther: basicIdentity.maritalStatusOther || '',
       numberOfChildren: basicIdentity.numberOfChildren || 'Not specified',
       agesOfChildren: Array.isArray(basicIdentity.agesOfChildren) ? basicIdentity.agesOfChildren.join(', ') : (basicIdentity.agesOfChildren || ''),
+      basicIdentityCompleted: basicIdentity.basicIdentityCompleted || false,
+
       // Education & Occupation - Updated to match EducationOccupationTab fields
-      educationLevel: educationOccupation.highestEducationLevel || basicIdentity.educationLevel || 'Not specified',
+      educationLevel: educationOccupation.highestEducationLevel  || 'Not specified',
       educationLevelOther: educationOccupation.highestEducationLevelOther || '',
       employmentStatus: educationOccupation.employmentStatus || 'Not specified',
       employmentStatusOther: educationOccupation.employmentStatusOther || '',
@@ -161,6 +180,8 @@ const AboutMeTab = ({ userProfile }) => {
       occupationOther: educationOccupation.occupationOther || '',
       industry: educationOccupation.industry || 'Not specified',
       householdIncomeBracket: educationOccupation.householdIncomeBracket || 'Not specified',
+      educationOccupationCompleted: educationOccupation.educationOccupationCompleted || false,
+     
       
       // Location & Housing - Updated to match LocationHousingTab fields
       country: locationHousing.country || 'Not specified',
@@ -177,6 +198,7 @@ const AboutMeTab = ({ userProfile }) => {
       petsInHousehold: locationHousing.petsInHousehold || 'Not specified',
       petsDetails: locationHousing.petsDetails || '',
       petsOther: locationHousing.petsOther || '',
+      locationHousingCompleted: locationHousing.locationHousingCompleted || false,
       
       // Lifestyle & Daily Habits - Updated to match LifestyleHabitsTab fields
       physicalActivityLevel: lifestyleHabits.physicalActivityLevel || 'Not specified',
@@ -191,6 +213,7 @@ const AboutMeTab = ({ userProfile }) => {
       stressLevel: lifestyleHabits.stressLevel || 'Not specified',
       patienceLevel: lifestyleHabits.patienceLevel || 'Not specified',
       workLifeBalance: lifestyleHabits.workLifeBalance || 'Not specified',
+      LifestyleAndDailyHabitsCompleted: lifestyleHabits.LifestyleAndDailyHabitsCompleted || false,
       
       // Diet & Nutrition - Updated to match DietNutritionTab fields
       dietStyle: dietNutrition.dietStyle || 'Not specified',
@@ -206,18 +229,27 @@ const AboutMeTab = ({ userProfile }) => {
       supplementUse: dietNutrition.supplementUse || 'Not specified',
       supplementTypes: Array.isArray(dietNutrition.supplementTypes) ? dietNutrition.supplementTypes.join(', ') : (dietNutrition.supplementTypes || ''),
       supplementOther: dietNutrition.supplementOther || '',
+      dietNutritionCompleted: dietNutrition.dietNutritionCompleted || false,
       
-      // Plant Interaction - Updated to match PlantInteractionTab fields
-      extractType: plantInteraction.extractType || 'Not specified',
-      extractTypeOther: plantInteraction.extractTypeOther || '',
-      doseSizeAndFrequency: plantInteraction.doseSizeAndFrequency || 'Not specified',
-      purpose: plantInteraction.purpose || 'Not specified',
-      purposeOther: plantInteraction.purposeOther || '',
-      preuseSymptoms: plantInteraction.preuseSymptoms || 'Not specified',
-      preuseSymptomsOther: plantInteraction.preuseSymptomsOther || '',
-      postuseSymptoms: plantInteraction.postuseSymptoms || 'Not specified',
-      postuseSymptomsOther: plantInteraction.postuseSymptomsOther || '',
-      beforeAfterDeltaScores: plantInteraction.beforeAfterDeltaScores || 'Not specified',
+      // Plant Interaction - Updated to match PlantInteraction schema
+      growPlants: plantInteraction.growPlants || 'Not specified',
+      plantTypes: Array.isArray(plantInteraction.plantTypes) ? plantInteraction.plantTypes.join(', ') : (plantInteraction.plantTypes || 'Not specified'),
+      plantOther: plantInteraction.plantOther || '',
+      usePlantExtracts: plantInteraction.usePlantExtracts || 'Not specified',
+      extractTypes: Array.isArray(plantInteraction.extractTypes) ? plantInteraction.extractTypes.join(', ') : (plantInteraction.extractTypes || 'Not specified'),
+      extractOther: plantInteraction.extractOther || '',
+      therapeuticUse: plantInteraction.therapeuticUse || 'Not specified',
+      therapeuticFocus: plantInteraction.therapeuticFocus || 'Not specified',
+      therapeuticOther: plantInteraction.therapeuticOther || '',
+      recreationalUse: plantInteraction.recreationalUse || 'Not specified',
+      recreationalType: plantInteraction.recreationalType || 'Not specified',
+      recreationalOther: plantInteraction.recreationalOther || '',
+      frequencyOfUse: plantInteraction.frequencyOfUse || 'Not specified',
+      methodsOfUse: Array.isArray(plantInteraction.methodsOfUse) ? plantInteraction.methodsOfUse.join(', ') : (plantInteraction.methodsOfUse || 'Not specified'),
+      methodOther: plantInteraction.methodOther || '',
+      sourceOfExtracts: plantInteraction.sourceOfExtracts || 'Not specified',
+      sourceOther: plantInteraction.sourceOther || '',
+      plantInteractionCompleted: plantInteraction.plantInteractionCompleted || false,
       
       // Social, Consumer & Substance Use - Updated to match SocialSubstanceTab fields
       supportSystemStrength: socialSubstance.supportSystemStrength || 'Not specified',
@@ -240,15 +272,32 @@ const AboutMeTab = ({ userProfile }) => {
       pharmaceuticalDependence: socialSubstance.pharmaceuticalDependence || 'Not specified',
       addictionHistory: socialSubstance.addictionHistory || 'Not specified',
       cannabisUse: socialSubstance.cannabisUse || 'Not specified',
-      
+      socialConsumerSubstanceUseCompleted: socialSubstance.socialConsumerSubstanceUseCompleted || false,
       // Technology & Access - Updated to match TechnologyAccessTab fields
       mostUsedDevice: technologyAccess.mostUsedDevice || 'Not specified',
       internetAccessType: technologyAccess.internetAccessType || 'Not specified',
-      techComfortLevel: technologyAccess.TechComfortLevel || 'Not specified'
+      techComfortLevel: technologyAccess.TechComfortLevel || 'Not specified',
+      technologyAndAccessCompleted: technologyAccess.technologyAndAccessCompleted || false,
     };
   };
 
   const demographics = getDemographicsData();
+  const keys = [
+    'dietNutritionCompleted',
+    'educationOccupationCompleted',
+    'LifestyleAndDailyHabitsCompleted',
+    'plantInteractionCompleted',
+    'technologyAndAccessCompleted',
+    'socialConsumerSubstanceUseCompleted',
+    'locationHousingCompleted',
+    'basicIdentityCompleted'
+  ];
+  const trueCount = keys.filter(key =>  demographics[key] === true).length;
+  console.log(trueCount);
+  console.log("trueCount");
+  console.log(keys.length);
+  console.log("keys.length");
+const percentage = (trueCount / keys.length) * 100;
 
   if (loading) {
     return (
@@ -374,16 +423,31 @@ const AboutMeTab = ({ userProfile }) => {
       title: 'Plant Interaction',
       icon: '🌱',
       fields: [
-        { label: 'Extract Type', value: demographics.extractType },
-        ...(demographics.extractTypeOther ? [{ label: 'Extract Type (Other)', value: demographics.extractTypeOther }] : []),
-        { label: 'Dose Size and Frequency', value: demographics.doseSizeAndFrequency },
-        { label: 'Purpose', value: demographics.purpose },
-        ...(demographics.purposeOther ? [{ label: 'Purpose (Other)', value: demographics.purposeOther }] : []),
-        { label: 'Pre-use Symptoms', value: demographics.preuseSymptoms },
-        ...(demographics.preuseSymptomsOther ? [{ label: 'Pre-use Symptoms (Other)', value: demographics.preuseSymptomsOther }] : []),
-        { label: 'Post-use Symptoms', value: demographics.postuseSymptoms },
-        ...(demographics.postuseSymptomsOther ? [{ label: 'Post-use Symptoms (Other)', value: demographics.postuseSymptomsOther }] : []),
-        { label: 'Before/After Delta Scores', value: demographics.beforeAfterDeltaScores }
+        { label: 'Do you grow plants?', value: demographics.growPlants },
+        ...(demographics.growPlants === 'Yes' ? [
+          { label: 'Plant Types', value: demographics.plantTypes },
+          ...(demographics.plantOther ? [{ label: 'Plant Types (Other)', value: demographics.plantOther }] : [])
+        ] : []),
+        { label: 'Do you use plant extracts?', value: demographics.usePlantExtracts },
+        ...(demographics.usePlantExtracts === 'Yes' ? [
+          { label: 'Extract Types', value: demographics.extractTypes },
+          ...(demographics.extractOther ? [{ label: 'Extract Types (Other)', value: demographics.extractOther }] : []),
+          { label: 'Therapeutic Use', value: demographics.therapeuticUse },
+          ...(demographics.therapeuticUse === 'Yes' ? [
+            { label: 'Therapeutic Focus', value: demographics.therapeuticFocus },
+            ...(demographics.therapeuticOther ? [{ label: 'Therapeutic Focus (Other)', value: demographics.therapeuticOther }] : [])
+          ] : []),
+          { label: 'Recreational Use', value: demographics.recreationalUse },
+          ...(demographics.recreationalUse === 'Yes' ? [
+            { label: 'Recreational Type', value: demographics.recreationalType },
+            ...(demographics.recreationalOther ? [{ label: 'Recreational Type (Other)', value: demographics.recreationalOther }] : [])
+          ] : []),
+          { label: 'Frequency of Use', value: demographics.frequencyOfUse },
+          { label: 'Methods of Use', value: demographics.methodsOfUse },
+          ...(demographics.methodOther ? [{ label: 'Methods (Other)', value: demographics.methodOther }] : []),
+          { label: 'Source of Extracts', value: demographics.sourceOfExtracts },
+          ...(demographics.sourceOther ? [{ label: 'Source (Other)', value: demographics.sourceOther }] : [])
+        ] : [])
       ]
     },
     {
@@ -458,9 +522,9 @@ const AboutMeTab = ({ userProfile }) => {
             <h4>Profile Completion</h4>
           </div>
           <div className="completion-bar">
-            <div className="completion-fill" style={{ width: '75%' }}></div>
+            <div className="completion-fill" style={{ width: `${percentage.toFixed()}%` }}></div>
           </div>
-          <p className="completion-text">75% Complete</p>
+          <p className="completion-text">{percentage.toFixed()}% Complete</p>
           <p className="completion-note">
             Complete more sections to get personalized recommendations
           </p>

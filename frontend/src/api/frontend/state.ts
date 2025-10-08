@@ -160,7 +160,7 @@ const token =userData.token
     await new Promise((resolve) => setTimeout(resolve, 10));
   
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/state/bycountry/${id}`); // Replace with actual API endpoint
+      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/state/${id}`); // Replace with actual API endpoint
       
       if (!response.ok) {
         throw new Error("Failed to fetch state");

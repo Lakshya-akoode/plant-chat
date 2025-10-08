@@ -2,22 +2,78 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addPlantInteractionAPI,getPlantInteractionById } from "../../../api/frontend/plantinteraction";
 
 const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
-    extractType: '',
-    extractTypeOther: '',
-    doseSizeAndFrequency: '',
-    purpose: '',
-    purposeOther: '',
-    preuseSymptoms: '',
-    preuseSymptomsOther: '',
-    postuseSymptoms: '',
-    postuseSymptomsOther: '',
-    beforeAfterDeltaScores: ''
+    growPlants: '',
+    plantTypes: [],
+    plantOther: '',
+    usePlantExtracts: '',
+    extractTypes: [],
+    extractOther: '',
+    therapeuticUse: '',
+    therapeuticFocus: '',
+    therapeuticOther: '',
+    recreationalUse: '',
+    recreationalType: '',
+    recreationalOther: '',
+    frequencyOfUse: '',
+    methodsOfUse: [],
+    methodOther: '',
+    sourceOfExtracts: '',
+    sourceOther: ''
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+
+  const plantTypeOptions = [
+    'Cannabis',
+    'Vegetables',
+    'Fruits',
+    'Herbs',
+    'Flowers',
+    'Other'
+  ];
+
+  const extractTypeOptions = [
+    'Cannabis oils',
+    'Essential oils',
+    'Herbal tinctures',
+    'Mushroom extracts',
+    'Other'
+  ];
+
+  const therapeuticFocusOptions = [
+    'General wellness',
+    'Stress management',
+    'Sleep support',
+    'Energy & focus',
+    'Recovery (exercise, illness, pain)',
+    'Immune support',
+    'Other'
+  ];
+
+  const recreationalTypeOptions = [
+    'Cannabis (flower, concentrates, edibles)',
+    'Alcohol (plant-derived, e.g., wine, beer)',
+    'Other'
+  ];
+
+  const methodOfUseOptions = [
+    'Ingestion (capsules, teas, tinctures, edibles)',
+    'Inhalation (smoking, vaping)',
+    'Topical (lotions, creams, balms)',
+    'Aromatherapy (diffuser, scent)',
+    'Other'
+  ];
+
+  const sourceOfExtractsOptions = [
+    'Self-grown / self-made',
+    'Purchased (dispensary, herbalist, health store)',
+    'Gifted / shared',
+    'Other'
+  ];
 
   // Fetch plant interaction data on component mount
   useEffect(() => {
@@ -29,22 +85,60 @@ const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
         
         if (userId) {
           // TODO: Add API call when plant interaction API is ready
-          // const response = await getPlantInteractionById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     extractType: apiData.extractType || '',
-          //     extractTypeOther: apiData.extractTypeOther || '',
-          //     doseSizeAndFrequency: apiData.doseSizeAndFrequency || '',
-          //     purpose: apiData.purpose || '',
-          //     purposeOther: apiData.purposeOther || '',
-          //     preuseSymptoms: apiData.preuseSymptoms || '',
-          //     preuseSymptomsOther: apiData.preuseSymptomsOther || '',
-          //     postuseSymptoms: apiData.postuseSymptoms || '',
-          //     postuseSymptomsOther: apiData.postuseSymptomsOther || '',
-          //     beforeAfterDeltaScores: apiData.beforeAfterDeltaScores || ''
-          //   });
-          // }
+          const response = await getPlantInteractionById(userId);
+          console.log("response plant")
+          console.log(response)
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            
+            // Parse array fields
+            let plantTypesArray = [];
+            if (apiData.plantTypes) {
+              if (typeof apiData.plantTypes === 'string') {
+                plantTypesArray = apiData.plantTypes.split(',').map(item => item.trim());
+              } else if (Array.isArray(apiData.plantTypes)) {
+                plantTypesArray = apiData.plantTypes;
+              }
+            }
+
+            let extractTypesArray = [];
+            if (apiData.extractTypes) {
+              if (typeof apiData.extractTypes === 'string') {
+                extractTypesArray = apiData.extractTypes.split(',').map(item => item.trim());
+              } else if (Array.isArray(apiData.extractTypes)) {
+                extractTypesArray = apiData.extractTypes;
+              }
+            }
+
+            let methodsOfUseArray = [];
+            if (apiData.methodsOfUse) {
+              if (typeof apiData.methodsOfUse === 'string') {
+                methodsOfUseArray = apiData.methodsOfUse.split(',').map(item => item.trim());
+              } else if (Array.isArray(apiData.methodsOfUse)) {
+                methodsOfUseArray = apiData.methodsOfUse;
+              }
+            }
+
+            setFormData({
+              growPlants: apiData.growPlants || '',
+              plantTypes: plantTypesArray,
+              plantOther: apiData.plantOther || '',
+              usePlantExtracts: apiData.usePlantExtracts || '',
+              extractTypes: extractTypesArray,
+              extractOther: apiData.extractOther || '',
+              therapeuticUse: apiData.therapeuticUse || '',
+              therapeuticFocus: apiData.therapeuticFocus || '',
+              therapeuticOther: apiData.therapeuticOther || '',
+              recreationalUse: apiData.recreationalUse || '',
+              recreationalType: apiData.recreationalType || '',
+              recreationalOther: apiData.recreationalOther || '',
+              frequencyOfUse: apiData.frequencyOfUse || '',
+              methodsOfUse: methodsOfUseArray,
+              methodOther: apiData.methodOther || '',
+              sourceOfExtracts: apiData.sourceOfExtracts || '',
+              sourceOther: apiData.sourceOther || ''
+            });
+          }
         }
       } catch (error) {
         console.log('No plant interaction found for user, using default values:', error.message);
@@ -58,7 +152,40 @@ const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
 
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
-      setFormData(data);
+      // Parse array fields from data prop
+      let plantTypesArray = [];
+      if (data.plantTypes) {
+        if (typeof data.plantTypes === 'string') {
+          plantTypesArray = data.plantTypes.split(',').map(item => item.trim());
+        } else if (Array.isArray(data.plantTypes)) {
+          plantTypesArray = data.plantTypes;
+        }
+      }
+
+      let extractTypesArray = [];
+      if (data.extractTypes) {
+        if (typeof data.extractTypes === 'string') {
+          extractTypesArray = data.extractTypes.split(',').map(item => item.trim());
+        } else if (Array.isArray(data.extractTypes)) {
+          extractTypesArray = data.extractTypes;
+        }
+      }
+
+      let methodsOfUseArray = [];
+      if (data.methodsOfUse) {
+        if (typeof data.methodsOfUse === 'string') {
+          methodsOfUseArray = data.methodsOfUse.split(',').map(item => item.trim());
+        } else if (Array.isArray(data.methodsOfUse)) {
+          methodsOfUseArray = data.methodsOfUse;
+        }
+      }
+
+      setFormData({
+        ...data,
+        plantTypes: plantTypesArray,
+        extractTypes: extractTypesArray,
+        methodsOfUse: methodsOfUseArray
+      });
     }
   }, [data]);
 
@@ -77,39 +204,105 @@ const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  const handleMultiSelectChange = (name, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+    
+    // Clear error when user makes selection
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: null
+      }));
+    }
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
-    if (!formData.extractType) {
-      newErrors.extractType = 'Extract type is required';
+    if (!formData.growPlants) {
+      newErrors.growPlants = 'Please specify if you grow plants';
     }
 
-    if (!formData.doseSizeAndFrequency) {
-      newErrors.doseSizeAndFrequency = 'Dose size and frequency is required';
+    if (formData.growPlants === 'Yes' && (!formData.plantTypes || formData.plantTypes.length === 0)) {
+      newErrors.plantTypes = 'Please select plant types you grow';
     }
 
-    if (!formData.purpose) {
-      newErrors.purpose = 'Purpose is required';
+    if (!formData.usePlantExtracts) {
+      newErrors.usePlantExtracts = 'Please specify if you use plant extracts';
     }
 
-    if (!formData.preuseSymptoms) {
-      newErrors.preuseSymptoms = 'Pre-use symptoms is required';
+    if (formData.usePlantExtracts === 'Yes' && (!formData.extractTypes || formData.extractTypes.length === 0)) {
+      newErrors.extractTypes = 'Please select extract types you use';
     }
 
-    if (!formData.postuseSymptoms) {
-      newErrors.postuseSymptoms = 'Post-use symptoms is required';
+    if (formData.usePlantExtracts === 'Yes' && !formData.frequencyOfUse) {
+      newErrors.frequencyOfUse = 'Please specify frequency of use';
+    }
+
+    if (formData.usePlantExtracts === 'Yes' && (!formData.methodsOfUse || formData.methodsOfUse.length === 0)) {
+      newErrors.methodsOfUse = 'Please select methods of use';
+    }
+
+    if (formData.usePlantExtracts === 'Yes' && !formData.sourceOfExtracts) {
+      newErrors.sourceOfExtracts = 'Please specify source of extracts';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Plant Interaction information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(formData).forEach(key => {
+          if (formData[key] && typeof formData[key] === 'string') {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Handle array fields
+        if (formData.plantTypes && Array.isArray(formData.plantTypes)) {
+          formDataToSend.append('plantTypes', formData.plantTypes.join(','));
+        }
+        if (formData.extractTypes && Array.isArray(formData.extractTypes)) {
+          formDataToSend.append('extractTypes', formData.extractTypes.join(','));
+        }
+        if (formData.methodsOfUse && Array.isArray(formData.methodsOfUse)) {
+          formDataToSend.append('methodsOfUse', formData.methodsOfUse.join(','));
+        }
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('plantInteractionCompleted', 'true');
+        
+        // Call API
+        const response = await addPlantInteractionAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Plant Interaction information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving plant interaction data:', error);
+        toast.error(error.message || 'Failed to save Plant Interaction information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }
@@ -136,159 +329,411 @@ const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
       <div className="plant_box">
         <h4 className="form_title">Plant <span>Interaction</span></h4>
         <form onSubmit={handleSubmit} className="signup_form row">
+          {/* Do you grow plants? */}
           <div className="form-group col-md-6">
-            <label className="input_title">Extract Type</label>
+            <label className="input_title">Do you grow plants?</label>
             <select 
-              className={`form-select ${errors.extractType ? 'is-invalid' : ''}`}
-              name="extractType"
-              value={formData.extractType}
+              className={`form-select ${errors.growPlants ? 'is-invalid' : ''}`}
+              name="growPlants"
+              value={formData.growPlants}
               onChange={handleInputChange}
             >
-              <option value="">Select Extract Type</option>
-              <option value="plant extract">Plant extract</option>
-              <option value="cannabis tincture">Cannabis tincture</option>
-              <option value="CBD oil">CBD oil</option>
-              <option value="mushroom extract">Mushroom extract</option>
-              <option value="turmeric">Turmeric</option>
-              <option value="other">Other</option>
+              <option value="">Select an option</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
             </select>
-            {errors.extractType && <p className="text-danger">{errors.extractType}</p>}
-            
-            {formData.extractType === 'other' && (
-              <div className="mb-3 mt-2">
-                <label className="form-label">Please specify</label>
-                <input 
-                  type="text" 
-                  className="form-control" 
-                  name="extractTypeOther" 
-                  placeholder="Enter extract type"
-                  value={formData.extractTypeOther}
-                  onChange={handleInputChange}
-                />
+            {errors.growPlants && <p className="text-danger">{errors.growPlants}</p>}
+          </div>
+
+          {/* Plant Types (conditional) */}
+          {formData.growPlants === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">What types of plants do you grow?</label>
+              <div className={`custom-multiselect ${errors.plantTypes ? 'is-invalid' : ''}`}>
+                <div className="multiselect-container">
+                  <div className="selected-items">
+                    {formData.plantTypes.length > 0 ? (
+                      <div className="selected-tags">
+                        {formData.plantTypes.map((item, index) => (
+                          <span key={index} className="selected-tag">
+                            {item}
+                            <button
+                              type="button"
+                              className="remove-tag"
+                              onClick={() => {
+                                const newPlantTypes = formData.plantTypes.filter((_, i) => i !== index);
+                                handleMultiSelectChange('plantTypes', newPlantTypes);
+                              }}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="placeholder">Select plant types</span>
+                    )}
+                  </div>
+                  <div className="multiselect-dropdown">
+                    {plantTypeOptions.map(option => (
+                      <label key={option} className="multiselect-option">
+                        <input
+                          type="checkbox"
+                          value={option}
+                          checked={formData.plantTypes.includes(option)}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            const isChecked = e.target.checked;
+                            let newPlantTypes;
+                            
+                            if (isChecked) {
+                              newPlantTypes = [...formData.plantTypes, value];
+                            } else {
+                              newPlantTypes = formData.plantTypes.filter(item => item !== value);
+                            }
+                            
+                            handleMultiSelectChange('plantTypes', newPlantTypes);
+                          }}
+                        />
+                        <span className="checkmark"></span>
+                        <span className="option-text">{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
+              {errors.plantTypes && <p className="text-danger">{errors.plantTypes}</p>}
+              
+              {formData.plantTypes.includes('Other') && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="plantOther" 
+                    placeholder="Enter plant type"
+                    value={formData.plantOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
+          {/* Do you use plant extracts? */}
           <div className="form-group col-md-6">
-            <label className="input_title">Dose Size and Frequency</label>
-            <input 
-              type="text"
-              className={`form-control ${errors.doseSizeAndFrequency ? 'is-invalid' : ''}`}
-              name="doseSizeAndFrequency"
-              placeholder="e.g., 10mg daily, 1 teaspoon twice a day"
-              value={formData.doseSizeAndFrequency}
-              onChange={handleInputChange}
-            />
-            {errors.doseSizeAndFrequency && <p className="text-danger">{errors.doseSizeAndFrequency}</p>}
-          </div>
-
-          <div className="form-group col-md-6">
-            <label className="input_title">Purpose</label>
+            <label className="input_title">Do you use plant extracts?</label>
             <select 
-              className={`form-select ${errors.purpose ? 'is-invalid' : ''}`}
-              name="purpose"
-              value={formData.purpose}
+              className={`form-select ${errors.usePlantExtracts ? 'is-invalid' : ''}`}
+              name="usePlantExtracts"
+              value={formData.usePlantExtracts}
               onChange={handleInputChange}
             >
-              <option value="">Select Purpose</option>
-              <option value="recreation">Recreation</option>
-              <option value="stress">Stress relief</option>
-              <option value="focus">Focus enhancement</option>
-              <option value="sleep">Sleep improvement</option>
-              <option value="wellness">General wellness</option>
-              <option value="other">Other</option>
+              <option value="">Select an option</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
             </select>
-            {errors.purpose && <p className="text-danger">{errors.purpose}</p>}
-            
-            {formData.purpose === 'other' && (
-              <div className="mb-3 mt-2">
-                <label className="form-label">Please specify</label>
-                <input 
-                  type="text" 
-                  className="form-control" 
-                  name="purposeOther" 
-                  placeholder="Enter purpose"
-                  value={formData.purposeOther}
-                  onChange={handleInputChange}
-                />
-              </div>
-            )}
+            {errors.usePlantExtracts && <p className="text-danger">{errors.usePlantExtracts}</p>}
           </div>
 
-          <div className="form-group col-md-6">
-            <label className="input_title">Pre-use Symptoms</label>
-            <select 
-              className={`form-select ${errors.preuseSymptoms ? 'is-invalid' : ''}`}
-              name="preuseSymptoms"
-              value={formData.preuseSymptoms}
-              onChange={handleInputChange}
-            >
-              <option value="">Select Pre-use Symptoms</option>
-              <option value="mood">Mood issues</option>
-              <option value="pain">Pain</option>
-              <option value="energy">Low energy</option>
-              <option value="lack of focus">Lack of focus</option>
-              <option value="other">Other</option>
-            </select>
-            {errors.preuseSymptoms && <p className="text-danger">{errors.preuseSymptoms}</p>}
-            
-            {formData.preuseSymptoms === 'other' && (
-              <div className="mb-3 mt-2">
-                <label className="form-label">Please specify</label>
-                <input 
-                  type="text" 
-                  className="form-control" 
-                  name="preuseSymptomsOther" 
-                  placeholder="Enter pre-use symptoms"
-                  value={formData.preuseSymptomsOther}
-                  onChange={handleInputChange}
-                />
+          {/* Extract Types (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">What types of extracts do you use?</label>
+              <div className={`custom-multiselect ${errors.extractTypes ? 'is-invalid' : ''}`}>
+                <div className="multiselect-container">
+                  <div className="selected-items">
+                    {formData.extractTypes.length > 0 ? (
+                      <div className="selected-tags">
+                        {formData.extractTypes.map((item, index) => (
+                          <span key={index} className="selected-tag">
+                            {item}
+                            <button
+                              type="button"
+                              className="remove-tag"
+                              onClick={() => {
+                                const newExtractTypes = formData.extractTypes.filter((_, i) => i !== index);
+                                handleMultiSelectChange('extractTypes', newExtractTypes);
+                              }}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="placeholder">Select extract types</span>
+                    )}
+                  </div>
+                  <div className="multiselect-dropdown">
+                    {extractTypeOptions.map(option => (
+                      <label key={option} className="multiselect-option">
+                        <input
+                          type="checkbox"
+                          value={option}
+                          checked={formData.extractTypes.includes(option)}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            const isChecked = e.target.checked;
+                            let newExtractTypes;
+                            
+                            if (isChecked) {
+                              newExtractTypes = [...formData.extractTypes, value];
+                            } else {
+                              newExtractTypes = formData.extractTypes.filter(item => item !== value);
+                            }
+                            
+                            handleMultiSelectChange('extractTypes', newExtractTypes);
+                          }}
+                        />
+                        <span className="checkmark"></span>
+                        <span className="option-text">{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
+              {errors.extractTypes && <p className="text-danger">{errors.extractTypes}</p>}
+              
+              {formData.extractTypes.includes('Other') && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="extractOther" 
+                    placeholder="Enter extract type"
+                    value={formData.extractOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
-          <div className="form-group col-md-6">
-            <label className="input_title">Post-use Symptoms</label>
-            <select 
-              className={`form-select ${errors.postuseSymptoms ? 'is-invalid' : ''}`}
-              name="postuseSymptoms"
-              value={formData.postuseSymptoms}
-              onChange={handleInputChange}
-            >
-              <option value="">Select Post-use Symptoms</option>
-              <option value="relieved">Relieved</option>
-              <option value="somewhat">Somewhat relieved</option>
-              <option value="didn't work">Didn't work</option>
-              <option value="other">Other</option>
-            </select>
-            {errors.postuseSymptoms && <p className="text-danger">{errors.postuseSymptoms}</p>}
-            
-            {formData.postuseSymptoms === 'other' && (
-              <div className="mb-3 mt-2">
-                <label className="form-label">Please specify</label>
-                <input 
-                  type="text" 
-                  className="form-control" 
-                  name="postuseSymptomsOther" 
-                  placeholder="Enter post-use symptoms"
-                  value={formData.postuseSymptomsOther}
-                  onChange={handleInputChange}
-                />
+          {/* Therapeutic Use (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">Do you use them for therapeutic purposes?</label>
+              <select 
+                className="form-select"
+                name="therapeuticUse"
+                value={formData.therapeuticUse}
+                onChange={handleInputChange}
+              >
+                <option value="">Select an option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          )}
+
+          {/* Therapeutic Focus (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && formData.therapeuticUse === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">What is your therapeutic focus?</label>
+              <select 
+                className="form-select"
+                name="therapeuticFocus"
+                value={formData.therapeuticFocus}
+                onChange={handleInputChange}
+              >
+                <option value="">Select focus area</option>
+                {therapeuticFocusOptions.map(option => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+              
+              {formData.therapeuticFocus === 'Other' && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="therapeuticOther" 
+                    placeholder="Enter therapeutic focus"
+                    value={formData.therapeuticOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Recreational Use (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">Do you use them for recreational purposes?</label>
+              <select 
+                className="form-select"
+                name="recreationalUse"
+                value={formData.recreationalUse}
+                onChange={handleInputChange}
+              >
+                <option value="">Select an option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          )}
+
+          {/* Recreational Type (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && formData.recreationalUse === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">What type of recreational use?</label>
+              <select 
+                className="form-select"
+                name="recreationalType"
+                value={formData.recreationalType}
+                onChange={handleInputChange}
+              >
+                <option value="">Select type</option>
+                {recreationalTypeOptions.map(option => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+              
+              {formData.recreationalType === 'Other' && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="recreationalOther" 
+                    placeholder="Enter recreational type"
+                    value={formData.recreationalOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Frequency of Use (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">How often do you use them?</label>
+              <select 
+                className={`form-select ${errors.frequencyOfUse ? 'is-invalid' : ''}`}
+                name="frequencyOfUse"
+                value={formData.frequencyOfUse}
+                onChange={handleInputChange}
+              >
+                <option value="">Select frequency</option>
+                <option value="Daily">Daily</option>
+                <option value="Rarely">Rarely</option>
+              </select>
+              {errors.frequencyOfUse && <p className="text-danger">{errors.frequencyOfUse}</p>}
+            </div>
+          )}
+
+          {/* Methods of Use (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">How do you use them?</label>
+              <div className={`custom-multiselect ${errors.methodsOfUse ? 'is-invalid' : ''}`}>
+                <div className="multiselect-container">
+                  <div className="selected-items">
+                    {formData.methodsOfUse.length > 0 ? (
+                      <div className="selected-tags">
+                        {formData.methodsOfUse.map((item, index) => (
+                          <span key={index} className="selected-tag">
+                            {item}
+                            <button
+                              type="button"
+                              className="remove-tag"
+                              onClick={() => {
+                                const newMethodsOfUse = formData.methodsOfUse.filter((_, i) => i !== index);
+                                handleMultiSelectChange('methodsOfUse', newMethodsOfUse);
+                              }}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="placeholder">Select methods</span>
+                    )}
+                  </div>
+                  <div className="multiselect-dropdown">
+                    {methodOfUseOptions.map(option => (
+                      <label key={option} className="multiselect-option">
+                        <input
+                          type="checkbox"
+                          value={option}
+                          checked={formData.methodsOfUse.includes(option)}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            const isChecked = e.target.checked;
+                            let newMethodsOfUse;
+                            
+                            if (isChecked) {
+                              newMethodsOfUse = [...formData.methodsOfUse, value];
+                            } else {
+                              newMethodsOfUse = formData.methodsOfUse.filter(item => item !== value);
+                            }
+                            
+                            handleMultiSelectChange('methodsOfUse', newMethodsOfUse);
+                          }}
+                        />
+                        <span className="checkmark"></span>
+                        <span className="option-text">{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
+              {errors.methodsOfUse && <p className="text-danger">{errors.methodsOfUse}</p>}
+              
+              {formData.methodsOfUse.includes('Other') && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="methodOther" 
+                    placeholder="Enter method"
+                    value={formData.methodOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
-          <div className="form-group col-md-6">
-            <label className="input_title">Before/After Delta Scores</label>
-            <input 
-              type="text"
-              className="form-control"
-              name="beforeAfterDeltaScores"
-              placeholder="e.g., Pain: 8/10 → 3/10, Energy: Low → High"
-              value={formData.beforeAfterDeltaScores}
-              onChange={handleInputChange}
-            />
-          </div>
+          {/* Source of Extracts (conditional) */}
+          {formData.usePlantExtracts === 'Yes' && (
+            <div className="form-group col-md-6">
+              <label className="input_title">Where do you get your extracts from?</label>
+              <select 
+                className={`form-select ${errors.sourceOfExtracts ? 'is-invalid' : ''}`}
+                name="sourceOfExtracts"
+                value={formData.sourceOfExtracts}
+                onChange={handleInputChange}
+              >
+                <option value="">Select source</option>
+                {sourceOfExtractsOptions.map(option => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+              {errors.sourceOfExtracts && <p className="text-danger">{errors.sourceOfExtracts}</p>}
+              
+              {formData.sourceOfExtracts === 'Other' && (
+                <div className="mb-3 mt-2">
+                  <label className="form-label">Please specify</label>
+                  <input 
+                    type="text" 
+                    className="form-control" 
+                    name="sourceOther" 
+                    placeholder="Enter source"
+                    value={formData.sourceOther}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="col-12">
             <div className="form-group plant-mg-top-20">

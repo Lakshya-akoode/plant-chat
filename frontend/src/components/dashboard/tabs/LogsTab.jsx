@@ -2037,7 +2037,7 @@ const LogsTab = ({ user }) => {
         .diet-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }
@@ -2113,7 +2113,8 @@ const LogsTab = ({ user }) => {
         .wellness-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          // padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }
@@ -2189,7 +2190,8 @@ const LogsTab = ({ user }) => {
         .lifestyle-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          // padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }
@@ -2265,7 +2267,8 @@ const LogsTab = ({ user }) => {
         .plant-growth-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          // padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }
@@ -2341,7 +2344,8 @@ const LogsTab = ({ user }) => {
         .plant-extract-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          // padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }
@@ -2417,7 +2421,8 @@ const LogsTab = ({ user }) => {
         .parenting-log-form .form-control {
           border: 2px solid #e9ecef;
           border-radius: 8px;
-          padding: 0.75rem;
+          // padding: 0.75rem;
+          padding: 0 10px;
           font-size: 1rem;
           transition: all 0.3s ease;
         }

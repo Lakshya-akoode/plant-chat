@@ -4,6 +4,7 @@ const LocationHousing = require("../../models/locationHousing");
 const createLocationHousing = async (req, res) => {
   try {
      console.log("Received request body location:", req.body);
+     console.log(req.body);
     const { userId } = req.body;
 
     let locationHousing = await LocationHousing.findOne({ userId });
@@ -46,7 +47,11 @@ const createLocationHousing = async (req, res) => {
 const getLocationHousingById = async (req, res) => {
   try {
     const { userId } = req.params;
+    console.log("userId")
+    console.log(userId)
     const locationHousing = await LocationHousing.findOne({ userId });
+    console.log("locationHousing")
+    console.log(locationHousing)
     if (!locationHousing)
       return res.status(404).json({
         status: "error",

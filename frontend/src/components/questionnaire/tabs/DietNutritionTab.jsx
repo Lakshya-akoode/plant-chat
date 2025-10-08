@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addDietNutritionAPI,getDietNutritionById } from "../../../api/frontend/dietnutrition";
 
 const DietNutritionTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -32,25 +33,25 @@ const DietNutritionTab = ({ data, onNext, onPrevious }) => {
         
         if (userId) {
           // TODO: Add API call when diet nutrition API is ready
-          // const response = await getDietNutritionById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     dietStyle: apiData.dietStyle || '',
-          //     dietStyleOther: apiData.dietStyleOther || '',
-          //     primaryProteinSources: apiData.primaryProteinSources || '',
-          //     proteinOther: apiData.proteinOther || '',
-          //     cookingHabits: apiData.cookingHabits || '',
-          //     cookingOther: apiData.cookingOther || '',
-          //     caffeineIntake: apiData.caffeineIntake || '',
-          //     waterIntake: apiData.waterIntake || '',
-          //     favoriteFoodCategories: apiData.favoriteFoodCategories ? (Array.isArray(apiData.favoriteFoodCategories) ? apiData.favoriteFoodCategories : JSON.parse(apiData.favoriteFoodCategories || '[]')) : [],
-          //     favoriteFoodOther: apiData.favoriteFoodOther || '',
-          //     supplementUse: apiData.supplementUse || '',
-          //     supplementTypes: apiData.supplementTypes ? (Array.isArray(apiData.supplementTypes) ? apiData.supplementTypes : JSON.parse(apiData.supplementTypes || '[]')) : [],
-          //     supplementOther: apiData.supplementOther || ''
-          //   });
-          // }
+          const response = await getDietNutritionById(userId);
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            setFormData({
+              dietStyle: apiData.dietStyle || '',
+              dietStyleOther: apiData.dietStyleOther || '',
+              primaryProteinSources: apiData.primaryProteinSources || '',
+              proteinOther: apiData.proteinOther || '',
+              cookingHabits: apiData.cookingHabits || '',
+              cookingOther: apiData.cookingOther || '',
+              caffeineIntake: apiData.caffeineIntake || '',
+              waterIntake: apiData.waterIntake || '',
+              favoriteFoodCategories: apiData.favoriteFoodCategories ? (Array.isArray(apiData.favoriteFoodCategories) ? apiData.favoriteFoodCategories : JSON.parse(apiData.favoriteFoodCategories || '[]')) : [],
+              favoriteFoodOther: apiData.favoriteFoodOther || '',
+              supplementUse: apiData.supplementUse || '',
+              supplementTypes: apiData.supplementTypes ? (Array.isArray(apiData.supplementTypes) ? apiData.supplementTypes : JSON.parse(apiData.supplementTypes || '[]')) : [],
+              supplementOther: apiData.supplementOther || ''
+            });
+          }
         }
       } catch (error) {
         console.log('No diet nutrition found for user, using default values:', error.message);
@@ -129,12 +130,60 @@ const DietNutritionTab = ({ data, onNext, onPrevious }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Diet & Nutrition information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        
+        // Handle regular string fields
+        Object.keys(formData).forEach(key => {
+          if (formData[key] && typeof formData[key] === 'string') {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Handle array fields
+        // if (formData.favoriteFoodCategories && Array.isArray(formData.favoriteFoodCategories)) {
+        //   formDataToSend.append('favoriteFoodCategories', formData.favoriteFoodCategories.join(','));
+        // }
+
+        
+        // if (formData.supplementTypes && Array.isArray(formData.supplementTypes)) {
+        //   formDataToSend.append('supplementTypes', formData.supplementTypes.join(','));
+        // }
+        const cleanedfavoriteFoodCategories = formData.favoriteFoodCategories.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('favoriteFoodCategories', JSON.stringify(cleanedfavoriteFoodCategories));
+
+        const cleanedsupplementTypes = formData.supplementTypes.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('supplementTypes', JSON.stringify(cleanedsupplementTypes));
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('dietNutritionCompleted', 'true');
+        
+        // Call API
+        const response = await addDietNutritionAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Diet & Nutrition information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving diet nutrition data:', error);
+        toast.error(error.message || 'Failed to save Diet & Nutrition information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }

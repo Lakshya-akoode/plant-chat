@@ -1,9 +1,15 @@
 export const addSocialSubstanceAPI = async (formData: FormData) => {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/social-consumer-substance-use", {
       method: "POST",
       headers: {
         // "Content-Type": "application/json",
         // No authentication required for frontend endpoint
+        Authorization: `Bearer ${token}`,
       },
       body: formData,
     });

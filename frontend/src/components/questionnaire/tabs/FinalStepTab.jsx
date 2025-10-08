@@ -25,10 +25,10 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
       if(data.basicIdentity.basicIdentityCompleted){  // true
         if(data.locationHousing.locationHousingCompleted){
           if(data.educationOccupation.educationOccupationCompleted){ // true
-            if(data.lifestyleHabits.lifestyleHabitsCompleted){
+            if(data.lifestyleHabits.LifestyleAndDailyHabitsCompleted){
               if(data.dietNutrition.dietNutritionCompleted){
                 if(data.plantInteraction.plantInteractionCompleted){ // true
-                  if(data.socialSubstance.socialSubstanceCompleted){
+                  if(data.socialSubstance.socialConsumerSubstanceUseCompleted){
                     if(data.technologyAccess.technologyAccessCompleted){
                       toast.success('Questionnaire completed successfully!');
                       onComplete();

@@ -1,5 +1,6 @@
 const express = require("express");
-
+const multer = require("multer");
+const upload = multer();
 const {
   createTechnologyAndAccess,
   getTechnologyAndAccessById,
@@ -10,8 +11,8 @@ const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.post("/", authMiddleware, isUser, createTechnologyAndAccess);
-router.get("/:userId", authMiddleware, isUser, getTechnologyAndAccessById);
-router.put("/:id", authMiddleware, isUser, updateTechnologyAndAccess);
+router.post("/", authMiddleware, isUser,upload.none(),  createTechnologyAndAccess);
+router.get("/:userId", authMiddleware, isUser,upload.none(),  getTechnologyAndAccessById);
+router.put("/:id", authMiddleware, isUser,upload.none(),  updateTechnologyAndAccess);
 
 module.exports = router;

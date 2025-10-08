@@ -18,7 +18,6 @@ const educationOccupationRoutes = require("./routes/educationOccupationRoutes");
 const lifestyleAndDailyHabitsRoutes = require("./routes/lifestyleAndDailyHabitsRoutes");
 const dietNutritionRoutes = require("./routes/dietNutritionRoutes");
 const plantInteractionRoutes = require("./routes/plantInteractionRoutes");
-const plantInteractionFormRoutes = require("./routes/plantInteractionFormRoutes");
 const socialConsumerSubstanceUseRoutes = require("./routes/socialConsumerSubstanceUseRoutes");
 const technologyAndAccessRoutes = require("./routes/technologyAndAccessRoutes");
 const plantGrowthLogRoutes = require("./routes/plantGrowthLogRoutes");
@@ -79,7 +78,6 @@ app.use("/admin/api/education-occupation", educationOccupationRoutes);
 app.use("/admin/api/lifestyle-daily-habits", lifestyleAndDailyHabitsRoutes);
 app.use("/admin/api/diet-nutrition", dietNutritionRoutes);
 app.use("/admin/api/plant-interaction", plantInteractionRoutes);
-app.use("/admin/api/plant-interaction-form", plantInteractionFormRoutes);
 app.use(
   "/admin/api/social-consumer-substance-use",
   socialConsumerSubstanceUseRoutes
