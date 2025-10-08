@@ -3,6 +3,9 @@
 import { useEffect } from 'react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/common/footer/Footer';
+import GetNewsletter from '../../components/home/GetNewsletter';
+import CTA from '../../components/home/CTA';
+import FAQinner from '../../components/FAQinner';
 
 export default function HowToUse() {
   useEffect(() => {
@@ -21,10 +24,11 @@ export default function HowToUse() {
       
       {/* Hero Section */}
       <section className="hero-section" style={{
-        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.4) 0%, rgba(0, 100, 0, 0.3) 100%), url("/img/plant-science.webp")',
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-science.webp")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
+        backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
         position: 'relative',
         minHeight: '60vh',
@@ -501,363 +505,22 @@ export default function HowToUse() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      {/* <section className="faq-section sec-pad" style={{ backgroundColor: '#f8f9fa', marginBottom: 0, paddingBottom: '50px' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
-              }}>
-                Frequently Asked Questions
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                Find answers to common questions about using PlantChat®
-              </p>
-            </div>
-          </div>
-          
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <div className="faq-container">
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.1s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      What dermatology treatments do you offer?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.2s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      How do I know which treatment is right for me ?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.3s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      Are the treatments safe for all skin types ?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.4s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      How long does a typical treatment session takes ? 
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.4s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      What is the recovery time after a procedure? 
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
 
 
+      <GetNewsletter/>
+    
+      <div>
+        <style jsx>{`
+          .our-faqs .section-title h2 {
+            text-align: center !important;
+          }
+          .our-faqs .section-title h3 {
+            text-align: center !important;
+          }
+        `}</style>
+        <FAQinner/>
+      </div>
 
-        {/* <!-- Page FAQs Catagery Start --> */}
-                    <div className="page-faqs-catagery">
-                        {/* <!-- FAQs section start --> */}
-                        <div className="page-single-faqs page-faq-accordion" id="faq_1">
-                            <div className="section-title">
-                                <h2 className="text-anime-style-2" data-cursor="-opaque">Treatment <span>options</span></h2>
-                            </div>
-                            {/* <!-- FAQ Accordion Start --> */}
-                            <div className="faq-accordion" id="accordion">
-                                {/* <!-- FAQ Item Start --> */}
-                                <div className="accordion-item wow fadeInUp">
-                                    <h2 className="accordion-header" id="heading1">
-                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
-                                            What dermatology treatments do you offer?
-                                        </button>                                                                                                                                                                                                                                                                                                                                                            
-                                    </h2>
-                                    <div id="collapse1" className="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#accordion">
-                                        <div className="accordion-body">
-                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* <!-- FAQ Item End --> */}
-
-                                {/* <!-- FAQ Item Start --> */}
-                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.2s">
-                                    <h2 className="accordion-header" id="heading2">
-                                        <button className="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
-                                            How do I know which treatment is right for me?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse2" className="accordion-collapse collapse show" aria-labelledby="heading2" data-bs-parent="#accordion">
-                                        <div className="accordion-body">
-                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* <!-- FAQ Item End --> */}
-
-                                {/* <!-- FAQ Item Start --> */}
-                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.4s">
-                                    <h2 className="accordion-header" id="heading3">
-                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
-                                            Are the treatments safe for all skin types?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse3" className="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#accordion">
-                                        <div className="accordion-body">
-                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* <!-- FAQ Item End --> */}
-
-                                {/* <!-- FAQ Item Start --> */}
-                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.6s">
-                                    <h2 className="accordion-header" id="heading4">
-                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
-                                            How long does a typical treatment session take?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse4" className="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#accordion">
-                                        <div className="accordion-body">
-                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* <!-- FAQ Item End --> */}
-
-                                {/* <!-- FAQ Item Start --> */}
-                                <div className="accordion-item wow fadeInUp" data-wow-delay="0.8s">
-                                    <h2 className="accordion-header" id="heading5">
-                                        <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
-                                            What is the recovery time after a procedure?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse5" className="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#accordion">
-                                        <div className="accordion-body">
-                                            <p>No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                {/* <!-- FAQ Item End --> */}
-                            </div>
-                            {/* <!-- FAQ Accordion End --> */}
-                        </div>
-                    </div>
-                        {/* <!-- FAQs section End --> */}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      {/* CTA Section */}
-      {/* <section className="cta-section sec-pad" style={{
-        background: 'linear-gradient(135deg, #228b22 0%, #32cd32 100%)',
-        color: '#ffffff'
-      }}>
-        <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="cta-content wow fadeInUp" data-wow-delay="0.1s">
-                <h2 style={{
-                  fontSize: '2.5rem',
-                  fontWeight: '700',
-                  marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Ready to Start Your Plant-Based Journey?
-                </h2>
-                <p style={{
-                  fontSize: '1.2rem',
-                  marginBottom: '2rem',
-                  opacity: '0.9'
-                }}>
-                  Join thousands of users who have transformed their wellness with PlantChat®
-                </p>
-                <div className="cta-buttons">
-                  <a href="/signup" className="btn btn-light me-3" style={{
-                    background: '#ffffff',
-                    color: '#228b22',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    marginRight: '1rem'
-                  }}>
-                    Get Started Free
-                  </a>
-                  <a href="/contact-us" className="btn btn-outline-light" style={{
-                    border: '2px solid #ffffff',
-                    color: '#ffffff',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    background: 'transparent'
-                  }}>
-                    Contact Us
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> */}
 
       <Footer />
     </main>
