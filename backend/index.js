@@ -54,6 +54,12 @@ const blogFrntRoutes = require("./routes/frontend/blogFrntRoutes");
 const countryFrntRoutes = require("./routes/frontend/countryFrntRoutes");
 const stateFrntRoutes = require("./routes/frontend/stateFrntRoutes");
 const cityFrntRoutes = require("./routes/frontend/cityFrntRoutes");
+const dietLogHistoryFrntRoutes = require("./routes/frontend/dietLogHistoryFrntRoute");
+const lifestyleActivityLogHistoryFrntRoutes = require("./routes/frontend/lifestyleActivityLogHistoryFrntRoutes");
+const parentingFamilyLogHistoryFrntRoutes = require("./routes/frontend/parentingFamilyLogHistoryFrntRoutes");
+const plantExtractUseLogHistoryFrntRoutes = require("./routes/frontend/plantExtractUseLogHistoryFrntRoutes");
+const plantGrowthLogHistoryFrntRoutes = require("./routes/frontend/plantGrowthLogHistoryFrntRoutes");
+const wellnessSymptomLogHistoryFrntRoutes = require("./routes/frontend/wellnessSymptomLogHistoryFrntRoutes");
 
 dotenv.config();
 connectDB();
@@ -123,6 +129,12 @@ app.use("/frontend/api/blogs", blogFrntRoutes);
 app.use("/frontend/api/country", countryFrntRoutes);
 app.use("/frontend/api/state", stateFrntRoutes);
 app.use("/frontend/api/city", cityFrntRoutes);
+app.use("/frontend/api/diet-log-history", dietLogHistoryFrntRoutes);
+app.use("/frontend/api/lifestyle-activity-log-history", lifestyleActivityLogHistoryFrntRoutes);
+app.use("/frontend/api/parenting-family-log-history", parentingFamilyLogHistoryFrntRoutes);
+app.use("/frontend/api/plant-extract-use-log-history", plantExtractUseLogHistoryFrntRoutes);
+app.use("/frontend/api/plant-growth-log-history", plantGrowthLogHistoryFrntRoutes);
+app.use("/frontend/api/wellness-symptom-log-history", wellnessSymptomLogHistoryFrntRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
