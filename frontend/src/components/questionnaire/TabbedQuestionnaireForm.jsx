@@ -110,14 +110,14 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
               basicIdentityCompleted: apiData.basicIdentityCompleted || false,
             };
 
-            console.log('Setting basicIdentity data:', basicIdentityData);
+           
             
             setFormData(prevFormData => ({
               ...prevFormData,
               basicIdentity: basicIdentityData
             }));
             
-            console.log('Basic identity data loaded:', apiData);
+            
           }
         }
       } catch (error) {
@@ -191,13 +191,17 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           if (response.status === 'success' && response.data) {
             const apiData = response.data;
             
+            
             const educationOccupationData = {
-              // fullName: apiData.fullName || '',
-              educationLevel: apiData.educationLevel || '',
-              educationLevelOther: apiData.educationLevelOther || '',
+              highestEducationLevel: apiData.highestEducationLevel || '',
+              highestEducationLevelOther: apiData.highestEducationLevelOther || '',
+              employmentStatus: apiData.employmentStatus || '',
+              employmentStatusOther: apiData.employmentStatusOther || '',
               occupation: apiData.occupation || '',
               occupationOther: apiData.occupationOther || '',
-              educationOccupationCompleted: apiData.educationOccupationCompleted || false,
+              industry: apiData.industry || '',
+              householdIncomeBracket: householdIncomeBracket,
+              householdIncomeOther: apiData.householdIncomeOther || ''
             };
 
             console.log('Setting educationOccupation data:', educationOccupationData);
@@ -233,7 +237,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
             
             const lifestyleHabitsData = {
               // fullName: apiData.fullName || '',
-              lifestyleHabitsCompleted: apiData.lifestyleHabitsCompleted || false,
+              LifestyleAndDailyHabitsCompleted: apiData.LifestyleAndDailyHabitsCompleted || false,
               physicalActivityLevel: apiData.physicalActivityLevel || '',
               physicalActivityLevelOther: apiData.physicalActivityLevelOther || '',
               exerciseFrequency: apiData.exerciseFrequency || '',
@@ -254,7 +258,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
               patienceLevel: apiData.patienceLevel || '',
               workLifeBalance: apiData.workLifeBalance || '',
               workLifeBalanceOther: apiData.workLifeBalanceOther || '',
-              lifestyleHabitsCompleted: apiData.lifestyleHabitsCompleted || false,
+              LifestyleAndDailyHabitsCompleted: apiData.LifestyleAndDailyHabitsCompleted || false,
              
             };
 
@@ -378,7 +382,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
             
             const socialSubstanceData = {
               // fullName: apiData.fullName || '',
-              socialSubstanceCompleted: apiData.socialSubstanceCompleted || false,
+              socialConsumerSubstanceUseCompleted: apiData.socialConsumerSubstanceUseCompleted || false,
               supportSystemStrength: apiData.supportSystemStrength || '',
               religiousAffiliation: apiData.religiousAffiliation || '',
               religiousOther: apiData.religiousOther || '',

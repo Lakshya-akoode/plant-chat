@@ -3,6 +3,8 @@ const DietNutrition = require("../../models/dietNutrition");
 // create
 const createDietNutrition = async (req, res) => {
   try {
+    console.log("req.body");
+    console.log(req.body);
     const { userId } = req.body;
 
     let dietNutrition = await DietNutrition.findOne({ userId });

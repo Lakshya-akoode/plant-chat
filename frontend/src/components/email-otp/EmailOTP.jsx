@@ -117,6 +117,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
     if (!canResend) return;
 
     try {
+      alert(email);
       const response = await resendOtpAPI(email);
       toast.success('OTP resent successfully!');
       
@@ -196,7 +197,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
                   {canResend ? 'Resend Code' : `Resend in ${resendTimer}s`}
                 </button>
                 
-                <div className="change-email">
+                {/* <div className="change-email">
                   <span>Wrong email?</span>
                   <button
                     type="button"
@@ -206,7 +207,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
                   >
                     Change Email
                   </button>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

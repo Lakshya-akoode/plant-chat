@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addSocialSubstanceAPI,getSocialSubstanceById } from "../../../api/frontend/socialsubstance";
 
 const SocialSubstanceTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -39,32 +40,32 @@ const SocialSubstanceTab = ({ data, onNext, onPrevious }) => {
         
         if (userId) {
           // TODO: Add API call when social substance API is ready
-          // const response = await getSocialSubstanceById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     supportSystemStrength: apiData.supportSystemStrength || '',
-          //     religiousAffiliation: apiData.religiousAffiliation || '',
-          //     religiousOther: apiData.religiousOther || '',
-          //     primaryTransportation: apiData.primaryTransportation || '',
-          //     transportOther: apiData.transportOther || '',
-          //     accessToNature: apiData.accessToNature || '',
-          //     communityInvolvement: apiData.communityInvolvement ? (Array.isArray(apiData.communityInvolvement) ? apiData.communityInvolvement : JSON.parse(apiData.communityInvolvement || '[]')) : [],
-          //     communityOther: apiData.communityOther || '',
-          //     shopsHealthProducts: apiData.shopsHealthProducts || '',
-          //     healthProducts: apiData.healthProducts ? (Array.isArray(apiData.healthProducts) ? apiData.healthProducts : JSON.parse(apiData.healthProducts || '[]')) : [],
-          //     healthProductOther: apiData.healthProductOther || '',
-          //     tobaccoUse: apiData.tobaccoUse || '',
-          //     caffeineUse: apiData.caffeineUse || '',
-          //     alcoholUse: apiData.alcoholUse || '',
-          //     recoveringAlcoholic: apiData.recoveringAlcoholic || '',
-          //     illicitDrugUse: apiData.illicitDrugUse || '',
-          //     pharmaceuticalsUse: apiData.pharmaceuticalsUse || '',
-          //     pharmaceuticalDependence: apiData.pharmaceuticalDependence || '',
-          //     addictionHistory: apiData.addictionHistory || '',
-          //     cannabisUse: apiData.cannabisUse || ''
-          //   });
-          // }
+          const response = await getSocialSubstanceById(userId);
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            setFormData({
+              supportSystemStrength: apiData.supportSystemStrength || '',
+              religiousAffiliation: apiData.religiousAffiliation || '',
+              religiousOther: apiData.religiousOther || '',
+              primaryTransportation: apiData.primaryTransportation || '',
+              transportOther: apiData.transportOther || '',
+              accessToNature: apiData.accessToNature || '',
+              communityInvolvement: apiData.communityInvolvement ? (Array.isArray(apiData.communityInvolvement) ? apiData.communityInvolvement : JSON.parse(apiData.communityInvolvement || '[]')) : [],
+              communityOther: apiData.communityOther || '',
+              shopsHealthProducts: apiData.shopsHealthProducts || '',
+              healthProducts: apiData.healthProducts ? (Array.isArray(apiData.healthProducts) ? apiData.healthProducts : JSON.parse(apiData.healthProducts || '[]')) : [],
+              healthProductOther: apiData.healthProductOther || '',
+              tobaccoUse: apiData.tobaccoUse || '',
+              caffeineUse: apiData.caffeineUse || '',
+              alcoholUse: apiData.alcoholUse || '',
+              recoveringAlcoholic: apiData.recoveringAlcoholic || '',
+              illicitDrugUse: apiData.illicitDrugUse || '',
+              pharmaceuticalsUse: apiData.pharmaceuticalsUse || '',
+              pharmaceuticalDependence: apiData.pharmaceuticalDependence || '',
+              addictionHistory: apiData.addictionHistory || '',
+              cannabisUse: apiData.cannabisUse || ''
+            });
+          }
         }
       } catch (error) {
         console.log('No social substance data found for user, using default values:', error.message);
@@ -151,12 +152,59 @@ const SocialSubstanceTab = ({ data, onNext, onPrevious }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Social & Substance Use information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        
+        // Handle regular string fields
+        Object.keys(formData).forEach(key => {
+          if (formData[key] && typeof formData[key] === 'string') {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Handle array fields
+        // if (formData.communityInvolvement && Array.isArray(formData.communityInvolvement)) {
+        //   formDataToSend.append('communityInvolvement', formData.communityInvolvement.join(','));
+        // }
+        
+        // if (formData.healthProducts && Array.isArray(formData.healthProducts)) {
+        //   formDataToSend.append('healthProducts', formData.healthProducts.join(','));
+        // }
+
+        const cleanedcommunityInvolvement = formData.communityInvolvement.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('communityInvolvement', JSON.stringify(cleanedcommunityInvolvement));
+        const cleanedhealthProducts = formData.healthProducts.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('healthProducts', JSON.stringify(cleanedhealthProducts));
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('socialConsumerSubstanceUseCompleted', 'true');
+        
+        // Call API
+        const response = await addSocialSubstanceAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Social & Substance Use information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving social substance data:', error);
+        toast.error(error.message || 'Failed to save Social & Substance Use information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }

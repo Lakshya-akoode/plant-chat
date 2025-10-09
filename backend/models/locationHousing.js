@@ -12,10 +12,12 @@ const locationHousingSchema = mongoose.Schema(
       ref: "Country",
     },
     stateOrProvince: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "State",
     },
     city: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref:"City"
     },
     zipCode: {
       type: String,

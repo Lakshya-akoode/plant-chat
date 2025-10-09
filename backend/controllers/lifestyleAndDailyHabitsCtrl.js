@@ -24,6 +24,11 @@ const createLifestyleAndDailyHabits = async (req, res) => {
       if (processedBody.weight && typeof processedBody.weight === 'string') {
         processedBody.weight = JSON.parse(processedBody.weight);
       }
+      
+      // Handle boolean fields
+      if (processedBody.LifestyleAndDailyHabitsCompleted !== undefined) {
+        processedBody.LifestyleAndDailyHabitsCompleted = processedBody.LifestyleAndDailyHabitsCompleted === 'true';
+      }
     } catch (parseError) {
       console.log("JSON Parse Error:", parseError);
       return res.status(400).json({

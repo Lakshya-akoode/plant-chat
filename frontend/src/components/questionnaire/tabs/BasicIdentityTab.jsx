@@ -25,9 +25,9 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
   
 
   useEffect(() => {
-    console.log('BasicIdentityTab received data:', data);
+   
     if (data && Object.keys(data).length > 0) {
-      console.log('Setting formData with:', data);
+      
       setFormData(data);
     }
   }, [data]);

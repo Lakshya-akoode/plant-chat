@@ -1,9 +1,15 @@
 export const addTechnologyAccessAPI = async (formData: FormData) => {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/technology-access", {
       method: "POST",
       headers: {
         // "Content-Type": "application/json",
         // No authentication required for frontend endpoint
+        Authorization: `Bearer ${token}`,
       },
       body: formData,
     });
@@ -65,10 +71,16 @@ export const addTechnologyAccessAPI = async (formData: FormData) => {
   
 
   export const getTechnologyAccessById = async (id: string) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+    const token = userData.token;
+    if (!token) {
+      throw new Error("User not authenticated!");
+    }
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/technology-access/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
         // No authentication required for frontend endpoint
       },
     });

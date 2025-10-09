@@ -1,5 +1,6 @@
 const express = require("express");
-
+const multer = require("multer");
+const upload = multer();
 const {
   createParentingFamilyLog,
   getParentingFamilyLogById,
@@ -10,8 +11,8 @@ const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.post("/", authMiddleware, isUser, createParentingFamilyLog);
-router.get("/:userId", authMiddleware, isUser, getParentingFamilyLogById);
-router.put("/:id", authMiddleware, isUser, updateParentingFamilyLog);
+router.post("/", authMiddleware, isUser,upload.none(), createParentingFamilyLog);
+router.get("/:userId", authMiddleware, isUser,upload.none(), getParentingFamilyLogById);
+router.put("/:id", authMiddleware, isUser,upload.none(), updateParentingFamilyLog);
 
 module.exports = router;
