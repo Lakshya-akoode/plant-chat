@@ -21,12 +21,16 @@ export default function ResearchMission() {
       
       {/* Hero Section */}
       <section className="hero-section" style={{
-        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(0, 100, 0, 0.8) 100%), url("/img/plant-leaf-forest.svg")',
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%), url("/img/plant-science.webp")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed',
+        backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
-        position: 'relative'
+        position: 'relative',
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center'
       }}>
         <div className="container">
           <div className="row justify-content-center text-center">
@@ -43,13 +47,15 @@ export default function ResearchMission() {
                   Research Mission
                 </h1>
                 <p className="hero-subtitle" style={{
-                  fontSize: '1.25rem',
-                  color: '#f0f8f0',
+                  fontSize: '1.4rem',
+                  color: '#ffffff',
                   marginBottom: '2rem',
                   lineHeight: '1.6',
-                  fontWeight: '400'
+                  fontWeight: '400',
+                  textShadow: '0 1px 3px rgba(0,0,0,0.3)'
                 }}>
-                  Advancing plant-based wellness through rigorous scientific research and evidence-based innovation
+                  Advancing plant-based wellness through rigorous scientific research and<br />
+                  evidence-based innovation
                 </p>
               </div>
             </div>
@@ -57,636 +63,76 @@ export default function ResearchMission() {
         </div>
       </section>
 
-      {/* Mission Overview Section */}
-      <section className="mission-overview-section sec-pad">
+      {/* About the Initiative Section */}
+      <section className="about-initiative-section sec-pad" style={{
+        backgroundColor: '#ffffff',
+        padding: '80px 0'
+      }}>
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
-              <div className="mission-content wow fadeInLeft" data-wow-delay="0.1s">
+              <div className="initiative-content wow fadeInLeft" data-wow-delay="0.1s">
                 <h2 className="section-title" style={{
                   fontSize: '2.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1.5rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
                   fontFamily: 'var(--accent-font)'
                 }}>
-                  Our Research Mission
+                  About the Initiative
                 </h2>
+                <div style={{
+                  width: '60px',
+                  height: '3px',
+                  backgroundColor: '#333333',
+                  marginBottom: '2rem'
+                }}></div>
                 <p style={{
                   fontSize: '1.1rem',
-                  color: '#6c757d',
-                  lineHeight: '1.8',
+                  color: '#333333',
+                  lineHeight: '1.7',
                   marginBottom: '1.5rem'
                 }}>
-                  At PlantChat®, we are committed to advancing the field of plant-based wellness through cutting-edge research, rigorous scientific methodology, and evidence-based innovation. Our mission is to bridge the gap between traditional plant wisdom and modern scientific understanding.
+                  The <strong>Get Balanced® Research Initiative</strong> is dedicated to understanding how people achieve balance in body and mind, and how habits affect the body's Master Regulator, known scientifically as the <strong>Endocannabinoid System (ECS)</strong>.
                 </p>
                 <p style={{
                   fontSize: '1.1rem',
-                  color: '#6c757d',
-                  lineHeight: '1.8',
-                  marginBottom: '2rem'
+                  color: '#333333',
+                  lineHeight: '1.7',
+                  marginBottom: '1.5rem'
                 }}>
-                  We conduct comprehensive studies on plant compounds, their therapeutic properties, and their applications in personalized wellness, ensuring that every recommendation we provide is backed by solid scientific evidence.
+                  Our research explores how everyday choices can improve your health, from nutrition and movement to mental wellness and recovery.
                 </p>
-                <div className="research-stats">
-                  <div className="row">
-                    <div className="col-6">
-                      <div className="stat-item text-center">
-                        <h3 style={{
-                          fontSize: '2.5rem',
-                          fontWeight: '700',
-                          color: '#228b22',
-                          marginBottom: '0.5rem',
-                          fontFamily: 'var(--accent-font)'
-                        }}>
-                          50+
-                        </h3>
-                        <p style={{
-                          color: '#6c757d',
-                          margin: '0',
-                          fontWeight: '500'
-                        }}>
-                          Research Studies
-                        </p>
-                      </div>
-                    </div>
-                    <div className="col-6">
-                      <div className="stat-item text-center">
-                        <h3 style={{
-                          fontSize: '2.5rem',
-                          fontWeight: '700',
-                          color: '#228b22',
-                          marginBottom: '0.5rem',
-                          fontFamily: 'var(--accent-font)'
-                        }}>
-                          15+
-                        </h3>
-                        <p style={{
-                          color: '#6c757d',
-                          margin: '0',
-                          fontWeight: '500'
-                        }}>
-                          Published Papers
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#333333',
+                  lineHeight: '1.7'
+                }}>
+                  We are using <strong>Plant Chat®</strong>, an <strong>AI-powered platform</strong>, to gather this data through structured survey studies that are secure, easy to complete, and designed for meaningful scientific analysis.
+                </p>
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="mission-image wow fadeInRight" data-wow-delay="0.2s" style={{
-                textAlign: 'center'
-              }}>
-                <img 
-                  src="/img/plant-science.webp" 
-                  alt="Research Mission" 
-                  className="img-fluid" 
-                  style={{
-                    borderRadius: '15px',
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-                    maxWidth: '100%'
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Research Areas Section */}
-      <section className="research-areas-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
-              }}>
-                Our Research Focus Areas
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                Comprehensive research across multiple domains of plant-based wellness
-              </p>
-            </div>
-          </div>
-          
-          <div className="row">
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="research-card wow fadeInUp" data-wow-delay="0.1s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
+              <div className="initiative-logo wow fadeInRight" data-wow-delay="0.3s" style={{
                 textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
+                padding: '2rem'
               }}>
-                <div className="research-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
+                <div style={{
+                  backgroundColor: '#000000',
+                  borderRadius: '15px',
+                  padding: '3rem 2rem',
+                  display: 'inline-block',
+                  boxShadow: '0 8px 25px rgba(0,0,0,0.1)'
                 }}>
-                  🧬
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Phytochemistry
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Deep analysis of plant compounds, their molecular structures, and bioactive properties to understand their therapeutic potential.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem'
-                }}>
-                  <li>Alkaloid research</li>
-                  <li>Flavonoid analysis</li>
-                  <li>Terpene studies</li>
-                  <li>Phenolic compounds</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="research-card wow fadeInUp" data-wow-delay="0.2s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="research-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
-                }}>
-                  🔬
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Clinical Studies
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Rigorous clinical trials and observational studies to validate the efficacy and safety of plant-based interventions.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem'
-                }}>
-                  <li>Randomized controlled trials</li>
-                  <li>Longitudinal studies</li>
-                  <li>Safety assessments</li>
-                  <li>Efficacy measurements</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="research-card wow fadeInUp" data-wow-delay="0.3s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="research-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
-                }}>
-                  🤖
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  AI & Machine Learning
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Advanced algorithms and machine learning models to predict plant interactions and personalize wellness recommendations.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem'
-                }}>
-                  <li>Predictive modeling</li>
-                  <li>Pattern recognition</li>
-                  <li>Personalization algorithms</li>
-                  <li>Data analysis</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Research Process Section */}
-      <section className="research-process-section sec-pad">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
-              }}>
-                Our Research Process
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                A systematic approach to ensuring the highest standards of scientific rigor
-              </p>
-            </div>
-          </div>
-          
-          <div className="row">
-            <div className="col-lg-3 col-md-6 mb-4">
-              <div className="process-card wow fadeInUp" data-wow-delay="0.1s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }}>
-                <div className="process-number" style={{
-                  width: '60px',
-                  height: '60px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '1.5rem',
-                  color: '#ffffff',
-                  fontWeight: '700'
-                }}>
-                  1
-                </div>
-                <h4 style={{
-                  fontSize: '1.3rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Literature Review
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '0'
-                }}>
-                  Comprehensive analysis of existing research and traditional knowledge to identify research gaps and opportunities.
-                </p>
-              </div>
-            </div>
-            
-            <div className="col-lg-3 col-md-6 mb-4">
-              <div className="process-card wow fadeInUp" data-wow-delay="0.2s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }}>
-                <div className="process-number" style={{
-                  width: '60px',
-                  height: '60px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '1.5rem',
-                  color: '#ffffff',
-                  fontWeight: '700'
-                }}>
-                  2
-                </div>
-                <h4 style={{
-                  fontSize: '1.3rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Hypothesis Formation
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '0'
-                }}>
-                  Developing testable hypotheses based on scientific evidence and theoretical frameworks.
-                </p>
-              </div>
-            </div>
-            
-            <div className="col-lg-3 col-md-6 mb-4">
-              <div className="process-card wow fadeInUp" data-wow-delay="0.3s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }}>
-                <div className="process-number" style={{
-                  width: '60px',
-                  height: '60px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '1.5rem',
-                  color: '#ffffff',
-                  fontWeight: '700'
-                }}>
-                  3
-                </div>
-                <h4 style={{
-                  fontSize: '1.3rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Data Collection
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '0'
-                }}>
-                  Rigorous data collection through controlled experiments, clinical trials, and observational studies.
-                </p>
-              </div>
-            </div>
-            
-            <div className="col-lg-3 col-md-6 mb-4">
-              <div className="process-card wow fadeInUp" data-wow-delay="0.4s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }}>
-                <div className="process-number" style={{
-                  width: '60px',
-                  height: '60px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '1.5rem',
-                  color: '#ffffff',
-                  fontWeight: '700'
-                }}>
-                  4
-                </div>
-                <h4 style={{
-                  fontSize: '1.3rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Analysis & Publication
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '0'
-                }}>
-                  Statistical analysis, peer review, and publication of findings to advance scientific knowledge.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Publications Section */}
-      <section className="publications-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
-              }}>
-                Recent Publications
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                Our latest research findings published in peer-reviewed journals
-              </p>
-            </div>
-          </div>
-          
-          <div className="row">
-            <div className="col-lg-6 mb-4">
-              <div className="publication-card wow fadeInUp" data-wow-delay="0.1s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="publication-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1rem'
-                }}>
-                  <h4 style={{
-                    fontSize: '1.3rem',
-                    fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
-                  }}>
-                    "AI-Driven Personalization in Plant-Based Wellness: A Machine Learning Approach"
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Journal of Integrative Medicine • 2024
-                  </p>
-                </div>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '1rem'
-                }}>
-                  This study presents a novel machine learning framework for personalizing plant-based wellness recommendations based on individual health profiles and genetic markers.
-                </p>
-                <div className="publication-meta" style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '0.9rem',
-                  color: '#6c757d'
-                }}>
-                  <span>Impact Factor: 4.2</span>
-                  <span>Citations: 23</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-6 mb-4">
-              <div className="publication-card wow fadeInUp" data-wow-delay="0.2s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="publication-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1rem'
-                }}>
-                  <h4 style={{
-                    fontSize: '1.3rem',
-                    fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
-                  }}>
-                    "Phytochemical Analysis of Adaptogenic Plants: A Comprehensive Review"
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Phytochemistry • 2024
-                  </p>
-                </div>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  fontSize: '0.95rem',
-                  marginBottom: '1rem'
-                }}>
-                  A comprehensive analysis of adaptogenic plant compounds and their mechanisms of action in stress response and resilience.
-                </p>
-                <div className="publication-meta" style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '0.9rem',
-                  color: '#6c757d'
-                }}>
-                  <span>Impact Factor: 3.8</span>
-                  <span>Citations: 18</span>
+                  <img 
+                    src="/img/plant-chat-logo (1).svg"  
+                    alt="PlantChat Logo" 
+                    style={{
+                      width: '1000px',
+                      height: 'auto',
+                      display: 'block'
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -694,65 +140,1211 @@ export default function ResearchMission() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="cta-section sec-pad" style={{
-        background: 'linear-gradient(135deg, #228b22 0%, #32cd32 100%)',
-        color: '#ffffff'
+
+
+
+      
+
+      {/* Our Research Process Section */}
+      <section className="research-process-section sec-pad" style={{
+        backgroundColor: '#f8f9fa',
+        padding: '80px 0'
       }}>
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="cta-content wow fadeInUp" data-wow-delay="0.1s">
+          <div className="row">
+            <div className="col-12">
+              <div className="section-header text-center mb-5">
                 <h2 style={{
                   fontSize: '2.5rem',
                   fontWeight: '700',
-                  marginBottom: '1.5rem',
+                  color: 'green',
+                  marginBottom: '1rem',
                   fontFamily: 'var(--accent-font)'
                 }}>
-                  Join Our Research Community
+                  Our Research Process
                 </h2>
                 <p style={{
                   fontSize: '1.2rem',
+                  color: '#6c757d',
                   marginBottom: '2rem',
-                  opacity: '0.9'
+                  lineHeight: '1.6'
                 }}>
-                  Be part of advancing plant-based wellness through cutting-edge research and innovation
+                  Our commitment to scientific rigor and transparent data practices
                 </p>
-                <div className="cta-buttons">
-                  <a href="/signup" className="btn btn-light me-3" style={{
-                    background: '#ffffff',
-                    color: '#228b22',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    marginRight: '1rem'
-                  }}>
-                    Participate in Studies
-                  </a>
-                  <a href="/contact-us" className="btn btn-outline-light" style={{
-                    border: '2px solid #ffffff',
+                <div style={{
+                  width: '60px',
+                  height: '3px',
+                  backgroundColor: '#333333',
+                  margin: '0 auto'
+                }}></div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="row">
+            {/* Card 1: Users Join Plant Chat */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.1s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/plant.svg" 
+                    alt="Plant Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Users Join Plant Chat
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Anyone can create an account and verify their profile.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: Survey Studies Begin */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.2s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/survey.svg" 
+                    alt="Survey Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Survey Studies Begin
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Participants answer targeted questions on lifestyle, diet, plant medicine use, and wellness practices.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3: Data Integration */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.3s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/integration.svg" 
+                    alt="Integration Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Data Integration
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Responses are organized, anonymized, and linked to specific demographic profiles for research accuracy.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 4: Analysis & Insights */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.4s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/analytics.svg" 
+                    alt="Analytics Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Analysis & Insights
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Our research team compares the effects of different activities and habits on ECS balance and overall wellness.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 5: Product Development - Full Width */}
+            <div className="col-12">
+              <div className="process-card-large wow fadeInUp" data-wow-delay="0.5s" style={{
+                backgroundColor: '#4A5542',
+                borderRadius: '12px',
+                padding: '2.5rem',
+                boxShadow: '0 8px 25px rgba(0,0,0,0.15)',
+                textAlign: 'left',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2rem'
+              }}>
+                <div style={{
+                  flexShrink: 0
+                }}>
+                  <img 
+                    src="/img/development.svg" 
+                    alt="Development Icon" 
+                    style={{
+                      width: '80px',
+                      height: '80px',
+                      filter: 'brightness(0) invert(1)'
+                    }}
+                  />
+                </div>
+                <div>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
                     color: '#ffffff',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    background: 'transparent'
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
                   }}>
-                    Collaborate with Us
-                  </a>
+                    Product Development
+                  </h3>
+                  <p style={{
+                    fontSize: '1.2rem',
+                    color: '#ffffff',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Insights help guide the creation of new Get Balanced nutraceuticals and wellness solutions.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+
+
+      {/* Process Steps Section */}
+      <section className="process-steps-section sec-pad" style={{
+        backgroundColor: '#ffffff',
+        padding: '80px 0'
+      }}>
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+            
+              {/* Step 01 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/movement.svg" 
+                    alt="Movement Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Movement Based Practices
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Exercise, yoga, biking, hiking, resistance training, stretching, dance, and sports activities.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 02 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/stationery.svg" 
+                    alt="Lifestyle Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Non-Movement Practices
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Meditation, breathing exercises, nutrition, hydration, sleep habits, supplementation, mindfulness, and recovery routines.
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 03 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/food.svg" 
+                    alt="Food Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Food & Beverage Choices
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Diet types, hydration patterns, functional foods, and botanical beverages.
+                  </p>
+                </div>
+              </div>
+              {/* Step 04 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/lifestyle.svg" 
+                    alt="Lifestyle Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Lifestyle Factors
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Work-life balance, stress management, outdoor activity, and digital habits.
+                  </p>
+                </div>
+              </div>
+              {/* Step 05 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/plant.svg" 
+                    alt="Plant Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Plant Medicine Use
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Forms, dosages, and effects as reported by users.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+      
+      {/* Our Research Process Section */}
+      <section className="research-process-section sec-pad" style={{
+        backgroundColor: '#f8f9fa',
+        padding: '80px 0'
+      }}> 
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <div className="section-header text-center mb-5">
+                <h2 style={{
+                  fontSize: '2.5rem',
+                  fontWeight: '700',
+                  color: 'green',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Lifestyle Focus
+                </h2>
+                <p style={{
+                  fontSize: '1.2rem',
+                  color: '#6c757d',
+                  marginBottom: '2rem',
+                  lineHeight: '1.6'
+                }}>
+                  Balance isn’t just about what we eat or how often we exercise – it’s the sum of our daily choices, routines, and environments. The Get Balanced® Research Initiative looks at lifestyle as a whole, studying how modern habits influence long-term health and ECS function.
+                </p>
+                <div style={{
+                  width: '60px',
+                  height: '3px',
+                  backgroundColor: '#333333',
+                  margin: '0 auto'
+                }}></div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="row">
+            {/* Card 1: Users Join Plant Chat */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.1s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/sleep.svg" 
+                    alt="Sleep Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Daily Rhythms
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Sleep patterns, circadian alignment, and restorative rest.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: Survey Studies Begin */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.2s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/sunlight.svg" 
+                    alt="Sunlight Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Environmental Influences
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Access to nature, indoor air quality, and seasonal changes.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 3: Data Integration */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.3s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/people.svg" 
+                    alt="People Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Social Wellness
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Relationships, community engagement, and emotional support systems.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 4: Analysis & Insights */}
+            <div className="col-lg-6 col-md-6 mb-4">
+              <div className="process-card wow fadeInUp" data-wow-delay="0.4s" style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.08)',
+                height: '100%',
+                textAlign: 'left'
+              }}>
+                <div style={{
+                  marginBottom: '1.5rem'
+                }}>
+                  <img 
+                    src="/img/leaf.svg" 
+                    alt="Leaf Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <h3 style={{
+                  fontSize: '1.4rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Digital & Media Habits
+                </h3>
+                <p style={{
+                  fontSize: '1rem',
+                  color: '#6c757d',
+                  lineHeight: '1.6',
+                  margin: 0
+                }}>
+                  Screen time, mental load, and their effects on stress levels.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 5: Product Development - Full Width */}
+            <div className="col-12">
+              <div className="process-card-large wow fadeInUp" data-wow-delay="0.5s" style={{
+                backgroundColor: '#4A5542',
+                borderRadius: '12px',
+                padding: '2.5rem',
+                boxShadow: '0 8px 25px rgba(0,0,0,0.15)',
+                textAlign: 'left',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2rem'
+              }}>
+                <div style={{
+                  flexShrink: 0
+                }}>
+                  <img 
+                    src="/img/balance.svg" 
+                    alt="Balance Icon" 
+                    style={{
+                      width: '80px',
+                      height: '80px',
+                      filter: 'brightness(0) invert(1)'
+                    }}
+                  />
+                </div>
+                <div>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#ffffff',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Work-Life Balance
+                  </h3>
+                  <p style={{
+                    fontSize: '1.2rem',
+                    color: '#ffffff',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    The role of scheduling, workload, and flexibility in maintaining health.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+      {/* Process Steps Section */}
+      <section className="process-steps-section sec-pad" style={{
+        backgroundColor: '#ffffff',
+        padding: '80px 0'
+      }}>
+        <div className="container">
+          <div className="row">
+            <div className="row">
+            <div className="col-12">
+              <div className="section-content text-center mb-5">
+                <h2 style={{
+                  fontSize: '2.5rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '3rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  When Plants Disrupt the Master Regulator
+                </h2>
+                <div style={{
+                  maxWidth: '1700px',
+                  margin: '0 auto',
+                  textAlign: 'left'
+                }}>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#333333',
+                    lineHeight: '1.7',
+                    marginBottom: '1.5rem'
+                  }}>
+                    While many plants have compounds that help maintain balance in the <strong>Master Regulator</strong>, some users experience the opposite – feeling unwell, fatigued, anxious, or otherwise out of sync after using them. This is especially true for specific plants that contain <strong>exogenous cannabinoids</strong> – plant-derived compounds that mimic our own, and interact with ECS receptors.
+                  </p>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#333333',
+                    lineHeight: '1.7',
+                    marginBottom: '3rem'
+                  }}>
+                    The <strong>Get Balanced® Research Initiative</strong> is committed to studying these cases in depth. Through <strong>Plant Chat®</strong> surveys and longitudinal tracking, we will:
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+            <div className="col-12">
+            
+              {/* Step 01 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/magnifying-glass.svg" 
+                    alt="Magnifying Glass Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Identify patterns in how people react to different cannabinoid-containing plants.
+                  </h3>
+                  {/* <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Exercise, yoga, biking, hiking, resistance training, stretching, dance, and sports activities.
+                  </p> */}
+                </div>
+              </div>
+
+              {/* Step 02 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/anatomy.svg" 
+                    alt="anatomy Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Explore whether these reactions are linked to overstimulation or suppression of ECS receptors.
+                  </h3>
+                  {/* <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Meditation, breathing exercises, nutrition, hydration, sleep habits, supplementation, mindfulness, and recovery routines.
+                  </p> */}
+                </div>
+              </div>
+
+              {/* Step 03 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/brain.svg" 
+                    alt="Brain Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Examine tolerance, receptor downregulation, and neurotransmitter imbalances as possible contributors.
+                  </h3>
+                  {/* <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Diet types, hydration patterns, functional foods, and botanical beverages.
+                  </p> */}
+                </div>
+              </div>
+              {/* Step 04 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/chart-bar.svg" 
+                    alt="chart-bar Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Compare responses between seasoned plant medicine users and those new to these compounds.
+                  </h3>
+                  {/* <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Work-life balance, stress management, outdoor activity, and digital habits.
+                  </p> */}
+                </div>
+              </div>
+              {/* Step 05 */}
+              <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem'
+                }}>
+                  <img 
+                    src="/img/clipboard.svg" 
+                    alt="clipboard Icon" 
+                    style={{
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(27%) sepia(100%) saturate(2000%) hue-rotate(90deg) brightness(0.8) contrast(120%)'
+                    }}
+                  />
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Investigate how diet, lifestyle, stress, and co-use of other botanicals influence tolerance and recovery.
+                  </h3>
+                  {/* <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Forms, dosages, and effects as reported by users.
+                  </p> */}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+
+
+
+
+      {/* Why Participate Section */}
+      <section className="why-participate-section sec-pad" style={{
+        backgroundColor: '#f8f9fa',
+        padding: '80px 0'
+      }}>
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <div className="section-header text-center mb-5">
+                <h2 style={{
+                  fontSize: '2.5rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  Why Participate
+                </h2>
+                <div style={{
+                  width: '60px',
+                  height: '3px',
+                  backgroundColor: '#333333',
+                  margin: '0 auto 2rem auto'
+                }}></div>
+                <p style={{
+                  fontSize: '1.2rem',
+                  color: '#6c757d',
+                  marginBottom: '3rem',
+                  lineHeight: '1.6'
+                }}>
+                  By joining the Get Balanced® Research Initiative, participants:
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div className="row">
+            <div className="col-lg-3 col-md-6 mb-4">
+              <div className="metric-card wow fadeInUp" data-wow-delay="0.1s" style={{
+                textAlign: 'center',
+                padding: '2rem 1rem'
+              }}>
+                {/* <h3 style={{
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '0.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  lineHeight: '1'
+                }}>
+                  25+
+                </h3> */}
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#333333',
+                  fontWeight: '400',
+                  margin: 0,
+                  lineHeight: '1.4'
+                }}>
+                  Contribute to groundbreaking wellness science.
+                </p>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 mb-4">
+              <div className="metric-card wow fadeInUp" data-wow-delay="0.2s" style={{
+                textAlign: 'center',
+                padding: '2rem 1rem'
+              }}>
+                {/* <h3 style={{
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '0.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  lineHeight: '1'
+                }}>
+                  150K+
+                </h3> */}
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#333333',
+                  fontWeight: '400',
+                  margin: 0,
+                  lineHeight: '1.4'
+                }}>
+                  Gain early access to research insights.
+                </p>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 mb-4">
+              <div className="metric-card wow fadeInUp" data-wow-delay="0.3s" style={{
+                textAlign: 'center',
+                padding: '2rem 1rem'
+              }}>
+                {/* <h3 style={{
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '0.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  lineHeight: '1'
+                }}>
+                  30+
+                </h3> */}
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#333333',
+                  fontWeight: '400',
+                  margin: 0,
+                  lineHeight: '1.4'
+                }}>
+                  Help shape the next generation of ECS-focused nutraceuticals and wellness tools.
+                </p>
+              </div>
+            </div>
+            <div className="col-lg-3 col-md-6 mb-4">
+              <div className="metric-card wow fadeInUp" data-wow-delay="0.4s" style={{
+                textAlign: 'center',
+                padding: '2rem 1rem'
+              }}>
+                {/* <h3 style={{
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#333333',
+                  marginBottom: '0.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  lineHeight: '1'
+                }}>
+                  2K+
+                </h3> */}
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#333333',
+                  fontWeight: '400',
+                  margin: 0,
+                  lineHeight: '1.4'
+                }}>
+                  Become part of a global movement redefining what it means to “get balanced.
+                </p>
+              </div>
+            </div>
+          </div>
+          {/* Pagination Dots */}
+          {/* <div style={{
+            textAlign: 'center',
+            marginTop: '2rem'
+          }}>
+            <div style={{
+              display: 'inline-flex',
+              gap: '0.5rem',
+              alignItems: 'center'
+            }}>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                backgroundColor: '#D4AF37',
+                display: 'inline-block'
+              }}></div>
+            </div>
+          </div> */}
+        </div>
+      </section>
+
+      
 
       <Footer />
     </main>
