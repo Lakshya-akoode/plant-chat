@@ -15,7 +15,7 @@ export default function MasterProfileQuestionnairePage() {
 
   return (
     <>
-      <Header />
+      <Header/>
       <main className="master_profile_questionnaire body_wrapper">
         <div className="container">
           <div className="plant_body plant_signup_fullwidth plant_signup_fullwidth_two d-flex">

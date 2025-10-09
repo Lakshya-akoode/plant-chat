@@ -1,5 +1,6 @@
 const express = require("express");
-
+const multer = require("multer");
+const upload = multer();
 const {
   createPlantExtractUseLog,
   getPlantExtractUseLogById,
@@ -10,8 +11,8 @@ const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.post("/", authMiddleware, isUser, createPlantExtractUseLog);
-router.get("/:userId", authMiddleware, isUser, getPlantExtractUseLogById);
-router.put("/:id", authMiddleware, isUser, updatePlantExtractUseLog);
+router.post("/", authMiddleware, isUser,upload.none(), createPlantExtractUseLog);
+router.get("/:userId", authMiddleware, isUser,upload.none(), getPlantExtractUseLogById);
+router.put("/:id", authMiddleware, isUser,upload.none(), updatePlantExtractUseLog);
 
 module.exports = router;

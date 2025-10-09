@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addTechnologyAccessAPI } from "../../../api/frontend/technologyaccess";
 
 const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -82,12 +83,44 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Technology & Access information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(formData).forEach(key => {
+          if (formData[key]) {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('technologyAccessCompleted', 'true');
+        
+        // Call API
+        const response = await addTechnologyAccessAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Technology & Access information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving technology access data:', error);
+        toast.error(error.message || 'Failed to save Technology & Access information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }

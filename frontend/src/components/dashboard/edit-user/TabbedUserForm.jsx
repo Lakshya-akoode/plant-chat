@@ -221,7 +221,7 @@ const TabbedUserForm = () => {
             occupation: data.data.occupation || "",
             occupationOther: data.data.occupationOther || "",
             industry: data.data.industry || [],
-            householdIncomeBracket: data.data.householdIncomeBracket || ""
+            householdIncomeBracket: data.data.householdIncomeBracket || []
           });
         }
       } catch (error) {
@@ -604,7 +604,7 @@ const TabbedUserForm = () => {
       }
       
       formData.append('industry', JSON.stringify(educationOccupation.industry));
-      formData.append('householdIncomeBracket', educationOccupation.householdIncomeBracket);
+      formData.append('householdIncomeBracket', JSON.stringify(educationOccupation.householdIncomeBracket));
 
       const data = await addEducationOccupationAPI(formData);
       
@@ -1609,7 +1609,7 @@ const TabbedUserForm = () => {
                 >
                   <option value="">Select Exercise Frequency</option>
                   <option value="Never">Never</option>
-                  <option value="1-2x per week ">1-2x per week</option>
+                  <option value="1-2x per week">1-2x per week</option>
                   <option value="3-4x per week">3-4x per week</option>
                   <option value="5+ per week">5+ per week</option>
                 </select>

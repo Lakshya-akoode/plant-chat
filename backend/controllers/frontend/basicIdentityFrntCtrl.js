@@ -14,7 +14,7 @@ const safeParse = (value) => {
 // create
 const createBasicIdentity = async (req, res) => {
   try {
-    console.log("Received request body:", req.body);
+    // console.log("Received request body:", req.body);
     const { userId } = req.body;
 
     if (!userId) {

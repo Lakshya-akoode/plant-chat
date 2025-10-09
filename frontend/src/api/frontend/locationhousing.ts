@@ -8,7 +8,6 @@ export const addLocationHousingAPI = async (formData: FormData) => {
       method: "POST",
       headers: {
         // "Content-Type": "application/json",
-        // No authentication required for frontend endpoint
         Authorization: `Bearer ${token}`,
       },
       body: formData,
@@ -16,7 +15,8 @@ export const addLocationHousingAPI = async (formData: FormData) => {
   
     if (!response.ok) {
       const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to add basicidentity");
+      console.error('API Error Response:', errorData);
+      throw new Error(errorData.message || "Failed to add location housing");
     }
   
     return response.json();

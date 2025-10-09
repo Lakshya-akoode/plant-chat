@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addLifestyleHabitsAPI,getLifestyleHabitsById } from "../../../api/frontend/lifestylehabits";
 
 const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -31,24 +32,24 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
         
         if (userId) {
           // TODO: Add API call when lifestyle habits API is ready
-          // const response = await getLifestyleHabitsById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     physicalActivityLevel: apiData.physicalActivityLevel || '',
-          //     exerciseFrequency: apiData.exerciseFrequency || '',
-          //     exerciseType: apiData.exerciseType ? (Array.isArray(apiData.exerciseType) ? apiData.exerciseType : JSON.parse(apiData.exerciseType || '[]')) : [],
-          //     exerciseTypeOther: apiData.exerciseTypeOther || '',
-          //     outdoorTime: apiData.outdoorTime || '',
-          //     height: apiData.height || { value: '', unit: 'cm' },
-          //     weight: apiData.weight || { value: '', unit: 'kg' },
-          //     sleepDuration: apiData.sleepDuration || '',
-          //     sleepQuality: apiData.sleepQuality || '',
-          //     stressLevel: apiData.stressLevel || '',
-          //     patienceLevel: apiData.patienceLevel || '',
-          //     workLifeBalance: apiData.workLifeBalance || ''
-          //   });
-          // }
+          const response = await getLifestyleHabitsById(userId);
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            setFormData({
+              physicalActivityLevel: apiData.physicalActivityLevel || '',
+              exerciseFrequency: apiData.exerciseFrequency || '',
+              exerciseType: apiData.exerciseType ? (Array.isArray(apiData.exerciseType) ? apiData.exerciseType : JSON.parse(apiData.exerciseType || '[]')) : [],
+              exerciseTypeOther: apiData.exerciseTypeOther || '',
+              outdoorTime: apiData.outdoorTime || '',
+              height: apiData.height || { value: '', unit: 'cm' },
+              weight: apiData.weight || { value: '', unit: 'kg' },
+              sleepDuration: apiData.sleepDuration || '',
+              sleepQuality: apiData.sleepQuality || '',
+              stressLevel: apiData.stressLevel || '',
+              patienceLevel: apiData.patienceLevel || '',
+              workLifeBalance: apiData.workLifeBalance || ''
+            });
+          }
         }
       } catch (error) {
         console.log('No lifestyle habits found for user, using default values:', error.message);
@@ -62,7 +63,58 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
 
   useEffect(() => {
     if (data && Object.keys(data).length > 0) {
-      setFormData(data);
+      console.log('LifestyleHabitsTab received data prop:', data);
+      
+      // Handle height and weight objects - they might be strings or objects
+      let heightData = { value: '', unit: 'cm' };
+      let weightData = { value: '', unit: 'kg' };
+      
+      if (data.height) {
+        if (typeof data.height === 'string') {
+          // If height is a string like "175 cm", parse it
+          const heightMatch = data.height.match(/(\d+(?:\.\d+)?)\s*(cm|ft|in)/i);
+          if (heightMatch) {
+            heightData = {
+              value: heightMatch[1],
+              unit: heightMatch[2].toLowerCase() === 'cm' ? 'cm' : 'ft'
+            };
+          }
+        } else if (typeof data.height === 'object' && data.height.value) {
+          heightData = data.height;
+        }
+      }
+      
+      if (data.weight) {
+        if (typeof data.weight === 'string') {
+          // If weight is a string like "70 kg", parse it
+          const weightMatch = data.weight.match(/(\d+(?:\.\d+)?)\s*(kg|lbs)/i);
+          if (weightMatch) {
+            weightData = {
+              value: weightMatch[1],
+              unit: weightMatch[2].toLowerCase() === 'kg' ? 'kg' : 'lbs'
+            };
+          }
+        } else if (typeof data.weight === 'object' && data.weight.value) {
+          weightData = data.weight;
+        }
+      }
+      
+      // Handle exerciseType array
+      let exerciseTypeArray = [];
+      if (data.exerciseType) {
+        if (typeof data.exerciseType === 'string') {
+          exerciseTypeArray = data.exerciseType.split(',').map(item => item.trim());
+        } else if (Array.isArray(data.exerciseType)) {
+          exerciseTypeArray = data.exerciseType;
+        }
+      }
+      
+      setFormData({
+        ...data,
+        height: heightData,
+        weight: weightData,
+        exerciseType: exerciseTypeArray
+      });
     }
   }, [data]);
 
@@ -145,12 +197,66 @@ const LifestyleHabitsTab = ({ data, onNext, onPrevious }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Lifestyle & Daily Habits information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        
+        // Handle regular string fields
+        Object.keys(formData).forEach(key => {
+          if (formData[key] && typeof formData[key] === 'string') {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Handle special fields
+        if (formData.exerciseType && Array.isArray(formData.exerciseType)) {
+          formDataToSend.append('exerciseType', JSON.stringify(formData.exerciseType));
+        }
+        
+        // Handle height and weight objects
+        if (formData.height && formData.height.value) {
+          formDataToSend.append('height', JSON.stringify({
+            value: parseInt(formData.height.value) || 0,
+            unit: formData.height.unit
+          }));
+        }
+        
+        if (formData.weight && formData.weight.value) {
+          formDataToSend.append('weight', JSON.stringify({
+            value: parseInt(formData.weight.value) || 0,
+            unit: formData.weight.unit
+          }));
+        }
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('LifestyleAndDailyHabitsCompleted', 'true');
+        
+        // Call API
+        const response = await addLifestyleHabitsAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Lifestyle & Daily Habits information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving lifestyle habits data:', error);
+        toast.error(error.message || 'Failed to save Lifestyle & Daily Habits information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }

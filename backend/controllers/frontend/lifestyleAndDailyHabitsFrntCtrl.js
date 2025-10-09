@@ -9,37 +9,37 @@ const createLifestyleAndDailyHabits = async (req, res) => {
     // Parse JSON strings for arrays and objects
     const processedBody = { ...req.body };
 
-    try {
+    // try {
       // Handle exerciseType field (array)
-      if (
-        processedBody.exerciseType &&
-        typeof processedBody.exerciseType === "string"
-      ) {
-        processedBody.exerciseType = JSON.parse(processedBody.exerciseType);
-      }
+      // if (
+      //   processedBody.exerciseType &&
+      //   typeof processedBody.exerciseType === "string"
+      // ) {
+      //   processedBody.exerciseType = JSON.parse(processedBody.exerciseType);
+      // }
 
       // Handle height field (object)
-      if (processedBody.height && typeof processedBody.height === "string") {
-        processedBody.height = JSON.parse(processedBody.height);
-      }
+      // if (processedBody.height && typeof processedBody.height === "string") {
+      //   processedBody.height = JSON.parse(processedBody.height);
+      // }
 
       // Handle weight field (object)
-      if (processedBody.weight && typeof processedBody.weight === "string") {
-        processedBody.weight = JSON.parse(processedBody.weight);
-      }
-    } catch (parseError) {
-      console.log("JSON Parse Error:", parseError);
-      return res.status(400).json({
-        status: "error",
-        message: "Invalid JSON format in request data",
-        code: 400,
-        errors: parseError.message,
-        timestamp: new Date().toISOString(),
-      });
-    }
+      // if (processedBody.weight && typeof processedBody.weight === "string") {
+      //   processedBody.weight = JSON.parse(processedBody.weight);
+      // }
+    // } catch (parseError) {
+    //   console.log("JSON Parse Error:", parseError);
+    //   return res.status(400).json({
+    //     status: "error",
+    //     message: "Invalid JSON format in request data",
+    //     code: 400,
+    //     errors: parseError.message,
+    //     timestamp: new Date().toISOString(),
+    //   });
+    // }
 
-    console.log("processedBody after parsing:");
-    console.log(processedBody);
+    // console.log("processedBody after parsing:");
+    // console.log(processedBody);
 
     const { userId } = processedBody;
 
@@ -49,7 +49,7 @@ const createLifestyleAndDailyHabits = async (req, res) => {
     if (lifestyleAndDailyHabits) {
       lifestyleAndDailyHabits = await LifestyleAndDailyHabits.findOneAndUpdate(
         { userId },
-        processedBody,
+        req.body,
         { new: true }
       );
       return res.status(200).json({

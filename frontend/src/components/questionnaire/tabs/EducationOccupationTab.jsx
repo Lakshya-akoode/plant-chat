@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { addEducationOccupationAPI,getEducationOccupationById  } from "../../../api/frontend/educationoccupation";
 
 const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -12,10 +13,23 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
     occupation: '',
     occupationOther: '',
     industry: '',
-    householdIncomeBracket: ''
+    householdIncomeBracket: [],
+    householdIncomeOther: ''
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+
+  const householdIncomeOptions = [
+    'Under $25,000',
+    '$25,000 - $50,000',
+    '$50,001 - $75,000',
+    '$75,001 - $100,000',
+    '$100,001 - $150,000',
+    '$150,001 - $200,000',
+    '$200,001+',
+    'Prefer not to say',
+    'Other'
+  ];
 
   // Fetch education occupation data on component mount
   useEffect(() => {
@@ -25,22 +39,36 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
         const userData = JSON.parse(localStorage.getItem("user") || "{}");
         const userId = userData._id;
         
-        if (userId) {
-          // TODO: Add API call when education occupation API is ready
-          // const response = await getEducationOccupationById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     highestEducationLevel: apiData.highestEducationLevel || '',
-          //     highestEducationLevelOther: apiData.highestEducationLevelOther || '',
-          //     employmentStatus: apiData.employmentStatus || '',
-          //     employmentStatusOther: apiData.employmentStatusOther || '',
-          //     occupation: apiData.occupation || '',
-          //     occupationOther: apiData.occupationOther || '',
-          //     industry: apiData.industry || '',
-          //     householdIncomeBracket: apiData.householdIncomeBracket || ''
-          //   });
-          // }
+        if (userId && (!data || Object.keys(data).length === 0)) {
+          // Only fetch from API if no data prop is provided
+          const response = await getEducationOccupationById(userId);
+          if (response.status === 'success' && response.data) {
+            const apiData = response.data;
+            console.log('Education occupation data loaded from API:', apiData);
+            
+            // Handle householdIncomeBracket - it might be a string or array
+            let householdIncomeBracket = [];
+            if (apiData.householdIncomeBracket) {
+              if (typeof apiData.householdIncomeBracket === 'string') {
+                // If it's a comma-separated string, split it
+                householdIncomeBracket = apiData.householdIncomeBracket.split(',').map(item => item.trim());
+              } else if (Array.isArray(apiData.householdIncomeBracket)) {
+                householdIncomeBracket = apiData.householdIncomeBracket;
+              }
+            }
+            
+            setFormData({
+              highestEducationLevel: apiData.highestEducationLevel || '',
+              highestEducationLevelOther: apiData.highestEducationLevelOther || '',
+              employmentStatus: apiData.employmentStatus || '',
+              employmentStatusOther: apiData.employmentStatusOther || '',
+              occupation: apiData.occupation || '',
+              occupationOther: apiData.occupationOther || '',
+              industry: apiData.industry || '',
+              householdIncomeBracket: householdIncomeBracket,
+              householdIncomeOther: apiData.householdIncomeOther || ''
+            });
+          }
         }
       } catch (error) {
         console.log('No education occupation found for user, using default values:', error.message);
@@ -50,11 +78,28 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
     };
 
     fetchEducationOccupation();
-  }, []);
+  }, [data]);
 
   useEffect(() => {
+    console.log("EducationOccupationTab received data prop:", data);
     if (data && Object.keys(data).length > 0) {
-      setFormData(data);
+      console.log('Setting formData with data from parent:', data);
+      
+      // Handle householdIncomeBracket - it might be a string or array
+      let householdIncomeBracket = [];
+      if (data.householdIncomeBracket) {
+        if (typeof data.householdIncomeBracket === 'string') {
+          // If it's a comma-separated string, split it
+          householdIncomeBracket = data.householdIncomeBracket.split(',').map(item => item.trim());
+        } else if (Array.isArray(data.householdIncomeBracket)) {
+          householdIncomeBracket = data.householdIncomeBracket;
+        }
+      }
+      
+      setFormData({
+        ...data,
+        householdIncomeBracket: householdIncomeBracket
+      });
     }
   }, [data]);
 
@@ -73,6 +118,22 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
     }
   };
 
+  const handleMultiSelectChange = (fieldName, newValue) => {
+    console.log('handleMultiSelectChange called:', fieldName, newValue);
+    setFormData(prev => ({
+      ...prev,
+      [fieldName]: newValue
+    }));
+    
+    // Always clear the error for this field when user makes a selection
+    setErrors(prev => {
+      const newErrors = { ...prev };
+      delete newErrors[fieldName];
+      console.log('Cleared error for:', fieldName, 'New errors:', newErrors);
+      return newErrors;
+    });
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
@@ -88,20 +149,59 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
       newErrors.occupation = 'Occupation is required';
     }
 
-    if (!formData.householdIncomeBracket) {
+    console.log('Validating householdIncomeBracket:', formData.householdIncomeBracket);
+    if (!formData.householdIncomeBracket || formData.householdIncomeBracket.length === 0) {
       newErrors.householdIncomeBracket = 'Household income bracket is required';
+      console.log('Household income bracket validation failed');
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      onNext(formData);
-      toast.success('Education & Occupation information saved!');
+      setLoading(true);
+      try {
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(formData).forEach(key => {
+          if (formData[key] && typeof formData[key] === 'string') {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Handle array fields
+        if (formData.householdIncomeBracket && Array.isArray(formData.householdIncomeBracket)) {
+          formDataToSend.append('householdIncomeBracket', formData.householdIncomeBracket.join(','));
+        }
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Add completion status
+        formDataToSend.append('educationOccupationCompleted', 'true');
+        
+        // Call API
+        const response = await addEducationOccupationAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          onNext(formData);
+          toast.success('Education & Occupation information saved successfully!');
+        } else {
+          toast.error('Failed to save data. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving education occupation data:', error);
+        toast.error(error.message || 'Failed to save Education & Occupation information. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     } else {
       toast.error('Please fill in all required fields');
     }
@@ -249,23 +349,76 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
 
           <div className="form-group col-md-6">
             <label className="input_title">Household Income Bracket</label>
-            <select 
-              className={`form-select ${errors.householdIncomeBracket ? 'is-invalid' : ''}`}
-              name="householdIncomeBracket"
-              value={formData.householdIncomeBracket}
-              onChange={handleInputChange}
-            >
-              <option value="">Select Income Bracket</option>
-              <option value="<$25,000">Under $25,000</option>
-              <option value="$25,000 - $50,000">$25,000 - $50,000</option>
-              <option value="$50,001 - $75,000">$50,001 - $75,000</option>
-              <option value="$75,001 - $100,000">$75,001 - $100,000</option>
-              <option value="$100,001 - $150,000">$100,001 - $150,000</option>
-              <option value="$150,001 - $200,000">$150,001 - $200,000</option>
-              <option value="$200,001+">$200,001+</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
+            <div className={`custom-multiselect ${errors.householdIncomeBracket ? 'is-invalid' : ''}`}>
+              <div className="multiselect-container">
+                <div className="selected-items">
+                  {formData.householdIncomeBracket?.length > 0 ? (
+                    <div className="selected-tags">
+                      {formData.householdIncomeBracket.map((item, index) => (
+                        <span key={index} className="selected-tag">
+                          {item}
+                          <button
+                            type="button"
+                            className="remove-tag"
+                            onClick={() => {
+                              const newIncomeBracket = formData.householdIncomeBracket.filter((_, i) => i !== index);
+                              handleMultiSelectChange('householdIncomeBracket', newIncomeBracket);
+                            }}
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="placeholder">Select income bracket(s)</span>
+                  )}
+                </div>
+                <div className="multiselect-dropdown">
+                  {householdIncomeOptions.map(option => (
+                    <label key={option} className="multiselect-option">
+                      <input
+                        type="checkbox"
+                        value={option}
+                        checked={formData.householdIncomeBracket?.includes(option)}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          const isChecked = e.target.checked;
+                          console.log('Checkbox changed:', value, isChecked);
+                          let newIncomeBracket;
+                          
+                          if (isChecked) {
+                            newIncomeBracket = [...(formData.householdIncomeBracket || []), value];
+                          } else {
+                            newIncomeBracket = (formData.householdIncomeBracket || []).filter(item => item !== value);
+                          }
+                          
+                          console.log('New income bracket array:', newIncomeBracket);
+                          handleMultiSelectChange('householdIncomeBracket', newIncomeBracket);
+                        }}
+                      />
+                      <span className="checkmark"></span>
+                      <span className="option-text">{option}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
             {errors.householdIncomeBracket && <p className="text-danger">{errors.householdIncomeBracket}</p>}
+            
+            {formData.householdIncomeBracket?.includes('Other') && (
+              <div className="mb-3 mt-2">
+                <label className="form-label">Please specify</label>
+                <input 
+                  type="text" 
+                  className="form-control" 
+                  name="householdIncomeOther" 
+                  placeholder="Enter your income bracket"
+                  value={formData.householdIncomeOther}
+                  onChange={handleInputChange}
+                />
+              </div>
+            )}
           </div>
 
           <div className="col-12">
