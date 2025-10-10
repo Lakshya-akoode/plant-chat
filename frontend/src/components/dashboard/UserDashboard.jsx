@@ -9,7 +9,7 @@ import SurveyHistoryTab from './tabs/SurveyHistoryTab';
 import CommunityTab from './tabs/CommunityTab';
 import Footer from '../common/footer/Footer';
 
-const UserDashboard = ({ user }) => {
+const UserDashboard = ({ user,basicIdentityData,locationHousingData,educationOccupationData,lifestyleHabitsData,dietNutritionData,plantInteractionData,socialSubstanceData,technologyAccessData }) => {
   const [activeTab, setActiveTab] = useState('about');
   const [userProfile, setUserProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -127,7 +127,7 @@ const UserDashboard = ({ user }) => {
           <div className="row">
             <div className="col-12">
               {activeTab === 'about' && (
-                <AboutMeTab userProfile={userProfile} />
+                <AboutMeTab userProfile={userProfile} basicIdentityData={basicIdentityData} locationHousingData={locationHousingData} educationOccupationData={educationOccupationData} lifestyleHabitsData={lifestyleHabitsData} dietNutritionData={dietNutritionData} plantInteractionData={plantInteractionData} socialSubstanceData={socialSubstanceData} technologyAccessData={technologyAccessData} />
               )}
               {activeTab === 'logs' && (
                 <LogsTab user={user} />

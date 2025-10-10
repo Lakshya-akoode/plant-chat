@@ -1,4 +1,5 @@
 const PlantGrowthLog = require("../../models/plantGrowthLog");
+const PlantExtractUseLogHistory = require("../../models/plantGrowthLogHistory");
 
 // create
 const createPlantGrowthLog = async (req, res) => {
@@ -7,10 +8,18 @@ const createPlantGrowthLog = async (req, res) => {
 
     let plantGrowthLog = await PlantGrowthLog.findOne({ userId });
     if (plantGrowthLog) {
+      const oldData = plantGrowthLog.toObject();
+      delete oldData._id;
+      await PlantExtractUseLogHistory.create({
+        ...oldData,
+      });
+
       plantGrowthLog = await PlantGrowthLog.findOneAndUpdate(
         { userId },
         req.body,
-        { new: true }
+        {
+          new: true,
+        }
       );
       return res.status(200).json({
         status: "success",

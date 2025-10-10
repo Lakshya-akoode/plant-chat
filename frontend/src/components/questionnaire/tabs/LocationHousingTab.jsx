@@ -260,11 +260,10 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
   };
 
   const housingTypeOptions = [
-    'Single-family house',
-    'Apartment/Condo',
-    'Townhouse',
-    'Mobile home',
-    'Duplex',
+    'House',
+    'Apartment / Condo',
+    'Shared Housing',
+    'Transitional / Temporary',
     'Other'
   ];
 

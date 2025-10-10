@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import PhoneSignup from '../../components/phone-signup/PhoneSignup';
 import SigninHeader from '../../components/common/formheader/Header';
@@ -40,6 +40,14 @@ export default function PhoneSignupPage() {
     // Skip phone verification and go to master profile questionnaire
     router.push('/master-profile-questionnaire');
   };
+
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+      if (!userData) {
+        router.push('/signin');
+        return;
+      }
+  }, [router]);
 
   return (
     <>

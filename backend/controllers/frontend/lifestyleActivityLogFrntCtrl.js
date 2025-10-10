@@ -1,4 +1,5 @@
 const LifestyleActivityLog = require("../../models/lifestyleActivityLog");
+const LifestyleActivityLogHistory = require("../../models/lifestyleActivityLogHistory");
 
 // create
 const createLifestyleActivityLog = async (req, res) => {
@@ -7,10 +8,18 @@ const createLifestyleActivityLog = async (req, res) => {
 
     let lifestyleActivityLog = await LifestyleActivityLog.findOne({ userId });
     if (lifestyleActivityLog) {
+      const oldData = lifestyleActivityLog.toObject();
+      delete oldData._id;
+      await LifestyleActivityLogHistory.create({
+        ...oldData,
+      });
+
       lifestyleActivityLog = await LifestyleActivityLog.findOneAndUpdate(
         { userId },
         req.body,
-        { new: true }
+        {
+          new: true,
+        }
       );
       return res.status(200).json({
         status: "success",
