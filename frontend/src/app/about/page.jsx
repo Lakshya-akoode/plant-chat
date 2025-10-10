@@ -67,7 +67,7 @@ export default function About() {
       </section>
 
       {/* Mission Section */}
-      <section className="mission-section sec-pad">
+      {/* <section className="mission-section sec-pad">
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
@@ -161,163 +161,302 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Values Section */}
-      <section className="values-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
+      {/* About PlantChat Section */}
+      <section className="about-section sec-pad" style={{ backgroundColor: '#ffffff' }}>
         <div className="container">
+          {/* Main Header */}
           <div className="row">
             <div className="col-lg-12 text-center mb-5">
               <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
                 fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
+                fontWeight: '700',
+                color: '#222222',
+                marginBottom: '1.5rem',
                 fontFamily: 'var(--accent-font)'
               }}>
-                Our Core Values
+                About PlantChat®
               </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
+              <div style={{
+                width: '60px',
+                height: '3px',
+                backgroundColor: '#222222',
+                margin: '0 auto 2rem auto'
+              }}></div>
+              <p className="section-description wow fadeInUp" data-wow-delay="0.2s" style={{
                 fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
+                color: '#333333',
+                lineHeight: '1.7',
+                maxWidth: '900px',
                 margin: '0 auto'
               }}>
-                The principles that guide everything we do at PlantChat®
+                PlantChat® is a comprehensive platform focused on plant-based wellness and botanical research that helps maintain human balance. We operate with a research-informed model - providing personalized guidance for consumers, evidence-based recommendations for wellness practitioners, and comprehensive data for the nutraceutical and pharmaceutical industries.
               </p>
             </div>
           </div>
           
+          {/* Two Side-by-Side Cards */}
           <div className="row">
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="value-card wow fadeInUp" data-wow-delay="0.1s" style={{
+            <div className="col-lg-6 col-md-12 mb-4">
+              <div className="about-card wow fadeInLeft" data-wow-delay="0.3s" style={{
                 background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
+                padding: '3rem',
+                borderRadius: '12px',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
                 height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
+                border: 'none'
               }}>
-                <div className="value-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
+                <div className="card-icon" style={{
+                  width: '60px',
+                  height: '60px',
+                  backgroundColor: '#1B5E20',
+                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
+                  marginBottom: '1.5rem'
                 }}>
-                  🔬
+                  <img 
+                    src="/img/people.svg" 
+                    alt="What We Believe Icon" 
+                    style={{
+                      width: '30px',
+                      height: '30px',
+                      filter: 'brightness(0) invert(1)'
+                    }}
+                  />
                 </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
+                <h3 style={{
+                  fontSize: '1.6rem',
+                  fontWeight: '700',
+                  color: '#222222',
+                  marginBottom: '1.5rem',
                   fontFamily: 'var(--accent-font)'
                 }}>
-                  Evidence-Based
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '0'
+                  What We Believe
+                </h3>
+                <ul style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0
                 }}>
-                  Every recommendation is backed by scientific research and peer-reviewed studies to ensure accuracy and effectiveness.
-                </p>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '1rem',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Balance is the foundation of resilience.
+                  </li>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '1rem',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Nature offers powerful starting points – technology makes them practical.
+                  </li>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '0',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Evidence and quality aren't slogans – they are systems.
+                  </li>
+                </ul>
               </div>
             </div>
             
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="value-card wow fadeInUp" data-wow-delay="0.2s" style={{
+            <div className="col-lg-6 col-md-12 mb-4">
+              <div className="about-card wow fadeInRight" data-wow-delay="0.4s" style={{
                 background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
+                padding: '3rem',
+                borderRadius: '12px',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
                 height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
+                border: 'none'
               }}>
-                <div className="value-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
+                <div className="card-icon" style={{
+                  width: '60px',
+                  height: '60px',
+                  backgroundColor: '#1B5E20',
+                  borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
+                  marginBottom: '1.5rem'
                 }}>
-                  🎯
+                  <img 
+                    src="/img/briefcase.svg" 
+                    alt="How We Work Icon" 
+                    style={{
+                      width: '30px',
+                      height: '30px',
+                      filter: 'brightness(0) invert(1)'
+                    }}
+                  />
                 </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
+                <h3 style={{
+                  fontSize: '1.6rem',
+                  fontWeight: '700',
+                  color: '#222222',
+                  marginBottom: '1.5rem',
                   fontFamily: 'var(--accent-font)'
                 }}>
-                  Personalized
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '0'
+                  How We Work
+                </h3>
+                <ul style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0
                 }}>
-                  Our AI technology creates customized wellness plans tailored to your unique health profile, goals, and preferences.
-                </p>
-              </div>
-            </div>
-            
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="value-card wow fadeInUp" data-wow-delay="0.3s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="value-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
-                }}>
-                  🌱
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Sustainable
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '0'
-                }}>
-                  We promote sustainable wellness practices that benefit both your health and the environment for future generations.
-                </p>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '1rem',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Define the use case, safety profile, and regulatory lane.
+                  </li>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '1rem',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Architect the formulation or platform with reputable partners.
+                  </li>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '1rem',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Validate with appropriate testing protocols.
+                  </li>
+                  <li style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    marginBottom: '0',
+                    fontSize: '1rem',
+                    color: '#333333',
+                    lineHeight: '1.6'
+                  }}>
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      backgroundColor: '#222222',
+                      borderRadius: '2px',
+                      marginRight: '12px',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
+                    }}>
+                      <span style={{ color: '#ffffff', fontSize: '10px', fontWeight: 'bold' }}>✓</span>
+                    </div>
+                    Launch with clear data, precise language, and ongoing oversight.
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -325,7 +464,7 @@ export default function About() {
       </section>
 
       {/* Team Section */}
-      <section className="team-section sec-pad" style={{
+      {/* <section className="team-section sec-pad" style={{
         backgroundColor: 'white',
         padding: '80px 0'
       }}>
@@ -591,10 +730,13 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
+
+
+
 
       {/* Story Section */}
-      <section className="story-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
+      {/* <section className="story-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
@@ -666,7 +808,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <GetNewsletter/>
       <Footer />
