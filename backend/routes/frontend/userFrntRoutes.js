@@ -6,6 +6,7 @@ const {
   verifyEmailOtp,
   resendEmailOtp,
   login,
+  logout,
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
@@ -19,15 +20,23 @@ const router = express.Router();
 const upload = multer();
 
 router.post("/register", upload.none(), registerUser);
-router.post("/verify-email-otp", upload.none(), authMiddleware, isUser, verifyEmailOtp);
+router.post(
+  "/verify-email-otp",
+  upload.none(),
+  authMiddleware,
+  isUser,
+  verifyEmailOtp
+);
 router.post("/resend-email-otp", authMiddleware, isUser, resendEmailOtp);
 router.post("/login", upload.none(), login);
 router.post(
-  "/verify-phone-by-email", upload.none(),
+  "/verify-phone-by-email",
+  upload.none(),
   authMiddleware,
   isUser,
   verifyPhoneByEmail
 );
+router.get("/logout", logout);
 router.post("/confirm-otp", upload.none(), authMiddleware, isUser, confirmOtp);
 router.post("/resend-phone-otp", authMiddleware, isUser, resendPhoneOtp);
 

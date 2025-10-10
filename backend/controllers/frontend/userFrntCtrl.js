@@ -286,6 +286,29 @@ const login = asyncHandler(async (req, res) => {
   }
 });
 
+//logout
+const logout = asyncHandler(async (req, res) => {
+  const cookie = req.cookies;
+  if (!cookie?.refreshToken) throw new Error("No Refresh Token in Cookies");
+  const refreshToken = cookie.refreshToken;
+  const user = await User.findOne({ refreshToken });
+  if (!user) {
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: true,
+    });
+    return res.sendStatus(204);
+  }
+  await User.findOneAndUpdate(refreshToken, {
+    refreshToken: "",
+  });
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: true,
+  });
+  res.sendStatus(204);
+});
+
 //verify phone
 const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const { email, phone } = req.body;
@@ -503,6 +526,7 @@ module.exports = {
   verifyEmailOtp,
   resendEmailOtp,
   login,
+  logout,
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
