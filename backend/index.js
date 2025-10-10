@@ -33,6 +33,7 @@ const countryRoutes = require("./routes/countryRoutes");
 const stateRoutes = require("./routes/stateRoutes");
 const cityRoutes = require("./routes/cityRoutes");
 const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
+const communityRoutes = require("./routes/communityRoutes");
 
 //frontend routes import
 const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
@@ -104,6 +105,7 @@ app.use("/admin/api/country", countryRoutes);
 app.use("/admin/api/state", stateRoutes);
 app.use("/admin/api/city", cityRoutes);
 app.use("/admin/api/dashboard", adminDashboardRoutes);
+app.use("/admin/api/community", communityRoutes);
 
 //frontend routes
 app.use("/frontend/api/users", userFrntRoutes);
