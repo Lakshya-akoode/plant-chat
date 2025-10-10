@@ -5,13 +5,46 @@ const createDietNutrition = async (req, res) => {
   try {
     console.log("req.body");
     console.log(req.body);
-    const { userId } = req.body;
+    
+    // Process the request body
+    const processedBody = { ...req.body };
+    
+    try {
+      // Handle favoriteFoodCategories field (array)
+      if (processedBody.favoriteFoodCategories && typeof processedBody.favoriteFoodCategories === 'string') {
+        processedBody.favoriteFoodCategories = JSON.parse(processedBody.favoriteFoodCategories);
+      }
+      
+      // Handle supplementTypes field (array)
+      if (processedBody.supplementTypes && typeof processedBody.supplementTypes === 'string') {
+        processedBody.supplementTypes = JSON.parse(processedBody.supplementTypes);
+      }
+      
+      // Handle boolean field
+      if (processedBody.dietNutritionCompleted !== undefined) {
+        processedBody.dietNutritionCompleted = processedBody.dietNutritionCompleted === 'true' || processedBody.dietNutritionCompleted === true;
+      }
+    } catch (parseError) {
+      console.log("JSON Parse Error:", parseError);
+      return res.status(400).json({
+        status: "error",
+        message: "Invalid JSON format in request data",
+        code: 400,
+        errors: parseError.message,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    
+    console.log("processedBody after parsing:");
+    console.log(processedBody);
+    
+    const { userId } = processedBody;
 
     let dietNutrition = await DietNutrition.findOne({ userId });
     if (dietNutrition) {
       dietNutrition = await DietNutrition.findOneAndUpdate(
         { userId },
-        req.body,
+        processedBody,
         {
           new: true,
         }
@@ -24,10 +57,7 @@ const createDietNutrition = async (req, res) => {
       });
     }
 
-    dietNutrition = await DietNutrition.create({
-      ...req.body,
-      dietNutritionCompleted: true,
-    });
+    dietNutrition = await DietNutrition.create(processedBody);
     res.status(201).json({
       status: "success",
       message: "Diet Nutrition created successfully",
@@ -35,11 +65,12 @@ const createDietNutrition = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error("Error creating/updating diet nutrition:", error);
     res.status(500).json({
       status: "error",
       message: "Invalid request parameters",
       code: 400,
-      errors: error.errors,
+      errors: error.errors || error.message,
       timestamp: new Date().toISOString(),
     });
   }

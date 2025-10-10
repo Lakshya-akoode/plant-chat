@@ -20,15 +20,14 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
   const [loading, setLoading] = useState(false);
 
   const householdIncomeOptions = [
-    'Under $25,000',
-    '$25,000 - $50,000',
-    '$50,001 - $75,000',
-    '$75,001 - $100,000',
-    '$100,001 - $150,000',
-    '$150,001 - $200,000',
-    '$200,001+',
-    'Prefer not to say',
-    'Other'
+   "<$25,000",
+        "$25,000 - $50,000",
+        "$50,001 - $75,000",
+        "$75,001 - $100,000",
+        "$100,001 - $150,000",
+        "$150,001 - $200,000",
+        "$200,001+",
+        "Prefer not to say",
   ];
 
   // Fetch education occupation data on component mount
@@ -174,9 +173,12 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
         });
         
         // Handle array fields
-        if (formData.householdIncomeBracket && Array.isArray(formData.householdIncomeBracket)) {
-          formDataToSend.append('householdIncomeBracket', formData.householdIncomeBracket.join(','));
-        }
+        // if (formData.householdIncomeBracket && Array.isArray(formData.householdIncomeBracket)) {
+        //   formDataToSend.append('householdIncomeBracket', formData.householdIncomeBracket.join(','));
+        // }
+
+        const cleanedhouseholdIncomeBracket = formData.householdIncomeBracket.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('householdIncomeBracket', JSON.stringify(cleanedhouseholdIncomeBracket));
         
         // Add userId
         const userData = JSON.parse(localStorage.getItem("user") || "{}");
@@ -185,7 +187,7 @@ const EducationOccupationTab = ({ data, onNext, onPrevious }) => {
         }
         
         // Add completion status
-        formDataToSend.append('educationOccupationCompleted', 'true');
+        formDataToSend.append('educationOccupationCompleted', true);
         
         // Call API
         const response = await addEducationOccupationAPI(formDataToSend);

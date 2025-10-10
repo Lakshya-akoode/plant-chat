@@ -19,9 +19,9 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // 
-      // console.log("data")
-      // console.log(data)
-      // console.log(data.basicIdentity)
+      console.log("data")
+      console.log(data)
+      console.log(data.basicIdentity)
       if(data.basicIdentity.basicIdentityCompleted){  // true
         if(data.locationHousing.locationHousingCompleted){
           if(data.educationOccupation.educationOccupationCompleted){ // true
