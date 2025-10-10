@@ -51,9 +51,9 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
         position: relative;
         display: inline-block;
       }
-        header.main-header{
-          position: unset;
-        }
+        // header.main-header{
+        //   position: unset;
+        // }
 
       .profile-trigger {
         display: flex;
