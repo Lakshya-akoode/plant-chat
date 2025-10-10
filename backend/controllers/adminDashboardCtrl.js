@@ -5,6 +5,8 @@ const PlantExtractUseLog = require("../models/plantExtractUseLog");
 const PlantGrowthLog = require("../models/plantGrowthLog");
 const WellnessSymptomLog = require("../models/wellnessSymptomLog");
 const User = require("../models/user");
+const PlantInteraction = require("../models/plantInteraction");
+const BasicIdentity = require("../models/basicIdentity");
 
 // get total surveys
 const getTotalSurveys = async (req, res) => {
@@ -123,7 +125,91 @@ const getTotalSurveysCompleted = async (req, res) => {
   }
 };
 
+//get plant types percentage
+const getPlantTypePercentages = async (req, res) => {
+  try {
+    const interactions = await PlantInteraction.find({}, "plantTypes");
+
+    const totalUsers = interactions.length;
+    if (totalUsers === 0) {
+      return res.status(200).json({ success: true, data: {} });
+    }
+
+    const allPlantTypes = [
+      "Cannabis",
+      "Vegetables",
+      "Fruits",
+      "Herbs",
+      "Flowers",
+      "Other",
+    ];
+
+    const counts = {};
+    allPlantTypes.forEach((type) => (counts[type] = 0));
+
+    interactions.forEach((interaction) => {
+      interaction.plantTypes.forEach((type) => {
+        if (counts[type] !== undefined) counts[type] += 1;
+      });
+    });
+
+    const percentages = {};
+    allPlantTypes.forEach((type) => {
+      percentages[type] = (counts[type] / totalUsers) * 100;
+    });
+
+    res.status(200).json({ success: true, data: percentages });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: "Server Error" });
+  }
+};
+
+// get gender percentage
+const getGenderIdentityPercentages = async (req, res) => {
+  try {
+    const identities = await BasicIdentity.find({}, "genderIdentity");
+
+    const totalUsers = identities.length;
+    if (totalUsers === 0) {
+      return res.status(200).json({ success: true, data: {} });
+    }
+
+    const allGenders = [
+      "Male",
+      "female",
+      "Non-binary",
+      "Prefer not to say",
+      "Other",
+    ];
+
+    const counts = {};
+    allGenders.forEach((gender) => (counts[gender] = 0));
+
+    identities.forEach((item) => {
+      const gender = item.genderIdentity;
+      if (counts[gender] !== undefined) {
+        counts[gender] += 1;
+      }
+    });
+
+    const percentages = {};
+    allGenders.forEach((gender) => {
+      percentages[gender] = Number(
+        ((counts[gender] / totalUsers) * 100).toFixed(2)
+      );
+    });
+
+    res.status(200).json({ success: true, data: percentages });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: "Server Error" });
+  }
+};
+
 module.exports = {
   getTotalSurveys,
   getTotalSurveysCompleted,
+  getPlantTypePercentages,
+  getGenderIdentityPercentages,
 };
