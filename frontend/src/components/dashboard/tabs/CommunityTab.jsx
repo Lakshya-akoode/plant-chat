@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getCommunityTableData, addCommunityAPI, addCommunityReactAPI } from '../../../api/frontend/community';
 
 const CommunityTab = ({ user }) => {
   const [posts, setPosts] = useState([]);
@@ -70,53 +71,101 @@ const CommunityTab = ({ user }) => {
 
   const loadPosts = async () => {
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const response = await getCommunityTableData();
+      console.log("data");
+      console.log(response);
+      
+      const data = response.data || response;
+      
+      // Transform API data to match the component's expected format
+      const transformedPosts = data.map((item) => {
+        // Calculate likes and dislikes from likesDislikes array
+        const likes = item.likesDislikes?.filter(reaction => reaction.type === 'like').length || 0;
+        const dislikes = item.likesDislikes?.filter(reaction => reaction.type === 'dislike').length || 0;
+        
+        return {
+          id: item._id,
+          user: {
+            name: item.user?.name || 'Anonymous User',
+            avatar: (item.user?.name || 'A').charAt(0).toUpperCase(),
+            avatarColor: 'orange'
+          },
+          content: item.comment,
+          date: new Date(item.createdAt).toLocaleDateString('en-US'),
+          likes: likes,
+          dislikes: dislikes
+        };
+      });
+      setPosts(transformedPosts);
+    } catch (error) {
+      console.error('Error loading community posts:', error);
+      // Fallback to mock data if API fails
       setPosts(mockPosts);
+    } finally {
       setLoading(false);
-    }, 500);
+    }
   };
 
   const handlePostSubmit = async (e) => {
     e.preventDefault();
     if (!newPost.trim()) return;
 
-    const postData = {
-      id: Date.now(),
-      user: {
-        name: user?.name || 'Current User',
-        avatar: (user?.name || 'U').charAt(0).toUpperCase(),
-        avatarColor: 'orange'
-      },
-      content: newPost,
-      date: new Date().toLocaleDateString('en-US'),
-      likes: 0,
-      dislikes: 0
-    };
+    setLoading(true);
+    try {
+      // Create FormData to send to the API
+      const formData = new FormData();
+      formData.append('comment', newPost);
+      formData.append('userId', user._id);
+      
+      // Call the API to save the post
+      const response = await addCommunityAPI(formData);
+      
+      // Transform the API response to match component format
+      const newPostData = {
+        id: response._id,
+        user: {
+          name: user?.name || 'Current User',
+          avatar: (user?.name || 'U').charAt(0).toUpperCase(),
+          avatarColor: 'orange'
+        },
+        content: response.message,
+        date: new Date(response.createdAt).toLocaleDateString('en-US'),
+        likes: response.likes || 0,
+        dislikes: response.dislikes || 0
+      };
 
-    // Add new post to the beginning of the list
-    setPosts(prevPosts => [postData, ...prevPosts]);
-    setNewPost('');
+      // Add new post to the beginning of the list
+      setPosts(prevPosts => [newPostData, ...prevPosts]);
+      setNewPost('');
+    } catch (error) {
+      console.error('Error submitting post:', error);
+      alert('Failed to post your message. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleLike = (postId) => {
-    setPosts(prevPosts => 
-      prevPosts.map(post => 
-        post.id === postId 
-          ? { ...post, likes: post.likes + 1 }
-          : post
-      )
-    );
+  const handleLike = async (postId) => {
+    try {
+      await addCommunityReactAPI(postId, user._id, 'like');
+      // Reload posts to get updated like/dislike counts
+      await loadPosts();
+    } catch (error) {
+      console.error('Error liking post:', error);
+      alert('Failed to like the post. Please try again.');
+    }
   };
 
-  const handleDislike = (postId) => {
-    setPosts(prevPosts => 
-      prevPosts.map(post => 
-        post.id === postId 
-          ? { ...post, dislikes: post.dislikes + 1 }
-          : post
-      )
-    );
+  const handleDislike = async (postId) => {
+    try {
+      await addCommunityReactAPI(postId, user._id, 'dislike');
+      // Reload posts to get updated like/dislike counts
+      await loadPosts();
+    } catch (error) {
+      console.error('Error disliking post:', error);
+      alert('Failed to dislike the post. Please try again.');
+    }
   };
 
   if (loading) {

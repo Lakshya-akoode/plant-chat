@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import EmailOTP from '../../components/email-otp/EmailOTP';
 import SigninHeader from '../../components/common/formheader/Header';
@@ -57,7 +57,13 @@ export default function EmailOTPPage() {
   const handleBackToSignup = () => {
     router.push('/signup');
   };
-
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+      if (!userData) {
+        router.push('/signin');
+        return;
+      }
+  }, [router]);
   return (
     <>
       {/* Header Start */}
