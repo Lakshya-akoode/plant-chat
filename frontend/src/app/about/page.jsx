@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from "next/image";
+import Link from "next/link";
 import Header from '@/components/home/Header';
 import Footer from '@/components/common/footer/Footer';
 import GetNewsletter from '../../components/home/GetNewsletter';
@@ -20,11 +22,11 @@ export default function About() {
     <main className="main">
       <Header />
       
-      {/* Hero Section */}
-      <section className="hero-section" style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/about-us.webp")',
+      {/* Page Header Start */}
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
@@ -34,37 +36,46 @@ export default function About() {
         alignItems: 'center'
       }}>
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="hero-content wow fadeInUp" data-wow-delay="0.1s">
-                <h1 className="hero-title" style={{
+          <div className="row align-items-center">
+            <div className="col-lg-12">
+              {/* Page Header Box Start */}
+              <div className="page-header-box">
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
                   fontSize: '3.5rem',
                   fontWeight: '700',
-                  color: '#ffffff',
                   marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)',
-                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
-                  lineHeight: '1.2'
+                  fontFamily: 'var(--accent-font)'
                 }}>
-                  About PlantChat®
+                  About
                 </h1>
-                <p className="hero-subtitle" style={{
-                  fontSize: '1.3rem',
-                  color: '#ffffff',
-                  marginBottom: '2rem',
-                  lineHeight: '1.6',
-                  fontWeight: '400',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.5)',
-                  maxWidth: '700px',
-                  margin: '0 auto 2rem'
-                }}>
-                  Nourishing the Master Regulator: Real-time, evidence-informed guidance on plant-based wellness
-                </p>
+                <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
+                    </li>
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      About
+                    </li>
+                  </ol>
+                </nav>
               </div>
+              {/* Page Header Box End */}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      {/* Page Header End */}
 
       {/* Mission Section */}
       {/* <section className="mission-section sec-pad">
@@ -208,22 +219,15 @@ export default function About() {
                 border: 'none'
               }}>
                 <div className="card-icon" style={{
-                  width: '60px',
-                  height: '60px',
-                  backgroundColor: '#1B5E20',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
                   marginBottom: '1.5rem'
                 }}>
                   <img 
-                    src="/img/people.svg" 
+                    src="/img/believe.svg" 
                     alt="What We Believe Icon" 
                     style={{
-                      width: '30px',
-                      height: '30px',
-                      filter: 'brightness(0) invert(1)'
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(7491%) hue-rotate(121deg) brightness(0.9) contrast(101%)'
                     }}
                   />
                 </div>
@@ -327,22 +331,15 @@ export default function About() {
                 border: 'none'
               }}>
                 <div className="card-icon" style={{
-                  width: '60px',
-                  height: '60px',
-                  backgroundColor: '#1B5E20',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
                   marginBottom: '1.5rem'
                 }}>
                   <img 
-                    src="/img/briefcase.svg" 
+                    src="/img/work.svg" 
                     alt="How We Work Icon" 
                     style={{
-                      width: '30px',
-                      height: '30px',
-                      filter: 'brightness(0) invert(1)'
+                      width: '60px',
+                      height: '60px',
+                      filter: 'brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(7491%) hue-rotate(121deg) brightness(0.9) contrast(101%)'
                     }}
                   />
                 </div>

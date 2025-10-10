@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from "next/image";
+import Link from "next/link";
 import Header from '@/components/home/Header';
 import Footer from '@/components/common/footer/Footer';
 import GetNewsletter from '../../components/home/GetNewsletter';
@@ -22,11 +24,11 @@ export default function HowToUse() {
     <main className="main" style={{ marginBottom: 0, paddingBottom: 0 }}>
       <Header />
       
-      {/* Hero Section */}
-      <section className="hero-section" style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-science.webp")',
+      {/* Page Header Start */}
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
@@ -36,37 +38,46 @@ export default function HowToUse() {
         alignItems: 'center'
       }}>
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="hero-content wow fadeInUp" data-wow-delay="0.1s">
-                <h1 className="hero-title" style={{
+          <div className="row align-items-center">
+            <div className="col-lg-12">
+              {/* Page Header Box Start */}
+              <div className="page-header-box">
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
                   fontSize: '3.5rem',
                   fontWeight: '700',
-                  color: '#ffffff',
                   marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)',
-                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
-                  lineHeight: '1.2'
+                  fontFamily: 'var(--accent-font)'
                 }}>
-                  How To Use PlantChat®
+                  How to Use
                 </h1>
-                <p className="hero-subtitle" style={{
-                  fontSize: '1.3rem',
-                  color: '#ffffff',
-                  marginBottom: '2rem',
-                  lineHeight: '1.6',
-                  fontWeight: '400',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.4)',
-                  maxWidth: '700px',
-                  margin: '0 auto 2rem'
-                }}>
-                  Your comprehensive guide to maximizing plant-based wellness with our AI-powered platform
-                </p>
+                <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
+                    </li>
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      How to use 
+                    </li>
+                  </ol>
+                </nav>
               </div>
+              {/* Page Header Box End */}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      {/* Page Header End */}
 
       {/* Getting Started Section */}
       {/* <section className="getting-started-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>

@@ -8,9 +8,9 @@ export default function BlogPage() {
     <>
       {/* Page Header Start */}
       <div className="page-header parallaxie" style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/about-us.webp")',
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
@@ -34,12 +34,12 @@ export default function BlogPage() {
                 }}>
                   Our blog
                 </h1>
-                {/* <nav className="wow fadeInUp">
+                <nav className="wow fadeInUp">
                   <ol className="breadcrumb" style={{ 
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     padding: '10px 20px',
                     borderRadius: '25px',
-                    backdropFilter: 'blur(10px)'
+                    // backdropFilter: 'blur(10px)'
                   }}>
                     <li className="breadcrumb-item">
                       <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
@@ -52,7 +52,7 @@ export default function BlogPage() {
                       our blog
                     </li>
                   </ol>
-                </nav> */}
+                </nav>
               </div>
               {/* Page Header Box End */}
             </div>

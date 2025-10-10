@@ -30,9 +30,9 @@ export default function ContactPage() {
     <>
       {/* Page Header Start */}
       <div className="page-header parallaxie" style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-science.webp")',
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
@@ -60,12 +60,12 @@ export default function ContactPage() {
                 >
                   Contact us
                 </h1>
-                {/* <nav className="wow fadeInUp">
+                <nav className="wow fadeInUp">
                   <ol className="breadcrumb" style={{ 
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     padding: '10px 20px',
                     borderRadius: '25px',
-                    backdropFilter: 'blur(10px)'
+                    // backdropFilter: 'blur(10px)'
                   }}>
                     <li className="breadcrumb-item">
                       <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
@@ -78,7 +78,7 @@ export default function ContactPage() {
                       contact
                     </li>
                   </ol>
-                </nav> */}
+                </nav>
               </div>
               {/* Page Header Box End */}
             </div>
@@ -124,7 +124,7 @@ export default function ContactPage() {
                     <div className="contact-item-content">
                       <h3>contact us</h3>
                       <p>
-                        <a href="tel:761853398">+(1) 761-853-398</a>
+                        <a href="tel:761853398">+1 (805)617-9539</a>
                       </p>
                     </div>
                   </div>
@@ -141,7 +141,7 @@ export default function ContactPage() {
                       <h3>email us</h3>
                       <p>
                         <a href="mailto:info@domain.com">
-                          info@domain.com
+                          info@PlantChat.com
                         </a>
                       </p>
                     </div>
@@ -157,7 +157,7 @@ export default function ContactPage() {
                     </div>
                     <div className="contact-item-content">
                       <h3>location</h3>
-                      <p>123 High Street 123</p>
+                      <p>Santa Barbara, California, USA</p>
                     </div>
                   </div>
 
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     </div>
                     <div className="contact-item-content">
                       <h3>open</h3>
-                      <p>Mon-Sat(09 - 21:00)</p>
+                      <p>Mon-Fri(09 - 18:00)</p>
                     </div>
                   </div>
                 </div>
