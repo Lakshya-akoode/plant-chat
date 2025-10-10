@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { getCommunityTableData, addCommunityAPI, addCommunityReactAPI } from '../../../api/frontend/community';
-
+import { toast } from 'react-toastify';
 const CommunityTab = ({ user }) => {
   const [posts, setPosts] = useState([]);
   const [newPost, setNewPost] = useState('');
@@ -120,6 +120,7 @@ const CommunityTab = ({ user }) => {
       
       // Call the API to save the post
       const response = await addCommunityAPI(formData);
+      console.log(response.data);
       
       // Transform the API response to match component format
       const newPostData = {
@@ -129,14 +130,15 @@ const CommunityTab = ({ user }) => {
           avatar: (user?.name || 'U').charAt(0).toUpperCase(),
           avatarColor: 'orange'
         },
-        content: response.message,
-        date: new Date(response.createdAt).toLocaleDateString('en-US'),
-        likes: response.likes || 0,
-        dislikes: response.dislikes || 0
+        content: response.data.comment,
+        date: new Date(response.data.createdAt).toLocaleDateString('en-US'),
+        likes: response.data.likes || 0,
+        dislikes: response.data.dislikes || 0
       };
 
       // Add new post to the beginning of the list
       setPosts(prevPosts => [newPostData, ...prevPosts]);
+      toast.success(response.message);
       setNewPost('');
     } catch (error) {
       console.error('Error submitting post:', error);
