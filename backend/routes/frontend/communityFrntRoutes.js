@@ -1,4 +1,7 @@
 const express = require("express");
+const multer = require("multer");
+const upload = multer();
+const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
 const {
   addComment,
   reactToComment,
@@ -7,8 +10,8 @@ const {
 
 const router = express.Router();
 
-router.post("/", addComment);
-router.post("/:commentId", reactToComment);
-router.get("/", getAllComments);
+router.post("/",authMiddleware, isUser, upload.none(), addComment);
+router.post("/:commentId",authMiddleware, isUser, upload.none(), reactToComment);
+router.get("/",authMiddleware, isUser, upload.none(), getAllComments);
 
 module.exports = router;

@@ -19,17 +19,17 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // 
-      // console.log("data")
-      // console.log(data)
-      // console.log(data.basicIdentity)
-      if(data.basicIdentity.basicIdentityCompleted){  // true
-        if(data.locationHousing.locationHousingCompleted){
-          if(data.educationOccupation.educationOccupationCompleted){ // true
-            if(data.lifestyleHabits.LifestyleAndDailyHabitsCompleted){
-              if(data.dietNutrition.dietNutritionCompleted){
-                if(data.plantInteraction.plantInteractionCompleted){ // true
-                  if(data.socialSubstance.socialConsumerSubstanceUseCompleted){
-                    if(data.technologyAccess.technologyAccessCompleted){
+      console.log("data")
+      console.log(data)
+      console.log(data.basicIdentity)
+        if(data.basicIdentity.basicIdentityCompleted){  // true
+          if(data.locationHousing.locationHousingCompleted){
+            if(data.educationOccupation.educationOccupationCompleted){ // true
+              if(data.lifestyleHabits.LifestyleAndDailyHabitsCompleted){
+                if(data.dietNutrition.dietNutritionCompleted){
+                  if(data.plantInteraction.plantInteractionCompleted){ // true
+                    if(data.socialSubstance.socialConsumerSubstanceUseCompleted){
+                      if(data.technologyAccess.technologyAccessCompleted){
                       toast.success('Questionnaire completed successfully!');
                       onComplete();
                       router.push('/dashboard');

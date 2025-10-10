@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TabbedQuestionnaireForm from '../../components/questionnaire/TabbedQuestionnaireForm';
 import Header from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
@@ -9,8 +9,48 @@ import './MasterProfileQuestionnaire.css';
 export default function MasterProfileQuestionnairePage() {
   const [currentTab, setCurrentTab] = useState('One');
 
+  // Handle hash navigation on mount and hash change
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        // Valid tab IDs: One, Two, Three, Four, Five, Six, Seven, Eight, Nine
+        const validTabs = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+        if (validTabs.includes(hash)) {
+          setCurrentTab(hash);
+          
+          // Scroll to top of the form after a brief delay to ensure the tab content is rendered
+          setTimeout(() => {
+            const formElement = document.querySelector('.master_profile_questionnaire');
+            if (formElement) {
+              formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 100);
+        }
+      }
+    };
+    useEffect(() => {
+      const userData = localStorage.getItem('user');
+        if (!userData) {
+          router.push('/signin');
+          return;
+        }
+    }, [router]);
+    // Check hash on initial load
+    handleHashChange();
+
+    // Listen for hash changes
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
+
   const handleTabChange = (tabId) => {
     setCurrentTab(tabId);
+    // Update URL hash when tab changes
+    window.history.pushState(null, '', `#${tabId}`);
   };
 
   return (
