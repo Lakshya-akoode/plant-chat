@@ -3,13 +3,52 @@ const PlantInteraction = require("../../models/plantInteraction");
 // create
 const createPlantInteraction = async (req, res) => {
   try {
-    const { userId } = req.body;
-
+    console.log("Received request body:", req.body);
+    
+    // Process the request body
+    const processedBody = { ...req.body };
+    
+    try {
+      // Handle plantTypes field (array)
+      if (processedBody.plantTypes && typeof processedBody.plantTypes === 'string') {
+        processedBody.plantTypes = JSON.parse(processedBody.plantTypes);
+      }
+      
+      // Handle extractTypes field (array)
+      if (processedBody.extractTypes && typeof processedBody.extractTypes === 'string') {
+        processedBody.extractTypes = JSON.parse(processedBody.extractTypes);
+      }
+      
+      // Handle methodsOfUse field (array)
+      if (processedBody.methodsOfUse && typeof processedBody.methodsOfUse === 'string') {
+        processedBody.methodsOfUse = JSON.parse(processedBody.methodsOfUse);
+      }
+      
+      // Handle boolean field
+      if (processedBody.plantInteractionCompleted !== undefined) {
+        processedBody.plantInteractionCompleted = processedBody.plantInteractionCompleted === 'true' || processedBody.plantInteractionCompleted === true;
+      }
+    } catch (parseError) {
+      console.log("JSON Parse Error:", parseError);
+      return res.status(400).json({
+        status: "error",
+        message: "Invalid JSON format in request data",
+        code: 400,
+        errors: parseError.message,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    
+    console.log("processedBody after parsing:");
+    console.log(processedBody);
+    
+    const { userId } = processedBody;
+    
     let plantInteraction = await PlantInteraction.findOne({ userId });
     if (plantInteraction) {
       plantInteraction = await PlantInteraction.findOneAndUpdate(
         { userId },
-        req.body,
+        processedBody,
         { new: true }
       );
       return res.status(200).json({
@@ -20,10 +59,7 @@ const createPlantInteraction = async (req, res) => {
       });
     }
 
-    plantInteraction = await PlantInteraction.create({
-      ...req.body,
-      plantInteractionCompleted: true,
-    });
+    plantInteraction = await PlantInteraction.create(processedBody);
     res.status(201).json({
       status: "success",
       message: "Plant Interaction created successfully",
@@ -31,11 +67,12 @@ const createPlantInteraction = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error("Error creating/updating plant interaction:", error);
     res.status(500).json({
       status: "error",
       message: "Invalid request parameters",
       code: 400,
-      errors: error.errors,
+      errors: error.errors || error.message,
       timestamp: new Date().toISOString(),
     });
   }

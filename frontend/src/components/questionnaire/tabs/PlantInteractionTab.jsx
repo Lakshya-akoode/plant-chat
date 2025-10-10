@@ -269,16 +269,21 @@ const PlantInteractionTab = ({ data, onNext, onPrevious }) => {
         });
         
         // Handle array fields
-        if (formData.plantTypes && Array.isArray(formData.plantTypes)) {
-          formDataToSend.append('plantTypes', formData.plantTypes.join(','));
-        }
-        if (formData.extractTypes && Array.isArray(formData.extractTypes)) {
-          formDataToSend.append('extractTypes', formData.extractTypes.join(','));
-        }
-        if (formData.methodsOfUse && Array.isArray(formData.methodsOfUse)) {
-          formDataToSend.append('methodsOfUse', formData.methodsOfUse.join(','));
-        }
-        
+        // if (formData.plantTypes && Array.isArray(formData.plantTypes)) {
+        //   formDataToSend.append('plantTypes', formData.plantTypes.join(','));
+        // }
+        const cleanedplantTypes = formData.plantTypes.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('plantTypes', JSON.stringify(cleanedplantTypes));
+        // if (formData.extractTypes && Array.isArray(formData.extractTypes)) {
+        //   formDataToSend.append('extractTypes', formData.extractTypes.join(','));
+        // }
+        const cleanedextractTypes = formData.extractTypes.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('extractTypes', JSON.stringify(cleanedextractTypes));
+        // if (formData.methodsOfUse && Array.isArray(formData.methodsOfUse)) {
+        //   formDataToSend.append('methodsOfUse', formData.methodsOfUse.join(','));
+        // }
+        const cleanedmethodsOfUse = formData.methodsOfUse.map(eth => eth.replace('–', '-'));
+        formDataToSend.append('methodsOfUse', JSON.stringify(cleanedmethodsOfUse));
         // Add userId
         const userData = JSON.parse(localStorage.getItem("user") || "{}");
         if (userData._id) {

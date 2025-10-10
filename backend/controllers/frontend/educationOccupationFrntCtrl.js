@@ -3,13 +3,41 @@ const EducationOccupation = require("../../models/educationOccupation");
 // create
 const createEducationOccupation = async (req, res) => {
   try {
-    const { userId } = req.body;
+    console.log("Received request body:", req.body);
+    
+    // Process the request body
+    const processedBody = { ...req.body };
+    
+    // Convert householdIncomeBracket - parse JSON array and take only the first value
+    // since the schema expects a single string, not an array
+    if (processedBody.householdIncomeBracket && typeof processedBody.householdIncomeBracket === 'string') {
+      try {
+        // Try to parse as JSON array first
+        const incomeBrackets = JSON.parse(processedBody.householdIncomeBracket);
+        if (Array.isArray(incomeBrackets) && incomeBrackets.length > 0) {
+          processedBody.householdIncomeBracket = incomeBrackets[0];
+        }
+      } catch (e) {
+        // If not JSON, try comma-separated
+        const incomeBrackets = processedBody.householdIncomeBracket.split(',');
+        processedBody.householdIncomeBracket = incomeBrackets[0].trim();
+      }
+    }
+    
+    // Convert boolean field
+    if (processedBody.educationOccupationCompleted !== undefined) {
+      processedBody.educationOccupationCompleted = processedBody.educationOccupationCompleted === 'true' || processedBody.educationOccupationCompleted === true;
+    }
+    
+    console.log("Processed body:", processedBody);
+    
+    const { userId } = processedBody;
 
     let educationOccupation = await EducationOccupation.findOne({ userId });
     if (educationOccupation) {
       educationOccupation = await EducationOccupation.findOneAndUpdate(
         { userId },
-        req.body,
+        processedBody,
         { new: true }
       );
       return res.status(200).json({
@@ -20,10 +48,7 @@ const createEducationOccupation = async (req, res) => {
       });
     }
 
-    educationOccupation = await EducationOccupation.create({
-      ...req.body,
-      educationOccupationCompleted: true,
-    });
+    educationOccupation = await EducationOccupation.create(processedBody);
     res.status(201).json({
       status: "success",
       message: "Education Occupation created successfully",
@@ -31,11 +56,12 @@ const createEducationOccupation = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error("Error creating/updating education occupation:", error);
     res.status(500).json({
       status: "error",
       message: "Invalid request parameters",
       code: 400,
-      errors: error.errors,
+      errors: error.errors || error.message,
       timestamp: new Date().toISOString(),
     });
   }

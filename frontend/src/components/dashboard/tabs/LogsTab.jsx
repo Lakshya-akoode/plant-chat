@@ -1,6 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { toast } from 'react-toastify';
+import { addDietlogAPI, getDietlogById } from "../../../api/frontend/dietlog";
+import { addWellnessSymptomLogAPI, getWellnessSymptomLogById } from "../../../api/frontend/wellnesssymptomlog";
+import { addLifestylelogAPI, getLifestylelogById } from "../../../api/frontend/lifestylelog";
+import { addPlantGrowthlogAPI, getPlantGrowthlogById } from "../../../api/frontend/plantgrowthlog";
+import { addPlantExtractlogAPI, getPlantExtractlogById } from "../../../api/frontend/plantextract";
+import { addParentinglogAPI, getParentinglogById } from "../../../api/frontend/parenting";
 
 const LogsTab = ({ user }) => {
   const [activeLogType, setActiveLogType] = useState('diet');
@@ -114,7 +121,190 @@ const LogsTab = ({ user }) => {
 
   useEffect(() => {
     loadLogs();
+    if (activeLogType === 'diet') {
+      loadDietLogData();
+    } else if (activeLogType === 'wellness') {
+      loadWellnessLogData();
+    } else if (activeLogType === 'lifestyle') {
+      loadLifestyleLogData();
+    } else if (activeLogType === 'plant-growth') {
+      loadPlantGrowthLogData();
+    } else if (activeLogType === 'plant-extract') {
+      loadPlantExtractLogData();
+    } else if (activeLogType === 'parenting') {
+      loadParentingLogData();
+    }
   }, [activeLogType]);
+
+  const loadDietLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getDietlogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Diet log data loaded:', apiData);
+          
+          setFormData({
+            mealType: apiData.mealType || '',
+            dietaryPreference: apiData.dietaryPreference || '',
+            supplementUse: apiData.supplementUse || '',
+            supplementUseOther: apiData.supplementUseOther || '',
+            wholeOrProcessedFood: apiData.wholeOrProcessedFood || '',
+            foodQualityRating: apiData.foodQualityRating || '',
+            nutrientDiversityScore: apiData.nutrientDiversityScore || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No diet log found for user, using default values:', error.message);
+    }
+  };
+
+  const loadWellnessLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getWellnessSymptomLogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Wellness symptom log data loaded:', apiData);
+          
+          setWellnessFormData({
+            fatigue: apiData.fatigue || '',
+            pain: apiData.pain || '',
+            anxiety: apiData.anxiety || '',
+            moodSwings: apiData.moodSwings || '',
+            digestion: apiData.digestion || '',
+            inflammation: apiData.inflammation || '',
+            skinCondition: apiData.skinCondition || '',
+            stressToleranceRating: apiData.stressToleranceRating || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No wellness symptom log found for user, using default values:', error.message);
+    }
+  };
+
+  const loadLifestyleLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getLifestylelogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Lifestyle activity log data loaded:', apiData);
+          
+          setLifestyleFormData({
+            exerciseType: apiData.exerciseType || '',
+            exerciseTypeOther: apiData.exerciseTypeOther || '',
+            durationMinutes: apiData.durationMinutes || '',
+            perceivedExertion: apiData.perceivedExertion || '',
+            stressRatingBefore: apiData.stressRatingBefore || '',
+            stressAfterExercise: apiData.stressAfterExercise || '',
+            sleepQualityRating: apiData.sleepQualityRating || '',
+            dreamJournal: apiData.dreamJournal || '',
+            dreamJournalEntry: apiData.dreamJournalEntry || '',
+            activityLoadIndex: apiData.activityLoadIndex || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No lifestyle activity log found for user, using default values:', error.message);
+    }
+  };
+
+  const loadPlantGrowthLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getPlantGrowthlogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Plant growth log data loaded:', apiData);
+          
+          setPlantGrowthFormData({
+            plantType: apiData.plantType || '',
+            environmentType: apiData.environmentType || '',
+            soilType: apiData.soilType || '',
+            fertilizersUsed: apiData.fertilizersUsed || '',
+            datePlanted: apiData.datePlanted || '',
+            growthStage: apiData.growthStage || '',
+            wateringScheduleNotes: apiData.wateringScheduleNotes || '',
+            lightExposureHours: apiData.lightExposureHours || '',
+            stressEvents: apiData.stressEvents || '',
+            harvestDate: apiData.harvestDate || '',
+            growthSuccessRating: apiData.growthSuccessRating || '',
+            stressEventsVsYield: apiData.stressEventsVsYield || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No plant growth log found for user, using default values:', error.message);
+    }
+  };
+
+  const loadPlantExtractLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getPlantExtractlogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Plant extract use log data loaded:', apiData);
+          
+          setPlantExtractFormData({
+            extractType: apiData.extractType || '',
+            extractTypeOther: apiData.extractTypeOther || '',
+            doseSizeAndFrequency: apiData.doseSizeAndFrequency || '',
+            purpose: apiData.purpose || '',
+            purposeOther: apiData.purposeOther || '',
+            preuseSymptoms: apiData.preuseSymptoms || '',
+            preuseSymptomsOther: apiData.preuseSymptomsOther || '',
+            postuseSymptoms: apiData.postuseSymptoms || '',
+            postuseSymptomsOther: apiData.postuseSymptomsOther || '',
+            beforeAfterDeltaScores: apiData.beforeAfterDeltaScores || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No plant extract use log found for user, using default values:', error.message);
+    }
+  };
+
+  const loadParentingLogData = async () => {
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getParentinglogById(userId);
+        if (response.status === 'success' && response.data) {
+          const apiData = response.data;
+          console.log('Parenting family log data loaded:', apiData);
+          
+          setParentingFormData({
+            numberOfChildren: apiData.numberOfChildren || '',
+            ageRanges: apiData.ageRanges || '',
+            parentingSpecificNotes: apiData.parentingSpecificNotes || ''
+          });
+        }
+      }
+    } catch (error) {
+      console.log('No parenting family log found for user, using default values:', error.message);
+    }
+  };
 
   const loadLogs = async () => {
     setLoading(true);
@@ -247,22 +437,52 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateForm()) {
-      console.log('Diet log submitted:', formData);
-      // Here you would typically save to API
-      alert('Diet log saved successfully!');
-      setFormData({
-        mealType: '',
-        dietaryPreference: '',
-        supplementUse: '',
-        supplementUseOther: '',
-        wholeOrProcessedFood: '',
-        foodQualityRating: '',
-        nutrientDiversityScore: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Diet log submitted:', formData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(formData).forEach(key => {
+          if (formData[key]) {
+            formDataToSend.append(key, formData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addDietlogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Diet log saved successfully!');
+          // Reset form
+          setFormData({
+            mealType: '',
+            dietaryPreference: '',
+            supplementUse: '',
+            supplementUseOther: '',
+            wholeOrProcessedFood: '',
+            foodQualityRating: '',
+            nutrientDiversityScore: ''
+          });
+        } else {
+          toast.error('Failed to save diet log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving diet log:', error);
+        toast.error(error.message || 'Failed to save diet log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -305,23 +525,53 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleWellnessSubmit = (e) => {
+  const handleWellnessSubmit = async (e) => {
     e.preventDefault();
     
     if (validateWellnessForm()) {
-      console.log('Wellness symptom log submitted:', wellnessFormData);
-      // Here you would typically save to API
-      alert('Wellness symptom log saved successfully!');
-      setWellnessFormData({
-        fatigue: '',
-        pain: '',
-        anxiety: '',
-        moodSwings: '',
-        digestion: '',
-        inflammation: '',
-        skinCondition: '',
-        stressToleranceRating: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Wellness symptom log submitted:', wellnessFormData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(wellnessFormData).forEach(key => {
+          if (wellnessFormData[key]) {
+            formDataToSend.append(key, wellnessFormData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addWellnessSymptomLogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Wellness symptom log saved successfully!');
+          // Reset form
+          setWellnessFormData({
+            fatigue: '',
+            pain: '',
+            anxiety: '',
+            moodSwings: '',
+            digestion: '',
+            inflammation: '',
+            skinCondition: '',
+            stressToleranceRating: ''
+          });
+        } else {
+          toast.error('Failed to save wellness symptom log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving wellness symptom log:', error);
+        toast.error(error.message || 'Failed to save wellness symptom log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -372,25 +622,55 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleLifestyleSubmit = (e) => {
+  const handleLifestyleSubmit = async (e) => {
     e.preventDefault();
     
     if (validateLifestyleForm()) {
-      console.log('Lifestyle activity log submitted:', lifestyleFormData);
-      // Here you would typically save to API
-      alert('Lifestyle activity log saved successfully!');
-      setLifestyleFormData({
-        exerciseType: '',
-        exerciseTypeOther: '',
-        durationMinutes: '',
-        perceivedExertion: '',
-        stressRatingBefore: '',
-        stressAfterExercise: '',
-        sleepQualityRating: '',
-        dreamJournal: '',
-        dreamJournalEntry: '',
-        activityLoadIndex: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Lifestyle activity log submitted:', lifestyleFormData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(lifestyleFormData).forEach(key => {
+          if (lifestyleFormData[key]) {
+            formDataToSend.append(key, lifestyleFormData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addLifestylelogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Lifestylelog activity log saved successfully!');
+          // Reset form
+          setLifestyleFormData({
+            exerciseType: '',
+            exerciseTypeOther: '',
+            durationMinutes: '',
+            perceivedExertion: '',
+            stressRatingBefore: '',
+            stressAfterExercise: '',
+            sleepQualityRating: '',
+            dreamJournal: '',
+            dreamJournalEntry: '',
+            activityLoadIndex: ''
+          });
+        } else {
+          toast.error('Failed to save lifestyle activity log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving lifestyle activity log:', error);
+        toast.error(error.message || 'Failed to save lifestyle activity log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -437,27 +717,57 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handlePlantGrowthSubmit = (e) => {
+  const handlePlantGrowthSubmit = async (e) => {
     e.preventDefault();
     
     if (validatePlantGrowthForm()) {
-      console.log('Plant growth log submitted:', plantGrowthFormData);
-      // Here you would typically save to API
-      alert('Plant growth log saved successfully!');
-      setPlantGrowthFormData({
-        plantType: '',
-        environmentType: '',
-        soilType: '',
-        fertilizersUsed: '',
-        datePlanted: '',
-        growthStage: '',
-        wateringScheduleNotes: '',
-        lightExposureHours: '',
-        stressEvents: '',
-        harvestDate: '',
-        growthSuccessRating: '',
-        stressEventsVsYield: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Plant growth log submitted:', plantGrowthFormData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(plantGrowthFormData).forEach(key => {
+          if (plantGrowthFormData[key]) {
+            formDataToSend.append(key, plantGrowthFormData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addPlantGrowthlogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Plant growth log saved successfully!');
+          // Reset form
+          setPlantGrowthFormData({
+            plantType: '',
+            environmentType: '',
+            soilType: '',
+            fertilizersUsed: '',
+            datePlanted: '',
+            growthStage: '',
+            wateringScheduleNotes: '',
+            lightExposureHours: '',
+            stressEvents: '',
+            harvestDate: '',
+            growthSuccessRating: '',
+            stressEventsVsYield: ''
+          });
+        } else {
+          toast.error('Failed to save plant growth log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving plant growth log:', error);
+        toast.error(error.message || 'Failed to save plant growth log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -508,25 +818,55 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handlePlantExtractSubmit = (e) => {
+  const handlePlantExtractSubmit = async (e) => {
     e.preventDefault();
     
     if (validatePlantExtractForm()) {
-      console.log('Plant extract use log submitted:', plantExtractFormData);
-      // Here you would typically save to API
-      alert('Plant extract use log saved successfully!');
-      setPlantExtractFormData({
-        extractType: '',
-        extractTypeOther: '',
-        doseSizeAndFrequency: '',
-        purpose: '',
-        purposeOther: '',
-        preuseSymptoms: '',
-        preuseSymptomsOther: '',
-        postuseSymptoms: '',
-        postuseSymptomsOther: '',
-        beforeAfterDeltaScores: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Plant extract use log submitted:', plantExtractFormData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(plantExtractFormData).forEach(key => {
+          if (plantExtractFormData[key]) {
+            formDataToSend.append(key, plantExtractFormData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addPlantExtractlogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Plant extract use log saved successfully!');
+          // Reset form
+          setPlantExtractFormData({
+            extractType: '',
+            extractTypeOther: '',
+            doseSizeAndFrequency: '',
+            purpose: '',
+            purposeOther: '',
+            preuseSymptoms: '',
+            preuseSymptomsOther: '',
+            postuseSymptoms: '',
+            postuseSymptomsOther: '',
+            beforeAfterDeltaScores: ''
+          });
+        } else {
+          toast.error('Failed to save plant extract use log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving plant extract use log:', error);
+        toast.error(error.message || 'Failed to save plant extract use log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -549,18 +889,48 @@ const LogsTab = ({ user }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleParentingSubmit = (e) => {
+  const handleParentingSubmit = async (e) => {
     e.preventDefault();
     
     if (validateParentingForm()) {
-      console.log('Parenting & family log submitted:', parentingFormData);
-      // Here you would typically save to API
-      alert('Parenting & family log saved successfully!');
-      setParentingFormData({
-        numberOfChildren: '',
-        ageRanges: '',
-        parentingSpecificNotes: ''
-      });
+      setLoading(true);
+      try {
+        console.log('Parenting & family log submitted:', parentingFormData);
+        
+        // Convert form data to FormData
+        const formDataToSend = new FormData();
+        Object.keys(parentingFormData).forEach(key => {
+          if (parentingFormData[key]) {
+            formDataToSend.append(key, parentingFormData[key]);
+          }
+        });
+        
+        // Add userId
+        const userData = JSON.parse(localStorage.getItem("user") || "{}");
+        if (userData._id) {
+          formDataToSend.append('userId', userData._id);
+        }
+        
+        // Call API
+        const response = await addParentinglogAPI(formDataToSend);
+        
+        if (response.status === 'success') {
+          toast.success('Parenting & family log saved successfully!');
+          // Reset form
+          setParentingFormData({
+            numberOfChildren: '',
+            ageRanges: '',
+            parentingSpecificNotes: ''
+          });
+        } else {
+          toast.error('Failed to save parenting & family log. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error saving parenting & family log:', error);
+        toast.error(error.message || 'Failed to save parenting & family log. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 

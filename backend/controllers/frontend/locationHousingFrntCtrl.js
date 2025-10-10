@@ -3,15 +3,30 @@ const LocationHousing = require("../../models/locationHousing");
 // create
 const createLocationHousing = async (req, res) => {
   try {
-     console.log("Received request body location:", req.body);
-     console.log(req.body);
-    const { userId } = req.body;
+    console.log("Received request body location:", req.body);
+    
+    // Process the request body
+    const processedBody = { ...req.body };
+    
+    // Convert householdSize to number
+    if (processedBody.householdSize) {
+      processedBody.householdSize = parseInt(processedBody.householdSize) || 0;
+    }
+    
+    // Convert boolean field
+    if (processedBody.locationHousingCompleted !== undefined) {
+      processedBody.locationHousingCompleted = processedBody.locationHousingCompleted === true || processedBody.locationHousingCompleted === true;
+    }
+    
+    console.log("Processed body:", processedBody);
+    
+    const { userId } = processedBody;
 
     let locationHousing = await LocationHousing.findOne({ userId });
     if (locationHousing) {
       locationHousing = await LocationHousing.findOneAndUpdate(
         { userId },
-        req.body,
+        processedBody,
         { new: true }
       );
       return res.status(200).json({
@@ -22,10 +37,7 @@ const createLocationHousing = async (req, res) => {
       });
     }
 
-    locationHousing = await LocationHousing.create({
-      ...req.body,
-      locationHousingCompleted: true,
-    });
+    locationHousing = await LocationHousing.create(processedBody);
     res.status(201).json({
       status: "success",
       message: "Location Housing created successfully",
@@ -33,11 +45,12 @@ const createLocationHousing = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error("Error creating/updating location housing:", error);
     res.status(500).json({
       status: "error",
       message: "Invalid request parameters",
       code: 400,
-      errors: error.errors,
+      errors: error.errors || error.message,
       timestamp: new Date().toISOString(),
     });
   }

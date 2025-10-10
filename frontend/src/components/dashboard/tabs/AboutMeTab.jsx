@@ -1,149 +1,16 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { getBasicidentityById } from '../../../api/frontend/basicidentity';
-import { getLocationHousingById } from '../../../api/frontend/locationhousing';
-import { getEducationOccupationById } from '../../../api/frontend/educationoccupation';
-import { getLifestyleHabitsById } from '../../../api/frontend/lifestylehabits';
-import { getDietNutritionById } from '../../../api/frontend/dietnutrition';
-import { getPlantInteractionById } from '../../../api/frontend/plantinteraction';
-import { getSocialSubstanceById } from '../../../api/frontend/socialsubstance';
-import { getTechnologyAccessById } from '../../../api/frontend/technologyaccess';
 
-const AboutMeTab = ({ userProfile }) => {
-  const [basicIdentityData, setBasicIdentityData] = useState(null);
-  const [locationHousingData, setLocationHousingData] = useState(null);
-  const [educationOccupationData, setEducationOccupationData] = useState(null);
-  const [lifestyleHabitsData, setLifestyleHabitsData] = useState(null);
-  const [dietNutritionData, setDietNutritionData] = useState(null);
-  const [plantInteractionData, setPlantInteractionData] = useState(null);
-  const [socialSubstanceData, setSocialSubstanceData] = useState(null);
-  const [technologyAccessData, setTechnologyAccessData] = useState(null);
+const AboutMeTab = ({ userProfile, basicIdentityData, locationHousingData, educationOccupationData, lifestyleHabitsData, dietNutritionData, plantInteractionData, socialSubstanceData, technologyAccessData }) => {
+ 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
+  // Set loading to false once data is available from props
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const userData = JSON.parse(localStorage.getItem("user") || "{}");
-        const userId = userData._id;
-        
-        if (userId) {
-          // Fetch basic identity data
-          try {
-            const basicIdentityResponse = await getBasicidentityById(userId);
-            if (basicIdentityResponse.status === 'success' && basicIdentityResponse.data) {
-              setBasicIdentityData(basicIdentityResponse.data);
-            }
-            console.log("basicIdentityResponse");
-            console.log(basicIdentityResponse.data.basicIdentityCompleted);
-          } catch (err) {
-            console.error('Error fetching basic identity data:', err);
-            // Don't set error for basic identity, as it might not exist yet
-          }
-
-          // Fetch location housing data
-          try {
-            const locationHousingResponse = await getLocationHousingById(userId);
-            if (locationHousingResponse.status === 'success' && locationHousingResponse.data) {
-              setLocationHousingData(locationHousingResponse.data);
-            }
-            console.log("locationHousingResponse");
-            console.log(locationHousingResponse.data.locationHousingCompleted);
-          } catch (err) {
-            console.error('Error fetching location housing data:', err);
-            // Don't set error for location housing, as it might not exist yet
-          }
-
-          // Fetch education occupation data
-          try {
-            const educationOccupationResponse = await getEducationOccupationById(userId);
-            if (educationOccupationResponse.status === 'success' && educationOccupationResponse.data) {
-              setEducationOccupationData(educationOccupationResponse.data);
-            }
-            console.log("educationOccupationResponse");
-            console.log(educationOccupationResponse.data.educationOccupationCompleted);
-          } catch (err) {
-            console.error('Error fetching education occupation data:', err);
-            // Don't set error for education occupation, as it might not exist yet
-          }
-
-          // Fetch lifestyle habits data
-          try {
-            const lifestyleHabitsResponse = await getLifestyleHabitsById(userId);
-            if (lifestyleHabitsResponse.status === 'success' && lifestyleHabitsResponse.data) {
-              setLifestyleHabitsData(lifestyleHabitsResponse.data);
-            }
-            console.log("lifestyleHabitsResponse");
-            console.log(lifestyleHabitsResponse.data);
-            console.log(lifestyleHabitsResponse.data.LifestyleAndDailyHabitsCompleted);
-          } catch (err) {
-            console.error('Error fetching lifestyle habits data:', err);
-            // Don't set error for lifestyle habits, as it might not exist yet
-          }
-
-          // Fetch diet nutrition data
-          try {
-            const dietNutritionResponse = await getDietNutritionById(userId);
-            if (dietNutritionResponse.status === 'success' && dietNutritionResponse.data) {
-              setDietNutritionData(dietNutritionResponse.data);
-            }
-            console.log("dietNutritionResponse");
-            console.log(dietNutritionResponse.data.dietNutritionCompleted);
-          } catch (err) {
-            console.error('Error fetching diet nutrition data:', err);
-            // Don't set error for diet nutrition, as it might not exist yet
-          }
-
-          // Fetch plant interaction data
-          try {
-            const plantInteractionResponse = await getPlantInteractionById(userId);
-            if (plantInteractionResponse.status === 'success' && plantInteractionResponse.data) {
-              setPlantInteractionData(plantInteractionResponse.data);
-            }
-            console.log("plantInteractionResponse");
-            console.log(plantInteractionResponse.data.plantInteractionCompleted);
-          } catch (err) {
-            console.error('Error fetching plant interaction data:', err);
-            // Don't set error for plant interaction, as it might not exist yet
-          }
-
-          // Fetch social substance data
-          try {
-            const socialSubstanceResponse = await getSocialSubstanceById(userId);
-            if (socialSubstanceResponse.status === 'success' && socialSubstanceResponse.data) {
-              setSocialSubstanceData(socialSubstanceResponse.data);
-            }
-            console.log("socialSubstanceResponse");
-            console.log(socialSubstanceResponse.data.socialConsumerSubstanceUseCompleted);
-          } catch (err) {
-            console.error('Error fetching social substance data:', err);
-            // Don't set error for social substance, as it might not exist yet
-          }
-
-          // Fetch technology access data
-          try {
-            const technologyAccessResponse = await getTechnologyAccessById(userId);
-            if (technologyAccessResponse.status === 'success' && technologyAccessResponse.data) {
-              setTechnologyAccessData(technologyAccessResponse.data);
-            }
-            console.log("technologyAccessResponse");
-            console.log(technologyAccessResponse.data.technologyAndAccessCompleted);
-          } catch (err) {
-            console.error('Error fetching technology access data:', err);
-            // Don't set error for technology access, as it might not exist yet
-          }
-        }
-      } catch (err) {
-        console.error('Error fetching data:', err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
+    // Data is passed from parent, so we can set loading to false immediately
+    setLoading(false);
+  }, [basicIdentityData, locationHousingData, educationOccupationData, lifestyleHabitsData, dietNutritionData, plantInteractionData, socialSubstanceData, technologyAccessData]);
 
   const getDemographicsData = () => {
     if (!basicIdentityData && !locationHousingData && !educationOccupationData && !lifestyleHabitsData && !dietNutritionData && !plantInteractionData && !socialSubstanceData && !technologyAccessData) return {};
@@ -293,10 +160,7 @@ const AboutMeTab = ({ userProfile }) => {
     'basicIdentityCompleted'
   ];
   const trueCount = keys.filter(key =>  demographics[key] === true).length;
-  console.log(trueCount);
-  console.log("trueCount");
-  console.log(keys.length);
-  console.log("keys.length");
+  
 const percentage = (trueCount / keys.length) * 100;
 
   if (loading) {
@@ -315,25 +179,17 @@ const percentage = (trueCount / keys.length) * 100;
     );
   }
 
-  if (error) {
-    return (
-      <div className="about-me-tab">
-        <div className="tab-header">
-          <h2>About Me</h2>
-          <p>Error loading profile information</p>
-        </div>
-        <div className="alert alert-danger" role="alert">
-          <h4 className="alert-heading">Error!</h4>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
-  }
+  const handleEditSection = (tabId) => {
+    // Navigate to master-profile-questionnaire page with the specific tab
+    window.location.href = `/master-profile-questionnaire#${tabId}`;
+  };
 
   const sections = [
     {
       title: 'Personal Information',
       icon: '👤',
+      tabId: 'One',
+      questionnaireName: 'Basic Identity',
       fields: [
         { label: 'Full Name', value: demographics.fullName },
         { label: 'Date of Birth', value: demographics.dateOfBirth },
@@ -351,6 +207,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Location & Housing',
       icon: '🏠',
+      tabId: 'Two',
+      questionnaireName: 'Location & Housing',
       fields: [
         { label: 'Country', value: demographics.country },
         { label: 'State/Province', value: demographics.state },
@@ -371,6 +229,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Education & Career',
       icon: '🎓',
+      tabId: 'Three',
+      questionnaireName: 'Education & Occupation',
       fields: [
         { label: 'Education Level', value: demographics.educationLevel },
         ...(demographics.educationLevelOther ? [{ label: 'Education Level (Other)', value: demographics.educationLevelOther }] : []),
@@ -385,6 +245,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Lifestyle & Habits',
       icon: '🏃‍♂️',
+      tabId: 'Four',
+      questionnaireName: 'Lifestyle & Daily Habits',
       fields: [
         { label: 'Physical Activity Level', value: demographics.physicalActivityLevel },
         { label: 'Exercise Frequency', value: demographics.exerciseFrequency },
@@ -403,6 +265,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Diet & Nutrition',
       icon: '🥗',
+      tabId: 'Five',
+      questionnaireName: 'Diet & Nutrition',
       fields: [
         { label: 'Diet Style', value: demographics.dietStyle },
         ...(demographics.dietStyleOther ? [{ label: 'Diet Style (Other)', value: demographics.dietStyleOther }] : []),
@@ -422,6 +286,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Plant Interaction',
       icon: '🌱',
+      tabId: 'Six',
+      questionnaireName: 'Plant Interaction',
       fields: [
         { label: 'Do you grow plants?', value: demographics.growPlants },
         ...(demographics.growPlants === 'Yes' ? [
@@ -453,6 +319,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Social, Consumer & Substance Use Behavior',
       icon: '👥',
+      tabId: 'Seven',
+      questionnaireName: 'Social, Consumer & Substance Use Behavior',
       fields: [
         { label: 'Support System Strength', value: demographics.supportSystemStrength },
         { label: 'Religious Affiliation', value: demographics.religiousAffiliation },
@@ -479,6 +347,8 @@ const percentage = (trueCount / keys.length) * 100;
     {
       title: 'Technology & Access',
       icon: '💻',
+      tabId: 'Eight',
+      questionnaireName: 'Technology & Access',
       fields: [
         { label: 'Most Used Device', value: demographics.mostUsedDevice },
         { label: 'Internet Access Type', value: demographics.internetAccessType },
@@ -498,8 +368,17 @@ const percentage = (trueCount / keys.length) * 100;
         {sections.map((section, sectionIndex) => (
           <div key={sectionIndex} className="demographic-section">
             <div className="section-header">
-              <span className="section-icon">{section.icon}</span>
-              <h3>{section.title}</h3>
+              <div className="section-header-left">
+                <span className="section-icon">{section.icon}</span>
+                <h3>{section.title}</h3>
+              </div>
+              <button 
+                className="edit-btn"
+                onClick={() => handleEditSection(section.tabId)}
+                title={`Edit ${section.questionnaireName}`}
+              >
+                <i className="fas fa-edit"></i> Edit
+              </button>
             </div>
             <div className="section-content">
               {section.fields.map((field, fieldIndex) => (
@@ -571,10 +450,18 @@ const percentage = (trueCount / keys.length) * 100;
         .section-header {
           display: flex;
           align-items: center;
+          justify-content: space-between;
           gap: 0.75rem;
           margin-bottom: 1.5rem;
           padding-bottom: 0.75rem;
           border-bottom: 2px solid #f8f9fa;
+        }
+
+        .section-header-left {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          flex: 1;
         }
 
         .section-icon {
@@ -586,6 +473,35 @@ const percentage = (trueCount / keys.length) * 100;
           font-size: 1.3rem;
           font-weight: 600;
           margin: 0;
+        }
+
+        .edit-btn {
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.5rem 1rem;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 0.85rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .edit-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .edit-btn:active {
+          transform: translateY(0);
+        }
+
+        .edit-btn i {
+          font-size: 0.9rem;
         }
 
         .section-content {
@@ -691,6 +607,28 @@ const percentage = (trueCount / keys.length) * 100;
 
           .demographic-section {
             padding: 1rem;
+          }
+
+          .section-header {
+            flex-wrap: wrap;
+          }
+
+          .section-header-left {
+            flex: 1;
+            min-width: 0;
+          }
+
+          .section-header h3 {
+            font-size: 1.1rem;
+          }
+
+          .edit-btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+          }
+
+          .edit-btn i {
+            font-size: 0.8rem;
           }
 
           .field-item {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import PhoneOTP from '../../components/phone-otp/PhoneOTP';
 import SigninHeader from '../../components/common/formheader/Header';
@@ -66,6 +66,14 @@ export default function PhoneOTPPage() {
     console.log(phoneNumber)
     return phoneNumber;
   };
+
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+      if (!userData) {
+        router.push('/signin');
+        return;
+      }
+  }, [router]);
 
   return (
     <>

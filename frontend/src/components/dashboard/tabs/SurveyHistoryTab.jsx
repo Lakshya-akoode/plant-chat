@@ -1,334 +1,329 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { getDietlogHistoryById } from "../../../api/frontend/dietloghistory";
+import { getWellnessSymptomLogHistoryById } from "../../../api/frontend/wellnesssymptomloghistory";
+import { getLifestylelogHistoryById } from "../../../api/frontend/lifestyleloghistory";
+import { getPlantGrowthlogHistoryById } from "../../../api/frontend/plantgrowthloghistory";
+import { getPlantExtractlogHistoryById } from "../../../api/frontend/plantextracthistory";
+import { getParentinglogHistoryById } from "../../../api/frontend/parentinghistory";
+
+
 
 const SurveyHistoryTab = ({ user }) => {
-  const [surveys, setSurveys] = useState([]);
+  const [activeLogType, setActiveLogType] = useState('diet');
+  const [historyData, setHistoryData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [selectedSurvey, setSelectedSurvey] = useState(null);
 
-  // Mock survey data
-  const mockSurveys = [
-    {
-      id: 1,
-      name: 'Master Profile Questionnaire',
-      type: 'Comprehensive',
-      status: 'Completed',
-      completedDate: '2024-01-15T14:30:00Z',
-      progress: 100,
-      sections: [
-        { name: 'Basic Identity', completed: true, score: 95 },
-        { name: 'Location & Housing', completed: true, score: 88 },
-        { name: 'Lifestyle & Habits', completed: true, score: 92 },
-        { name: 'Diet & Nutrition', completed: true, score: 90 },
-        { name: 'Plant Interaction', completed: true, score: 85 },
-        { name: 'Social & Substance Use', completed: true, score: 78 },
-        { name: 'Technology & Access', completed: true, score: 82 }
-      ],
-      totalScore: 87,
-      recommendations: [
-        'Consider increasing your plant-based protein intake',
-        'Try incorporating more outdoor activities',
-        'Explore herbal remedies for stress management'
-      ]
-    },
-    {
-      id: 2,
-      name: 'Wellness Assessment',
-      type: 'Health',
-      status: 'In Progress',
-      completedDate: null,
-      progress: 60,
-      sections: [
-        { name: 'Physical Health', completed: true, score: 85 },
-        { name: 'Mental Health', completed: true, score: 78 },
-        { name: 'Sleep Patterns', completed: false, score: null },
-        { name: 'Stress Management', completed: false, score: null }
-      ],
-      totalScore: 82,
-      recommendations: []
-    },
-    {
-      id: 3,
-      name: 'Plant Care Survey',
-      type: 'Gardening',
-      status: 'Completed',
-      completedDate: '2024-01-10T09:15:00Z',
-      progress: 100,
-      sections: [
-        { name: 'Plant Knowledge', completed: true, score: 90 },
-        { name: 'Growing Experience', completed: true, score: 85 },
-        { name: 'Herbal Usage', completed: true, score: 88 }
-      ],
-      totalScore: 88,
-      recommendations: [
-        'Consider expanding your herb garden',
-        'Try companion planting techniques',
-        'Explore new herbal remedies'
-      ]
-    },
-    {
-      id: 4,
-      name: 'Nutrition Assessment',
-      type: 'Diet',
-      status: 'Not Started',
-      completedDate: null,
-      progress: 0,
-      sections: [
-        { name: 'Dietary Preferences', completed: false, score: null },
-        { name: 'Nutrient Intake', completed: false, score: null },
-        { name: 'Supplement Use', completed: false, score: null }
-      ],
-      totalScore: null,
-      recommendations: []
-    }
+  const logTypes = [
+    { id: 'diet', name: 'Diet Log History', icon: '🥗', color: '#28a745' },
+    { id: 'wellness', name: 'Wellness History', icon: '🏥', color: '#dc3545' },
+    { id: 'lifestyle', name: 'Lifestyle History', icon: '🏃‍♂️', color: '#007bff' },
+    { id: 'plant-growth', name: 'Plant Growth History', icon: '🌱', color: '#28a745' },
+    { id: 'plant-extract', name: 'Plant Extract History', icon: '🧪', color: '#6f42c1' },
+    { id: 'parenting', name: 'Parenting History', icon: '👨‍👩‍👧‍👦', color: '#fd7e14' }
   ];
 
   useEffect(() => {
-    loadSurveys();
-  }, []);
+    if (activeLogType === 'diet') {
+      loadDietLogHistory();
+    } else if (activeLogType === 'wellness') {
+      loadWellnessLogHistory();
+    } else if (activeLogType === 'lifestyle') {
+      loadLifestyleLogHistory();
+    } else if (activeLogType === 'plant-growth') {
+      loadPlantGrowthLogHistory();
+    } else if (activeLogType === 'plant-extract') {
+      loadPlantExtractLogHistory();
+    } else if (activeLogType === 'parenting') {
+      loadParentingLogHistory();
+    }
+  }, [activeLogType]);
 
-  const loadSurveys = async () => {
+  const loadDietLogHistory = async () => {
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setSurveys(mockSurveys);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getDietlogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Diet log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No diet log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
       setLoading(false);
-    }, 500);
+    }
   };
 
-  const getStatusColor = (status) => {
-    const colorMap = {
-      'Completed': '#28a745',
-      'In Progress': '#ffc107',
-      'Not Started': '#6c757d'
-    };
-    return colorMap[status] || '#6c757d';
+  const loadWellnessLogHistory = async () => {
+    setLoading(true);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getWellnessSymptomLogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Wellness symptom log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No wellness symptom log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const getStatusIcon = (status) => {
-    const iconMap = {
-      'Completed': 'fas fa-check-circle',
-      'In Progress': 'fas fa-clock',
-      'Not Started': 'fas fa-play-circle'
-    };
-    return iconMap[status] || 'fas fa-question-circle';
+  const loadLifestyleLogHistory = async () => {
+    setLoading(true);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getLifestylelogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Lifestyle activity log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No lifestyle activity log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadPlantGrowthLogHistory = async () => {
+    setLoading(true);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getPlantGrowthlogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Plant growth log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No plant growth log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadPlantExtractLogHistory = async () => {
+    setLoading(true);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getPlantExtractLogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Plant extract use log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No plant extract use log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadParentingLogHistory = async () => {
+    setLoading(true);
+    try {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      const userId = userData._id;
+      
+      if (userId) {
+        const response = await getParentinglogHistoryById(userId);
+        if (response.status === 'success' && response.data) {
+          console.log('Parenting family log history loaded:', response.data);
+          setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);
+        }
+      }
+    } catch (error) {
+      console.log('No parenting family log history found for user:', error.message);
+      setHistoryData([]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const formatDate = (dateString) => {
-    if (!dateString) return 'Not completed';
+    if (!dateString) return 'N/A';
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
     });
   };
 
-  const getTypeIcon = (type) => {
-    const iconMap = {
-      'Comprehensive': 'fas fa-clipboard-list',
-      'Health': 'fas fa-heartbeat',
-      'Gardening': 'fas fa-seedling',
-      'Diet': 'fas fa-apple-alt'
-    };
-    return iconMap[type] || 'fas fa-clipboard';
-  };
-
-  const handleStartSurvey = (surveyId) => {
-    // This would navigate to the survey or open a modal
-    console.log('Starting survey:', surveyId);
-  };
-
-  const handleContinueSurvey = (surveyId) => {
-    // This would navigate to the survey continuation
-    console.log('Continuing survey:', surveyId);
-  };
-
-  const handleViewResults = (surveyId) => {
-    const survey = surveys.find(s => s.id === surveyId);
-    setSelectedSurvey(survey);
-  };
-
   return (
     <div className="survey-history-tab">
       <div className="tab-header">
         <h2>Survey History</h2>
-        <p>Track your questionnaire completions and progress</p>
+        <p>View your historical log entries</p>
       </div>
 
-      <div className="surveys-container">
+      {/* Log Type Tabs */}
+      <div className="log-types">
+        {logTypes.map(type => (
+          <button
+            key={type.id}
+            className={`log-type-btn ${activeLogType === type.id ? 'active' : ''}`}
+            onClick={() => setActiveLogType(type.id)}
+            style={{
+              borderColor: activeLogType === type.id ? type.color : 'transparent',
+              color: activeLogType === type.id ? type.color : '#6c757d'
+            }}
+          >
+            <span className="log-icon">{type.icon}</span>
+            <span className="log-name">{type.name}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* History Content */}
+      <div className="history-content">
         {loading ? (
           <div className="loading-state">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
-            <p>Loading surveys...</p>
+            <p>Loading history...</p>
+          </div>
+        ) : historyData.length === 0 ? (
+          <div className="empty-state">
+            <i className="fas fa-inbox" style={{ fontSize: '3rem', color: '#6c757d', marginBottom: '1rem' }}></i>
+            <h3>No History Found</h3>
+            <p>You haven't logged any {logTypes.find(t => t.id === activeLogType)?.name.toLowerCase()} entries yet.</p>
           </div>
         ) : (
-          <div className="surveys-grid">
-            {surveys.map((survey) => (
-              <div key={survey.id} className="survey-card">
-                <div className="survey-header">
-                  <div className="survey-type">
-                    <i className={getTypeIcon(survey.type)}></i>
-                    <span>{survey.type}</span>
-                  </div>
-                  <div 
-                    className="survey-status"
-                    style={{ color: getStatusColor(survey.status) }}
-                  >
-                    <i className={getStatusIcon(survey.status)}></i>
-                    <span>{survey.status}</span>
-                  </div>
-                </div>
-
-                <div className="survey-content">
-                  <h3 className="survey-name">{survey.name}</h3>
-                  
-                  <div className="survey-progress">
-                    <div className="progress-bar">
-                      <div 
-                        className="progress-fill"
-                        style={{ width: `${survey.progress}%` }}
-                      ></div>
-                    </div>
-                    <span className="progress-text">{survey.progress}% Complete</span>
-                  </div>
-
-                  <div className="survey-details">
-                    <div className="detail-item">
+          <div className="history-list">
+            <h3>{logTypes.find(t => t.id === activeLogType)?.name}</h3>
+            <div className="history-items">
+              {historyData.map((item, index) => (
+                <div key={item._id || index} className="history-card">
+                  <div className="history-header">
+                    <span className="history-date">
                       <i className="fas fa-calendar"></i>
-                      <span>{formatDate(survey.completedDate)}</span>
-                    </div>
-                    {survey.totalScore && (
-                      <div className="detail-item">
-                        <i className="fas fa-star"></i>
-                        <span>Score: {survey.totalScore}/100</span>
-                      </div>
+                      {formatDate(item.createdAt || item.date)}
+                    </span>
+                    {item.updatedAt && item.updatedAt !== item.createdAt && (
+                      <span className="history-updated">
+                        <i className="fas fa-edit"></i>
+                        Updated: {formatDate(item.updatedAt)}
+                      </span>
                     )}
                   </div>
-
-                  <div className="survey-sections">
-                    <h4>Sections:</h4>
-                    <div className="sections-list">
-                      {survey.sections.map((section, index) => (
-                        <div key={index} className="section-item">
-                          <div className="section-info">
-                            <span className="section-name">{section.name}</span>
-                            {section.completed && (
-                              <span className="section-score">{section.score}/100</span>
-                            )}
-                          </div>
-                          <div className="section-status">
-                            {section.completed ? (
-                              <i className="fas fa-check-circle text-success"></i>
-                            ) : (
-                              <i className="fas fa-circle text-muted"></i>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                  
+                  <div className="history-details">
+                    {activeLogType === 'diet' && (
+                      <>
+                        {item.mealType && <div className="detail-row"><strong>Meal Type:</strong> {item.mealType}</div>}
+                        {item.dietaryPreference && <div className="detail-row"><strong>Dietary Preference:</strong> {item.dietaryPreference}</div>}
+                        {item.supplementUse && <div className="detail-row"><strong>Supplement Use:</strong> {item.supplementUse}</div>}
+                        {item.supplementUseOther && <div className="detail-row"><strong>Supplement (Other):</strong> {item.supplementUseOther}</div>}
+                        {item.wholeOrProcessedFood && <div className="detail-row"><strong>Whole/Processed Food:</strong> {item.wholeOrProcessedFood}</div>}
+                        {item.foodQualityRating && <div className="detail-row"><strong>Food Quality Rating:</strong> {item.foodQualityRating}/10</div>}
+                        {item.nutrientDiversityScore && <div className="detail-row"><strong>Nutrient Diversity Score:</strong> {item.nutrientDiversityScore}/10</div>}
+                      </>
+                    )}
+                    
+                    {activeLogType === 'wellness' && (
+                      <>
+                        {item.fatigue && <div className="detail-row"><strong>Fatigue Level:</strong> {item.fatigue}/10</div>}
+                        {item.pain && <div className="detail-row"><strong>Pain Level:</strong> {item.pain}/10</div>}
+                        {item.anxiety && <div className="detail-row"><strong>Anxiety Level:</strong> {item.anxiety}/10</div>}
+                        {item.moodSwings && <div className="detail-row"><strong>Mood Swings:</strong> {item.moodSwings}/10</div>}
+                        {item.digestion && <div className="detail-row"><strong>Digestion:</strong> {item.digestion}/10</div>}
+                        {item.inflammation && <div className="detail-row"><strong>Inflammation:</strong> {item.inflammation}/10</div>}
+                        {item.skinCondition && <div className="detail-row"><strong>Skin Condition:</strong> {item.skinCondition}/10</div>}
+                        {item.stressToleranceRating && <div className="detail-row"><strong>Stress Tolerance:</strong> {item.stressToleranceRating}/10</div>}
+                      </>
+                    )}
+                    
+                    {activeLogType === 'lifestyle' && (
+                      <>
+                        {item.exerciseType && <div className="detail-row"><strong>Exercise Type:</strong> {item.exerciseType}</div>}
+                        {item.exerciseTypeOther && <div className="detail-row"><strong>Exercise (Other):</strong> {item.exerciseTypeOther}</div>}
+                        {item.durationMinutes && <div className="detail-row"><strong>Duration:</strong> {item.durationMinutes} minutes</div>}
+                        {item.perceivedExertion && <div className="detail-row"><strong>Perceived Exertion:</strong> {item.perceivedExertion}/10</div>}
+                        {item.stressRatingBefore && <div className="detail-row"><strong>Stress Before:</strong> {item.stressRatingBefore}/10</div>}
+                        {item.stressAfterExercise && <div className="detail-row"><strong>Stress After:</strong> {item.stressAfterExercise}/10</div>}
+                        {item.sleepQualityRating && <div className="detail-row"><strong>Sleep Quality:</strong> {item.sleepQualityRating}/10</div>}
+                        {item.dreamJournal && <div className="detail-row"><strong>Dream Journal:</strong> {item.dreamJournal}</div>}
+                        {item.dreamJournalEntry && <div className="detail-row"><strong>Dream Entry:</strong> {item.dreamJournalEntry}</div>}
+                        {item.activityLoadIndex && <div className="detail-row"><strong>Activity Load Index:</strong> {item.activityLoadIndex}/10</div>}
+                      </>
+                    )}
+                    
+                    {activeLogType === 'plant-growth' && (
+                      <>
+                        {item.plantType && <div className="detail-row"><strong>Plant Type:</strong> {item.plantType}</div>}
+                        {item.environmentType && <div className="detail-row"><strong>Environment:</strong> {item.environmentType}</div>}
+                        {item.soilType && <div className="detail-row"><strong>Soil Type:</strong> {item.soilType}</div>}
+                        {item.fertilizersUsed && <div className="detail-row"><strong>Fertilizers Used:</strong> {item.fertilizersUsed}</div>}
+                        {item.datePlanted && <div className="detail-row"><strong>Date Planted:</strong> {item.datePlanted}</div>}
+                        {item.growthStage && <div className="detail-row"><strong>Growth Stage:</strong> {item.growthStage}</div>}
+                        {item.wateringScheduleNotes && <div className="detail-row"><strong>Watering Schedule:</strong> {item.wateringScheduleNotes}</div>}
+                        {item.lightExposureHours && <div className="detail-row"><strong>Light Exposure:</strong> {item.lightExposureHours} hours</div>}
+                        {item.stressEvents && <div className="detail-row"><strong>Stress Events:</strong> {item.stressEvents}</div>}
+                        {item.harvestDate && <div className="detail-row"><strong>Harvest Date:</strong> {item.harvestDate}</div>}
+                        {item.growthSuccessRating && <div className="detail-row"><strong>Growth Success:</strong> {item.growthSuccessRating}/10</div>}
+                        {item.stressEventsVsYield && <div className="detail-row"><strong>Stress vs Yield:</strong> {item.stressEventsVsYield}/10</div>}
+                      </>
+                    )}
+                    
+                    {activeLogType === 'plant-extract' && (
+                      <>
+                        {item.extractType && <div className="detail-row"><strong>Extract Type:</strong> {item.extractType}</div>}
+                        {item.extractTypeOther && <div className="detail-row"><strong>Extract (Other):</strong> {item.extractTypeOther}</div>}
+                        {item.doseSizeAndFrequency && <div className="detail-row"><strong>Dose & Frequency:</strong> {item.doseSizeAndFrequency}</div>}
+                        {item.purpose && <div className="detail-row"><strong>Purpose:</strong> {item.purpose}</div>}
+                        {item.purposeOther && <div className="detail-row"><strong>Purpose (Other):</strong> {item.purposeOther}</div>}
+                        {item.preuseSymptoms && <div className="detail-row"><strong>Pre-use Symptoms:</strong> {item.preuseSymptoms}</div>}
+                        {item.preuseSymptomsOther && <div className="detail-row"><strong>Pre-use (Other):</strong> {item.preuseSymptomsOther}</div>}
+                        {item.postuseSymptoms && <div className="detail-row"><strong>Post-use Symptoms:</strong> {item.postuseSymptoms}</div>}
+                        {item.postuseSymptomsOther && <div className="detail-row"><strong>Post-use (Other):</strong> {item.postuseSymptomsOther}</div>}
+                        {item.beforeAfterDeltaScores && <div className="detail-row"><strong>Before/After Delta:</strong> {item.beforeAfterDeltaScores}</div>}
+                      </>
+                    )}
+                    
+                    {activeLogType === 'parenting' && (
+                      <>
+                        {item.numberOfChildren && <div className="detail-row"><strong>Number of Children:</strong> {item.numberOfChildren}</div>}
+                        {item.ageRanges && <div className="detail-row"><strong>Age Ranges:</strong> {item.ageRanges}</div>}
+                        {item.parentingSpecificNotes && <div className="detail-row"><strong>Parenting Notes:</strong> {item.parentingSpecificNotes}</div>}
+                      </>
+                    )}
                   </div>
                 </div>
-
-                <div className="survey-actions">
-                  {survey.status === 'Not Started' && (
-                    <button 
-                      className="action-btn start-btn"
-                      onClick={() => handleStartSurvey(survey.id)}
-                    >
-                      <i className="fas fa-play"></i>
-                      Start Survey
-                    </button>
-                  )}
-                  
-                  {survey.status === 'In Progress' && (
-                    <button 
-                      className="action-btn continue-btn"
-                      onClick={() => handleContinueSurvey(survey.id)}
-                    >
-                      <i className="fas fa-play"></i>
-                      Continue
-                    </button>
-                  )}
-                  
-                  {survey.status === 'Completed' && (
-                    <button 
-                      className="action-btn view-btn"
-                      onClick={() => handleViewResults(survey.id)}
-                    >
-                      <i className="fas fa-eye"></i>
-                      View Results
-                    </button>
-                  )}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>
-
-      {/* Survey Results Modal */}
-      {selectedSurvey && (
-        <div className="modal-overlay" onClick={() => setSelectedSurvey(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>{selectedSurvey.name} - Results</h3>
-              <button 
-                className="close-btn"
-                onClick={() => setSelectedSurvey(null)}
-              >
-                <i className="fas fa-times"></i>
-              </button>
-            </div>
-            
-            <div className="modal-body">
-              <div className="results-summary">
-                <div className="overall-score">
-                  <h4>Overall Score: {selectedSurvey.totalScore}/100</h4>
-                  <div className="score-bar">
-                    <div 
-                      className="score-fill"
-                      style={{ width: `${selectedSurvey.totalScore}%` }}
-                    ></div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="section-scores">
-                <h4>Section Breakdown:</h4>
-                {selectedSurvey.sections.map((section, index) => (
-                  <div key={index} className="section-score-item">
-                    <span className="section-name">{section.name}</span>
-                    <div className="section-score-bar">
-                      <div 
-                        className="section-score-fill"
-                        style={{ width: `${section.score}%` }}
-                      ></div>
-                    </div>
-                    <span className="section-score-value">{section.score}/100</span>
-                  </div>
-                ))}
-              </div>
-
-              {selectedSurvey.recommendations.length > 0 && (
-                <div className="recommendations">
-                  <h4>Recommendations:</h4>
-                  <ul>
-                    {selectedSurvey.recommendations.map((rec, index) => (
-                      <li key={index}>{rec}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       <style jsx>{`
         .survey-history-tab {
@@ -337,7 +332,7 @@ const SurveyHistoryTab = ({ user }) => {
 
         .tab-header {
           text-align: center;
-          margin-bottom: 3rem;
+          margin-bottom: 2rem;
         }
 
         .tab-header h2 {
@@ -352,11 +347,49 @@ const SurveyHistoryTab = ({ user }) => {
           font-size: 1.1rem;
         }
 
-        .surveys-container {
+        .log-types {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 2rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .log-type-btn {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1.5rem;
+          background: white;
+          border: 2px solid transparent;
+          border-radius: 25px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 1rem;
+          font-weight: 500;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .log-type-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .log-type-btn.active {
+          font-weight: 600;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .log-icon {
+          font-size: 1.2rem;
+        }
+
+        .history-content {
           background: white;
           border-radius: 15px;
           padding: 2rem;
           box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+          min-height: 400px;
         }
 
         .loading-state {
@@ -365,346 +398,102 @@ const SurveyHistoryTab = ({ user }) => {
           color: #6c757d;
         }
 
-        .surveys-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-          gap: 2rem;
-        }
-
-        .survey-card {
-          background: white;
-          border: 1px solid #e9ecef;
-          border-radius: 12px;
-          padding: 1.5rem;
-          transition: all 0.3s ease;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .survey-card:hover {
-          border-color: #007bff;
-          box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
-          transform: translateY(-2px);
-        }
-
-        .survey-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 1rem;
-        }
-
-        .survey-type {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
+        .empty-state {
+          text-align: center;
+          padding: 3rem;
           color: #6c757d;
-          font-size: 0.9rem;
-          font-weight: 500;
         }
 
-        .survey-status {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-weight: 600;
-        }
-
-        .survey-content {
-          margin-bottom: 1.5rem;
-        }
-
-        .survey-name {
-          color: #2c3e50;
-          font-size: 1.3rem;
-          font-weight: 600;
-          margin-bottom: 1rem;
-        }
-
-        .survey-progress {
-          margin-bottom: 1rem;
-        }
-
-        .progress-bar {
-          background: #e9ecef;
-          height: 8px;
-          border-radius: 4px;
-          overflow: hidden;
+        .empty-state h3 {
+          color: #495057;
           margin-bottom: 0.5rem;
         }
 
-        .progress-fill {
-          background: linear-gradient(90deg, #28a745, #20c997);
-          height: 100%;
-          transition: width 0.3s ease;
-        }
-
-        .progress-text {
-          color: #6c757d;
-          font-size: 0.9rem;
-          font-weight: 500;
-        }
-
-        .survey-details {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-          margin-bottom: 1rem;
-        }
-
-        .detail-item {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          color: #6c757d;
-          font-size: 0.9rem;
-        }
-
-        .detail-item i {
-          width: 16px;
-        }
-
-        .survey-sections h4 {
-          color: #495057;
-          font-size: 1rem;
-          font-weight: 600;
-          margin-bottom: 0.75rem;
-        }
-
-        .sections-list {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-
-        .section-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 0.5rem 0;
-          border-bottom: 1px solid #f8f9fa;
-        }
-
-        .section-item:last-child {
-          border-bottom: none;
-        }
-
-        .section-info {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-        }
-
-        .section-name {
-          color: #495057;
-          font-size: 0.9rem;
-        }
-
-        .section-score {
-          color: #6c757d;
-          font-size: 0.8rem;
-          font-weight: 500;
-        }
-
-        .section-status {
-          font-size: 0.9rem;
-        }
-
-        .survey-actions {
-          display: flex;
-          gap: 0.75rem;
-        }
-
-        .action-btn {
-          flex: 1;
-          padding: 0.75rem 1rem;
-          border: none;
-          border-radius: 8px;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.5rem;
-        }
-
-        .start-btn {
-          background: #28a745;
-          color: white;
-        }
-
-        .start-btn:hover {
-          background: #218838;
-        }
-
-        .continue-btn {
-          background: #ffc107;
-          color: #212529;
-        }
-
-        .continue-btn:hover {
-          background: #e0a800;
-        }
-
-        .view-btn {
-          background: #007bff;
-          color: white;
-        }
-
-        .view-btn:hover {
-          background: #0056b3;
-        }
-
-        .modal-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.5);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 1000;
-        }
-
-        .modal-content {
-          background: white;
-          border-radius: 15px;
-          max-width: 600px;
-          width: 90%;
-          max-height: 80vh;
-          overflow-y: auto;
-        }
-
-        .modal-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 1.5rem;
-          border-bottom: 1px solid #e9ecef;
-        }
-
-        .modal-header h3 {
-          margin: 0;
+        .history-list h3 {
           color: #2c3e50;
-        }
-
-        .close-btn {
-          background: none;
-          border: none;
           font-size: 1.5rem;
-          cursor: pointer;
-          color: #6c757d;
+          font-weight: 600;
+          margin-bottom: 1.5rem;
+          padding-bottom: 1rem;
+          border-bottom: 2px solid #e9ecef;
         }
 
-        .modal-body {
+        .history-items {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .history-card {
+          background: #f8f9fa;
+          border: 1px solid #e9ecef;
+          border-radius: 10px;
           padding: 1.5rem;
+          transition: all 0.3s ease;
         }
 
-        .results-summary {
-          margin-bottom: 2rem;
+        .history-card:hover {
+          border-color: #28a745;
+          box-shadow: 0 4px 12px rgba(40, 167, 69, 0.1);
+          transform: translateX(5px);
         }
 
-        .overall-score h4 {
-          color: #2c3e50;
+        .history-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           margin-bottom: 1rem;
+          padding-bottom: 0.75rem;
+          border-bottom: 1px solid #dee2e6;
         }
 
-        .score-bar {
-          background: #e9ecef;
-          height: 12px;
-          border-radius: 6px;
-          overflow: hidden;
-        }
-
-        .score-fill {
-          background: linear-gradient(90deg, #28a745, #20c997);
-          height: 100%;
-          transition: width 0.3s ease;
-        }
-
-        .section-scores h4 {
-          color: #495057;
-          margin-bottom: 1rem;
-        }
-
-        .section-score-item {
+        .history-date {
           display: flex;
           align-items: center;
-          gap: 1rem;
-          margin-bottom: 0.75rem;
-        }
-
-        .section-name {
-          min-width: 150px;
+          gap: 0.5rem;
           color: #495057;
-          font-size: 0.9rem;
+          font-weight: 600;
         }
 
-        .section-score-bar {
-          flex: 1;
-          background: #e9ecef;
-          height: 6px;
-          border-radius: 3px;
-          overflow: hidden;
-        }
-
-        .section-score-fill {
-          background: #007bff;
-          height: 100%;
-          transition: width 0.3s ease;
-        }
-
-        .section-score-value {
-          min-width: 60px;
-          text-align: right;
+        .history-updated {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
           color: #6c757d;
           font-size: 0.9rem;
-          font-weight: 500;
         }
 
-        .recommendations h4 {
+        .history-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .detail-row {
           color: #495057;
-          margin-bottom: 1rem;
+          font-size: 0.95rem;
+          padding: 0.25rem 0;
         }
 
-        .recommendations ul {
-          margin: 0;
-          padding-left: 1.5rem;
-        }
-
-        .recommendations li {
-          color: #6c757d;
-          margin-bottom: 0.5rem;
+        .detail-row strong {
+          color: #2c3e50;
+          margin-right: 0.5rem;
         }
 
         @media (max-width: 768px) {
-          .surveys-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .survey-actions {
+          .log-types {
             flex-direction: column;
           }
 
-          .modal-content {
-            width: 95%;
-            margin: 1rem;
+          .log-type-btn {
+            width: 100%;
+            justify-content: center;
           }
 
-          .section-score-item {
+          .history-header {
             flex-direction: column;
             align-items: flex-start;
             gap: 0.5rem;
-          }
-
-          .section-name {
-            min-width: auto;
-          }
-
-          .section-score-value {
-            text-align: left;
           }
         }
       `}</style>

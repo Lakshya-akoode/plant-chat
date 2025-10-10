@@ -1,4 +1,5 @@
 const ParentingFamilyLog = require("../../models/parentingFamilyLog");
+const ParentingFamilyLogHistory = require("../../models/parentingFamilyLogHistory");
 
 // create
 const createParentingFamilyLog = async (req, res) => {
@@ -7,10 +8,18 @@ const createParentingFamilyLog = async (req, res) => {
 
     let parentingFamilyLog = await ParentingFamilyLog.findOne({ userId });
     if (parentingFamilyLog) {
+      const oldData = parentingFamilyLog.toObject();
+      delete oldData._id;
+      await ParentingFamilyLogHistory.create({
+        ...oldData,
+      });
+
       parentingFamilyLog = await ParentingFamilyLog.findOneAndUpdate(
         { userId },
         req.body,
-        { new: true }
+        {
+          new: true,
+        }
       );
       return res.status(200).json({
         status: "success",

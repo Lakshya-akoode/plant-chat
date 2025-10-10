@@ -1,4 +1,5 @@
 const DietLog = require("../../models/dietLog");
+const DietLogHistory = require("../../models/dietLogHistory");
 
 // create
 const createDietLog = async (req, res) => {
@@ -7,6 +8,12 @@ const createDietLog = async (req, res) => {
 
     let dietLog = await DietLog.findOne({ userId });
     if (dietLog) {
+      const oldData = dietLog.toObject();
+      delete oldData._id;
+      await DietLogHistory.create({
+        ...oldData,
+      });
+
       dietLog = await DietLog.findOneAndUpdate({ userId }, req.body, {
         new: true,
       });
