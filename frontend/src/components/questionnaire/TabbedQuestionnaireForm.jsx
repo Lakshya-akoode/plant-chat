@@ -200,8 +200,10 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
               occupation: apiData.occupation || '',
               occupationOther: apiData.occupationOther || '',
               industry: apiData.industry || '',
-              householdIncomeBracket: householdIncomeBracket,
-              householdIncomeOther: apiData.householdIncomeOther || ''
+              householdIncomeBracket: apiData.householdIncomeBracket,
+              householdIncomeOther: apiData.householdIncomeOther || '',
+              educationOccupationCompleted: apiData.educationOccupationCompleted || false,
+             
             };
 
             console.log('Setting educationOccupation data:', educationOccupationData);
@@ -419,7 +421,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
             
             const technologyAccessData = {
               // fullName: apiData.fullName || '',
-              technologyAccessCompleted: apiData.technologyAccessCompleted || false,
+              technologyAndAccessCompleted: apiData.technologyAndAccessCompleted || false,
               mostUsedDevice: apiData.mostUsedDevice || '',
               internetAccessType: apiData.internetAccessType || '',
               TechComfortLevel: apiData.TechComfortLevel || '',

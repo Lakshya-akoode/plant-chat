@@ -72,7 +72,7 @@ const registerUser = asyncHandler(async (req, res) => {
     res.status(500).json({
       status: "error",
       message: "Invalid user data",
-      code: 400,
+      code: 500,
       errors: error.errors,
       timestamp: new Date().toISOString(),
     });
@@ -248,6 +248,15 @@ const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email });
 
+  if (!user) {
+    return res.status(400).json({
+      status: "error",
+      message: "Invalid email or password",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (!user.status) {
     return res.status(403).json({
       status: "error",
@@ -280,7 +289,6 @@ const login = asyncHandler(async (req, res) => {
       status: "error",
       message: "Invalid email or password",
       code: 400,
-      errors: error.errors,
       timestamp: new Date().toISOString(),
     });
   }

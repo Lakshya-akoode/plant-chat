@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { logoutUserAPI } from '../../../api/frontend/user';
 
 export default function Header({ user, userProfile = {}, summaryTags = [] }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,6 +39,24 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
     if (file) {
       const imageUrl = URL.createObjectURL(file);
       setProfileImage(imageUrl);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      // Call logout API
+      await logoutUserAPI();
+      
+      // Clear local storage
+      localStorage.removeItem('user');
+      
+      // Redirect to signin page
+      router.push('/signin');
+    } catch (error) {
+      console.error('Logout error:', error);
+      // Even if API call fails, clear local storage and redirect
+      localStorage.removeItem('user');
+      router.push('/signin');
     }
   };
 
@@ -477,7 +496,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
             <button className="action-btn">
                           <i className="fas fa-user-cog"></i> Account Settings
             </button>
-            <button className="action-btn">
+            <button className="action-btn" onClick={handleLogout}>
                           <i className="fas fa-sign-out-alt"></i> Sign Out
             </button>
           </div>

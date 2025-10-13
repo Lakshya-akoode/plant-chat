@@ -104,7 +104,7 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
         }
         
         // Add completion status
-        formDataToSend.append('technologyAccessCompleted', 'true');
+        formDataToSend.append('technologyAndAccessCompleted', true);
         
         // Call API
         const response = await addTechnologyAccessAPI(formDataToSend);

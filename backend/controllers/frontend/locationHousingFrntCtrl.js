@@ -14,9 +14,7 @@ const createLocationHousing = async (req, res) => {
     }
     
     // Convert boolean field
-    if (processedBody.locationHousingCompleted !== undefined) {
-      processedBody.locationHousingCompleted = processedBody.locationHousingCompleted === true || processedBody.locationHousingCompleted === true;
-    }
+    
     
     console.log("Processed body:", processedBody);
     
