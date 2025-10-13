@@ -38,7 +38,7 @@ export const loginUserAPI = async (email: string, password: string) => {
   return response.json();
 };
 
-export const verifyEmailOtpAPI = async (email: string, otp: string) => {
+export const verifyEmailOtpAPI = async (email: string, emailOtp: string) => {
    const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData.token;
     if (!token) {
@@ -52,7 +52,7 @@ export const verifyEmailOtpAPI = async (email: string, otp: string) => {
     },
     body: JSON.stringify({
       email,
-      emailotp: otp
+      emailOtp
     }),
   });
 
@@ -126,6 +126,30 @@ export const confirmOtpAPI = async (phone: string, otp: string) => {
   if (!response.ok) {
     const errorData = await response.json();
     throw new Error(errorData.message || "Failed to confirm OTP");
+  }
+
+  return response.json();
+};
+
+export const logoutUserAPI = async () => {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const token = userData.token;
+  
+  if (!token) {
+    throw new Error("User not authenticated!");
+  }
+
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/logout", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Logout failed");
   }
 
   return response.json();

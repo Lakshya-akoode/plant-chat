@@ -1,13 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 
 const FinalStepTab = ({ data, onComplete, onPrevious }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-
+  useEffect(() => {
+    // Data is passed from parent, so we can set loading to false immediately
+    // setLoading(false);
+    console.log("data.educationOccupation.educationOccupationCompleted");
+    console.log(data);
+    console.log(data.educationOccupation.educationOccupationCompleted);
+  }, [data]);
   const handleComplete = async () => {
     setLoading(true);
     
@@ -29,7 +35,7 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
                 if(data.dietNutrition.dietNutritionCompleted){
                   if(data.plantInteraction.plantInteractionCompleted){ // true
                     if(data.socialSubstance.socialConsumerSubstanceUseCompleted){
-                      if(data.technologyAccess.technologyAccessCompleted){
+                      if(data.technologyAccess.technologyAndAccessCompleted){
                       toast.success('Questionnaire completed successfully!');
                       onComplete();
                       router.push('/dashboard');

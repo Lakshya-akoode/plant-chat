@@ -5,9 +5,20 @@ import TabbedQuestionnaireForm from '../../components/questionnaire/TabbedQuesti
 import Header from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
 import './MasterProfileQuestionnaire.css';
+import {  useRouter } from 'next/navigation';
 
 export default function MasterProfileQuestionnairePage() {
   const [currentTab, setCurrentTab] = useState('One');
+  const router = useRouter();
+
+  // Check authentication
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+    if (!userData) {
+      router.push('/signin');
+      return;
+    }
+  }, [router]);
 
   // Handle hash navigation on mount and hash change
   useEffect(() => {
@@ -29,13 +40,7 @@ export default function MasterProfileQuestionnairePage() {
         }
       }
     };
-    useEffect(() => {
-      const userData = localStorage.getItem('user');
-        if (!userData) {
-          router.push('/signin');
-          return;
-        }
-    }, [router]);
+
     // Check hash on initial load
     handleHashChange();
 
