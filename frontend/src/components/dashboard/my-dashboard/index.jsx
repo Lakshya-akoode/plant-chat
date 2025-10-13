@@ -4,10 +4,12 @@ import MobileMenu from "../../common/header/MobileMenu";
 import Activities from "./Activities";
 import AllStatistics from "./AllStatistics";
 import StatisticsChart from "./StatisticsChart";
+import TopRecommendedPlants from "./TopRecommendedPlants";
+import HealthCategoryDistribution from "./HealthCategoryDistribution";
 import CopyRight from "../../common/footer/CopyRight";
 
-const index = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
-  return ( 
+const index = () => {
+  return (
     <>
       {/* <!-- Main Header Nav --> */}
       <Header />
@@ -30,7 +32,10 @@ const index = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
       {/* End sidebar_menu */}
 
       {/* <!-- Our Dashbord --> */}
-      <section className="our-dashbord dashbord bgc-f7 pb50">
+      <section
+        className="our-dashbord dashbord bgc-f7 pb50 "
+        style={{ paddingTop: "20px" }}
+      >
         <div className="container-fluid ovh">
           <div className="row">
             <div className="col-lg-12 maxw100flex-992">
@@ -52,38 +57,61 @@ const index = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
                 </div>
                 {/* End Dashboard Navigation */}
 
-                <div className="col-lg-12 mb10">
-                  <div className="breadcrumb_content style2">
-                    <h2 className="breadcrumb_title">Your Dashboard Overview</h2>
-                    <p>Track properties, manage leads, and stay updated in one place.</p>
+                <div className="col-lg-12">
+                  <div className="dashboard-stats-banner">
+                    <h2 className="dashboard-title">
+                      Your Dashboard Overview
+                    </h2>
+                    <div className="row mt-5">
+                      <AllStatistics />
+                    </div>
                   </div>
                 </div>
               </div>
               {/* End .row */}
 
-              <div className="row">
-                <AllStatistics properties={properties} enqueryProperty={enqueryProperty} enqueryLanding={enqueryLanding} enquery={enquery}/>
-              </div>
-              {/* End .row Dashboard top statistics */}
-
-              <div className="row">
-                {/* <div className="col-xl-7">
+              <div className="row mt-3">
+                <div className="col-xl-7">
                   <div className="application_statics">
-                    <h4 className="mb-4">View Statistics</h4>
+                    <h4 className="mb-4">
+                      <span className="flaticon-chart" style={{ marginRight: '8px', color: '#22c55e' }}></span>
+                      User Growth Over Time
+                    </h4>
                     <StatisticsChart />
                   </div>
-                </div> */}
+                </div>
                 {/* End statistics chart */}
 
-                {/* <div className="col-xl-5">
+                <div className="col-xl-5">
                   <div className="recent_job_activity">
-                    <h4 className="title mb-4">Recent Activities</h4>
-                    <Activities />
+                    <h4 className="title mb-4">
+                      <span className="flaticon-leaf" style={{ marginRight: '8px', color: '#22c55e' }}></span>
+                      Top 5 Recommended Plants
+                    </h4>
+                    <TopRecommendedPlants />
                   </div>
-                </div> */}
+                </div>
               </div>
               {/* End .row  */}
-<CopyRight/>
+
+              <div className="row mt-4">
+                <div className="col-xl-7">
+                  <div className="application_statics">
+                    <h4 className="mb-4">Recent Activity</h4>
+                    <Activities />
+                  </div>
+                </div>
+                {/* End health category chart */}
+
+                <div className="col-xl-5">
+                  <div className="recent_job_activity">
+                    <h4 className="title mb-4">Demographic Breakdown</h4>
+                    <HealthCategoryDistribution />
+                  </div>
+                </div>
+              </div>
+              {/* End .row  */}
+              <CopyRight />
               {/* <div className="row mt50">
                 <div className="col-lg-12">
                   <div className="copyright-widget text-center">
@@ -91,7 +119,7 @@ const index = ({properties,enqueryProperty,enqueryLanding,enquery}) => {
                   </div>
                 </div>
               </div> */}
-              
+
               {/* End .row */}
             </div>
             {/* End .col */}

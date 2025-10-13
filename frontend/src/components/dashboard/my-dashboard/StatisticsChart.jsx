@@ -1,6 +1,7 @@
 
 'use client'
 
+import { useState, useEffect } from 'react';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -12,7 +13,7 @@ import {
   Legend,
 } from "chart.js";
 import { Line } from "react-chartjs-2";
-import { faker } from "@faker-js/faker";
+import { getUserGrowthData } from '../../../api/statistics';
 
 ChartJS.register(
   CategoryScale,
@@ -51,22 +52,53 @@ export const options = {
   },
 };
 
-const labels = ["January", "February", "March", "April", "May", "June"];
-
-export const data = {
-  labels,
-  datasets: [
-    {
-      label: "Dataset",
-      data: labels.map(() => faker.datatype.number({ min: 100, max: 400 })),
-      borderColor: "rgb(255, 99, 132)",
-      backgroundColor: "rgba(255, 99, 132, 0.5)",
-      data: [196, 132, 215, 362, 210, 252],
-      fill: false,
-    },
-  ],
-};
-
 export default function StatisticsChart() {
-  return <Line options={options} data={data} />;
+  const [chartData, setChartData] = useState({
+    labels: ["Jan", "Mar", "Jul", "Aug"],
+    datasets: [
+      {
+        label: "User Growth",
+        data: [0, 0, 0, 0],
+        borderColor: "#22c55e",
+        backgroundColor: "rgba(34, 197, 94, 0.1)",
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: "#22c55e",
+        pointBorderColor: "#ffffff",
+        pointBorderWidth: 2,
+        pointRadius: 6,
+      },
+    ],
+  });
+
+  useEffect(() => {
+    const fetchChartData = async () => {
+      try {
+        const growthData = await getUserGrowthData();
+        setChartData({
+          labels: growthData.labels,
+          datasets: [
+            {
+              label: "User Growth",
+              data: growthData.data,
+              borderColor: "#22c55e",
+              backgroundColor: "rgba(34, 197, 94, 0.1)",
+              fill: true,
+              tension: 0.4,
+              pointBackgroundColor: "#22c55e",
+              pointBorderColor: "#ffffff",
+              pointBorderWidth: 2,
+              pointRadius: 6,
+            },
+          ],
+        });
+      } catch (error) {
+        console.error('Error fetching chart data:', error);
+      }
+    };
+
+    fetchChartData();
+  }, []);
+
+  return <Line options={options} data={chartData} />;
 }

@@ -16,6 +16,7 @@ export default function AdminLayout({ children }) {
         <link href="/admin/css/dashbord_navitaion.css" rel="stylesheet" media="screen" />
         <link href="/admin/css/flaticon.css" rel="stylesheet" media="screen" />
         <link href="/admin/css/dashboard-custom.css" rel="stylesheet" media="screen" />
+        <link href="/admin/css/plantchat-modern-dashboard.css" rel="stylesheet" media="screen" />
       {children}
     </>
   );

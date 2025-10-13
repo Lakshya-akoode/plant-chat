@@ -26,22 +26,31 @@ const token =userData.token
   
 
   export async function getEnquiryTableData(filter) {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    
-  
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/enquiry?limit="+filter.limit+"&skip="+filter.page,
+      const userData = JSON.parse(localStorage.getItem("user"));
+      const token = userData?.token;
+
+      if (!token) {
+        throw new Error("User not authenticated!");
+      }
+
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/enquiry?limit="+filter.limit+"&page="+filter.page,
         {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
           next: { revalidate: 60 }
-        }); // Replace with actual API endpoint
+        });
+      
       if (!response.ok) {
-        throw new Error("Failed to fetch products");
+        throw new Error("Failed to fetch enquiries");
       }
       return await response.json();
     } catch (error) {
-      console.error("Error fetching products:", error);
-      return []; // Return an empty array in case of an error
+      console.error("Error fetching enquiries:", error);
+      return { items: [], totalCount: 0 }; // Return proper structure in case of an error
     }
   }
 

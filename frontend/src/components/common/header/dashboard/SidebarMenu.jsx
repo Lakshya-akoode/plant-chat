@@ -145,63 +145,58 @@ const SidebarMenu = () => {
   return (
     <>
       <ul className="sidebar-menu">
-        <li className="sidebar_header header" >
-          <Link href="/cmsadminlogin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
-            <div style={{
-              width: '200px',
-              height: '70px',
-              // backgroundColor: 'white', 
-              // border: '2px solid #3498db', 
-              borderRadius: '5px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto',
-              position: 'relative'
-            }}>
-              {/* Try to load the logo image */}
-              <img
-                width={180}
-                height={50}
-                src="/admin/images/plant-chat-logo-transparent.svg"
-                alt="Akoode Logo"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                  const fallback = e.target.nextSibling;
-                  if (fallback) fallback.style.display = 'block';
-                }}
-                onLoad={() => {
-                  const fallback = document.querySelector('.logo-fallback');
-                  if (fallback) fallback.style.display = 'none';
-                }}
-                style={{
-                  maxWidth: '100%',
-                  height: 'auto',
-                  display: 'block'
-                }}
-              />
-              {/* Fallback text logo */}
-              <div className="logo-fallback" style={{ display: 'none', color: 'white', fontSize: '24px', fontWeight: 'bold' }}>
-                Akoode Logo
+          <li className="sidebar_header header" >
+            <Link href="/cmsadminlogin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
+              <div style={{
+                width: '170px',
+                height: '70px',
+                borderRadius: '5px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto',
+                position: 'relative'
+              }}>
+                {/* Try to load the logo image */}
+                <img
+                  width={180}
+                  height={50}
+                  src="/admin/images/plant-chat-logo-transparent.svg"
+                  alt="PlantChat Logo"
+                  onError={(e) => {
+                    e.target.style.display = 'none';
+                    const fallback = e.target.nextSibling;
+                    if (fallback) fallback.style.display = 'block';
+                  }}
+                  onLoad={() => {
+                    const fallback = document.querySelector('.logo-fallback');
+                    if (fallback) fallback.style.display = 'none';
+                  }}
+                  style={{
+                    maxWidth: '100%',
+                    height: 'auto',
+                    display: 'block'
+                  }}
+                />
+                {/* Fallback text logo */}
+                <div className="logo-fallback" style={{ display: 'none', color: '#1f2937', fontSize: '24px', fontWeight: 'bold' }}>
+                  PlantChat
+                </div>
               </div>
-
-            </div>
-
-          </Link>
-        </li>
+            </Link>
+          </li>
         {/* End header */}
 
-        <li className="title">
+        <li className="title" >
           {/* <span>Main</span> */}
           <ul>
             <li
-              className={`treeview ${isSinglePageActive("/my-dashboard", pathname)
+              className={`treeview ${isSinglePageActive("/cmsadminlogin/my-dashboard", pathname)
                   ? "active"
                   : ""
                 }`}
             >
               <Link href="/cmsadminlogin/my-dashboard">
-                <i className="flaticon-layers"></i>
                 <span> Dashboard</span>
               </Link>
             </li>
@@ -242,8 +237,8 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-country">
-                <i className="flaticon-home"></i> <span>My Country</span>
-                <i className="fa fa-angle-down pull-right"></i>
+              <span>My Country</span>
+              <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-country">
                 {myCountry.map((item) => (
@@ -261,7 +256,7 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-state">
-                <i className="flaticon-home"></i> <span>My State</span>
+                <span>My State</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-state">
@@ -280,7 +275,7 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-city">
-                <i className="flaticon-home"></i> <span>My Cities</span>
+                <span>My Cities</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-city">
@@ -338,7 +333,7 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-location">
-                <i className="flaticon-home"></i> <span>My Location</span>
+                <i className="flaticon-placeholder"></i> <span>My Location</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-location">
@@ -377,7 +372,7 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-myCategory">
-                <i className="flaticon-home"></i> <span>My Category</span>
+                <i className="flaticon-layers"></i> <span>My Category</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-myCategory">
@@ -434,7 +429,7 @@ const SidebarMenu = () => {
               }`}
             >
               <a data-bs-toggle="collapse" href="#my-user">
-                <i className="flaticon-home"></i> <span>My User</span>
+                <span>My User</span>
                 <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-user">
@@ -497,7 +492,7 @@ const SidebarMenu = () => {
                  aria-expanded="false"
                  aria-controls="my-blog"
                >
-                 <i className="flaticon-home"></i> <span>My Blog</span>
+                 <span>My Blog</span>
                  <i className="fa fa-angle-down pull-right"></i>
                </a>
                <ul className="treeview-menu collapse" id="my-blog" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
@@ -606,8 +601,8 @@ const SidebarMenu = () => {
                  aria-expanded="false"
                  aria-controls="my-faq"
                >
-                 <i className="flaticon-home"></i> <span>My FAQ</span>
-                 <i className="fa fa-angle-down pull-right"></i>
+                <span>My FAQ</span>
+                <i className="fa fa-angle-down pull-right"></i>
                </a>
                <ul className="treeview-menu collapse" id="my-faq" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
                  {myFaq.map((item) => (
@@ -631,7 +626,7 @@ const SidebarMenu = () => {
                  aria-expanded="false"
                  aria-controls="my-enquerylist"
                >
-                 <i className="flaticon-home"></i> <span>My enquery</span>
+                 <span>My enquery</span>
                  <i className="fa fa-angle-down pull-right"></i>
                </a>
                <ul className="treeview-menu collapse" id="my-enquerylist" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>

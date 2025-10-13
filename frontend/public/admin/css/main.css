@@ -13961,7 +13961,7 @@ legend span {
 
 .our-dashbord.dashbord {
   padding-top: 145px;
-  padding-left: 295px;
+  padding-left: 260px;
 }
 
 .our-dashbord.dashbord .container-fluid {
@@ -15765,13 +15765,15 @@ section.property_detaill_view{
 }
 
 .sidebar-menu li:not(.header) a {
-  border-left: 2px solid transparent;
+  /* border-left: 2px solid transparent; */
   color: rgb(138, 153, 179);
   display: block;
-  font-size: 14px;
+  font-size: 20px !important;
   font-family: "Poppins";
-  line-height: 3.571;
+  line-height: 2.5;
   padding: 0 15px;
+  color: #000000 !important;
+  background: hsl(116.67deg 42.86% 91.76%) !important;
 }
 @media (min-width: 1800px) {
   .sidebar-menu li:not(.header) a {
@@ -15825,7 +15827,7 @@ section.property_detaill_view{
   font-size: 25px;
   font-weight: bold;
   line-height: 1.2;
-  padding: 10px 0 10px 20px;
+  padding: 5px;
   text-align: left;
 }
 
@@ -15833,8 +15835,8 @@ section.property_detaill_view{
   width: auto;
   height: auto;
   padding: 0;
-  margin-right: 10px;
-  margin-top: 18px;
+  margin-right: 20px;
+  margin-top: 2px;
 }
 
 .sidebar-menu li.active a .fa-angle-down {
