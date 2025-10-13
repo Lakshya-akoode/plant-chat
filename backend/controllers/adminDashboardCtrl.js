@@ -7,9 +7,10 @@ const WellnessSymptomLog = require("../models/wellnessSymptomLog");
 const User = require("../models/user");
 const PlantInteraction = require("../models/plantInteraction");
 const BasicIdentity = require("../models/basicIdentity");
+const asyncHandler = require("express-async-handler");
+const Newsletter = require("../models/newsletter");
 
-// get total surveys
-const getTotalSurveys = async (req, res) => {
+const getAdminDashboardData = asyncHandler(async (req, res) => {
   try {
     const dietLogs = await DietLog.find({ dietLogCompleted: true }).select(
       "userId"
@@ -30,30 +31,65 @@ const getTotalSurveys = async (req, res) => {
       wellnessSymptomLogCompleted: true,
     }).select("userId");
 
-    const allUserIds = [
+    const usersData = await User.find({ role: "user" })
+      .select("_id name email")
+      .sort({ _id: -1 });
+    const totalUserCount = await User.countDocuments({ role: "user" });
+
+    const newsletterData = await Newsletter.find().select("_id email");
+    const totalNewsletterCount = await Newsletter.countDocuments();
+
+    const surveyLogs = [
       ...dietLogs,
       ...lifestyleLogs,
       ...parentingLogs,
       ...plantExtractLogs,
       ...plantGrowthLogs,
       ...wellnessLogs,
-    ].map((log) => log.userId.toString());
+    ];
 
+    const allUserIds = surveyLogs.map((log) => String(log.userId));
     const uniqueUserIds = [...new Set(allUserIds)];
 
-    const users = await User.find({ _id: { $in: uniqueUserIds } }).select(
-      "name email"
+    const surveyCountByUser = {};
+    for (const id of allUserIds) {
+      surveyCountByUser[id] = (surveyCountByUser[id] || 0) + 1;
+    }
+
+    const usersCompletedAll = Object.keys(surveyCountByUser).filter(
+      (id) => surveyCountByUser[id] === 6
     );
+
+    const usersCompletedAny = await User.find({
+      _id: { $in: uniqueUserIds },
+    }).select("_id name email");
+    const usersAll = await User.find({
+      _id: { $in: usersCompletedAll },
+    }).select("_id name email");
 
     res.status(200).json({
       status: "success",
-      message: "Total survey completion data fetched successfully",
-      totalUsersCompletedAnySurvey: uniqueUserIds.length,
-      users,
+      message: "Admin dashboard data fetched successfully",
       timestamp: new Date().toISOString(),
+      data: {
+        surveys: {
+          totalUsersCompletedAnySurvey: uniqueUserIds.length,
+          totalUsersCompletedAllSurveys: usersCompletedAll.length,
+          usersCompletedAnySurvey: usersCompletedAny,
+          usersCompletedAllSurveys: usersAll,
+        },
+        users: {
+          totalUsers: totalUserCount,
+          items: usersData,
+        },
+        newsletter: {
+          totalNewsletter: totalNewsletterCount,
+          items: newsletterData,
+        },
+      },
     });
   } catch (error) {
-    console.error("Error fetching total surveys:", error);
+    console.error("Error fetching admin dashboard data:", error);
     res.status(500).json({
       status: "error",
       message: error.message,
@@ -61,69 +97,7 @@ const getTotalSurveys = async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   }
-};
-
-// get total surveys completed
-const getTotalSurveysCompleted = async (req, res) => {
-  try {
-    const dietLogs = await DietLog.find({ dietLogCompleted: true }).select(
-      "userId"
-    );
-    const lifestyleLogs = await LifestyleActivityLog.find({
-      lifestyleActivityLogCompleted: true,
-    }).select("userId");
-    const parentingLogs = await ParentingFamilyLog.find({
-      parentingFamilyLogCompleted: true,
-    }).select("userId");
-    const plantExtractLogs = await PlantExtractUseLog.find({
-      plantExtractUseLogCompleted: true,
-    }).select("userId");
-    const plantGrowthLogs = await PlantGrowthLog.find({
-      plantGrowthLogCompleted: true,
-    }).select("userId");
-    const wellnessLogs = await WellnessSymptomLog.find({
-      wellnessSymptomLogCompleted: true,
-    }).select("userId");
-
-    const allUserIds = [
-      ...dietLogs,
-      ...lifestyleLogs,
-      ...parentingLogs,
-      ...plantExtractLogs,
-      ...plantGrowthLogs,
-      ...wellnessLogs,
-    ].map((log) => log.userId.toString());
-
-    const userCount = new Map();
-    allUserIds.map((id) => {
-      userCount.set(id, (userCount.get(id) || 0) + 1);
-    });
-
-    const usersCompletedAll = Array.from(userCount.entries())
-      .filter(([_, count]) => count === 6)
-      .map(([id]) => id);
-
-    const users = await User.find({ _id: { $in: usersCompletedAll } }).select(
-      "name email"
-    );
-
-    res.status(200).json({
-      status: "success",
-      message: "Users who completed all 6 surveys fetched successfully",
-      totalUsersCompletedAllSurveys: users.length,
-      users,
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error("Error fetching users who completed all surveys:", error);
-    res.status(500).json({
-      status: "error",
-      message: error.message,
-      code: 500,
-      timestamp: new Date().toISOString(),
-    });
-  }
-};
+});
 
 //get plant types percentage
 const getPlantTypePercentages = async (req, res) => {
@@ -208,8 +182,7 @@ const getGenderIdentityPercentages = async (req, res) => {
 };
 
 module.exports = {
-  getTotalSurveys,
-  getTotalSurveysCompleted,
+  getAdminDashboardData,
   getPlantTypePercentages,
   getGenderIdentityPercentages,
 };
