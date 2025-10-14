@@ -44,7 +44,7 @@ const SidebarMenu = () => {
   //   { id: 1, name: "Add Services", route: "/cmsadminlogin/add-services" },
   //   { id: 2, name: "Services List", route: "/cmsadminlogin/my-services" }
   // ];
-   const myCountry = [
+  const myCountry = [
     { id: 1, name: "Add Country", route: "/cmsadminlogin/add-country" },
     { id: 2, name: "Country List", route: "/cmsadminlogin/my-country" }
   ];
@@ -80,6 +80,10 @@ const SidebarMenu = () => {
   const myUser = [
     { id: 1, name: "Add User", route: "/cmsadminlogin/add-user" },
     { id: 2, name: "User List", route: "/cmsadminlogin/my-user" }
+  ];
+  const myCommunity = [
+    { id: 1, name: "Add Community", route: "/cmsadminlogin/add-community" },
+    { id: 2, name: "Community List", route: "/cmsadminlogin/my-community" }
   ];
   // const mySeller = [
   //   { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
@@ -145,46 +149,46 @@ const SidebarMenu = () => {
   return (
     <>
       <ul className="sidebar-menu">
-          <li className="sidebar_header header" >
-            <Link href="/cmsadminlogin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
-              <div style={{
-                width: '170px',
-                height: '70px',
-                borderRadius: '5px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto',
-                position: 'relative'
-              }}>
-                {/* Try to load the logo image */}
-                <img
-                  width={180}
-                  height={50}
-                  src="/admin/images/plant-chat-logo-transparent.svg"
-                  alt="PlantChat Logo"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    const fallback = e.target.nextSibling;
-                    if (fallback) fallback.style.display = 'block';
-                  }}
-                  onLoad={() => {
-                    const fallback = document.querySelector('.logo-fallback');
-                    if (fallback) fallback.style.display = 'none';
-                  }}
-                  style={{
-                    maxWidth: '100%',
-                    height: 'auto',
-                    display: 'block'
-                  }}
-                />
-                {/* Fallback text logo */}
-                <div className="logo-fallback" style={{ display: 'none', color: '#1f2937', fontSize: '24px', fontWeight: 'bold' }}>
-                  PlantChat
-                </div>
+        <li className="sidebar_header header" >
+          <Link href="/cmsadminlogin/my-dashboard" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
+            <div style={{
+              width: '170px',
+              height: '70px',
+              borderRadius: '5px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto',
+              position: 'relative'
+            }}>
+              {/* Try to load the logo image */}
+              <img
+                width={180}
+                height={50}
+                src="/admin/images/plant-chat-logo-transparent.svg"
+                alt="PlantChat Logo"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  const fallback = e.target.nextSibling;
+                  if (fallback) fallback.style.display = 'block';
+                }}
+                onLoad={() => {
+                  const fallback = document.querySelector('.logo-fallback');
+                  if (fallback) fallback.style.display = 'none';
+                }}
+                style={{
+                  maxWidth: '100%',
+                  height: 'auto',
+                  display: 'block'
+                }}
+              />
+              {/* Fallback text logo */}
+              <div className="logo-fallback" style={{ display: 'none', color: '#1f2937', fontSize: '24px', fontWeight: 'bold' }}>
+                PlantChat
               </div>
-            </Link>
-          </li>
+            </div>
+          </Link>
+        </li>
         {/* End header */}
 
         <li className="title" >
@@ -192,8 +196,8 @@ const SidebarMenu = () => {
           <ul>
             <li
               className={`treeview ${isSinglePageActive("/cmsadminlogin/my-dashboard", pathname)
-                  ? "active"
-                  : ""
+                ? "active"
+                : ""
                 }`}
             >
               <Link href="/cmsadminlogin/my-dashboard">
@@ -231,29 +235,27 @@ const SidebarMenu = () => {
         <li className="title">
           <span>Manage Listings</span>
           <ul>
-               <li
-              className={`treeview ${
-                isParentPageActive(myCountry, pathname) ? "active" : ""
-              }`}
+            <li
+              className={`treeview ${isParentPageActive(myCountry, pathname) ? "active" : ""
+                }`}
             >
               <a data-bs-toggle="collapse" href="#my-country">
-              <span>My Country</span>
-              <i className="fa fa-angle-down pull-right"></i>
+                <span>My Country</span>
+                <i className="fa fa-angle-down pull-right"></i>
               </a>
               <ul className="treeview-menu collapse" id="my-country">
                 {myCountry.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+                      {item.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </li>
             <li
-              className={`treeview ${
-                isParentPageActive(myState, pathname) ? "active" : ""
-              }`}
+              className={`treeview ${isParentPageActive(myState, pathname) ? "active" : ""
+                }`}
             >
               <a data-bs-toggle="collapse" href="#my-state">
                 <span>My State</span>
@@ -263,16 +265,15 @@ const SidebarMenu = () => {
                 {myState.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+                      {item.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </li>
             <li
-              className={`treeview ${
-                isParentPageActive(myCity, pathname) ? "active" : ""
-              }`}
+              className={`treeview ${isParentPageActive(myCity, pathname) ? "active" : ""
+                }`}
             >
               <a data-bs-toggle="collapse" href="#my-city">
                 <span>My Cities</span>
@@ -282,7 +283,7 @@ const SidebarMenu = () => {
                 {myCity.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -302,7 +303,7 @@ const SidebarMenu = () => {
                 {myState.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -321,7 +322,7 @@ const SidebarMenu = () => {
                 {myCity.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -340,7 +341,7 @@ const SidebarMenu = () => {
                 {myLocation.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -359,7 +360,7 @@ const SidebarMenu = () => {
                 {myAmenity.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -379,7 +380,7 @@ const SidebarMenu = () => {
                 {myCategory.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -398,7 +399,7 @@ const SidebarMenu = () => {
                 {myPropertytype.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -417,16 +418,15 @@ const SidebarMenu = () => {
                 {myBuilder.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </li> */}
             <li
-              className={`treeview ${
-                isParentPageActive(myUser, pathname) ? "active" : ""
-              }`}
+              className={`treeview ${isParentPageActive(myUser, pathname) ? "active" : ""
+                }`}
             >
               <a data-bs-toggle="collapse" href="#my-user">
                 <span>My User</span>
@@ -436,7 +436,25 @@ const SidebarMenu = () => {
                 {myUser.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li
+              className={`treeview ${isParentPageActive(myCommunity, pathname) ? "active" : ""
+                }`}
+            >
+              <a data-bs-toggle="collapse" href="#my-community">
+                <span>My Community</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-community">
+                {myCommunity.map((item) => (
+                  <li key={item.id}>
+                    <Link href={item.route}>
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -455,7 +473,7 @@ const SidebarMenu = () => {
                 {mySeller.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -475,7 +493,7 @@ const SidebarMenu = () => {
                 {myProperties.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -483,29 +501,29 @@ const SidebarMenu = () => {
             </li> */}
             {/* end properties */}
 
-             <li
-               className={`treeview ${isParentPageActive(myBlog, pathname) ? "active" : ""}`}
-             >
-               <a 
-                 data-bs-toggle="collapse" 
-                 href="#my-blog"
-                 aria-expanded="false"
-                 aria-controls="my-blog"
-               >
-                 <span>My Blog</span>
-                 <i className="fa fa-angle-down pull-right"></i>
-               </a>
-               <ul className="treeview-menu collapse" id="my-blog" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
-                 {myBlog.map((item) => (
-                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                       <i className="fa fa-circle"></i> {item.name}
-                     </Link>
-                   </li>
-                 ))}
-               </ul>
-             </li>
-             {/* <li
+            <li
+              className={`treeview ${isParentPageActive(myBlog, pathname) ? "active" : ""}`}
+            >
+              <a
+                data-bs-toggle="collapse"
+                href="#my-blog"
+                aria-expanded="false"
+                aria-controls="my-blog"
+              >
+                <span>My Blog</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-blog" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                {myBlog.map((item) => (
+                  <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                    <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            {/* <li
                className={`treeview ${isParentPageActive(myServices, pathname) ? "active" : ""}`}
              >
                <a 
@@ -521,7 +539,7 @@ const SidebarMenu = () => {
                  {myServices.map((item) => (
                    <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
                      <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                       <i className="fa fa-circle"></i> {item.name}
+ {item.name}
                      </Link>
                    </li>
                  ))}
@@ -543,7 +561,7 @@ const SidebarMenu = () => {
                  {myCasestudy.map((item) => (
                    <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
                      <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                       <i className="fa fa-circle"></i> {item.name}
+ {item.name}
                      </Link>
                    </li>
                  ))}
@@ -564,7 +582,7 @@ const SidebarMenu = () => {
                 {myTestimonial.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
@@ -585,60 +603,60 @@ const SidebarMenu = () => {
                 {myPropertypage.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </li> */}
             {/* end Propertypage */}
-             <li
-               className={`treeview ${isParentPageActive(myFaq, pathname) ? "active" : ""}`}
-             >
-               <a 
-                 data-bs-toggle="collapse" 
-                 href="#my-faq"
-                 aria-expanded="false"
-                 aria-controls="my-faq"
-               >
+            <li
+              className={`treeview ${isParentPageActive(myFaq, pathname) ? "active" : ""}`}
+            >
+              <a
+                data-bs-toggle="collapse"
+                href="#my-faq"
+                aria-expanded="false"
+                aria-controls="my-faq"
+              >
                 <span>My FAQ</span>
                 <i className="fa fa-angle-down pull-right"></i>
-               </a>
-               <ul className="treeview-menu collapse" id="my-faq" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
-                 {myFaq.map((item) => (
-                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                       <i className="fa fa-circle"></i> {item.name}
-                     </Link>
-                   </li>
-                 ))}
-               </ul>
-             </li>
+              </a>
+              <ul className="treeview-menu collapse" id="my-faq" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                {myFaq.map((item) => (
+                  <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                    <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
 
             {/* end Propertypage */}
 
-             <li
-               className={`treeview ${isParentPageActive(enquerylist, pathname) ? "active" : ""}`}
-             >
-               <a 
-                 data-bs-toggle="collapse" 
-                 href="#my-enquerylist"
-                 aria-expanded="false"
-                 aria-controls="my-enquerylist"
-               >
-                 <span>My enquery</span>
-                 <i className="fa fa-angle-down pull-right"></i>
-               </a>
-               <ul className="treeview-menu collapse" id="my-enquerylist" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
-                 {enquerylist.map((item) => (
-                   <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                     <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
-                       <i className="fa fa-circle"></i> {item.name}
-                     </Link>
-                   </li>
-                 ))}
-               </ul>
-             </li>
+            <li
+              className={`treeview ${isParentPageActive(enquerylist, pathname) ? "active" : ""}`}
+            >
+              <a
+                data-bs-toggle="collapse"
+                href="#my-enquerylist"
+                aria-expanded="false"
+                aria-controls="my-enquerylist"
+              >
+                <span>My enquery</span>
+                <i className="fa fa-angle-down pull-right"></i>
+              </a>
+              <ul className="treeview-menu collapse" id="my-enquerylist" data-bs-parent=".sidebar-menu" style={{ display: 'none' }}>
+                {enquerylist.map((item) => (
+                  <li key={item.id} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                    <Link href={item.route} style={{ display: 'block', visibility: 'visible', opacity: '1' }}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
 
 
 
@@ -657,7 +675,7 @@ const SidebarMenu = () => {
                 {reviews.map((item) => (
                   <li key={item.id}>
                     <Link href={item.route}>
-                      <i className="fa fa-circle"></i> {item.name}
+{item.name}
                     </Link>
                   </li>
                 ))}
