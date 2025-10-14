@@ -1,11 +1,12 @@
 // Statistics API functions for dashboard
 
-export const getTotalUsers = async () => {
+// Fetch all dashboard data from the new unified endpoint
+export const getDashboardData = async () => {
   try {
     const userDataString = localStorage.getItem("user");
     if (!userDataString) {
       console.error("No user data found in localStorage");
-      return 0;
+      return null;
     }
     
     const userData = JSON.parse(userDataString);
@@ -13,10 +14,10 @@ export const getTotalUsers = async () => {
 
     if (!token) {
       console.error("No authentication token found");
-      return 0;
+      return null;
     }
 
-    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/users";
+    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/dashboard/admin";
 
     const response = await fetch(url, {
       method: "GET",
@@ -28,137 +29,40 @@ export const getTotalUsers = async () => {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Users API error response:", errorText);
-      return 0;
+      console.error("Dashboard API error response:", errorText);
+      return null;
     }
 
     const data = await response.json();
-    // The API returns { items: [...], totalCount: number }
-    return data.totalCount || (Array.isArray(data) ? data.length : 0);
+    return data;
   } catch (error) {
-    console.error("Error fetching total users:", error);
-    return 0;
+    console.error("Error fetching dashboard data:", error);
+    return null;
   }
+};
+
+export const getTotalUsers = async () => {
+  const data = await getDashboardData();
+  if (!data || !data.data) return 0;
+  return data.data.users?.totalUsers || 0;
 };
 
 export const getTotalSurveys = async () => {
-  try {
-    const userDataString = localStorage.getItem("user");
-    if (!userDataString) {
-      console.error("No user data found in localStorage");
-      return 0;
-    }
-    
-    const userData = JSON.parse(userDataString);
-    const token = userData?.token;
-
-    if (!token) {
-      console.error("No authentication token found");
-      return 0;
-    }
-
-    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/dashboard/total";
-
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Total surveys API error response:", errorText);
-      return 0;
-    }
-
-    const data = await response.json();
-    return data.totalUsersCompletedAnySurvey || 0;
-  } catch (error) {
-    console.error("Error fetching total surveys:", error);
-    return 0;
-  }
+  const data = await getDashboardData();
+  if (!data || !data.data) return 0;
+  return data.data.surveys?.totalUsersCompletedAnySurvey || 0;
 };
 
 export const getTotalSurveysCompleted = async () => {
-  try {
-    const userDataString = localStorage.getItem("user");
-    if (!userDataString) {
-      console.error("No user data found in localStorage");
-      return 0;
-    }
-    
-    const userData = JSON.parse(userDataString);
-    const token = userData?.token;
-
-    if (!token) {
-      console.error("No authentication token found");
-      return 0;
-    }
-
-    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/dashboard/total-completed";
-
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Completed surveys API error response:", errorText);
-      return 0;
-    }
-
-    const data = await response.json();
-    return data.totalUsersCompletedAllSurveys || 0;
-  } catch (error) {
-    console.error("Error fetching completed surveys:", error);
-    return 0;
-  }
+  const data = await getDashboardData();
+  if (!data || !data.data) return 0;
+  return data.data.surveys?.totalUsersCompletedAllSurveys || 0;
 };
 
 export const getTotalEnquiries = async () => {
-  try {
-    const userDataString = localStorage.getItem("user");
-    if (!userDataString) {
-      console.error("No user data found in localStorage");
-      return 0;
-    }
-    
-    const userData = JSON.parse(userDataString);
-    const token = userData?.token;
-
-    if (!token) {
-      console.error("No authentication token found");
-      return 0;
-    }
-
-    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/newsletter";
-
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Enquiries API error response:", errorText);
-      return 0;
-    }
-
-    const data = await response.json();
-    return Array.isArray(data) ? data.length : 0;
-  } catch (error) {
-    console.error("Error fetching enquiries:", error);
-    return 0;
-  }
+  const data = await getDashboardData();
+  if (!data || !data.data) return 0;
+  return data.data.newsletter?.totalNewsletter || 0;
 };
 
 export const getMostUsedPlant = async () => {

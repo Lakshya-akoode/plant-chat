@@ -195,7 +195,7 @@ const SidebarMenu = () => {
           {/* <span>Main</span> */}
           <ul>
             <li
-              className={`treeview ${isSinglePageActive("/cmsadminlogin/my-dashboard", pathname)
+              className={`treeview dashboard-tab ${isSinglePageActive("/cmsadminlogin/my-dashboard", pathname)
                 ? "active"
                 : ""
                 }`}
