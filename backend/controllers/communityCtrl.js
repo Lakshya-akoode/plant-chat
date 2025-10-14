@@ -3,14 +3,20 @@ const Community = require("../models/community");
 //create
 const createComment = async (req, res) => {
   try {
-    const { user, comment } = req.body;
-    if(!user || !comment){
-        return res.status(400).json({
-            status:"error"
-        })
+    const { userId, comment } = req.body;
+    if (!userId || !comment) {
+      return res.status(400).json({
+        status: "error",
+        message: "user and comment are required",
+        timestamp: new Date().toISOString(),
+      });
     }
 
-    const community = await Community.create(req.body);
+    const community = await Community.create({
+      user: userId,
+      comment,
+      status: true,
+    });
     res.status(201).json({
       status: "success",
       message: "comment added successfully",
@@ -27,6 +33,116 @@ const createComment = async (req, res) => {
   }
 };
 
+//get all community
+const getAllCommunity = async (req, res) => {
+  try {
+    const community = await Community.find();
+    res.status(200).json({
+      status: "success",
+      message: "community fetched successfully",
+      data: community,
+      timestamp: new Date().toISOString,
+    });
+  } catch (e) {
+    res.status(500).json({
+      status: "error",
+      message: e.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+//get by id
+const getCommunityById = async (req, res) => {
+  try {
+    const community = await Community.findById(req.params.id);
+    if (!community) {
+      return res.status(404).json({
+        status: "error",
+        message: "community not found",
+        timestamp: new Date().toISOString(),
+      });
+    }
+    return res.status(200).json({
+      status: "success",
+      message: "community fetched successfully",
+      data: community,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (e) {
+    res.status(500).json({
+      status: "error",
+      message: e.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+//update
+const updateCommunity = async (req, res) => {
+  try {
+    const community = await Community.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    if (!community) {
+      return res.status(404).json({
+        status: "error",
+        message: "community not found",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    return res.status(200).json({
+      status: "success",
+      message: "community updated successfully",
+      data: community,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (e) {
+    res.status(500).json({
+      status: "error",
+      message: e.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
+//delete community
+const deleteCommunity = async (req, res) => {
+  try {
+    const community = await Community.findByIdAndDelete(req.params.id);
+    if (!community) {
+      return res.status(404).json({
+        status: "success",
+        message: "community not found",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    res.status(200).json({
+      status: "success",
+      message: "community deleted successfully",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (e) {
+    res.status(500).json({
+      status: "error",
+      message: e.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
 module.exports = {
   createComment,
+  getAllCommunity,
+  getCommunityById,
+  updateCommunity,
+  deleteCommunity,
 };

@@ -6,6 +6,7 @@ import TabbedQuestionnaireForm from '../../components/questionnaire/TabbedQuesti
 import Header from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
 import './MasterProfileQuestionnaire.css';
+import {  useRouter } from 'next/navigation';
 
 export default function MasterProfileQuestionnairePage() {
   const [currentTab, setCurrentTab] = useState('One');

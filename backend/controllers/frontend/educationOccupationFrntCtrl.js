@@ -25,9 +25,7 @@ const createEducationOccupation = async (req, res) => {
     }
     
     // Convert boolean field
-    if (processedBody.educationOccupationCompleted !== undefined) {
-      processedBody.educationOccupationCompleted = processedBody.educationOccupationCompleted === 'true' || processedBody.educationOccupationCompleted === true;
-    }
+    
     
     console.log("Processed body:", processedBody);
     
