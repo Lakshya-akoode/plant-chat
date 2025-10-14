@@ -4,6 +4,7 @@ const {
   getAdminDashboardData,
   getPlantTypePercentages,
   getGenderIdentityPercentages,
+  getUserGrowthOverTime,
 } = require("../controllers/adminDashboardCtrl");
 const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
 
@@ -20,5 +21,6 @@ router.get(
   isAdmin,
   getGenderIdentityPercentages
 );
+router.get("/user-growth", authMiddleware, isAdmin, getUserGrowthOverTime);
 
 module.exports = router;
