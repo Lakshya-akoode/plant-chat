@@ -1,4 +1,5 @@
 const Community = require("../models/community");
+const LikeOrDislike = require("../models/likeOrDislike");
 
 //create
 const createComment = async (req, res) => {
@@ -36,12 +37,27 @@ const createComment = async (req, res) => {
 //get all community
 const getAllCommunity = async (req, res) => {
   try {
-    const community = await Community.find();
+    const communityDocs = await Community.find();
+
+    const community = communityDocs.map((doc) => doc.toObject());
+
+    for (const comment of community) {
+      comment.likes = await LikeOrDislike.countDocuments({
+        comment: comment._id,
+        type: "like",
+      });
+
+      comment.dislikes = await LikeOrDislike.countDocuments({
+        comment: comment._id,
+        type: "dislike",
+      });
+    }
+
     res.status(200).json({
       status: "success",
-      message: "community fetched successfully",
+      message: "Community fetched successfully",
       data: community,
-      timestamp: new Date().toISOString,
+      timestamp: new Date().toISOString(),
     });
   } catch (e) {
     res.status(500).json({
