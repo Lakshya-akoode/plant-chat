@@ -137,7 +137,7 @@ export default function DashboardPage() {
         if (!allCompleted) {
           console.log('Questionnaire not fully completed, redirecting...');
           console.log('Completion status:', completionStatus);
-          router.push('/master-profile-questionnaire');
+          // router.push('/master-profile-questionnaire');
           return;
         }
 

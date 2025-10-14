@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import Header from '../common/formheader/Header';
 import AboutMeTab from './tabs/AboutMeTab';
@@ -71,11 +72,11 @@ const UserDashboard = ({ user,basicIdentityData,locationHousingData,educationOcc
   };
 
   const tabs = [
-    { id: 'about', label: 'About Me', icon: '👤' },
-    { id: 'logs', label: 'Logs', icon: '📊' },
-    { id: 'search', label: 'Search History', icon: '🔍' },
-    { id: 'survey', label: 'Survey History', icon: '📋' },
-    { id: 'community', label: 'Community', icon: '👥' }
+    { id: 'about', label: 'About Me', icon: '/img/dash-icons/user.svg' },
+    { id: 'logs', label: 'Logs', icon: '/img/dash-icons/logs.svg' },
+    { id: 'search', label: 'Search History', icon: '/img/dash-icons/search.svg' },
+    { id: 'survey', label: 'Survey History', icon: '/img/dash-icons/survey.svg' },
+    { id: 'community', label: 'Community', icon: '/img/dash-icons/community.svg' }
   ];
 
   if (loading) {
@@ -97,7 +98,7 @@ const UserDashboard = ({ user,basicIdentityData,locationHousingData,educationOcc
         summaryTags={generateSummaryTags()}
       />
       {/* Header End */}
-      <main className="user-dashboard">
+      <main className="body_wrapper user-dashboard">  
         <div className="container-fluid">
 
         {/* Tabs Navigation */}
@@ -112,7 +113,7 @@ const UserDashboard = ({ user,basicIdentityData,locationHousingData,educationOcc
                       onClick={() => setActiveTab(tab.id)}
                       type="button"
                     >
-                      <span className="tab-icon">{tab.icon}</span>
+                      <span className="tab-icon"><Image src={tab.icon} alt="" width={24} height={24} /></span>
                       <span className="tab-label">{tab.label}</span>
                     </button>
                   </li>
@@ -147,86 +148,7 @@ const UserDashboard = ({ user,basicIdentityData,locationHousingData,educationOcc
       </div>
       </main>
 
-      <style jsx>{`
-        .user-dashboard {
-          min-height: 100vh;
-          background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        }
-          header.main-header {
-          position: unset;
-          }
-
-        .dashboard-tabs {
-          background: white;
-          border-bottom: 1px solid #dee2e6;
-          margin-bottom: 2rem;
-        }
-
-        .dashboard-nav-tabs {
-          border-bottom: none;
-          margin-bottom: 0;
-        }
-
-        .dashboard-nav-tabs .nav-link {
-          border: none;
-          border-radius: 0;
-          padding: 1rem 1.5rem;
-          color: #6c757d;
-          font-weight: 500;
-          transition: all 0.3s ease;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-
-        .dashboard-nav-tabs .nav-link:hover {
-          color: #007bff;
-          background-color: #f8f9fa;
-        }
-
-        .dashboard-nav-tabs .nav-link.active {
-          color: #007bff;
-          background-color: white;
-          border-bottom: 3px solid #007bff;
-        }
-
-        .tab-icon {
-          font-size: 1.2rem;
-        }
-
-        .tab-label {
-          font-size: 0.9rem;
-        }
-
-        .dashboard-content {
-          padding: 0 1rem;
-          background: white;
-          border-radius: 15px;
-          box-shadow: 0 4px 20px rgba(32, 41, 47, 0.1);
-          margin: 0 1rem;
-          overflow: hidden;
-        }
-
-        @media (max-width: 768px) {
-          .dashboard-content {
-            margin: 0 0.5rem;
-            border-radius: 10px;
-          }
-
-          .dashboard-nav-tabs .nav-link {
-            padding: 0.75rem 1rem;
-            font-size: 0.85rem;
-          }
-          
-          .tab-icon {
-            font-size: 1rem;
-          }
-          
-          .tab-label {
-            display: none;
-          }
-        }
-      `}</style>
+      
      <Footer />
     </>
   );

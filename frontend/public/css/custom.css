@@ -2541,6 +2541,7 @@ header.dark-header{
     background-size: 100% auto;
     background-position: bottom center;
 	padding: 80px 0 0 0;
+	z-index: 0
 }
 
 /* .footer-main::before{
