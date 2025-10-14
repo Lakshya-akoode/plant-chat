@@ -37,11 +37,22 @@ const createComment = async (req, res) => {
 //get all community
 const getAllCommunity = async (req, res) => {
   try {
-    const communityDocs = await Community.find();
+    let limit = 10;
+    let page = 1;
 
-    const community = communityDocs.map((doc) => doc.toObject());
+    if (req.query.limit) limit = parseInt(req.query.limit);
+    if (req.query.page) page = parseInt(req.query.page);
 
-    for (const comment of community) {
+    const [communityDocs, totalCount] = await Promise.all([
+      Community.find()
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      Community.countDocuments(),
+    ]);
+
+    for (const comment of communityDocs) {
       comment.likes = await LikeOrDislike.countDocuments({
         comment: comment._id,
         type: "like",
@@ -56,14 +67,18 @@ const getAllCommunity = async (req, res) => {
     res.status(200).json({
       status: "success",
       message: "Community fetched successfully",
-      data: community,
+      items: communityDocs,
+      totalCount: totalCount,
+      currentPage: page,
+      totalPages: Math.ceil(totalCount / limit),
       timestamp: new Date().toISOString(),
     });
   } catch (e) {
     res.status(500).json({
       status: "error",
-      message: e.message,
+      message: "Failed to fetch community data",
       code: 500,
+      errors: e.message,
       timestamp: new Date().toISOString(),
     });
   }
