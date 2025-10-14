@@ -12948,7 +12948,7 @@ legend span {
 
 .mbp_pagination ul.page_navigation li.active .page-link {
   background-color: var(--color-primary);
-  color: #ffffff;
+  color: #000000;
 }
 
 .event_counter_plugin_container {

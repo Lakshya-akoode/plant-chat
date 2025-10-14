@@ -20,22 +20,35 @@ const TableData = () => {
    const pageSize = 10;
     const router = useRouter();
   
+    const [allCommunityData, setAllCommunityData] = useState([]);
+
     const fetchCommunityData = async (page = 1) => {
       setLoading(true);
       try {
-        const response = await getCommunityData();
-        if (response && response.items) {
-          setCommunityList(response.items || []);
-          setTotalCount(response.totalCount || 0);
-          setTotalPages(Math.ceil((response.totalCount || 0) / pageSize));
-          setCurrentPage(page);
-        } else {
-          setCommunityList([]);
-          setTotalCount(0);
-          setTotalPages(0);
+        // Only fetch data once if we don't have it
+        if (allCommunityData.length === 0) {
+          const response = await getCommunityData();
+          if (response && response.items) {
+            setAllCommunityData(response.items || []);
+            setTotalCount(response.items.length);
+            setTotalPages(Math.ceil(response.items.length / pageSize));
+          } else {
+            setAllCommunityData([]);
+            setTotalCount(0);
+            setTotalPages(0);
+          }
         }
+        
+        // Implement frontend pagination
+        const startIndex = (page - 1) * pageSize;
+        const endIndex = startIndex + pageSize;
+        const paginatedData = allCommunityData.slice(startIndex, endIndex);
+        
+        setCommunityList(paginatedData);
+        setCurrentPage(page);
       } catch (error) {
         console.error("Error fetching community data:", error);
+        setAllCommunityData([]);
         setCommunityList([]);
         setTotalCount(0);
         setTotalPages(0);
@@ -69,6 +82,13 @@ const TableData = () => {
         try {
           const data = await deleteCommunityAPI(id);
           toast.success(data.message);
+          
+          // Remove the deleted item from allCommunityData
+          const updatedData = allCommunityData.filter(item => item._id !== id);
+          setAllCommunityData(updatedData);
+          setTotalCount(updatedData.length);
+          setTotalPages(Math.ceil(updatedData.length / pageSize));
+          
           // Refresh the current page data after deletion
           fetchCommunityData(currentPage);
         } catch (error) {
