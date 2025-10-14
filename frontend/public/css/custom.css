@@ -118,9 +118,10 @@ body{
     padding-left: 15px;
 	z-index: 1;
 }
-section{
+
+/* section{
 	padding: 100px 0;
-}
+} */
 
 .image-anime{
 	position: relative;
@@ -2540,6 +2541,7 @@ header.dark-header{
     background-size: 100% auto;
     background-position: bottom center;
 	padding: 80px 0 0 0;
+	z-index: 0
 }
 
 /* .footer-main::before{
@@ -4087,7 +4089,7 @@ header.dark-header{
     align-items: center;
     justify-content: center;
     text-align: center;
-	background: var(--accent-color);
+	background: #2c5530;
 	color: var(--white-color);
 	border-radius: 10px;
     width: 40px;
@@ -4755,7 +4757,7 @@ header.dark-header{
 .google-map-iframe,
 .google-map-iframe iframe{
 	width: 100%;
-	height: 600px;
+	/* height: 600px; */
 }
 
 /************************************/
