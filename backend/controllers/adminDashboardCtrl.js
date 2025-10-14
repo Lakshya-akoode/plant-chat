@@ -181,8 +181,61 @@ const getGenderIdentityPercentages = async (req, res) => {
   }
 };
 
+const getUserGrowthOverTime = async (req, res) => {
+  try {
+    const users = await User.find();
+
+    let jan = 0,
+      feb = 0,
+      mar = 0,
+      apr = 0,
+      may = 0,
+      jun = 0;
+    let jul = 0,
+      aug = 0,
+      sep = 0,
+      oct = 0,
+      nov = 0,
+      dec = 0;
+
+    users.forEach((user) => {
+      const month = new Date(user.createdAt).getMonth();
+      if (month === 0) jan++;
+      else if (month === 1) feb++;
+      else if (month === 2) mar++;
+      else if (month === 3) apr++;
+      else if (month === 4) may++;
+      else if (month === 5) jun++;
+      else if (month === 6) jul++;
+      else if (month === 7) aug++;
+      else if (month === 8) sep++;
+      else if (month === 9) oct++;
+      else if (month === 10) nov++;
+      else if (month === 11) dec++;
+    });
+
+    res.json({
+      jan,
+      feb,
+      mar,
+      apr,
+      may,
+      jun,
+      jul,
+      aug,
+      sep,
+      oct,
+      nov,
+      dec,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Error fetching user growth", error });
+  }
+};
+
 module.exports = {
   getAdminDashboardData,
   getPlantTypePercentages,
   getGenderIdentityPercentages,
+  getUserGrowthOverTime,
 };
