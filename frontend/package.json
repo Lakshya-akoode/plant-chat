@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+     "clean": "rm -rf .next node_modules/.cache",
+    "build": "npm run clean && next build",
     "start": "next start",
     "lint": "eslint"
   },
