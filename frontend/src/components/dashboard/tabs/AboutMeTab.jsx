@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
 const AboutMeTab = ({ userProfile, basicIdentityData, locationHousingData, educationOccupationData, lifestyleHabitsData, dietNutritionData, plantInteractionData, socialSubstanceData, technologyAccessData }) => {
@@ -161,7 +162,7 @@ const AboutMeTab = ({ userProfile, basicIdentityData, locationHousingData, educa
   ];
   const trueCount = keys.filter(key =>  demographics[key] === true).length;
   
-const percentage = (trueCount / keys.length) * 100;
+const percentage = (trueCount / keys.length) * 90;
 
   if (loading) {
     return (
@@ -179,6 +180,8 @@ const percentage = (trueCount / keys.length) * 100;
     );
   }
 
+  
+
   const handleEditSection = (tabId) => {
     // Navigate to master-profile-questionnaire page with the specific tab
     window.location.href = `/master-profile-questionnaire#${tabId}`;
@@ -187,7 +190,7 @@ const percentage = (trueCount / keys.length) * 100;
   const sections = [
     {
       title: 'Personal Information',
-      icon: '👤',
+      icon: '/img/dash-icons/user.svg',
       tabId: 'One',
       questionnaireName: 'Basic Identity',
       fields: [
@@ -206,7 +209,7 @@ const percentage = (trueCount / keys.length) * 100;
    
     {
       title: 'Location & Housing',
-      icon: '🏠',
+      icon: '/img/info-icon/location.svg',
       tabId: 'Two',
       questionnaireName: 'Location & Housing',
       fields: [
@@ -228,7 +231,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Education & Career',
-      icon: '🎓',
+      icon: '/img/info-icon/education.svg',
       tabId: 'Three',
       questionnaireName: 'Education & Occupation',
       fields: [
@@ -244,7 +247,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Lifestyle & Habits',
-      icon: '🏃‍♂️',
+      icon: '/img/info-icon/lifestyle.svg',
       tabId: 'Four',
       questionnaireName: 'Lifestyle & Daily Habits',
       fields: [
@@ -264,7 +267,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Diet & Nutrition',
-      icon: '🥗',
+      icon: '/img/info-icon/diet.svg',
       tabId: 'Five',
       questionnaireName: 'Diet & Nutrition',
       fields: [
@@ -285,7 +288,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Plant Interaction',
-      icon: '🌱',
+      icon: '/img/info-icon/plant.svg',
       tabId: 'Six',
       questionnaireName: 'Plant Interaction',
       fields: [
@@ -318,7 +321,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Social, Consumer & Substance Use Behavior',
-      icon: '👥',
+      icon: '/img/info-icon/shopper.svg',
       tabId: 'Seven',
       questionnaireName: 'Social, Consumer & Substance Use Behavior',
       fields: [
@@ -346,7 +349,7 @@ const percentage = (trueCount / keys.length) * 100;
     },
     {
       title: 'Technology & Access',
-      icon: '💻',
+      icon: '/img/info-icon/technology.svg',
       tabId: 'Eight',
       questionnaireName: 'Technology & Access',
       fields: [
@@ -364,16 +367,32 @@ const percentage = (trueCount / keys.length) * 100;
         <p>Your profile information based on questionnaire responses</p>
       </div>
 
+      <div className="completion-status">
+        <div className="status-card">
+          <div className="status-header">
+            <i className="fas fa-chart-pie"></i>
+            <h4>Profile Completion</h4>
+          </div>
+          <div className="completion-bar">
+            <div className="completion-fill" style={{ width: `${percentage.toFixed()}%` }}></div>
+          </div>
+          <p className="completion-text">{percentage.toFixed()}% Complete</p>
+          <p className="completion-note">
+            Complete more sections to get personalized recommendations
+          </p>
+        </div>
+      </div>
+
       <div className="demographics-grid">
         {sections.map((section, sectionIndex) => (
           <div key={sectionIndex} className="demographic-section">
             <div className="section-header">
               <div className="section-header-left">
-                <span className="section-icon">{section.icon}</span>
+                <span className="section-icon"><Image src={section.icon} alt="" width={32} height={32} className="img-fluid"/></span>
                 <h3>{section.title}</h3>
               </div>
               <button 
-                className="edit-btn"
+                className="btn-default"
                 onClick={() => handleEditSection(section.tabId)}
                 title={`Edit ${section.questionnaireName}`}
               >
@@ -394,257 +413,10 @@ const percentage = (trueCount / keys.length) * 100;
         ))}
       </div>
 
-      <div className="completion-status">
-        <div className="status-card">
-          <div className="status-header">
-            <i className="fas fa-chart-pie"></i>
-            <h4>Profile Completion</h4>
-          </div>
-          <div className="completion-bar">
-            <div className="completion-fill" style={{ width: `${percentage.toFixed()}%` }}></div>
-          </div>
-          <p className="completion-text">{percentage.toFixed()}% Complete</p>
-          <p className="completion-note">
-            Complete more sections to get personalized recommendations
-          </p>
-        </div>
-      </div>
+      
 
       <style jsx>{`
-        .about-me-tab {
-          padding: 2rem 0;
-        }
-
-        .tab-header {
-          text-align: center;
-          margin-bottom: 3rem;
-        }
-
-        .tab-header h2 {
-          color: #2c3e50;
-          font-size: 2.5rem;
-          font-weight: 700;
-          margin-bottom: 0.5rem;
-        }
-
-        .tab-header p {
-          color: #6c757d;
-          font-size: 1.1rem;
-        }
-
-        .demographics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-          gap: 2rem;
-          margin-bottom: 3rem;
-        }
-
-        .demographic-section {
-          background: white;
-          border-radius: 12px;
-          padding: 1.5rem;
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-          border: 1px solid #e9ecef;
-        }
-
-        .section-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.75rem;
-          margin-bottom: 1.5rem;
-          padding-bottom: 0.75rem;
-          border-bottom: 2px solid #f8f9fa;
-        }
-
-        .section-header-left {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          flex: 1;
-        }
-
-        .section-icon {
-          font-size: 1.5rem;
-        }
-
-        .section-header h3 {
-          color: #2c3e50;
-          font-size: 1.3rem;
-          font-weight: 600;
-          margin: 0;
-        }
-
-        .edit-btn {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          padding: 0.5rem 1rem;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          color: white;
-          border: none;
-          border-radius: 8px;
-          font-size: 0.85rem;
-          font-weight: 500;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-        }
-
-        .edit-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .edit-btn:active {
-          transform: translateY(0);
-        }
-
-        .edit-btn i {
-          font-size: 0.9rem;
-        }
-
-        .section-content {
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-        }
-
-        .field-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 0.5rem 0;
-          border-bottom: 1px solid #f8f9fa;
-        }
-
-        .field-item:last-child {
-          border-bottom: none;
-        }
-
-        .field-label {
-          font-weight: 600;
-          color: #495057;
-          flex: 1;
-        }
-
-        .field-value {
-          color: #2c3e50;
-          text-align: right;
-          flex: 1;
-        }
-
-        .field-value.not-specified {
-          color: #6c757d;
-          font-style: italic;
-        }
-
-        .completion-status {
-          display: flex;
-          justify-content: center;
-        }
-
-        .status-card {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          color: white;
-          padding: 2rem;
-          border-radius: 15px;
-          text-align: center;
-          max-width: 400px;
-          width: 100%;
-        }
-
-        .status-header {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.75rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .status-header i {
-          font-size: 1.5rem;
-        }
-
-        .status-header h4 {
-          margin: 0;
-          font-size: 1.3rem;
-          font-weight: 600;
-        }
-
-        .completion-bar {
-          background: rgba(255, 255, 255, 0.2);
-          height: 8px;
-          border-radius: 4px;
-          overflow: hidden;
-          margin-bottom: 1rem;
-        }
-
-        .completion-fill {
-          background: white;
-          height: 100%;
-          border-radius: 4px;
-          transition: width 0.3s ease;
-        }
-
-        .completion-text {
-          font-size: 1.2rem;
-          font-weight: 600;
-          margin-bottom: 0.5rem;
-        }
-
-        .completion-note {
-          font-size: 0.9rem;
-          opacity: 0.9;
-          margin: 0;
-        }
-
-        @media (max-width: 768px) {
-          .demographics-grid {
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-          }
-
-          .demographic-section {
-            padding: 1rem;
-          }
-
-          .section-header {
-            flex-wrap: wrap;
-          }
-
-          .section-header-left {
-            flex: 1;
-            min-width: 0;
-          }
-
-          .section-header h3 {
-            font-size: 1.1rem;
-          }
-
-          .edit-btn {
-            padding: 0.4rem 0.8rem;
-            font-size: 0.75rem;
-          }
-
-          .edit-btn i {
-            font-size: 0.8rem;
-          }
-
-          .field-item {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.25rem;
-          }
-
-          .field-value {
-            text-align: left;
-          }
-
-          .tab-header h2 {
-            font-size: 2rem;
-          }
-        }
+       
       `}</style>
     </div>
   );

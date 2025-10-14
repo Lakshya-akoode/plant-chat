@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import TabbedQuestionnaireForm from '../../components/questionnaire/TabbedQuestionnaireForm';
 import Header from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
@@ -8,6 +9,16 @@ import './MasterProfileQuestionnaire.css';
 
 export default function MasterProfileQuestionnairePage() {
   const [currentTab, setCurrentTab] = useState('One');
+  const router = useRouter();
+
+  // Check authentication
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+    if (!userData) {
+      router.push('/signin');
+      return;
+    }
+  }, [router]);
 
   // Handle hash navigation on mount and hash change
   useEffect(() => {
@@ -29,13 +40,7 @@ export default function MasterProfileQuestionnairePage() {
         }
       }
     };
-    useEffect(() => {
-      const userData = localStorage.getItem('user');
-        if (!userData) {
-          router.push('/signin');
-          return;
-        }
-    }, [router]);
+
     // Check hash on initial load
     handleHashChange();
 
