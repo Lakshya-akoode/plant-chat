@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Header from '@/components/home/Header';
+import OurProcess from "@/components/OurProcess";
 import Footer from '@/components/common/footer/Footer';
 import GetNewsletter from '../../components/home/GetNewsletter';
 import CTA from '../../components/home/CTA';
@@ -273,8 +274,270 @@ export default function HowToUse() {
         </div>
       </section> */}
 
+
+      
+
+
+        <OurProcess />
+
+
+
+
+
+
+      
+      {/* Process Steps Section */}
+      {/* <section className="process-steps-section sec-pad" style={{
+        backgroundColor: '#ffffff',
+        padding: '80px 0'
+      }}>
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <div className="section-header text-center mb-5">
+                <h2 style={{
+                  fontSize: '2.5rem',
+                  fontWeight: '700',
+                  color: '#222222',
+                  marginBottom: '1rem',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  How to Use Plant Chat®
+                </h2>
+                <div style={{
+                  width: '60px',
+                  height: '3px',
+                  backgroundColor: '#222222',
+                  margin: '0 auto 2rem auto'
+                }}></div>
+                <p style={{
+                  fontSize: '1.1rem',
+                  color: '#666666',
+                  marginBottom: '3rem',
+                  lineHeight: '1.6'
+                }}>
+                  We examine both movement-based and non-movement-based methods of achieving balance:
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col-12"> */}
+            
+              {/* Step 01 */}
+              {/* <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem',
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  lineHeight: '1',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  01
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Create Your Profile
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Start by setting up your personal wellness profile.
+                    Tell us about your lifestyle, health goals, and interests — so we can tailor your experience from the very first step.
+                  </p>
+                </div>
+              </div> */}
+
+              {/* Step 02 */}
+              {/* <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem',
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  lineHeight: '1',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  02
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Complete Short Surveys
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Answer quick, evidence-based surveys designed to understand your unique needs.
+                    Each response helps refine your personalized insights and connects you with relevant global research.
+                  </p>
+                </div>
+              </div> */}
+
+              {/* Step 03 */}
+              {/* <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem',
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  lineHeight: '1',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  03
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Explore Your Dashboard
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Your dashboard is your personal wellness hub.
+                    Track your progress, view survey history, revisit your searches, and access your latest insights — all in one simple space.
+                  </p>
+                </div>
+              </div> */}
+              {/* Step 04 */}
+              {/* <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem',
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  lineHeight: '1',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  04
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Discover Insights & Patterns
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Based on your data and ongoing research, Plant Chat® reveals meaningful patterns and recommendations that guide you toward balanced living.
+                  </p>
+                </div>
+              </div> */}
+              {/* Step 05 */}
+              {/* <div className="process-step wow fadeInUp" data-wow-delay="0.3s" style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                padding: '2rem 0'
+              }}>
+                <div style={{
+                  flexShrink: 0,
+                  marginRight: '2rem',
+                  fontSize: '3rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  lineHeight: '1',
+                  fontFamily: 'var(--accent-font)'
+                }}>
+                  05
+                </div>
+                <div style={{
+                  flex: 1,
+                  paddingTop: '0.5rem'
+                }}>
+                  <h3 style={{
+                    fontSize: '1.8rem',
+                    fontWeight: '700',
+                    color: '#333333',
+                    marginBottom: '1rem',
+                    fontFamily: 'var(--accent-font)'
+                  }}>
+                    Join the Community
+                  </h3>
+                  <p style={{
+                    fontSize: '1.1rem',
+                    color: '#6c757d',
+                    lineHeight: '1.6',
+                    margin: 0
+                  }}>
+                    Connect with others who share your journey.
+                    Share experiences, exchange tips, and grow together through the collective wisdom of our Plant Chat® community.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
+
       {/* Features Section */}
-      <section className="features-section sec-pad">
+      {/* <section className="features-section sec-pad">
         <div className="container">
           <div className="row">
             <div className="col-lg-12 text-center mb-5">
@@ -514,7 +777,7 @@ export default function HowToUse() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
 
 
@@ -529,7 +792,7 @@ export default function HowToUse() {
             text-align: center !important;
           }
         `}</style>
-        <FAQinner/>
+        {/* <FAQinner/> */}
       </div>
 
 
