@@ -382,3 +382,92 @@
     margin-top: 1rem;
   }
 }
+
+/* CRITICAL FIX: Remove ALL white space below footer */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  overflow-x: hidden;
+}
+
+body {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.main {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Remove ALL bottom spacing from sections */
+section {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sec-pad {
+  margin-bottom: 0 !important;
+  padding-bottom: 50px !important;
+}
+
+/* Footer fixes */
+.footer-main {
+  margin: 0 !important;
+  padding: 40px 0 0 0 !important;
+}
+
+footer {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Container fixes */
+.container {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.container-fluid {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Row and column fixes */
+.row {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.col-lg-12, .col-lg-6, .col-lg-4, .col-lg-3, .col-lg-5, .col-md-6, .col-md-3, .col-md-5 {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Specific section fixes */
+.hero-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 50px !important;
+}
+
+.features-section, .faq-section, .cta-section, .mission-section, .values-section, .team-section, .story-section, .research-areas-section, .research-process-section, .publications-section, .program-tracks-section, .curriculum-section, .faculty-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 50px !important;
+}
+
+/* Ensure no extra space at the very bottom */
+body::after, html::after, .main::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Force footer to stick to bottom */
+.footer-main {
+  position: relative;
+  z-index: 1;
+}

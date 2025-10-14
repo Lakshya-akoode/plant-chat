@@ -1,8 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from "next/image";
+import Link from "next/link";
 import Header from '@/components/home/Header';
 import Footer from '@/components/common/footer/Footer';
+import GetNewsletter from '../../components/home/GetNewsletter';
+import CTA from '../../components/home/CTA';
+import FAQinner from '../../components/FAQinner';
 
 export default function HowToUse() {
   useEffect(() => {
@@ -16,46 +21,63 @@ export default function HowToUse() {
   }, []);
 
   return (
-    <main className="main">
+    <main className="main" style={{ marginBottom: 0, paddingBottom: 0 }}>
       <Header />
       
-      {/* Hero Section */}
-      <section className="hero-section" style={{
-        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(0, 100, 0, 0.8) 100%), url("/img/plant-leaf-forest.svg")',
+      {/* Page Header Start */}
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
+        backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
-        position: 'relative'
+        position: 'relative',
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center'
       }}>
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="hero-content wow fadeInUp" data-wow-delay="0.1s">
-                <h1 className="hero-title" style={{
+          <div className="row align-items-center">
+            <div className="col-lg-12">
+              {/* Page Header Box Start */}
+              <div className="page-header-box">
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
                   fontSize: '3.5rem',
                   fontWeight: '700',
-                  color: '#ffffff',
                   marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.3)'
+                  fontFamily: 'var(--accent-font)'
                 }}>
-                  How To Use PlantChat®
+                  How to Use
                 </h1>
-                <p className="hero-subtitle" style={{
-                  fontSize: '1.25rem',
-                  color: '#f0f8f0',
-                  marginBottom: '2rem',
-                  lineHeight: '1.6',
-                  fontWeight: '400'
-                }}>
-                  Your comprehensive guide to maximizing plant-based wellness with our AI-powered platform
-                </p>
+                <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
+                    </li>
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      How to use 
+                    </li>
+                  </ol>
+                </nav>
               </div>
+              {/* Page Header Box End */}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      {/* Page Header End */}
 
       {/* Getting Started Section */}
       {/* <section className="getting-started-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
@@ -494,258 +516,22 @@ export default function HowToUse() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="faq-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
-              }}>
-                Frequently Asked Questions
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                Find answers to common questions about using PlantChat®
-              </p>
-            </div>
-          </div>
-          
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <div className="faq-container">
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.1s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      What dermatology treatments do you offer?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.2s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      How do I know which treatment is right for me ?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.3s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      Are the treatments safe for all skin types ?
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-                
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.4s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      How long does a typical treatment session takes ? 
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
 
-                <div className="faq-item wow fadeInUp" data-wow-delay="0.4s" style={{
-                  background: '#ffffff',
-                  marginBottom: '1rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-                  overflow: 'hidden'
-                }}>
-                  <div className="faq-question" style={{
-                    padding: '1.5rem',
-                    background: 'linear-gradient(135deg, #f8f9fa, #ffffff)',
-                    borderBottom: '1px solid #e9ecef',
-                    cursor: 'pointer'
-                  }}>
-                    <h5 style={{
-                      margin: '0',
-                      fontSize: '1.1rem',
-                      fontWeight: '600',
-                      color: '#2c5530',
-                      fontFamily: 'var(--accent-font)'
-                    }}>
-                      What is the recovery time after a procedure? 
-                    </h5>
-                  </div>
-                  <div className="faq-answer" style={{
-                    padding: '1.5rem',
-                    color: '#6c757d',
-                    lineHeight: '1.6'
-                  }}>
-                    No prior experience is required. Our classes cater to all levels, from beginners to advanced practitioners. Instructors will guide you every step of the way.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="cta-section sec-pad" style={{
-        background: 'linear-gradient(135deg, #228b22 0%, #32cd32 100%)',
-        color: '#ffffff'
-      }}>
-        <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="cta-content wow fadeInUp" data-wow-delay="0.1s">
-                <h2 style={{
-                  fontSize: '2.5rem',
-                  fontWeight: '700',
-                  marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Ready to Start Your Plant-Based Journey?
-                </h2>
-                <p style={{
-                  fontSize: '1.2rem',
-                  marginBottom: '2rem',
-                  opacity: '0.9'
-                }}>
-                  Join thousands of users who have transformed their wellness with PlantChat®
-                </p>
-                <div className="cta-buttons">
-                  <a href="/signup" className="btn btn-light me-3" style={{
-                    background: '#ffffff',
-                    color: '#228b22',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    marginRight: '1rem'
-                  }}>
-                    Get Started Free
-                  </a>
-                  <a href="/contact-us" className="btn btn-outline-light" style={{
-                    border: '2px solid #ffffff',
-                    color: '#ffffff',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    background: 'transparent'
-                  }}>
-                    Contact Us
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <GetNewsletter/>
+    
+      <div>
+        <style jsx>{`
+          .our-faqs .section-title h2 {
+            text-align: center !important;
+          }
+          .our-faqs .section-title h3 {
+            text-align: center !important;
+          }
+        `}</style>
+        <FAQinner/>
+      </div>
+
 
       <Footer />
     </main>

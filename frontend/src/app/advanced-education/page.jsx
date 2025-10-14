@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from "next/image";
+import Link from "next/link";
 import Header from '@/components/home/Header';
 import Footer from '@/components/common/footer/Footer';
 
@@ -19,43 +21,60 @@ export default function AdvancedEducation() {
     <main className="main">
       <Header />
       
-      {/* Hero Section */}
-      <section className="hero-section" style={{
-        background: 'linear-gradient(135deg, rgba(34, 139, 34, 0.9) 0%, rgba(0, 100, 0, 0.8) 100%), url("/img/plant-leaf-forest.svg")',
+      {/* Page Header Start */}
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
+        backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
-        position: 'relative'
+        position: 'relative',
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center'
       }}>
         <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="hero-content wow fadeInUp" data-wow-delay="0.1s">
-                <h1 className="hero-title" style={{
+          <div className="row align-items-center">
+            <div className="col-lg-12">
+              {/* Page Header Box Start */}
+              <div className="page-header-box">
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
                   fontSize: '3.5rem',
                   fontWeight: '700',
-                  color: '#ffffff',
                   marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.3)'
+                  fontFamily: 'var(--accent-font)'
                 }}>
                   Advanced Education
                 </h1>
-                <p className="hero-subtitle" style={{
-                  fontSize: '1.25rem',
-                  color: '#f0f8f0',
-                  marginBottom: '2rem',
-                  lineHeight: '1.6',
-                  fontWeight: '400'
-                }}>
-                  Master the science of plant-based wellness through our comprehensive educational programs
-                </p>
+                <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
+                    </li>
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      Advanced Education
+                    </li>
+                  </ol>
+                </nav>
               </div>
+              {/* Page Header Box End */}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      {/* Page Header End */}
 
       {/* Education Overview Section */}
       <section className="education-overview-section sec-pad">
