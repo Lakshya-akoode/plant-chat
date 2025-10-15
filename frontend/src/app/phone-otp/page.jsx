@@ -1,20 +1,26 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import PhoneOTP from '../../components/phone-otp/PhoneOTP';
 import SigninHeader from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
 import './PhoneOTPPage.css';
 
-export default function PhoneOTPPage() {
+function PhoneOTPContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   
   // Get email and phone from URL parameters
-  const email = searchParams.get('email') || '';
-  const phone = searchParams.get('phone') || '';
+  useEffect(() => {
+    if (searchParams) {
+      setEmail(searchParams.get('email') || '');
+      setPhone(searchParams.get('phone') || '');
+    }
+  }, [searchParams]);
 
   const handleOTPVerification = async (otp) => {
     setLoading(true);
@@ -68,11 +74,13 @@ export default function PhoneOTPPage() {
   };
 
   useEffect(() => {
-    const userData = localStorage.getItem('user');
+    if (typeof window !== 'undefined') {
+      const userData = localStorage.getItem('user');
       if (!userData) {
         router.push('/signin');
         return;
       }
+    }
   }, [router]);
 
   return (
@@ -118,5 +126,19 @@ export default function PhoneOTPPage() {
       <Footer />
       {/* Footer Main End */}
     </>
+  );
+}
+
+export default function PhoneOTPPage() {
+  return (
+    <Suspense fallback={
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    }>
+      <PhoneOTPContent />
+    </Suspense>
   );
 }
