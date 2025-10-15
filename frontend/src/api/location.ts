@@ -1,4 +1,4 @@
-export const addLocationAPI = async (formData) => {
+export const addLocationAPI = async (formData: FormData) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
@@ -36,7 +36,7 @@ const token =userData.token
     await new Promise((resolve) => setTimeout(resolve, 10));
   
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/location?limit="+filter.limit+"&skip="+filter.page, {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/location?limit="+(filter?.limit ? filter.limit : "1000")+"&skip="+(filter?.page ? filter.page : "1"), {
           next: { revalidate: 60 }
         }); // Replace with actual API endpoint
       if (!response.ok) {

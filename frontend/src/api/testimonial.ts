@@ -7,7 +7,7 @@
 //   return response.data;
 // };
 
-export const addTestimonialAPI = async (formData) => {
+export const addTestimonialAPI = async (formData: FormData) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // console.log("token")
     // const token =process.env.NEXT_PUBLIC_TOKEN;
@@ -133,7 +133,7 @@ const token =userData.token
         // "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: testimonial,
+      body: JSON.stringify(testimonial),
     });
   
     if (!response.status) {

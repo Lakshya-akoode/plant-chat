@@ -42,7 +42,7 @@ export async function getSubscribeEnquiryTableData(filter?: { limit?: number; pa
     }
 
     const response = await fetch(
-      process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/subscribeenquiry?limit="+filter.limit+"&page="+filter.page,
+      process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/subscribeenquiry?limit="+(filter?.limit ? filter.limit : "1000")+"&page="+(filter?.page ? filter.page : "1"),
       {
         method: "GET",
         headers: {

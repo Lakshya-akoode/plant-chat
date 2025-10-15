@@ -1,4 +1,4 @@
-export const addSellerAPI = async (payload) => {
+export const addSellerAPI = async (payload: Record<string, unknown>) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // console.log("token")
     // const token =process.env.NEXT_PUBLIC_TOKEN;
