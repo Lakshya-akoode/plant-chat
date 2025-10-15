@@ -4,8 +4,14 @@ const slugify = require("slugify");
 // Create Blog
 const createBlog = async (req, res) => {
   try {
-    const { title, description, blogCategory, metatitle, metadescription } =
-      req.body;
+    const {
+      title,
+      description,
+      source,
+      blogCategory,
+      metatitle,
+      metadescription,
+    } = req.body;
 
     if (!title || !description || !blogCategory) {
       return res.status(400).json({
@@ -27,6 +33,7 @@ const createBlog = async (req, res) => {
       title,
       slug,
       description,
+      source,
       image: imagePath,
       blogCategory,
       metatitle,
@@ -105,6 +112,7 @@ const updateBlog = async (req, res) => {
     const {
       title,
       description,
+      source,
       blogCategory,
       metatitle,
       metadescription,
@@ -127,6 +135,9 @@ const updateBlog = async (req, res) => {
     }
     if (description) {
       blog.description = description;
+    }
+    if (source) {
+      blog.source = source;
     }
     if (blogCategory) {
       blog.blogCategory = blogCategory;
