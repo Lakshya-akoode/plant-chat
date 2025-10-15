@@ -1,4 +1,4 @@
-export const addAdminLoginAPI = async (title) => {
+export const addAdminLoginAPI = async (title: { email: string; password: string }) => {
   
     const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+"api/users/admin-login", {
       method: "POST",
@@ -6,7 +6,7 @@ export const addAdminLoginAPI = async (title) => {
         "Content-Type": "application/json",
         // Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(title ),
+      body: JSON.stringify(title),
     });
   
     if (!response.status) {
