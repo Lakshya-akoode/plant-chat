@@ -7,9 +7,9 @@
 //   return response.data;
 // };
 
-export const addBlogAPI = async (formData) => {
+export const addBlogAPI = async (formData: FormData) => {
     
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 
 const token =userData.token
 
@@ -37,7 +37,7 @@ const token =userData.token
   
 
   export async function getBlogTableData() {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
     
     if (!token) {
@@ -68,7 +68,7 @@ const token =userData.token
 
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 
 const token =userData.token
     if (!token) {
@@ -98,7 +98,7 @@ const token =userData.token
 
   export const getBlogById = async (id: string) => {
     
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
     if (!token) {
       throw new Error("User not authenticated!");
@@ -122,8 +122,8 @@ const token =userData.token
   };
 
 
-  export const updateBlogAPI = async (id,blog) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+  export const updateBlogAPI = async (id: string, blog: FormData) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
   
