@@ -14,7 +14,7 @@ export default function PhoneSignupPage() {
   
   // Get email from URL parameters (passed from email OTP verification)
   // const email = searchParams.get('email') || '';
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const email =userData.email
 
   const handlePhoneVerification = async (phoneNumber) => {

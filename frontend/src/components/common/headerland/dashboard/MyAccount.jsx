@@ -23,7 +23,7 @@ const MyAccount = () => {
     { id: 4, name: " My Package", ruterPath: "/my-package" },
     // { id: 5, name: " Log out", ruterPath: "/login" },
   ];
-const userData = JSON.parse(localStorage.getItem("user"));
+const userData = JSON.parse(localStorage.getItem("user") || "{}");
   return (
     <>
       <div className="user_set_header">

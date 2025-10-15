@@ -2,7 +2,7 @@ export const addFaqAPI = async (title) => {
   // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // console.log("token")
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -51,7 +51,7 @@ export async function getFaqTableData(filter) {
 
 
 export const deleteFaqAPI = async (id: string) => {
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
   if (!token) {
     throw new Error("User not authenticated!");
@@ -83,7 +83,7 @@ export const getFaqById = async (id: string) => {
 
 
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -112,7 +112,7 @@ const token =userData.token
 
 
 export const updateFaqAPI = async (id,faq) => {
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
 

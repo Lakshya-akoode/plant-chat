@@ -1,5 +1,5 @@
 export const addFurnishingstatusAPI = async (title: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
   
@@ -48,7 +48,7 @@ const token =userData.token
 
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -84,7 +84,7 @@ const token =userData.token
 
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -116,7 +116,7 @@ const token =userData.token
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")

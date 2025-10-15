@@ -42,7 +42,7 @@ const Form = () => {
               localStorage.setItem("user", JSON.stringify(data.data));
               // alert(data.message);
               router.push("/cmsadminlogin/my-dashboard");
-              const userData = JSON.parse(localStorage.getItem("user"));
+              const userData = JSON.parse(localStorage.getItem("user") || "{}");
               
             } else
             if (data.status=="fail") {

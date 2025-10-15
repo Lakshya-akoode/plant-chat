@@ -2,7 +2,7 @@ export const addSubscribeEnquiryAPI = async (title: string) => {
   // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // console.log("token")
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -34,7 +34,7 @@ const token =userData.token
 
 export async function getSubscribeEnquiryTableData(filter) {
   try {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
 
     if (!token) {
@@ -69,7 +69,7 @@ export const deleteSubscribeEnquiryAPI = async (id: string) => {
 
 
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -105,7 +105,7 @@ export const getSubscribeEnquiryById = async (id: string) => {
 
 
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -137,7 +137,7 @@ export const updateSubscribeEnquiryAPI = async (id,subscribeenquiry) => {
   // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
   // const token =process.env.NEXT_PUBLIC_TOKEN;
-  const userData = JSON.parse(localStorage.getItem("user"));
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")

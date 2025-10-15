@@ -242,7 +242,7 @@ const HeaderMenuContent = ({ float = "" }) => {
     { id: 9, name: "404 Page", routerPath: "/404" },
     { id: 10, name: "Terms & Conditions", routerPath: "/terms" },
   ];
-// const userData = JSON.parse(localStorage.getItem("user"));
+// const userData = JSON.parse(localStorage.getItem("user") || "{}");
   return (
     <ul
       id="respMenu"
