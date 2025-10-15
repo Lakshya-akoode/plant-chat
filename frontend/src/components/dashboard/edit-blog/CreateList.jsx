@@ -23,8 +23,8 @@ const CreateList = () => {
     const [error, setError] = useState("");  
     const [logo, setLogo] = useState(null);
     const [logoimage, setLogoImage] = useState(null);
-    const [metatitle, setMetatitle] = useState([]);
-  const [metadescription, setMetaDescription] = useState([]);
+    const [metatitle, setMetatitle] = useState("");
+  const [metadescription, setMetaDescription] = useState("");
     const uploadLogo = (e) => {
       setLogoImage("")
       setLogo(e.target.files[0]);
@@ -37,18 +37,18 @@ const CreateList = () => {
         try {
           const data = await getBlogById(id);
           // setBlog({ title: data.data.title, status: data.data.status, description: data.data.description });
-          setTitle(data.data.title)
-          setSlug(data.data.slug)
-          setStatus(data.data.status)
-          setDescription(data.data.description)
-          setSource(data.data.source)
-          setDate(data.data.date)
-          setMetatitle(data.data.metatitle)
-          setMetaDescription(data.data.metadescription)
+          setTitle(data.data.title || "")
+          setSlug(data.data.slug || "")
+          setStatus(data.data.status === true || data.data.status === "true")
+          setDescription(data.data.description || "")
+          setSource(data.data.source || "")
+          setDate(data.data.date || "")
+          setMetatitle(data.data.metatitle || "")
+          setMetaDescription(data.data.metadescription || "")
           
-          setSelectedBlogcategory(data.data.blogcategory)
-          if(data.data.logoimage) {
-          setLogoImage(process.env.NEXT_PUBLIC_API_URL+data.data.logoimage)
+          setSelectedBlogcategory(data.data.blogCategory?._id || data.data.blogCategory || "")
+          if(data.data.image) {
+          setLogoImage(process.env.NEXT_PUBLIC_API_URL+data.data.image)
           }
         } catch (error) {
           console.error("Error fetching Blog:", error);
@@ -88,22 +88,20 @@ const CreateList = () => {
       setSlug(generatedSlug);
     };
   
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      try {
-        const formData = new FormData();
-        formData.append("title", title);
-        formData.append("slug", slug);
-        formData.append("description", description);
-        formData.append("blogcategory", selectedBlogcategory);
-        formData.append("source", source);
-        formData.append("date", date);
-        formData.append("status", status);
+     const handleSubmit = async (e) => {
+       e.preventDefault();
+       try {
+         const formData = new FormData();
+         formData.append("title", title);
+         formData.append("description", description);
+         formData.append("blogCategory", selectedBlogcategory);
+         formData.append("status", status);
          formData.append("metatitle", metatitle);
-        formData.append("metadescription", metadescription);
-        if (logo) {
-          formData.append("logo", logo);
-        }
+         formData.append("metadescription", metadescription);
+         // Note: source and date fields removed - not in backend model
+         if (logo) {
+           formData.append("image", logo);
+         }
        const res = await updateBlogAPI(id, formData);
         // alert("Blog updated successfully!");
         toast.success(res.message);

@@ -15,8 +15,19 @@ export default function BlogPage() {
         setLoading(true);
         const blogData = await getBlogTableData();
         
-        // Process blog data to add backend URL to image paths
+        // Process blog data to add backend URL to image paths and generate slugs
         const processedBlogs = blogData.map(blog => {
+          // Generate slug if it doesn't exist
+          let slug = blog.slug;
+          if (!slug && blog.title) {
+            slug = blog.title
+              .toLowerCase()
+              .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+              .replace(/\s+/g, '-') // Replace spaces with hyphens
+              .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+              .trim('-'); // Remove leading/trailing hyphens
+          }
+
           if (blog.image && blog.image.startsWith('/images/')) {
             // Image is stored in backend, prepend backend URL and add /public/
             const adminApiUrl = process.env.NEXT_PUBLIC_ADMIN_API_URL;
@@ -27,10 +38,14 @@ export default function BlogPage() {
             
             return {
               ...blog,
-              image: fullImageUrl
+              image: fullImageUrl,
+              slug: slug
             };
           }
-          return blog;
+          return {
+            ...blog,
+            slug: slug
+          };
         });
         
         setBlogs(processedBlogs);
@@ -128,7 +143,7 @@ export default function BlogPage() {
                     data-wow-delay={`${index * 0.2}s`}
                   >
                      <div className="post-featured-image">
-                       <Link href={`/blog-single/${blog._id}`} data-cursor-text="View">
+                        <Link href={`/blog-single/${blog.slug || blog._id}`} data-cursor-text="View">
                          <figure className="image-anime">
                            <Image
                              src={blog.image}
@@ -144,13 +159,13 @@ export default function BlogPage() {
                      </div>
                     <div className="post-item-content">
                       <h2>
-                        <Link href={`/blog-single/${blog._id}`}>
+                         <Link href={`/blog-single/${blog.slug || blog._id}`}>
                           {blog.title || "Untitled Blog Post"}
                         </Link>
                       </h2>
                     </div>
                     <div className="blog-item-btn">
-                      <Link href={`/blog-single/${blog._id}`} className="readmore-btn">
+                       <Link href={`/blog-single/${blog.slug || blog._id}`} className="readmore-btn">
                         view details
                       </Link>
                     </div>
