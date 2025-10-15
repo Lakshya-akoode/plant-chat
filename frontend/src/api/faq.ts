@@ -1,4 +1,4 @@
-export const addFaqAPI = async (title) => {
+export const addFaqAPI = async (title: Record<string, unknown>) => {
   // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // console.log("token")
   // const token =process.env.NEXT_PUBLIC_TOKEN;
@@ -32,7 +32,7 @@ const token =userData.token
 };
 
 
-export async function getFaqTableData(filter) {
+export async function getFaqTableData(filter: { limit: number; page: number }) {
   // Fake delay
   await new Promise((resolve) => setTimeout(resolve, 10));
   
@@ -111,7 +111,7 @@ const token =userData.token
 };
 
 
-export const updateFaqAPI = async (id,faq) => {
+export const updateFaqAPI = async (id: string, faq: Record<string, unknown>) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
