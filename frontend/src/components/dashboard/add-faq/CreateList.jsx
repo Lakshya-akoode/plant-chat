@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { addFaqAPI } from "@/api/faq";
-import { getPropertyTableData } from "@/api/property";
 import { toast } from 'react-toastify';
 const CreateList = () => {
   const router = useRouter();
@@ -16,24 +15,7 @@ const CreateList = () => {
 
     // upload profile
     
-  useEffect(() => {
-      const fetchProperties = async () => {
-        try {
-          const filter = {
-    limit: 1000,
-    page: 1
-  }
-          const response = await getPropertyTableData(filter);
-         
   
-          setProperties(response?.items || []);
-        } catch (err) {
-          console.error("Error fetching property:", err);
-        }
-      };
-  
-      fetchProperties();
-    }, []);
     const handleTitleChange = (e) => {
       setTitle(e.target.value);
   

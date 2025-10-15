@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { getFaqById, updateFaqAPI } from "../../../api/faq";
-import { getPropertyTableData } from "../../../api/property";
 import { toast } from 'react-toastify';
 
 const CreateList = () => {
@@ -38,23 +37,7 @@ const CreateList = () => {
       };
   
       fetchFaq();
-      const fetchProperties = async () => {
-              try {
-                 const filter = {
-    limit: 1000,
-    page:  1
-  }
-                const response = await getPropertyTableData(filter);
-                
-        
-                setProperties(response?.items || []);
-              } catch (err) {
-                console.error("Error fetching property:", err);
-              }
-            };
-        
-            fetchProperties();
-    }, [id]);
+      
   
     const handleSubmit = async (e) => {
       e.preventDefault();
