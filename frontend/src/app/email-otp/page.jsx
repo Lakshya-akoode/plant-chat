@@ -10,11 +10,17 @@ import './EmailOTPPage.css';
 export default function EmailOTPPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
+  const [userId, setUserId] = useState('');
   
-  // Get email from localStorage (passed from signup)
-  const userData = JSON.parse(localStorage.getItem("user") || "{}");
-  const email = userData.email;
-  const userId = userData._id;
+  // Get email from localStorage (passed from signup) - only on client side
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      setEmail(userData.email || '');
+      setUserId(userData._id || '');
+    }
+  }, []);
 
   const handleOTPVerification = async (otpCode) => {
     setLoading(true);
