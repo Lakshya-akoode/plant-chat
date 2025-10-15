@@ -297,7 +297,7 @@ export default function OurProcess() {
                       width={200}
                       height={100}
                       className="vector"
-                      style={{ marginTop: '2rem' }}
+                      style={{ marginTop: '2rem', marginRight: '2rem' }}
                     />
                   </div>
                 </div>
