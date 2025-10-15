@@ -1,4 +1,4 @@
-export async function getLocationTableData(filter) {
+export async function getLocationTableData(filter: { limit?: number; istrending?: boolean; page?: number }) {
   // Fake delay
   await new Promise((resolve) => setTimeout(resolve, 10));
   
