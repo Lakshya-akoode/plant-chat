@@ -38,6 +38,7 @@ const CreateList = () => {
   
       fetchFaq();
       
+    }, [id]);
   
     const handleSubmit = async (e) => {
       e.preventDefault();
