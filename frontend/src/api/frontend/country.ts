@@ -112,7 +112,7 @@ const token =userData.token
   };
 
 
-  export const updateCountryAPI = async (id,country) => {
+  export const updateCountryAPI = async (id: string, country: Record<string, unknown>) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
