@@ -67,7 +67,7 @@ const TableData = () => {
 
       <td style={{padding: '15px'}}>
         <span style={{
-          backgroundColor: item.status ? '#10b981' : '#ef4444',
+          backgroundColor: item.status ? '#5cb85c' : '#ef4444',
           color: 'white',
           padding: '4px 12px',
           borderRadius: '6px',

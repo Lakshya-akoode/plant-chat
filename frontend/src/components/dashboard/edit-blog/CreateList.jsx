@@ -73,6 +73,20 @@ const CreateList = () => {
     const handleBlogcategoryChange = (e) => {
       setSelectedBlogcategory(e.target.value);
     };
+
+    const handleTitleChange = (e) => {
+      setTitle(e.target.value);
+      
+      // Auto-generate slug from title
+      const generatedSlug = e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+        .replace(/\s+/g, '-') // Replace spaces with hyphens
+        .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+        .trim('-'); // Remove leading/trailing hyphens
+      
+      setSlug(generatedSlug);
+    };
   
     const handleSubmit = async (e) => {
       e.preventDefault();
@@ -172,7 +186,7 @@ const CreateList = () => {
         id="BlogTitle"
         name="title"
         value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        onChange={handleTitleChange}
       />
         </div>
       </div>
@@ -187,7 +201,11 @@ const CreateList = () => {
         name="slug"
         value={slug}
         onChange={(e) => setSlug(e.target.value)}
+        placeholder="Auto-generated from title"
+        readOnly
+        style={{ backgroundColor: '#f8f9fa', cursor: 'not-allowed' }}
       />
+      <small className="text-muted">Auto-generated from title</small>
         </div>
       </div>
       {/* End .col */}

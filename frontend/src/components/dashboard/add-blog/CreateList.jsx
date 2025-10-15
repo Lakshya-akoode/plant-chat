@@ -42,6 +42,16 @@ useEffect(() => {
     const handleTitleChange = (e) => {
       setTitle(e.target.value);
       setError("");
+      
+      // Auto-generate slug from title
+      const generatedSlug = e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+        .replace(/\s+/g, '-') // Replace spaces with hyphens
+        .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+        .trim('-'); // Remove leading/trailing hyphens
+      
+      setSlug(generatedSlug);
     };
     const handleSlugChange = (e) => {
       setSlug(e.target.value);
@@ -175,7 +185,16 @@ useEffect(() => {
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input form-group">
           <label htmlFor="blogSlug">Blog Slug (SEO URL)</label>
-          <input type="text" className="form-control" id="blogSlug" value={slug} onChange={handleSlugChange} />
+          <input 
+            type="text" 
+            className="form-control" 
+            id="blogSlug" 
+            value={slug} 
+            onChange={handleSlugChange}
+            placeholder="Auto-generated from title"
+            readOnly
+            style={{ backgroundColor: '#f8f9fa', cursor: 'not-allowed' }}
+          />
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
       </div>
