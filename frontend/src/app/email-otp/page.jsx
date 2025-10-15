@@ -1,23 +1,20 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import EmailOTP from '../../components/email-otp/EmailOTP';
 import SigninHeader from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
 import './EmailOTPPage.css';
 
 export default function EmailOTPPage() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   
-  // Get email from URL parameters (passed from signup)
+  // Get email from localStorage (passed from signup)
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
-      const email = userData.email;
-  // const email = searchParams.get('email') || '';
+  const email = userData.email;
   const userId = userData._id;
-  // const userId = searchParams.get('userId') || '';
 
   const handleOTPVerification = async (otpCode) => {
     setLoading(true);
