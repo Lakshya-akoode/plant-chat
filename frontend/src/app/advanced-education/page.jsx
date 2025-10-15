@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import Header from '@/components/home/Header';
+import GetNewsletter from '../../components/home/GetNewsletter';
 import Footer from '@/components/common/footer/Footer';
 
 export default function AdvancedEducation() {
@@ -76,8 +77,10 @@ export default function AdvancedEducation() {
       </div>
       {/* Page Header End */}
 
+
+
       {/* Education Overview Section */}
-      <section className="education-overview-section sec-pad">
+      {/* <section className="education-overview-section sec-pad">
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
@@ -171,219 +174,88 @@ export default function AdvancedEducation() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Program Tracks Section */}
-      <section className="program-tracks-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
+
+
+
+
+
+
+
+
+      {/* Premium Content Preview Section */}
+      <section className="preview-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
         <div className="container">
           <div className="row">
             <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
+              <h2 style={{
                 fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
+                fontWeight: '700',
+                color: '#1B5E20',
                 marginBottom: '1rem',
                 fontFamily: 'var(--accent-font)'
               }}>
-                Program Tracks
+                Advanced Education Content Preview
               </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
+              <p style={{
+                fontSize: '1.2rem',
+                color: '#666666',
+                marginBottom: '3rem'
               }}>
-                Choose the educational path that aligns with your professional goals
+                Exclusive content available for premium members
               </p>
             </div>
           </div>
           
-          <div className="row">
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="program-card wow fadeInUp" data-wow-delay="0.1s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
+          <div className="row justify-content-center">
+            <div className="col-lg-8 col-md-10">
+              <div className="video-thumbnail wow fadeInUp" data-wow-delay="0.2s" style={{
+                backgroundColor: '#f0f7f0',
+                borderRadius: '12px',
+                padding: '2rem',
+                boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
+                position: 'relative',
+                aspectRatio: '16/9',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-5px)';
+                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0,0,0,0.15)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.08)';
               }}>
-                <div className="program-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
+                <div style={{
+                  width: '60px',
+                  height: '60px',
+                  backgroundColor: '#1B5E20',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
-                }}>
-                  🏥
-                </div>
-                <h4 style={{
+                  color: '#ffffff',
                   fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
+                  cursor: 'pointer'
                 }}>
-                  Healthcare Professional
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Advanced training for doctors, nurses, and healthcare practitioners seeking to integrate plant-based approaches into clinical practice.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Clinical applications</li>
-                  <li>Drug-herb interactions</li>
-                  <li>Evidence-based protocols</li>
-                  <li>Continuing education credits</li>
-                </ul>
-                <div className="program-duration" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  Duration: 6-12 months
+                  ▶
                 </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="program-card wow fadeInUp" data-wow-delay="0.2s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="program-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
+                <div style={{
+                  position: 'absolute',
+                  bottom: '1rem',
+                  right: '1rem',
+                  backgroundColor: '#333333',
+                  color: '#ffffff',
+                  padding: '0.5rem 0.75rem',
+                  borderRadius: '6px',
+                  fontSize: '0.9rem',
+                  fontWeight: '600'
                 }}>
-                  🌿
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Wellness Practitioner
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Comprehensive training for wellness coaches, herbalists, and alternative medicine practitioners.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Plant identification</li>
-                  <li>Preparation methods</li>
-                  <li>Client consultation</li>
-                  <li>Business development</li>
-                </ul>
-                <div className="program-duration" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  Duration: 4-8 months
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-4 col-md-6 mb-4">
-              <div className="program-card wow fadeInUp" data-wow-delay="0.3s" style={{
-                background: '#ffffff',
-                padding: '2.5rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                textAlign: 'center',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="program-icon" style={{
-                  width: '80px',
-                  height: '80px',
-                  background: 'linear-gradient(135deg, #228b22, #32cd32)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 1.5rem',
-                  fontSize: '2rem',
-                  color: '#ffffff'
-                }}>
-                  🎓
-                </div>
-                <h4 style={{
-                  fontSize: '1.5rem',
-                  fontWeight: '600',
-                  color: '#2c5530',
-                  marginBottom: '1rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Research Scholar
-                </h4>
-                <p style={{
-                  color: '#6c757d',
-                  lineHeight: '1.6',
-                  marginBottom: '1.5rem'
-                }}>
-                  Advanced research training for students and professionals interested in plant-based medicine research.
-                </p>
-                <ul style={{
-                  textAlign: 'left',
-                  color: '#6c757d',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Research methodology</li>
-                  <li>Data analysis</li>
-                  <li>Publication skills</li>
-                  <li>Grant writing</li>
-                </ul>
-                <div className="program-duration" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  Duration: 12-18 months
+                  Premium
                 </div>
               </div>
             </div>
@@ -391,261 +263,105 @@ export default function AdvancedEducation() {
         </div>
       </section>
 
-      {/* Course Curriculum Section */}
-      <section className="curriculum-section sec-pad">
+
+
+      {/* Coming Soon Section */}
+      <section className="coming-soon-section sec-pad " style={{ backgroundColor: '#f0f7f0' }}>
         <div className="container">
           <div className="row">
-            <div className="col-lg-12 text-center mb-5">
-              <h2 className="section-title wow fadeInUp" data-wow-delay="0.1s" style={{
-                fontSize: '2.5rem',
-                fontWeight: '600',
-                color: '#2c5530',
-                marginBottom: '1rem',
-                fontFamily: 'var(--accent-font)'
+            <div className="col-lg-8 mx-auto text-center" style={{ marginBottom: '3rem' }}>
+              <div className="coming-soon-content wow fadeInUp" data-wow-delay="0.2s" style={{
+                backgroundColor: '#ffffff',
+                padding: '3rem',
+                borderRadius: '20px',
+                boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
+                border: '2px solid #1B5E20'
               }}>
-                Course Curriculum
-              </h2>
-              <p className="section-subtitle wow fadeInUp" data-wow-delay="0.2s" style={{
-                fontSize: '1.1rem',
-                color: '#6c757d',
-                maxWidth: '600px',
-                margin: '0 auto'
-              }}>
-                Comprehensive modules covering all aspects of plant-based wellness
-              </p>
-            </div>
-          </div>
-          
-          <div className="row">
-            <div className="col-lg-6 mb-4">
-              <div className="curriculum-module wow fadeInLeft" data-wow-delay="0.1s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="module-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1.5rem'
+                <h2 style={{
+                  fontSize: '2.2rem',
+                  fontWeight: '700',
+                  color: '#1B5E20',
+                  marginBottom: '1.5rem',
+                  fontFamily: 'var(--accent-font)'
                 }}>
-                  <h4 style={{
-                    fontSize: '1.4rem',
+                  Coming Soon with V2
+                </h2>
+                <p style={{
+                  fontSize: '1.2rem',
+                  color: '#333333',
+                  lineHeight: '1.7',
+                  marginBottom: '2rem'
+                }}>
+                  Advanced Education will be available with Version 2 of Plant Chat. Our team is building an integrated library of videos and documents that will unlock for premium users once V2 is released.
+                </p>
+              
+                
+                <div style={{
+                  display: 'flex',
+                  gap: '1rem',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap'
+                }}>
+
+                  <Link href="/contact-us" style={{
+                    padding: '1rem 2rem',
+                    backgroundColor: '#1B5E20',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '50px',
+                    fontSize: '1rem',
                     fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                    // display: 'inline-block'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#2E7D32';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = '#1B5E20';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}>
-                    Foundation Module
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Core Principles • 8 weeks
-                  </p>
-                </div>
-                <ul style={{
-                  color: '#6c757d',
-                  lineHeight: '1.8',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Introduction to Plant-Based Medicine</li>
-                  <li>Pharmacognosy and Plant Chemistry</li>
-                  <li>Safety and Contraindications</li>
-                  <li>Quality Control and Standardization</li>
-                  <li>Ethical Sourcing and Sustainability</li>
-                </ul>
-                <div className="module-credits" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  40 Continuing Education Credits
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-6 mb-4">
-              <div className="curriculum-module wow fadeInRight" data-wow-delay="0.2s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="module-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <h4 style={{
-                    fontSize: '1.4rem',
+                    Know More
+                  </Link>
+
+
+                  <Link href="/about" style={{
+                    padding: '1rem 2rem',
+                    backgroundColor: 'transparent',
+                    color: '#1B5E20',
+                    border: '2px solid #1B5E20',
+                    borderRadius: '50px',
+                    fontSize: '1rem',
                     fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                    display: 'inline-block'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#1B5E20';
+                    e.currentTarget.style.color = '#ffffff';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = '#1B5E20';
                   }}>
-                    Clinical Applications
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Advanced Practice • 12 weeks
-                  </p>
-                </div>
-                <ul style={{
-                  color: '#6c757d',
-                  lineHeight: '1.8',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Disease-Specific Protocols</li>
-                  <li>Drug-Herb Interactions</li>
-                  <li>Patient Assessment and Monitoring</li>
-                  <li>Case Study Analysis</li>
-                  <li>Clinical Decision Making</li>
-                </ul>
-                <div className="module-credits" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  60 Continuing Education Credits
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-6 mb-4">
-              <div className="curriculum-module wow fadeInLeft" data-wow-delay="0.3s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="module-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <h4 style={{
-                    fontSize: '1.4rem',
-                    fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
-                  }}>
-                    Research Methods
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Scientific Inquiry • 10 weeks
-                  </p>
-                </div>
-                <ul style={{
-                  color: '#6c757d',
-                  lineHeight: '1.8',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Research Design and Methodology</li>
-                  <li>Data Collection and Analysis</li>
-                  <li>Statistical Methods</li>
-                  <li>Literature Review Techniques</li>
-                  <li>Publication and Presentation</li>
-                </ul>
-                <div className="module-credits" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  50 Continuing Education Credits
-                </div>
-              </div>
-            </div>
-            
-            <div className="col-lg-6 mb-4">
-              <div className="curriculum-module wow fadeInRight" data-wow-delay="0.4s" style={{
-                background: '#ffffff',
-                padding: '2rem',
-                borderRadius: '15px',
-                boxShadow: '0 5px 20px rgba(0,0,0,0.08)',
-                height: '100%',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                border: '1px solid #e9ecef'
-              }}>
-                <div className="module-header" style={{
-                  borderBottom: '2px solid #f1f3f4',
-                  paddingBottom: '1rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <h4 style={{
-                    fontSize: '1.4rem',
-                    fontWeight: '600',
-                    color: '#2c5530',
-                    marginBottom: '0.5rem',
-                    fontFamily: 'var(--accent-font)'
-                  }}>
-                    Capstone Project
-                  </h4>
-                  <p style={{
-                    color: '#228b22',
-                    fontWeight: '500',
-                    marginBottom: '0',
-                    fontSize: '0.95rem'
-                  }}>
-                    Practical Application • 6 weeks
-                  </p>
-                </div>
-                <ul style={{
-                  color: '#6c757d',
-                  lineHeight: '1.8',
-                  fontSize: '0.95rem',
-                  paddingLeft: '1.2rem',
-                  marginBottom: '1.5rem'
-                }}>
-                  <li>Independent Research Project</li>
-                  <li>Mentorship and Guidance</li>
-                  <li>Professional Presentation</li>
-                  <li>Portfolio Development</li>
-                  <li>Certification Assessment</li>
-                </ul>
-                <div className="module-credits" style={{
-                  color: '#228b22',
-                  fontWeight: '600',
-                  fontSize: '0.9rem'
-                }}>
-                  30 Continuing Education Credits
+                    Learn More About V2
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </section> 
+
+      
+
+
 
       {/* Faculty Section */}
-      <section className="faculty-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
+      {/* <section className="faculty-section sec-pad" style={{ backgroundColor: '#f8f9fa' }}>
         <div className="container">
           <div className="row">
             <div className="col-lg-12 text-center mb-5">
@@ -824,68 +540,10 @@ export default function AdvancedEducation() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* CTA Section */}
-      <section className="cta-section sec-pad" style={{
-        background: 'linear-gradient(135deg, #228b22 0%, #32cd32 100%)',
-        color: '#ffffff'
-      }}>
-        <div className="container">
-          <div className="row justify-content-center text-center">
-            <div className="col-lg-8">
-              <div className="cta-content wow fadeInUp" data-wow-delay="0.1s">
-                <h2 style={{
-                  fontSize: '2.5rem',
-                  fontWeight: '700',
-                  marginBottom: '1.5rem',
-                  fontFamily: 'var(--accent-font)'
-                }}>
-                  Start Your Advanced Education Journey
-                </h2>
-                <p style={{
-                  fontSize: '1.2rem',
-                  marginBottom: '2rem',
-                  opacity: '0.9'
-                }}>
-                  Join our community of healthcare professionals and wellness practitioners advancing plant-based medicine
-                </p>
-                <div className="cta-buttons">
-                  <a href="/signup" className="btn btn-light me-3" style={{
-                    background: '#ffffff',
-                    color: '#228b22',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    marginRight: '1rem'
-                  }}>
-                    Apply Now
-                  </a>
-                  <a href="/contact-us" className="btn btn-outline-light" style={{
-                    border: '2px solid #ffffff',
-                    color: '#ffffff',
-                    padding: '15px 35px',
-                    borderRadius: '30px',
-                    textDecoration: 'none',
-                    fontWeight: '600',
-                    fontSize: '1.1rem',
-                    transition: 'all 0.3s ease',
-                    display: 'inline-block',
-                    background: 'transparent'
-                  }}>
-                    Request Information
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      
+      <GetNewsletter/>
       <Footer />
     </main>
   );
