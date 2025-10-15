@@ -47,7 +47,7 @@ export const addBlogcategoryAPI = async (title: string) => {
         }
         const result = await response.json();
         return result.data || [];
-      } catch (error) {
+      } catch {
         return [];
       }
     }

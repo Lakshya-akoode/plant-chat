@@ -57,7 +57,7 @@ const token =userData.token
         }
         const result = await response.json();
         return result.data || [];
-      } catch (error) {
+      } catch {
         return [];
       }
   }

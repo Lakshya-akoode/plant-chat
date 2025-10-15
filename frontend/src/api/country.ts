@@ -1,4 +1,4 @@
-export const addCountryAPI = async (countryData: any) => {
+export const addCountryAPI = async (countryData: FormData) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
@@ -125,7 +125,7 @@ const token =userData.token
   };
 
 
-  export const updateCountryAPI = async (id: string, country: any) => {
+  export const updateCountryAPI = async (id: string, country: Record<string, unknown>) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
