@@ -4,7 +4,7 @@ const Blog = require("../../models/blog");
 const getAllBlogs = async (req, res) => {
   try {
     const blogs = await Blog.find({ status: true })
-      .select("title description image")
+      .select("title description image slug")
       .sort({ createdAt: -1 })
       .limit(3);
     res.status(200).json({
