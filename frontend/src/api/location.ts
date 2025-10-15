@@ -31,7 +31,7 @@ const token =userData.token
   };
   
 
-  export async function getLocationTableData(filter) {
+  export async function getLocationTableData(filter?: { limit?: number; page?: number }) {
     // Fake delay
     await new Promise((resolve) => setTimeout(resolve, 10));
   

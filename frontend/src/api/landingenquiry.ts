@@ -32,7 +32,7 @@ const token =userData.token
 };
 
 
-export async function getLandingEnquiryTableData(filter) {
+export async function getLandingEnquiryTableData(filter?: { limit?: number; page?: number }) {
   // Fake delay
   await new Promise((resolve) => setTimeout(resolve, 10));
   

@@ -32,7 +32,7 @@ const token =userData.token
 };
 
 
-export async function getSubscribeEnquiryTableData(filter) {
+export async function getSubscribeEnquiryTableData(filter?: { limit?: number; page?: number }) {
   try {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
