@@ -1,5 +1,5 @@
 export const addConstructionstatusAPI = async (title: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
   
@@ -48,7 +48,7 @@ const token =userData.token
 
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 console.log(userData.name);
 // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 // // console.log("token")
@@ -80,7 +80,7 @@ const token =userData.token
   
 
   export const getConstructionstatusById = async (id: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
     if (!token) {
       throw new Error("User not authenticated!");
@@ -104,8 +104,8 @@ const token =userData.token
   };
 
 
-  export const updateConstructionstatusAPI = async (id,constructionstatus) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+  export const updateConstructionstatusAPI = async (id: string, constructionstatus: { title: string }) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token
 
   
