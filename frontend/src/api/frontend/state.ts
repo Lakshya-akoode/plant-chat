@@ -124,7 +124,7 @@ const token =userData.token
   };
 
 
-  export const updateStateAPI = async (id,state) => {
+  export const updateStateAPI = async (id: string, state: Record<string, unknown>) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;
