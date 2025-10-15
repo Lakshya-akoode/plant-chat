@@ -14,6 +14,9 @@ var blogSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    source: {
+      type: String,
+    },
     image: {
       type: String,
     },
