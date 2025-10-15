@@ -117,7 +117,7 @@ const token =userData.token
   };
 
 
-  export const updateTestimonialAPI = async (id,testimonial) => {
+  export const updateTestimonialAPI = async (id: string, testimonial: Record<string, unknown>) => { 
     
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
 const token =userData.token

@@ -119,7 +119,7 @@ const token =userData.token
   };
 
 
-  export const updateLocationAPI = async (id,formData) => {
+  export const updateLocationAPI = async (id: string, formData: FormData) => { 
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;

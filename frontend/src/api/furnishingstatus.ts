@@ -112,7 +112,7 @@ const token =userData.token
   };
 
 
-  export const updateFurnishingstatusAPI = async (id,furnishingstatus) => {
+  export const updateFurnishingstatusAPI = async (id: string, furnishingstatus: Record<string, unknown>) => {
     // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
     // const token =process.env.NEXT_PUBLIC_TOKEN;

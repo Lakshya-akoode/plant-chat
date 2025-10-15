@@ -133,7 +133,7 @@ const token =userData.token
 };
 
 
-export const updateSubscribeEnquiryAPI = async (id,subscribeenquiry) => {
+export const updateSubscribeEnquiryAPI = async (id: string, subscribeenquiry: Record<string, unknown>) => { 
   // const token = localStorage.getItem("token"); // 🔹 Retrieve token
 
   // const token =process.env.NEXT_PUBLIC_TOKEN;
