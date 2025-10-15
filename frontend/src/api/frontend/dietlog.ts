@@ -98,7 +98,7 @@ export const addDietlogAPI = async (formData: FormData) => {
   };
 
 
-  export const updateDietlogAPI = async (id: string, basicidentity: any) => {
+  export const updateDietlogAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/diet-log/${id}`, {
       method: "PUT",
       headers: {

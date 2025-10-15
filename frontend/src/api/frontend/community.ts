@@ -113,7 +113,7 @@ export const addCommunityAPI = async (formData: FormData) => {
   };
 
 
-  export const updateCommunityAPI = async (id: string, basicidentity: any) => {
+  export const updateCommunityAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/community/${id}`, {
       method: "PUT",
       headers: {

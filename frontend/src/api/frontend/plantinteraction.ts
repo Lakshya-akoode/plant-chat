@@ -98,7 +98,7 @@ export const addPlantInteractionAPI = async (formData: FormData) => {
   };
 
 
-  export const updatePlantInteractionAPI = async (id: string, basicidentity: any) => {
+  export const updatePlantInteractionAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/plant-interaction/${id}`, {
       method: "PUT",
       headers: {

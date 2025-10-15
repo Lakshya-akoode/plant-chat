@@ -98,7 +98,7 @@ export const addEducationOccupationAPI = async (formData: FormData) => {
   };
 
 
-  export const updateEducationOccupationAPI = async (id: string, educationoccupation: any) => {
+  export const updateEducationOccupationAPI = async (id: string, educationoccupation: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/education-occupation/${id}`, {
       method: "PUT",
       headers: {

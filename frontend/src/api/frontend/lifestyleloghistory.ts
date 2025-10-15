@@ -98,7 +98,7 @@ export const addLifestylelogHistoryAPI = async (formData: FormData) => {
     };
   
   
-    export const updateLifestylelogHistoryAPI = async (id: string, basicidentity: any) => {
+    export const updateLifestylelogHistoryAPI = async (id: string, basicidentity: FormData) => {
       const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/lifestyle-activity-log-history/${id}`, {
         method: "PUT",
         headers: {

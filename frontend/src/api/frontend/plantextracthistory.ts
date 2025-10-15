@@ -98,7 +98,7 @@ export const addPlantExtractlogHistoryAPI = async (formData: FormData) => {
   };
 
 
-  export const updatePlantExtractlogHistoryAPI = async (id: string, basicidentity: any) => {
+  export const updatePlantExtractlogHistoryAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/plant-extract-use-log-history/${id}`, {
       method: "PUT",
       headers: {

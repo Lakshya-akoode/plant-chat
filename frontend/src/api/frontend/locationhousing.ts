@@ -98,7 +98,7 @@ export const addLocationHousingAPI = async (formData: FormData) => {
   };
 
 
-  export const updateLocationHousingAPI = async (id: string, basicidentity: any) => {
+  export const updateLocationHousingAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/location-housing/${id}`, {
       method: "PUT",
       headers: {

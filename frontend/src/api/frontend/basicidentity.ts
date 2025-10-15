@@ -98,7 +98,7 @@ export const addBasicidentityAPI = async (formData: FormData) => {
   };
 
 
-  export const updateBasicidentityAPI = async (id: string, basicidentity: any) => {
+  export const updateBasicidentityAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/basic-identity/${id}`, {
       method: "PUT",
       headers: {

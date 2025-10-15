@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useRouter, useParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function useAuth() {
   const router = useRouter();
@@ -9,5 +9,5 @@ export default function useAuth() {
     if (!token) {
       router.replace('/akoodeadmin'); // redirect to login if no token
     }
-  }, []);
+  }, [router]);
 }
