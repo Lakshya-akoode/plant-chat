@@ -22,7 +22,7 @@ export const addTechnologyAccessAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getTechnologyAccessTableData(filter: any) {
+export async function getTechnologyAccessTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {

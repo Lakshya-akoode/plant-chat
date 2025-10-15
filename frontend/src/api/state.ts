@@ -1,4 +1,4 @@
-export const addStateAPI = async (stateData: any) => {
+export const addStateAPI = async (stateData: FormData) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
   
@@ -109,7 +109,7 @@ export const addStateAPI = async (stateData: any) => {
   };
 
 
-  export const updateStateAPI = async (id: string, state: any) => {
+  export const updateStateAPI = async (id: string, state: Record<string, unknown>) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
     

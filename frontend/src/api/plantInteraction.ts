@@ -22,7 +22,7 @@ export const addPlantInteractionAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getPlantInteractionTableData(filter: any) {
+export async function getPlantInteractionTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {

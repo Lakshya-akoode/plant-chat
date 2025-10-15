@@ -22,7 +22,7 @@ export const addLocationHousingAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getLocationHousingTableData(filter: any) {
+export async function getLocationHousingTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {

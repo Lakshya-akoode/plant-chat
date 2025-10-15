@@ -1,6 +1,6 @@
 // import Head from "next/head";
 
-const Seo = ({ pageTitle, font }) => (
+const Seo = () => (
   <>
     {/* <Head>
       <title>

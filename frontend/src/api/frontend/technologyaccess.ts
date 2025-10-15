@@ -98,7 +98,7 @@ export const addTechnologyAccessAPI = async (formData: FormData) => {
   };
 
 
-  export const updateTechnologyAccessAPI = async (id: string, basicidentity: any) => {
+  export const updateTechnologyAccessAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/technology-access/${id}`, {
       method: "PUT",
       headers: {

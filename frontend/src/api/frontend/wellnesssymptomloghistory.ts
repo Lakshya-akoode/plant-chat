@@ -98,7 +98,7 @@ export const addWellnessSymptomLogHistoryAPI = async (formData: FormData) => {
   };
 
 
-  export const updateWellnessSymptomLogHistoryAPI = async (id: string, basicidentity: any) => {
+  export const updateWellnessSymptomLogHistoryAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/wellness-symptom-log-history/${id}`, {
       method: "PUT",
       headers: {
