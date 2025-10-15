@@ -1,21 +1,25 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import PhoneSignup from '../../components/phone-signup/PhoneSignup';
 import SigninHeader from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
 import './PhoneSignupPage.css';
 
-export default function PhoneSignupPage() {
+function PhoneSignupContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState('');
   
-  // Get email from URL parameters (passed from email OTP verification)
-  // const email = searchParams.get('email') || '';
-  const userData = JSON.parse(localStorage.getItem("user") || "{}");
-    const email =userData.email
+  // Get email from localStorage (passed from email OTP verification)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      setEmail(userData.email || '');
+    }
+  }, []);
 
   const handlePhoneVerification = async (phoneNumber) => {
     setLoading(true);
@@ -42,11 +46,13 @@ export default function PhoneSignupPage() {
   };
 
   useEffect(() => {
-    const userData = localStorage.getItem('user');
+    if (typeof window !== 'undefined') {
+      const userData = localStorage.getItem('user');
       if (!userData) {
         router.push('/signin');
         return;
       }
+    }
   }, [router]);
 
   return (
@@ -92,5 +98,19 @@ export default function PhoneSignupPage() {
       <Footer />
       {/* Footer Main End */}
     </>
+  );
+}
+
+export default function PhoneSignupPage() {
+  return (
+    <Suspense fallback={
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    }>
+      <PhoneSignupContent />
+    </Suspense>
   );
 }
