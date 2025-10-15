@@ -98,7 +98,7 @@ export const addSocialSubstanceAPI = async (formData: FormData) => {
   };
 
 
-  export const updateSocialSubstanceAPI = async (id: string, basicidentity: any) => {
+  export const updateSocialSubstanceAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/social-consumer-substance-use/${id}`, {
       method: "PUT",
       headers: {

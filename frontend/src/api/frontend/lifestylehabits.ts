@@ -98,7 +98,7 @@ export const addLifestyleHabitsAPI = async (formData: FormData) => {
   };
 
 
-  export const updateLifestyleHabitsAPI = async (id: string, basicidentity: any) => {
+  export const updateLifestyleHabitsAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/lifestyle-daily-habits/${id}`, {
       method: "PUT",
       headers: {

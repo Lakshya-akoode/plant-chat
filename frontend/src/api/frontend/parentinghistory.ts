@@ -98,7 +98,7 @@ export const addParentinglogHistoryAPI = async (formData: FormData) => {
   };
 
 
-  export const updateParentinglogHistoryAPI = async (id: string, basicidentity: any) => {
+  export const updateParentinglogHistoryAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/parenting-family-log/${id}`, {
       method: "PUT",
       headers: {

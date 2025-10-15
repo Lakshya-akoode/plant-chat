@@ -22,7 +22,7 @@ export const addEducationOccupationAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getEducationOccupationTableData(filter: any) {
+export async function getEducationOccupationTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {

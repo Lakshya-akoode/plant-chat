@@ -101,7 +101,7 @@ export const addBasicidentityAPI = async (formData: FormData) => {
   };
 
 
-  export const updateBasicidentityAPI = async (id: string, basicidentity: any) => {
+  export const updateBasicidentityAPI = async (id: string, basicidentity: FormData) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData.token;
 

@@ -98,7 +98,7 @@ export const addPlantGrowthlogAPI = async (formData: FormData) => {
   };
 
 
-  export const updatePlantGrowthlogAPI = async (id: string, basicidentity: any) => {
+  export const updatePlantGrowthlogAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/plant-growth-log/${id}`, {
       method: "PUT",
       headers: {

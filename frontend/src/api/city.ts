@@ -1,4 +1,4 @@
-export const addCityAPI = async (cityData: any) => {
+export const addCityAPI = async (cityData: FormData) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
   
@@ -109,7 +109,7 @@ export const addCityAPI = async (cityData: any) => {
   };
 
 
-  export const updateCityAPI = async (id: string, city: any) => {
+  export const updateCityAPI = async (id: string, city: FormData) => {
     const userData = JSON.parse(localStorage.getItem("user") || "{}");
     const token = userData?.token;
   

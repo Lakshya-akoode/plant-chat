@@ -1,26 +1,3 @@
-interface SocialSubstanceFormData {
-  supportSystemStrength: string;
-  religiousAffiliation: string;
-  religiousOther: string;
-  primaryTransportation: string;
-  transportOther: string;
-  accessToNature: string;
-  communityInvolvement: string[];
-  communityOther: string;
-  shopsHealthProducts: string;
-  healthProducts: string[];
-  healthProductOther: string;
-  tobaccoUse: string;
-  caffeineUse: string;
-  alcoholUse: string;
-  recoveringAlcoholic: string;
-  illicitDrugUse: string;
-  pharmaceuticalsUse: string;
-  pharmaceuticalDependence: string;
-  addictionHistory: string;
-  cannabisUse: string;
-}
-
 export const addSocialSubstanceAPI = async (formData: FormData) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
@@ -45,7 +22,7 @@ export const addSocialSubstanceAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export const getSocialSubstanceTableData = async (filter: any) => {
+export const getSocialSubstanceTableData = async (filter: { limit: number; page: number }) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 

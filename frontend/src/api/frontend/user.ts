@@ -232,7 +232,7 @@ export const getUserById = async (id: string) => {
 };
 
 
-export const updateUserAPI = async (id: string, basicidentity: any) => {
+export const updateUserAPI = async (id: string, basicidentity: FormData) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 

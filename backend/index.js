@@ -157,6 +157,7 @@ app.use(
 );
 app.use("/frontend/api/community", communityFrntRoutes);
 
+app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(notFound);
 app.use(errorHandler);
 app.use((req, res, next) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addAgentAPI } from "../../../api/agent.ts";
+import { addUserAPI } from "../../../api/user.ts";
 import { toast } from 'react-toastify';
 const CreateList = () => {
    const [title, setTitle] = useState("");
@@ -28,7 +28,7 @@ const CreateList = () => {
       setError("");
       
       try {
-        const data = await addAgentAPI(title); // 🔹 Call the API function
+        const data = await addUserAPI(title); // 🔹 Call the API function
        
         toast.success(data.message);
   

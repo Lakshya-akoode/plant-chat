@@ -22,7 +22,7 @@ export const addLifestyleHabitsAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getLifestyleHabitsTableData(filter: any) {
+export async function getLifestyleHabitsTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {

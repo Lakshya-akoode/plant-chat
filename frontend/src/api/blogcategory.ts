@@ -1,5 +1,5 @@
 export const addBlogcategoryAPI = async (title: string) => {
-    const userData = JSON.parse(localStorage.getItem("user"));
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
  
   const token =userData.token
   
@@ -27,7 +27,7 @@ export const addBlogcategoryAPI = async (title: string) => {
     
   
     export async function getBlogcategoryTableData() {
-      const userData = JSON.parse(localStorage.getItem("user"));
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
       const token = userData?.token;
       
       if (!token) {
@@ -47,14 +47,14 @@ export const addBlogcategoryAPI = async (title: string) => {
         }
         const result = await response.json();
         return result.data || [];
-      } catch (error) {
+      } catch {
         return [];
       }
     }
   
   
     export const deleteBlogcategoryAPI = async (id: string) => {
-      const userData = JSON.parse(localStorage.getItem("user"));
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
   
   const token =userData.token
       if (!token) {
@@ -79,7 +79,7 @@ export const addBlogcategoryAPI = async (title: string) => {
     };
     
     export const getBlogcategoryById = async (id: string) => {
-      const userData = JSON.parse(localStorage.getItem("user"));
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
   
   const token =userData.token
       if (!token) {
@@ -104,8 +104,8 @@ export const addBlogcategoryAPI = async (title: string) => {
     };
   
   
-    export const updateBlogcategoryAPI = async (id,blogcategory) => {
-      const userData = JSON.parse(localStorage.getItem("user"));
+    export const updateBlogcategoryAPI = async (id: string, blogcategory: { title: string }) => {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token =userData.token
   
     

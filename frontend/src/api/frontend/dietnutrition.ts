@@ -98,7 +98,7 @@ export const addDietNutritionAPI = async (formData: FormData) => {
   };
 
 
-  export const updateDietNutritionAPI = async (id: string, basicidentity: any) => {
+  export const updateDietNutritionAPI = async (id: string, basicidentity: FormData) => {
     const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/diet-nutrition/${id}`, {
       method: "PUT",
       headers: {

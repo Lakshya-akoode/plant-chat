@@ -5,5 +5,5 @@ export const api = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: "http://localhost:3000/api",
     }),
-    endpoints: (builder) => ({}),
+    endpoints: () => ({}),
 });

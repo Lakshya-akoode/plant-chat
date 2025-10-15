@@ -22,7 +22,7 @@ export const addDietNutritionAPI = async (formData: FormData) => {
   return response.json();
 };
 
-export async function getDietNutritionTableData(filter: any) {
+export async function getDietNutritionTableData(filter: { limit: number; page: number }) {
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {
