@@ -325,7 +325,7 @@ export default function AdvancedEducation() {
                   }}>
                     Know More
                   </Link>
-
+{/* 
 
                   <Link href="/about" style={{
                     padding: '1rem 2rem',
@@ -348,7 +348,7 @@ export default function AdvancedEducation() {
                     e.currentTarget.style.color = '#1B5E20';
                   }}>
                     Learn More About V2
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
             </div>

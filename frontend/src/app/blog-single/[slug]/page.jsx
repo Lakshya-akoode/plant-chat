@@ -1,4 +1,4 @@
-import BlogSingle from "@/components/blog/Blog-single";
+import BlogSingle from "@/components/blog/BlogSingle";
 
 export default function BlogSinglePage() {
   return <BlogSingle />;

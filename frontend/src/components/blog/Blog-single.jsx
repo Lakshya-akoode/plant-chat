@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import { getBlogBySlug } from "../../api/frontend/blog";
-import Header from "../home/Header";
+import Header from '@/components/home/Header';
+import Footer from '@/components/common/footer/Footer';
 
 const BlogSingle = () => {
   const params = useParams();
@@ -84,51 +85,53 @@ const BlogSingle = () => {
     <>
       <Header />
       {/* Page Header Start */}
-      <div className="page-header" style={{
-        backgroundImage: 'url(/img/plant-science.webp)',
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
+        backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
-        backgroundColor: '#2d5a27', // Fallback green color
+        padding: '120px 0 80px',
         position: 'relative',
-        minHeight: '400px',
+        minHeight: '60vh',
         display: 'flex',
         alignItems: 'center'
       }}>
-        {/* Dark overlay */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.6)',
-          zIndex: 1
-        }}></div>
-        
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        <div className="container">
           <div className="row align-items-center">
-            <div className="col-lg-8">
+            <div className="col-lg-12">
               {/* Page Header Box Start */}
               <div className="page-header-box">
-                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{ color: 'white', fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
-                  {blog.title || "Blog Post"}
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
+                  fontSize: '2.5rem',
+                  fontWeight: '300',
+                  marginBottom: '1.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  textTransform: 'capitalize'
+                }}>
+                  Understanding N-Acylethanolamines (NAEs) and Their Role in Our Endocannabinoid System, The Master Regulator
                 </h1>
-                <div className="post-single-meta wow fadeInUp">
-                  <ol className="breadcrumb" style={{ backgroundColor: 'transparent', padding: 0 }}>
-                    <li style={{ color: 'white' }}>
-                      <i className="fa-regular fa-user"></i> {blog.source || 'Admin'}
+                {/* <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
                     </li>
-                    <li style={{ color: 'white' }}>
-                      <i className="fa-regular fa-clock"></i> {blog.createdAt ? new Date(blog.createdAt).toLocaleDateString('en-GB') : 'Recent'}
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      our blog
                     </li>
-                    {blog.blogCategory && (
-                      <li style={{ color: 'white' }}>
-                        <i className="fa-regular fa-folder"></i> {blog.blogCategory.title || blog.blogCategory}
-                      </li>
-                    )}
                   </ol>
-                </div>
+                </nav> */}
               </div>
               {/* Page Header Box End */}
             </div>
@@ -159,8 +162,8 @@ const BlogSingle = () => {
                         <Image
                           src={imageUrl}
                           alt={blog.title || "Blog post"}
-                          width={800}
-                          height={400}
+                          width={1200}
+                          height={500}
                           style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
                         />
                       );
@@ -168,7 +171,8 @@ const BlogSingle = () => {
                   ) : (
                     <div style={{ 
                       width: '100%', 
-                      height: '400px', 
+                      height: '500px', 
+                      borderRadius: '15px',
                       backgroundColor: '#f8f9fa', 
                       display: 'flex', 
                       alignItems: 'center', 
@@ -258,6 +262,7 @@ const BlogSingle = () => {
         </div>
       </div>
       {/* Page Single Post End */}
+      <Footer/>
     </>
   );
 };
