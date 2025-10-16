@@ -34,6 +34,7 @@ const stateRoutes = require("./routes/stateRoutes");
 const cityRoutes = require("./routes/cityRoutes");
 const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
 const communityRoutes = require("./routes/communityRoutes");
+const enquiryRoutes = require("./routes/enquiryRoutes");
 
 //frontend routes import
 const userFrntRoutes = require("./routes/frontend/userFrntRoutes");
@@ -63,6 +64,7 @@ const plantExtractUseLogHistoryFrntRoutes = require("./routes/frontend/plantExtr
 const plantGrowthLogHistoryFrntRoutes = require("./routes/frontend/plantGrowthLogHistoryFrntRoutes");
 const wellnessSymptomLogHistoryFrntRoutes = require("./routes/frontend/wellnessSymptomLogHistoryFrntRoutes");
 const communityFrntRoutes = require("./routes/frontend/communityFrntRoutes");
+const enquiryFrntRoutes = require("./routes/frontend/enquiryFrntRoute");
 
 dotenv.config();
 connectDB();
@@ -106,6 +108,7 @@ app.use("/admin/api/state", stateRoutes);
 app.use("/admin/api/city", cityRoutes);
 app.use("/admin/api/dashboard", adminDashboardRoutes);
 app.use("/admin/api/community", communityRoutes);
+app.use("/admin/api/enquiry", enquiryRoutes);
 
 //frontend routes
 app.use("/frontend/api/users", userFrntRoutes);
@@ -156,6 +159,7 @@ app.use(
   wellnessSymptomLogHistoryFrntRoutes
 );
 app.use("/frontend/api/community", communityFrntRoutes);
+app.use("/frontend/api/enquiry", enquiryFrntRoutes);
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(notFound);
