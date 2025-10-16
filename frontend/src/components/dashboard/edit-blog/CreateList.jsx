@@ -34,17 +34,24 @@ const CreateList = () => {
     useEffect(() => {
       if (!id) return;      
       const fetchBlog = async () => {
-        try {
-          const data = await getBlogById(id);
-          // setBlog({ title: data.data.title, status: data.data.status, description: data.data.description });
-          setTitle(data.data.title || "")
-          setSlug(data.data.slug || "")
-          setStatus(data.data.status === true || data.data.status === "true")
-          setDescription(data.data.description || "")
-          setSource(data.data.source || "")
-          setDate(data.data.date || "")
-          setMetatitle(data.data.metatitle || "")
-          setMetaDescription(data.data.metadescription || "")
+         try {
+           const data = await getBlogById(id);
+           // setBlog({ title: data.data.title, status: data.data.status, description: data.data.description });
+           setTitle(data.data.title || "")
+           setSlug(data.data.slug || "")
+           setStatus(data.data.status === true || data.data.status === "true")
+           setDescription(data.data.description || "")
+           setSource(data.data.source || "")
+           // Format the createdAt timestamp for the date field
+           if (data.data.createdAt) {
+             const date = new Date(data.data.createdAt);
+             const formattedDate = date.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+             setDate(formattedDate);
+           } else {
+             setDate("");
+           }
+           setMetatitle(data.data.metatitle || "")
+           setMetaDescription(data.data.metadescription || "")
           
           setSelectedBlogcategory(data.data.blogCategory?._id || data.data.blogCategory || "")
           if(data.data.image) {
@@ -96,9 +103,10 @@ const CreateList = () => {
          formData.append("description", description);
          formData.append("blogCategory", selectedBlogcategory);
          formData.append("status", status);
+         formData.append("source", source);
          formData.append("metatitle", metatitle);
          formData.append("metadescription", metadescription);
-         // Note: source and date fields removed - not in backend model
+         // Note: date field is read-only (shows creation date)
          if (logo) {
            formData.append("image", logo);
          }
@@ -214,13 +222,19 @@ const CreateList = () => {
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
       </div>
-      <div className="col-lg-6 col-xl-6">
-        <div className="my_profile_setting_input form-group">
-          <label htmlFor="blogDate">Blog Date</label>
-          <input type="date" className="form-control" id="blogDate" value={date} onChange={(e) => setDate(e.target.value)} />
-          {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-        </div>
-      </div>
+       <div className="col-lg-6 col-xl-6">
+         <div className="my_profile_setting_input form-group">
+           <label htmlFor="blogDate">Blog Creation Date</label>
+           <input 
+             type="date" 
+             className="form-control" 
+             id="blogDate" 
+             value={date} 
+             readOnly
+             style={{ backgroundColor: '#f8f9fa', cursor: 'not-allowed' }}
+           />
+         </div>
+       </div>
       <div className="col-lg-12">
           <div className="my_profile_setting_textarea form-group">
             <label htmlFor="BlogDescription">Description</label>

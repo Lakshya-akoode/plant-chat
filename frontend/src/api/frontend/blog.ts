@@ -25,7 +25,7 @@ export async function getBlogTableData() {
     
     const data = await response.json();
     console.log("Blog API response:", data);
-    return data.data || []; // Return the data array from the response
+    return data.items || data.data || []; // Return the items array from the response
   } catch (error) {
     console.error("Error fetching blog:", error);
     // Return empty array if API fails - no static fallback data
@@ -52,9 +52,9 @@ export async function getBlogTableData() {
   
     return response.json();
   };
-  export const getBlogBySlug = async (id: string) => {
+  export const getBlogBySlug = async (slug: string) => {
   
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/blog/slug/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/blogs/${slug}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import { getBlogBySlug } from "../../api/frontend/blog";
+import Header from "../home/Header";
 
 const BlogSingle = () => {
   const params = useParams();
@@ -81,24 +82,51 @@ const BlogSingle = () => {
   }
   return (
     <>
+      <Header />
       {/* Page Header Start */}
-      <div className="page-header parallaxie">
-        <div className="container">
+      <div className="page-header" style={{
+        backgroundImage: 'url(/img/plant-science.webp)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#2d5a27', // Fallback green color
+        position: 'relative',
+        minHeight: '400px',
+        display: 'flex',
+        alignItems: 'center'
+      }}>
+        {/* Dark overlay */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.6)',
+          zIndex: 1
+        }}></div>
+        
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="row align-items-center">
-            <div className="col-lg-12">
+            <div className="col-lg-8">
               {/* Page Header Box Start */}
               <div className="page-header-box">
-                <h1 className="text-anime-style-2" data-cursor="-opaque">
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{ color: 'white', fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
                   {blog.title || "Blog Post"}
                 </h1>
                 <div className="post-single-meta wow fadeInUp">
-                  <ol className="breadcrumb">
-                    <li>
-                      <i className="fa-regular fa-user"></i> Admin
+                  <ol className="breadcrumb" style={{ backgroundColor: 'transparent', padding: 0 }}>
+                    <li style={{ color: 'white' }}>
+                      <i className="fa-regular fa-user"></i> {blog.source || 'Admin'}
                     </li>
-                    <li>
-                      <i className="fa-regular fa-clock"></i> {blog.date ? new Date(blog.date).toLocaleDateString('en-GB') : 'Recent'}
+                    <li style={{ color: 'white' }}>
+                      <i className="fa-regular fa-clock"></i> {blog.createdAt ? new Date(blog.createdAt).toLocaleDateString('en-GB') : 'Recent'}
                     </li>
+                    {blog.blogCategory && (
+                      <li style={{ color: 'white' }}>
+                        <i className="fa-regular fa-folder"></i> {blog.blogCategory.title || blog.blogCategory}
+                      </li>
+                    )}
                   </ol>
                 </div>
               </div>
@@ -116,21 +144,39 @@ const BlogSingle = () => {
             <div className="col-lg-12">
               {/* Post Featured Image Start */}
               <div className="post-image">
-                <figure className="image-anime reveal">
-                  {blog.image && blog.image.startsWith('http') ? (
-                    <img 
-                      src={blog.image} 
-                      alt={blog.title || "Blog post"} 
-                      style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
-                    />
+                <figure className="image-anime" style={{ visibility: 'visible' }}>
+                  {blog.image ? (
+                    (() => {
+                      // Construct proper image URL
+                      let imageUrl = blog.image;
+                      if (imageUrl.startsWith('/images/')) {
+                        // Image is stored in backend, prepend backend URL
+                        const frontendApiUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
+                        const baseUrl = frontendApiUrl ? frontendApiUrl.replace('/frontend/', '') : 'http://localhost:5000';
+                        imageUrl = baseUrl + '/public' + imageUrl;
+                      }
+                      return (
+                        <Image
+                          src={imageUrl}
+                          alt={blog.title || "Blog post"}
+                          width={800}
+                          height={400}
+                          style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
+                        />
+                      );
+                    })()
                   ) : (
-                    <Image
-                      src={blog.image || "/img/plant-science.webp"}
-                      alt={blog.title || "Blog post"}
-                      width={800}
-                      height={400}
-                      style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
-                    />
+                    <div style={{ 
+                      width: '100%', 
+                      height: '400px', 
+                      backgroundColor: '#f8f9fa', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      justifyContent: 'center',
+                      color: '#6c757d'
+                    }}>
+                      No image available
+                    </div>
                   )}
                 </figure>
               </div>
@@ -158,44 +204,43 @@ const BlogSingle = () => {
                   <div className="row align-items-center">
                     <div className="col-lg-8">
                       {/* Post Tags Start */}
-                      <div
-                        className="post-tags wow fadeInUp"
-                        data-wow-delay="0.5s"
-                      >
-                        <span className="tag-links">
-                          Tags:
-                          <a href="#">mindfulness</a>
-                          <a href="#">balance</a>
-                          <a href="#">strength</a>
-                        </span>
-                      </div>
+                      {(blog.tags && blog.tags.length > 0) ? (
+                        <div className="post-tags wow fadeInUp" data-wow-delay="0.5s">
+                          <span className="tag-links">
+                            Tags:
+                            {blog.tags.map((tag, index) => (
+                              <a key={index} href={`/blog?tag=${tag}`}>
+                                {tag}
+                              </a>
+                            ))}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="post-tags wow fadeInUp" data-wow-delay="0.5s">
+                          {/* <span className="tag-links">
+                            Tags: <span style={{ color: '#999', fontStyle: 'italic' }}>No tags available</span>
+                          </span> */}
+                        </div>
+                      )}
                       {/* Post Tags End */}
                     </div>
 
                     <div className="col-lg-4">
                       {/* Post Social Links Start */}
-                      <div
-                        className="post-social-sharing wow fadeInUp"
-                        data-wow-delay="0.5s"
-                      >
+                      <div className="post-social-sharing wow fadeInUp" data-wow-delay="0.5s">
                         <ul>
                           <li>
-                            <a href="#">
+                            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-facebook-f"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="#">
+                            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-linkedin-in"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="#">
-                              <i className="fa-brands fa-instagram"></i>
-                            </a>
-                          </li>
-                          <li>
-                            <a href="#">
+                            <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-x-twitter"></i>
                             </a>
                           </li>
