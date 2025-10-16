@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { createEnquiry } from "../../api/frontend/enquiry";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -12,6 +13,8 @@ export default function ContactPage() {
     phone: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
 
   const handleChange = (e) => {
     setFormData({
@@ -20,10 +23,38 @@ export default function ContactPage() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
-    alert("Form submitted!");
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      // Map form data to backend schema
+      const enquiryData = {
+        firstName: formData.fname,
+        lastName: formData.lname,
+        email: formData.email,
+        phoneNumber: formData.phone,
+        message: formData.message,
+      };
+
+      await createEnquiry(enquiryData);
+      
+      setSubmitStatus('success');
+      // Reset form
+      setFormData({
+        fname: "",
+        lname: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error('Error submitting enquiry:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -223,6 +254,35 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-form">
+                  {/* Success/Error Messages */}
+                  {submitStatus === 'success' && (
+                    <div className="alert alert-success mb-4" style={{
+                      backgroundColor: '#d4edda',
+                      border: '1px solid #c3e6cb',
+                      color: '#155724',
+                      padding: '12px 16px',
+                      borderRadius: '8px',
+                      fontSize: '14px'
+                    }}>
+                      <i className="fas fa-check-circle me-2"></i>
+                      Thank you! Your enquiry has been submitted successfully. We'll get back to you soon.
+                    </div>
+                  )}
+
+                  {submitStatus === 'error' && (
+                    <div className="alert alert-danger mb-4" style={{
+                      backgroundColor: '#f8d7da',
+                      border: '1px solid #f5c6cb',
+                      color: '#721c24',
+                      padding: '12px 16px',
+                      borderRadius: '8px',
+                      fontSize: '14px'
+                    }}>
+                      <i className="fas fa-exclamation-circle me-2"></i>
+                      Sorry, there was an error submitting your enquiry. Please try again.
+                    </div>
+                  )}
+
                   <form onSubmit={handleSubmit}>
                     <div className="row">
                       <div className="form-group col-md-6 mb-4">
@@ -234,6 +294,7 @@ export default function ContactPage() {
                           className="form-control"
                           placeholder="First name"
                           required
+                          disabled={isSubmitting}
                         />
                       </div>
 
@@ -246,6 +307,7 @@ export default function ContactPage() {
                           className="form-control"
                           placeholder="Last name"
                           required
+                          disabled={isSubmitting}
                         />
                       </div>
 
@@ -258,6 +320,7 @@ export default function ContactPage() {
                           className="form-control"
                           placeholder="E-mail"
                           required
+                          disabled={isSubmitting}
                         />
                       </div>
 
@@ -270,6 +333,7 @@ export default function ContactPage() {
                           className="form-control"
                           placeholder="Phone"
                           required
+                          disabled={isSubmitting}
                         />
                       </div>
 
@@ -281,12 +345,28 @@ export default function ContactPage() {
                           className="form-control"
                           rows="3"
                           placeholder="Write Message..."
+                          disabled={isSubmitting}
                         />
                       </div>
 
                       <div className="col-md-12">
-                        <button type="submit" className="btn-default">
-                          book An appointment
+                        <button 
+                          type="submit" 
+                          className="btn-default"
+                          disabled={isSubmitting}
+                          style={{
+                            opacity: isSubmitting ? 0.7 : 1,
+                            cursor: isSubmitting ? 'not-allowed' : 'pointer'
+                          }}
+                        >
+                          {isSubmitting ? (
+                            <>
+                              <i className="fas fa-spinner fa-spin me-2"></i>
+                              Submitting...
+                            </>
+                          ) : (
+                            'Book An Appointment'
+                          )}
                         </button>
                       </div>
                     </div>
