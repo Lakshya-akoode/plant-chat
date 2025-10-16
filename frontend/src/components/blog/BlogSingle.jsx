@@ -9,12 +9,13 @@ const BlogSingle = () => {
   return (
     <>
       <Header />
-      
+
+
       {/* Page Header Start */}
       <div className="page-header parallaxie" style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-science.webp")',
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom center',
         backgroundAttachment: 'fixed',
         backgroundRepeat: 'no-repeat',
         padding: '120px 0 80px',
@@ -31,28 +32,32 @@ const BlogSingle = () => {
                 <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
                   color: '#ffffff',
                   textShadow: '0 4px 8px rgba(0,0,0,0.5)',
-                  fontSize: '3.5rem',
-                  fontWeight: '700',
+                  fontSize: '3rem',
+                  fontWeight: '300',
                   marginBottom: '1.5rem',
                   fontFamily: 'var(--accent-font)'
                 }}>
                   Understanding N-Acylethanolamines (NAEs) and Their Role in Our Endocannabinoid System, The Master Regulator
                 </h1>
-                {/* <div className="post-single-meta wow fadeInUp">
+                {/* <nav className="wow fadeInUp">
                   <ol className="breadcrumb" style={{ 
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     padding: '10px 20px',
                     borderRadius: '25px',
-                    backdropFilter: 'blur(10px)'
+                    // backdropFilter: 'blur(10px)'
                   }}>
-                    <li style={{ color: '#ffffff', marginRight: '1rem' }}>
-                      <i className="fa-regular fa-user" style={{ marginRight: '0.5rem' }}></i> Admin
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
                     </li>
-                    <li style={{ color: '#e2e8f0' }}>
-                      <i className="fa-regular fa-clock" style={{ marginRight: '0.5rem' }}></i> 20 Mar 2025
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      our blog
                     </li>
                   </ol>
-                </div> */}
+                </nav> */}
               </div>
               {/* Page Header Box End */}
             </div>
@@ -84,22 +89,22 @@ const BlogSingle = () => {
               </div> */}
               {/* Post Featured Image End */}
 
-              {/* Full Width Image */}
+              {/* Content Aligned Image */}
               <div className="wow fadeInUp" data-wow-delay="0.1s" style={{ 
                 marginBottom: '2rem',
-                marginLeft: '-30px',
-                marginRight: '-30px'
+                display: 'flex',
+                justifyContent: 'center'
               }}>
-                <Image
-                  src="/img/what-we-benefit-image.webp"
+                <img
+                  src="/img/about-us.webp" 
                   alt="Chakra Balancing and Wellness"
-                  width={1400}
-                  height={600}
                   style={{
                     width: '100%',
-                    height: '600px',
+                    maxWidth: '1200px',
+                    height: '500px',
                     objectFit: 'cover',
-                    borderRadius: '0px'
+                    borderRadius: '15px',
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.1)'
                   }}
                 />
               </div>
