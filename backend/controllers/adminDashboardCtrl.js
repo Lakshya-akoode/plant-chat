@@ -8,7 +8,7 @@ const User = require("../models/user");
 const PlantInteraction = require("../models/plantInteraction");
 const BasicIdentity = require("../models/basicIdentity");
 const asyncHandler = require("express-async-handler");
-const Newsletter = require("../models/newsletter");
+const Enquiry = require("../models/enquiry");
 
 const getAdminDashboardData = asyncHandler(async (req, res) => {
   try {
@@ -36,8 +36,8 @@ const getAdminDashboardData = asyncHandler(async (req, res) => {
       .sort({ _id: -1 });
     const totalUserCount = await User.countDocuments({ role: "user" });
 
-    const newsletterData = await Newsletter.find().select("_id email");
-    const totalNewsletterCount = await Newsletter.countDocuments();
+    const enquiryData = await Enquiry.find().select("_id email");
+    const totalEnquiryCount = await Enquiry.countDocuments();
 
     const surveyLogs = [
       ...dietLogs,
@@ -82,9 +82,9 @@ const getAdminDashboardData = asyncHandler(async (req, res) => {
           totalUsers: totalUserCount,
           items: usersData,
         },
-        newsletter: {
-          totalNewsletter: totalNewsletterCount,
-          items: newsletterData,
+        enquiry: {
+          totalEnquiry: totalEnquiryCount,
+          items: enquiryData,
         },
       },
     });
