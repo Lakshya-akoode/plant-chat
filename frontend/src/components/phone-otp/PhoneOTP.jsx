@@ -218,14 +218,14 @@ const PhoneOTP = ({ phone, onVerify, onResend, onBack, loading }) => {
                   onClick={onBack}
                   disabled={loading}
                 >
-                  <i className="arrow_left"></i> Back
+                  <i className="fa-solid fa-arrow-left"></i> Back
                 </button>
                 <button
                   type="submit"
                   className="btn-default next_tab"
                   disabled={loading || otp.join('').length !== 4}
                 >
-                  {loading ? 'Verifying...' : 'Verify Phone'} <i className="arrow_right"></i>
+                  {loading ? 'Verifying...' : 'Verify Phone'} <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>

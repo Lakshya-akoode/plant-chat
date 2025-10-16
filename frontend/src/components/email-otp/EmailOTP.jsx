@@ -221,14 +221,14 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
                   onClick={onBack}
                   disabled={loading}
                 >
-                  <i className="arrow_left"></i> Back to Sign Up
+                  <i className="fa-solid fa-arrow-left"></i> Back to Sign Up
                 </button>
                 <button
                   type="submit"
                   className="btn-default next_tab"
                   disabled={loading || otp.some(digit => digit === '')}
                 >
-                  {loading ? 'Verifying...' : 'Verify Email'} <i className="arrow_right"></i>
+                  {loading ? 'Verifying...' : 'Verify Email'} <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>

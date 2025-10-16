@@ -195,7 +195,7 @@ const PhoneSignup = ({ email, onVerify, onBack, onSkip, loading }) => {
                   onClick={onBack}
                   disabled={loading}
                 >
-                  <i className="arrow_left"></i> Back to Email
+                  <i className="fa-solid fa-arrow-left"></i> Back to Email
                 </button>
                 <button
                   type="button"
@@ -210,7 +210,7 @@ const PhoneSignup = ({ email, onVerify, onBack, onSkip, loading }) => {
                   className="btn-default next_tab"
                   disabled={loading}
                 >
-                  {loading ? 'Sending...' : 'Send Verification Code'} <i className="arrow_right"></i>
+                  {loading ? 'Sending...' : 'Send Verification Code'} <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>

@@ -630,10 +630,10 @@ const SocialSubstanceTab = ({ data, onNext, onPrevious }) => {
             <div className="form-group plant-mg-top-20">
               <div className="plant-forms__button">
                 <button type="button" className="btn-default prev_tab" onClick={onPrevious}>
-                  <i className="arrow_left"></i> Previous
+                  <i className="fa-solid fa-arrow-left"></i> Previous
                 </button>
                 <button type="submit" className="btn-default next_tab">
-                  Next to Technology & Access <i className="arrow_right"></i>
+                  Next to Technology & Access <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>

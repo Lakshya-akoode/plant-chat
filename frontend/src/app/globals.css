@@ -406,10 +406,7 @@ body {
 }
 
 /* Remove ALL bottom spacing from sections */
-section {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
+
 
 .sec-pad {
   margin-bottom: 0 !important;
@@ -465,7 +462,12 @@ body::after, html::after, .main::after {
   display: none !important;
   content: none !important;
 }
-
+.form_questionnaire.form_tab_two{
+  max-width: 100%;
+}
+.form_questionnaire .nav-tabs .nav-item.show .nav-link, .form_questionnaire .nav-tabs .nav-link.active{
+  background-color:transparent;
+}
 /* Force footer to stick to bottom */
 .footer-main {
   position: relative;

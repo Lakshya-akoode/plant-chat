@@ -80,6 +80,10 @@ export default function RootLayout({ children }) {
           src="/js/custom.js"
           strategy="lazyOnload"
         />
+        <Script
+          src="/js/main.js"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
