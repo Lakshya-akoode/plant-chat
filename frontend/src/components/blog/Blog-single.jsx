@@ -1,30 +1,137 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { useParams } from "next/navigation";
+import Image from "next/image";
+import { getBlogBySlug } from "../../api/frontend/blog";
+import Header from '@/components/home/Header';
+import Footer from '@/components/common/footer/Footer';
 
 const BlogSingle = () => {
+  const params = useParams();
+  const slug = params?.slug;
+  const [blog, setBlog] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBlog = async () => {
+      if (!slug) return;
+      
+      try {
+        setLoading(true);
+        
+        // Check if the slug looks like a MongoDB ObjectId (24 hex characters)
+        const isObjectId = /^[0-9a-fA-F]{24}$/.test(slug);
+        
+        if (isObjectId) {
+          // If it's an ObjectId, fetch by ID
+          try {
+            const { getBlogById } = await import("../../api/frontend/blog");
+            const data = await getBlogById(slug);
+            setBlog(data.data);
+          } catch (idError) {
+            console.error("Error fetching blog by ID:", idError);
+            setBlog(null);
+          }
+        } else {
+          // If it's a slug, fetch by slug
+          try {
+            const data = await getBlogBySlug(slug);
+            setBlog(data.data);
+          } catch (slugError) {
+            console.error("Error fetching blog by slug:", slugError);
+            setBlog(null);
+          }
+        }
+      } catch (error) {
+        console.error("Error fetching blog:", error);
+        setBlog(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBlog();
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="container py-5">
+        <div className="row">
+          <div className="col-lg-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">Loading blog post...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!blog) {
+    return (
+      <div className="container py-5">
+        <div className="row">
+          <div className="col-lg-12 text-center">
+            <h1>Blog Post Not Found</h1>
+            <p>The blog post you're looking for doesn't exist.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <>
+      <Header />
       {/* Page Header Start */}
-      <div className="page-header parallaxie">
+      <div className="page-header parallaxie" style={{
+        backgroundImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.3) 100%), url("/img/plant-leaf.webp")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'bottom center',
+        backgroundAttachment: 'fixed',
+        backgroundRepeat: 'no-repeat',
+        padding: '120px 0 80px',
+        position: 'relative',
+        minHeight: '60vh',
+        display: 'flex',
+        alignItems: 'center'
+      }}>
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-12">
               {/* Page Header Box Start */}
               <div className="page-header-box">
-                <h1 className="text-anime-style-2" data-cursor="-opaque">
-                  Chakra Balancing Through...
+                <h1 className="text-anime-style-2" data-cursor="-opaque" style={{
+                  color: '#ffffff',
+                  textShadow: '0 4px 8px rgba(0,0,0,0.5)',
+                  fontSize: '2.5rem',
+                  fontWeight: '300',
+                  marginBottom: '1.5rem',
+                  fontFamily: 'var(--accent-font)',
+                  textTransform: 'capitalize'
+                }}>
+                  Understanding N-Acylethanolamines (NAEs) and Their Role in Our Endocannabinoid System, The Master Regulator
                 </h1>
-                <div className="post-single-meta wow fadeInUp">
-                  <ol className="breadcrumb">
-                    <li>
-                      <i className="fa-regular fa-user"></i> Admin
+                {/* <nav className="wow fadeInUp">
+                  <ol className="breadcrumb" style={{ 
+                    // backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                    padding: '10px 20px',
+                    borderRadius: '25px',
+                    // backdropFilter: 'blur(10px)'
+                  }}>
+                    <li className="breadcrumb-item">
+                      <Link href="./" style={{ color: '#ffffff', textDecoration: 'none' }}>home</Link>
                     </li>
-                    <li>
-                      <i className="fa-regular fa-clock"></i> 20 Mar 2025
+                    <li
+                      className="breadcrumb-item active"
+                      aria-current="page"
+                      style={{ color: '#e2e8f0' }}
+                    >
+                      our blog
                     </li>
                   </ol>
-                </div>
+                </nav> */}
               </div>
               {/* Page Header Box End */}
             </div>
@@ -40,8 +147,41 @@ const BlogSingle = () => {
             <div className="col-lg-12">
               {/* Post Featured Image Start */}
               <div className="post-image">
-                <figure className="image-anime reveal">
-                  <img src="images/post-1.jpg" alt="Chakra Balancing" />
+                <figure className="image-anime" style={{ visibility: 'visible' }}>
+                  {blog.image ? (
+                    (() => {
+                      // Construct proper image URL
+                      let imageUrl = blog.image;
+                      if (imageUrl.startsWith('/images/')) {
+                        // Image is stored in backend, prepend backend URL
+                        const frontendApiUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
+                        const baseUrl = frontendApiUrl ? frontendApiUrl.replace('/frontend/', '') : 'http://localhost:5000';
+                        imageUrl = baseUrl + '/public' + imageUrl;
+                      }
+                      return (
+                        <Image
+                          src={imageUrl}
+                          alt={blog.title || "Blog post"}
+                          width={1200}
+                          height={500}
+                          style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
+                        />
+                      );
+                    })()
+                  ) : (
+                    <div style={{ 
+                      width: '100%', 
+                      height: '500px', 
+                      borderRadius: '15px',
+                      backgroundColor: '#f8f9fa', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      justifyContent: 'center',
+                      color: '#6c757d'
+                    }}>
+                      No image available
+                    </div>
+                  )}
                 </figure>
               </div>
               {/* Post Featured Image End */}
@@ -50,92 +190,16 @@ const BlogSingle = () => {
               <div className="post-content">
                 {/* Post Entry Start */}
                 <div className="post-entry">
-                  <p className="wow fadeInUp">
-                    Chakra balancing is a powerful practice that harmonizes the
-                    body's energy centers, promoting physical, emotional, and
-                    spiritual well-being. Through yoga and meditation, you can
-                    align and activate your chakras, allowing energy to flow
-                    freely and restoring inner balance Each of the seven chakras
-                    governs different aspects of our physical and emotional
-                    health. When chakras are blocked or imbalanced, it can lead
-                    to stress, anxiety, or physical discomfort.
-                  </p>
-
-                  <p className="wow fadeInUp" data-wow-delay="0.2s">
-                    By integrating breathwork, visualization, and specific yoga
-                    poses, chakra balancing enhances mindfulness, fosters
-                    emotional stability, and encourages spiritual growth.
-                    Whether you seek clarity, confidence, or inner peace, this
-                    practice empowers you to reconnect with your true self and
-                    live in harmony with your energy.
-                  </p>
-
-                  <blockquote className="wow fadeInUp" data-wow-delay="0.4s">
-                    <p>
-                      "Harmonize Your Energy Centers for Inner Peace and
-                      Well-Being Through the Transformative Power of Chakra
-                      Balancing with Yoga and Meditation, Unlocking Physical
-                      Vitality, Emotional Stability, and Spiritual Growth for a
-                      More Balanced and Mindful Life."
+                  {blog.description ? (
+                    <div 
+                      className="wow fadeInUp"
+                      dangerouslySetInnerHTML={{ __html: blog.description }}
+                    />
+                  ) : (
+                    <p className="wow fadeInUp">
+                      No content available for this blog post.
                     </p>
-                  </blockquote>
-
-                  <p className="wow fadeInUp" data-wow-delay="0.6s">
-                    The human body has seven major chakras, each governing
-                    different aspects of our physical, emotional, and spiritual
-                    health. When these chakras are out of balance, it can lead
-                    to stress, fatigue, anxiety, or even physical ailments. By
-                    incorporating specific yoga poses (asanas) and meditation
-                    techniques, you can activate, align.The human body has seven
-                    major chakras, each governing different aspects of our
-                    physical, emotional, and spiritual health. When these
-                    chakras are out of balance, it can lead to stress, fatigue,
-                    anxiety, or even physical ailments. By incorporating
-                    specific yoga poses (asanas) and meditation techniques, you
-                    can activate, align.
-                  </p>
-
-                  <h2 className="wow fadeInUp" data-wow-delay="0.8s">
-                    Align your energy with yoga
-                  </h2>
-
-                  <p className="wow fadeInUp" data-wow-delay="1s">
-                    Harness the power of yoga to balance your body's energy
-                    centers, promoting harmony and well-being. Through mindful
-                    movement, breathwork, and meditation, yoga helps release
-                    energy blockages, restoring physical vitality.
-                  </p>
-
-                  <ul className="wow fadeInUp" data-wow-delay="1.2s">
-                    <li>
-                      Balance Your Chakras with Targeted Yoga Poses for Energy
-                      Alignment
-                    </li>
-                    <li>
-                      Deepen Your Mind-Body Connection with Guided Meditation
-                      Practices
-                    </li>
-                    <li>
-                      Unlock Inner Peace by Integrating Meditation with Yoga
-                      Practices
-                    </li>
-                    <li>
-                      Enhance Spiritual Awareness with Energy Healing Yoga
-                      Sequences
-                    </li>
-                    <li>
-                      Discover Holistic Well-Being by Aligning Your Energy with
-                      Yoga
-                    </li>
-                  </ul>
-
-                  <p className="wow fadeInUp" data-wow-delay="1.4s">
-                    Each yoga posture (asana) works to activate specific energy
-                    centers, promoting better circulation, emotional stability,
-                    and spiritual awareness. Deep breathing techniques
-                    (pranayama) enhance the flow of life force energy, reducing
-                    stress.
-                  </p>
+                  )}
                 </div>
                 {/* Post Entry End */}
 
@@ -144,44 +208,43 @@ const BlogSingle = () => {
                   <div className="row align-items-center">
                     <div className="col-lg-8">
                       {/* Post Tags Start */}
-                      <div
-                        className="post-tags wow fadeInUp"
-                        data-wow-delay="0.5s"
-                      >
-                        <span className="tag-links">
-                          Tags:
-                          <a href="#">mindfulness</a>
-                          <a href="#">balance</a>
-                          <a href="#">strength</a>
-                        </span>
-                      </div>
+                      {(blog.tags && blog.tags.length > 0) ? (
+                        <div className="post-tags wow fadeInUp" data-wow-delay="0.5s">
+                          <span className="tag-links">
+                            Tags:
+                            {blog.tags.map((tag, index) => (
+                              <a key={index} href={`/blog?tag=${tag}`}>
+                                {tag}
+                              </a>
+                            ))}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="post-tags wow fadeInUp" data-wow-delay="0.5s">
+                          {/* <span className="tag-links">
+                            Tags: <span style={{ color: '#999', fontStyle: 'italic' }}>No tags available</span>
+                          </span> */}
+                        </div>
+                      )}
                       {/* Post Tags End */}
                     </div>
 
                     <div className="col-lg-4">
                       {/* Post Social Links Start */}
-                      <div
-                        className="post-social-sharing wow fadeInUp"
-                        data-wow-delay="0.5s"
-                      >
+                      <div className="post-social-sharing wow fadeInUp" data-wow-delay="0.5s">
                         <ul>
                           <li>
-                            <a href="#">
+                            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-facebook-f"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="#">
+                            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-linkedin-in"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="#">
-                              <i className="fa-brands fa-instagram"></i>
-                            </a>
-                          </li>
-                          <li>
-                            <a href="#">
+                            <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blog.title)}`} target="_blank" rel="noopener noreferrer">
                               <i className="fa-brands fa-x-twitter"></i>
                             </a>
                           </li>
@@ -199,6 +262,7 @@ const BlogSingle = () => {
         </div>
       </div>
       {/* Page Single Post End */}
+      <Footer/>
     </>
   );
 };

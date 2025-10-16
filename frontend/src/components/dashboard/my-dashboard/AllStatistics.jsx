@@ -1,9 +1,6 @@
 import { useState, useEffect } from 'react';
 import { 
-  getTotalUsers, 
-  getTotalSurveys, 
-  getTotalSurveysCompleted, 
-  getTotalEnquiries, 
+  getDashboardData,
   formatNumber 
 } from '../../../api/statistics';
 
@@ -20,19 +17,16 @@ const AllStatistics = () => {
     const fetchStatistics = async () => {
       try {
         setLoading(true);
-        const [totalUsers, totalSurveys, completedSurveys, enquiries, mostUsedPlant] = await Promise.all([
-          getTotalUsers(),
-          getTotalSurveys(),
-          getTotalSurveysCompleted(),
-          getTotalEnquiries()
-        ]);
-
-        setStatistics({
-          totalUsers,
-          totalSurveys,
-          completedSurveys,
-          enquiries,
-        });
+        const dashboardData = await getDashboardData();
+        
+        if (dashboardData && dashboardData.data) {
+          setStatistics({
+            totalUsers: dashboardData.data.users?.totalUsers || 0,
+            totalSurveys: dashboardData.data.surveys?.totalUsersCompletedAnySurvey || 0,
+            completedSurveys: dashboardData.data.surveys?.totalUsersCompletedAllSurveys || 0,
+            enquiries: dashboardData.data.newsletter?.totalNewsletter || 0,
+          });
+        }
       } catch (error) {
         console.error('Error fetching statistics:', error);
       } finally {

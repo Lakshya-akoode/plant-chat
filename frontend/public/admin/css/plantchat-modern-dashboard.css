@@ -135,17 +135,35 @@
 }
 
 .sidebar-menu .treeview > a:hover {
+  background: #c8f1b2 !important;
+  color: #000000 !important;
+}
+
+.sidebar-menu .treeview.active > a {
+  background: #c8f1b2 !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+  /* border-radius: 12px 12px 0 0  !important; */
+}
+
+/* Dashboard tab specific styling - always green background */
+.sidebar-menu .treeview.dashboard-tab > a {
+  background: #5cb85c !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.sidebar-menu .treeview.dashboard-tab > a:hover {
   background: #5cb85c !important;
   color: #ffffff !important;
 }
 
-.sidebar-menu .treeview.active > a {
+.sidebar-menu .treeview.dashboard-tab.active > a {
   background: #5cb85c !important;
   color: #ffffff !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-  border-bottom: 1px solid #f3f4f6 !important;
-  border-radius: 12px 12px 0 0  !important;
 }
 
 .sidebar-menu .treeview.active > a i:first-child {
@@ -156,10 +174,10 @@
 .sidebar-menu .treeview.active > a,
 .sidebar-menu .treeview > a[aria-current="page"],
 .sidebar-menu .treeview > a.router-link-active {
-  background: #5cb85c !important;
-  color: #ffffff !important;
+  background: #c8f1b2 !important;
+  color: #000000 !important;
   border-bottom: 1px solid #f3f4f6 !important;
-  border-radius: 12px 12px 0 0  !important;
+  /* border-radius: 12px 12px 0 0  !important; */
 }
 
 .sidebar-menu .treeview > a i:first-child {
@@ -193,7 +211,7 @@
 
 .sidebar-menu .treeview.active > a .fa-angle-down {
   transform: rotate(180deg) !important;
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 .sidebar-menu .treeview-menu {
@@ -220,8 +238,8 @@
 }
 
 .sidebar-menu .treeview-menu li a:hover {
-  background: #5cb85c !important;
-  color: #ffffff !important;
+  background: #c8f1b2 !important;
+  color: #000000 !important;
 }
 
 .sidebar-menu .treeview-menu li a.active,
@@ -810,3 +828,54 @@
 .plantchat-primary { color: var(--primary-green) !important; }
 .plantchat-bg-primary { background-color: var(--primary-green) !important; }
 .plantchat-border-primary { border-color: var(--primary-green) !important; }
+
+/* Fix button text visibility */
+.btn2 {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+  border: 1px solid #28a745 !important;
+  padding: 10px 20px !important;
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn2:hover {
+  background-color: #218838 !important;
+  border-color: #1e7e34 !important;
+  color: #ffffff !important;
+}
+
+.btn2:disabled {
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+  color: #ffffff !important;
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+.btn1 {
+  background-color: #6c757d !important;
+  color: #ffffff !important;
+  border: 1px solid #6c757d !important;
+  padding: 10px 20px !important;
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn1:hover {
+  background-color: #5a6268 !important;
+  border-color: #545b62 !important;
+  color: #ffffff !important;
+}
+
+.stylehome1 {
+  display: none !important;
+}

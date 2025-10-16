@@ -1,19 +1,37 @@
- export async function getBlogTableData() {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    
-  
-    try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/blog/list",{next: { revalidate: 60 }}); // Replace with actual API endpoint
-      if (!response.ok) {
-        throw new Error("Failed to fetch blog");
-      }
-      return await response.json();
-    } catch (error) {
-      console.error("Error fetching blog:", error);
-      return []; // Return an empty array in case of an error
+export async function getBlogTableData() {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
+    if (!baseUrl) {
+      console.error("NEXT_PUBLIC_FRONTEND_API_URL is not configured");
+      return [];
     }
+
+    const url = baseUrl + "api/blogs";
+    console.log("Fetching blog data from:", url);
+
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      next: { revalidate: 60 }
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Blog API error response:", errorText);
+      throw new Error(`Failed to fetch blog: ${response.status} ${response.statusText}`);
+    }
+    
+    const data = await response.json();
+    console.log("Blog API response:", data);
+    return data.items || data.data || []; // Return the items array from the response
+  } catch (error) {
+    console.error("Error fetching blog:", error);
+    // Return empty array if API fails - no static fallback data
+    return [];
   }
+}
 
 
   export const getBlogById = async (id: string) => {
@@ -34,9 +52,9 @@
   
     return response.json();
   };
-  export const getBlogBySlug = async (id: string) => {
+  export const getBlogBySlug = async (slug: string) => {
   
-    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/blog/slug/${id}`, {
+    const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+`api/blogs/${slug}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

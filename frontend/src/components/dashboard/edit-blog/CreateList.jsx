@@ -23,8 +23,8 @@ const CreateList = () => {
     const [error, setError] = useState("");  
     const [logo, setLogo] = useState(null);
     const [logoimage, setLogoImage] = useState(null);
-    const [metatitle, setMetatitle] = useState([]);
-  const [metadescription, setMetaDescription] = useState([]);
+    const [metatitle, setMetatitle] = useState("");
+  const [metadescription, setMetaDescription] = useState("");
     const uploadLogo = (e) => {
       setLogoImage("")
       setLogo(e.target.files[0]);
@@ -34,21 +34,28 @@ const CreateList = () => {
     useEffect(() => {
       if (!id) return;      
       const fetchBlog = async () => {
-        try {
-          const data = await getBlogById(id);
-          // setBlog({ title: data.data.title, status: data.data.status, description: data.data.description });
-          setTitle(data.data.title)
-          setSlug(data.data.slug)
-          setStatus(data.data.status)
-          setDescription(data.data.description)
-          setSource(data.data.source)
-          setDate(data.data.date)
-          setMetatitle(data.data.metatitle)
-          setMetaDescription(data.data.metadescription)
+         try {
+           const data = await getBlogById(id);
+           // setBlog({ title: data.data.title, status: data.data.status, description: data.data.description });
+           setTitle(data.data.title || "")
+           setSlug(data.data.slug || "")
+           setStatus(data.data.status === true || data.data.status === "true")
+           setDescription(data.data.description || "")
+           setSource(data.data.source || "")
+           // Format the createdAt timestamp for the date field
+           if (data.data.createdAt) {
+             const date = new Date(data.data.createdAt);
+             const formattedDate = date.toISOString().split('T')[0]; // Format as YYYY-MM-DD
+             setDate(formattedDate);
+           } else {
+             setDate("");
+           }
+           setMetatitle(data.data.metatitle || "")
+           setMetaDescription(data.data.metadescription || "")
           
-          setSelectedBlogcategory(data.data.blogcategory)
-          if(data.data.logoimage) {
-          setLogoImage(process.env.NEXT_PUBLIC_API_URL+data.data.logoimage)
+          setSelectedBlogcategory(data.data.blogCategory?._id || data.data.blogCategory || "")
+          if(data.data.image) {
+          setLogoImage(process.env.NEXT_PUBLIC_API_URL+data.data.image)
           }
         } catch (error) {
           console.error("Error fetching Blog:", error);
@@ -73,23 +80,36 @@ const CreateList = () => {
     const handleBlogcategoryChange = (e) => {
       setSelectedBlogcategory(e.target.value);
     };
+
+    const handleTitleChange = (e) => {
+      setTitle(e.target.value);
+      
+      // Auto-generate slug from title
+      const generatedSlug = e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+        .replace(/\s+/g, '-') // Replace spaces with hyphens
+        .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+        .trim('-'); // Remove leading/trailing hyphens
+      
+      setSlug(generatedSlug);
+    };
   
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      try {
-        const formData = new FormData();
-        formData.append("title", title);
-        formData.append("slug", slug);
-        formData.append("description", description);
-        formData.append("blogcategory", selectedBlogcategory);
-        formData.append("source", source);
-        formData.append("date", date);
-        formData.append("status", status);
+     const handleSubmit = async (e) => {
+       e.preventDefault();
+       try {
+         const formData = new FormData();
+         formData.append("title", title);
+         formData.append("description", description);
+         formData.append("blogCategory", selectedBlogcategory);
+         formData.append("status", status);
+         formData.append("source", source);
          formData.append("metatitle", metatitle);
-        formData.append("metadescription", metadescription);
-        if (logo) {
-          formData.append("logo", logo);
-        }
+         formData.append("metadescription", metadescription);
+         // Note: date field is read-only (shows creation date)
+         if (logo) {
+           formData.append("image", logo);
+         }
        const res = await updateBlogAPI(id, formData);
         // alert("Blog updated successfully!");
         toast.success(res.message);
@@ -172,7 +192,7 @@ const CreateList = () => {
         id="BlogTitle"
         name="title"
         value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        onChange={handleTitleChange}
       />
         </div>
       </div>
@@ -187,7 +207,11 @@ const CreateList = () => {
         name="slug"
         value={slug}
         onChange={(e) => setSlug(e.target.value)}
+        placeholder="Auto-generated from title"
+        readOnly
+        style={{ backgroundColor: '#f8f9fa', cursor: 'not-allowed' }}
       />
+      <small className="text-muted">Auto-generated from title</small>
         </div>
       </div>
       {/* End .col */}
@@ -198,13 +222,19 @@ const CreateList = () => {
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
       </div>
-      <div className="col-lg-6 col-xl-6">
-        <div className="my_profile_setting_input form-group">
-          <label htmlFor="blogDate">Blog Date</label>
-          <input type="date" className="form-control" id="blogDate" value={date} onChange={(e) => setDate(e.target.value)} />
-          {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
-        </div>
-      </div>
+       <div className="col-lg-6 col-xl-6">
+         <div className="my_profile_setting_input form-group">
+           <label htmlFor="blogDate">Blog Creation Date</label>
+           <input 
+             type="date" 
+             className="form-control" 
+             id="blogDate" 
+             value={date} 
+             readOnly
+             style={{ backgroundColor: '#f8f9fa', cursor: 'not-allowed' }}
+           />
+         </div>
+       </div>
       <div className="col-lg-12">
           <div className="my_profile_setting_textarea form-group">
             <label htmlFor="BlogDescription">Description</label>
