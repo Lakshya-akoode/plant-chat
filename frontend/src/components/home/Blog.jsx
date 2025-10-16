@@ -17,7 +17,7 @@ export default function Blog() {
           <div className="col-lg-6">
             {/* Section Title Content Start */}
             <div className="section-btn wow fadeInUp" data-wow-delay="0.2s">
-              <a href="blog.html" className="btn-default">View all news</a>
+              <a href="/blog" className="btn-default">View all news</a>
             </div>
             {/* Section Title Content End */}
           </div>

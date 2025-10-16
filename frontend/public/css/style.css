@@ -4305,3 +4305,7 @@ p.condition_text.col-lg-12.forgot-text {
     width: 80px;
   }
 }
+
+.text-primary {
+  color : rgb(77 175 78) !important;
+}
