@@ -37,4 +37,31 @@ const getAllEnquiry = async (req, res) => {
     });
   }
 };
-module.exports = { getAllEnquiry };
+
+// delete enquiry
+const deleteEnquiry = async (req, res) => {
+  try {
+    const enquiry = await Enquiry.findByIdAndDelete(req.params.id);
+    if (!enquiry) {
+      return res.status(404).json({
+        status: "success",
+        message: "enquiry not found",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+    res.status(200).json({
+      status: "success",
+      message: "enquiry deleted successfully",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (e) {
+    res.status(500).json({
+      status: "error",
+      message: e.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+module.exports = { getAllEnquiry, deleteEnquiry };
