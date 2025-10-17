@@ -383,7 +383,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
           <div className="container-fluid">
 
             {/* Logo */}
-            <a className="navbar-brand" href="#">
+            <a className="navbar-brand" href="/">
               <img
                 src="/img/plant-chat-logo-transparent.svg"
                 alt="Logo"
@@ -394,16 +394,27 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
             {/* Main Menu */}
             <div className={`navbar-collapse main-menu ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
                 <ul className="navbar-nav mr-auto" id="menu">
-                <li className="nav-item"><a className="nav-link" href="/">Home</a></li> 
-                  <li className="nav-item"><a className="nav-link" href="/how-to-use">How to Use</a></li>       
-                  <li className="nav-item"><a className="nav-link" href="/about">About</a></li>
-                  
-                  <li className="nav-item"><a className="nav-link" href="/research-mission">Research Mission</a></li>
-                  <li className="nav-item"><a className="nav-link" href="/blog">PC News Blog</a></li>
-                  <li className="nav-item"><a className="nav-link" href="/advanced-education">Advanced Education</a></li>
-                 
-                  <li className="nav-item"><a className="nav-link" href="/contact-us">Contact</a></li>         
-                
+                  <li className="nav-item">
+                    <a className="nav-link" href="/">Home</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/how-to-use">How to Use</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/about">About</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/research-mission">Research Mission</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/blog">PC News Blog</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/advanced-education">Advanced Education</a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href="/contact-us">Contact</a>
+                  </li>
                 </ul>
               
               {/* User/Profile Section */}
@@ -508,7 +519,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
         </div>
       </div>
               ) : (
-                  <a href="signup" className="btn-default">Sign In / Create Account</a>
+                  <a href="/signup" className="btn-default">Sign In / Create Account</a>
                 )}
                 </div>
             </div>

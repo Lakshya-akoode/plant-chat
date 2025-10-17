@@ -8,57 +8,69 @@ import { getBlogTableData } from "../../api/frontend/blog";
 export default function BlogPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
 
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-        const blogData = await getBlogTableData();
-        
-        // Process blog data to add backend URL to image paths and generate slugs
-        const processedBlogs = blogData.map(blog => {
-          // Generate slug if it doesn't exist
-          let slug = blog.slug;
-          if (!slug && blog.title) {
-            slug = blog.title
-              .toLowerCase()
-              .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
-              .replace(/\s+/g, '-') // Replace spaces with hyphens
-              .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
-              .trim('-'); // Remove leading/trailing hyphens
-          }
+  const fetchBlogs = async (page = 1) => {
+    try {
+      setLoading(true);
+      const blogData = await getBlogTableData(page, 3); // 3 blogs per page
+      
+      // Process blog data to add backend URL to image paths and generate slugs
+      const processedBlogs = blogData.items.map(blog => {
+        // Generate slug if it doesn't exist
+        let slug = blog.slug;
+        if (!slug && blog.title) {
+          slug = blog.title
+            .toLowerCase()
+            .replace(/[^a-z0-9\s-]/g, '') // Remove special characters except spaces and hyphens
+            .replace(/\s+/g, '-') // Replace spaces with hyphens
+            .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+            .trim('-'); // Remove leading/trailing hyphens
+        }
 
-          if (blog.image && blog.image.startsWith('/images/')) {
-            // Image is stored in backend, prepend backend URL and add /public/
-            const adminApiUrl = process.env.NEXT_PUBLIC_ADMIN_API_URL;
-            
-            // Extract base URL by removing /admin/ from the end
-            const backendUrl = adminApiUrl ? adminApiUrl.replace('/admin/', '') : 'http://localhost:5000';
-            const fullImageUrl = backendUrl + '/public' + blog.image;
-            
-            return {
-              ...blog,
-              image: fullImageUrl,
-              slug: slug
-            };
-          }
+        if (blog.image && blog.image.startsWith('/images/')) {
+          // Image is stored in backend, prepend backend URL and add /public/
+          const adminApiUrl = process.env.NEXT_PUBLIC_ADMIN_API_URL;
+          
+          // Extract base URL by removing /admin/ from the end
+          const backendUrl = adminApiUrl ? adminApiUrl.replace('/admin/', '') : 'http://localhost:5000';
+          const fullImageUrl = backendUrl + '/public' + blog.image;
+          
           return {
             ...blog,
+            image: fullImageUrl,
             slug: slug
           };
-        });
-        
-        setBlogs(processedBlogs);
-      } catch (error) {
-        console.error("Error fetching blogs:", error);
-        setBlogs([]);
-      } finally {
-        setLoading(false);
-      }
-    };
+        }
+        return {
+          ...blog,
+          slug: slug
+        };
+      });
+      
+      setBlogs(processedBlogs);
+      setCurrentPage(blogData.currentPage || page);
+      setTotalPages(blogData.totalPages || 1);
+      setTotalCount(blogData.totalCount || 0);
+    } catch (error) {
+      console.error("Error fetching blogs:", error);
+      setBlogs([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    fetchBlogs();
+  useEffect(() => {
+    fetchBlogs(1);
   }, []);
+
+  const handlePageChange = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      fetchBlogs(page);
+    }
+  };
   return (
     <>
       {/* Page Header Start */}
@@ -175,34 +187,71 @@ export default function BlogPage() {
             )}
 
             {/* Pagination */}
-            <div className="col-lg-12">
-              <div
-                className="page-pagination wow fadeInUp"
-                data-wow-delay="1.2s"
-              >
-                <ul className="pagination">
-                  <li>
-                    <Link href="#">
-                      <i className="fa-solid fa-arrow-left-long"></i>
-                    </Link>
-                  </li>
-                  <li className="active">
-                    <Link href="#">1</Link>
-                  </li>
-                  <li>
-                    <Link href="#">2</Link>
-                  </li>
-                  <li>
-                    <Link href="#">3</Link>
-                  </li>
-                  <li>
-                    <Link href="#">
-                      <i className="fa-solid fa-arrow-right-long"></i>
-                    </Link>
-                  </li>
-                </ul>
+            {totalPages > 1 && (
+              <div className="col-lg-12">
+                <div
+                  className="page-pagination wow fadeInUp"
+                  data-wow-delay="1.2s"
+                >
+                  <ul className="pagination">
+                    <li className={currentPage === 1 ? 'disabled' : ''}>
+                      <button 
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        disabled={currentPage === 1}
+                        style={{ 
+                          background: 'none', 
+                          border: 'none', 
+                          cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+                          opacity: currentPage === 1 ? 0.5 : 1
+                        }}
+                      >
+                        <i className="fa-solid fa-arrow-left-long"></i>
+                      </button>
+                    </li>
+                    
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                      <li key={page} className={currentPage === page ? 'active' : ''}>
+                        <button 
+                          onClick={() => handlePageChange(page)}
+                          style={{ 
+                            background: 'none', 
+                            border: 'none', 
+                            cursor: 'pointer',
+                            padding: '8px 12px',
+                            borderRadius: '50%',
+                            width: '40px',
+                            height: '40px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            backgroundColor: currentPage === page ? '#4daf4e' : 'transparent',
+                            color: currentPage === page ? 'white' : '#4daf4e',
+                            border: currentPage === page ? 'none' : '1px solid #4daf4e'
+                          }}
+                        >
+                          {page}
+                        </button>
+                      </li>
+                    ))}
+                    
+                    <li className={currentPage === totalPages ? 'disabled' : ''}>
+                      <button 
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                        style={{ 
+                          background: 'none', 
+                          border: 'none', 
+                          cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
+                          opacity: currentPage === totalPages ? 0.5 : 1
+                        }}
+                      >
+                        <i className="fa-solid fa-arrow-right-long"></i>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

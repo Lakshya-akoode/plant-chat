@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createEnquiry } from "../../api/frontend/enquiry";
 
 export default function ContactPage() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     fname: "",
     lname: "",
@@ -40,15 +42,8 @@ export default function ContactPage() {
 
       await createEnquiry(enquiryData);
       
-      setSubmitStatus('success');
-      // Reset form
-      setFormData({
-        fname: "",
-        lname: "",
-        email: "",
-        phone: "",
-        message: "",
-      });
+      // Redirect to thankyou page after successful submission
+      router.push('/thankyou');
     } catch (error) {
       console.error('Error submitting enquiry:', error);
       setSubmitStatus('error');
@@ -254,21 +249,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-form">
-                  {/* Success/Error Messages */}
-                  {submitStatus === 'success' && (
-                    <div className="alert alert-success mb-4" style={{
-                      backgroundColor: '#d4edda',
-                      border: '1px solid #c3e6cb',
-                      color: '#155724',
-                      padding: '12px 16px',
-                      borderRadius: '8px',
-                      fontSize: '14px'
-                    }}>
-                      <i className="fas fa-check-circle me-2"></i>
-                      Thank you! Your enquiry has been submitted successfully. We'll get back to you soon.
-                    </div>
-                  )}
-
+                  {/* Error Message */}
                   {submitStatus === 'error' && (
                     <div className="alert alert-danger mb-4" style={{
                       backgroundColor: '#f8d7da',

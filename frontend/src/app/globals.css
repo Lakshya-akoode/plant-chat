@@ -406,7 +406,10 @@ body {
 }
 
 /* Remove ALL bottom spacing from sections */
-
+/* section {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+} */
 
 .sec-pad {
   margin-bottom: 0 !important;

@@ -21,7 +21,7 @@ const TableData = ({enquiryList,setEnquiryList}) => {
           setEnquiryList((prevEnquiryList) => prevEnquiryList.filter((enquiry) => enquiry._id !== id));
           //setTitle(""); // ✅ Reset input after success
         } catch (error) {
-          alert("Failed to delete city.");
+          alert("Failed to delete enquiry.");
           //setError(error.message); // ❌ Show error if request fails
         }
       };
@@ -29,8 +29,6 @@ const TableData = ({enquiryList,setEnquiryList}) => {
     "Name",
     "Email",
     "Phone",
-    "Service",
-    "Budget",
     "Message",
     "Date",
     "Action",
@@ -38,20 +36,14 @@ const TableData = ({enquiryList,setEnquiryList}) => {
   let tbodyContent = enquiryList?.map((item) => (
     <tr key={item._id}>
       <td scope="row">
-              <h4>{item.name}</h4>
+      <h4>{item.firstName} {item.lastName}</h4>
       </td>
       {/* End td */}
+      
       <td>{item.email}</td>
-      <td>{item.phone}</td>
-       <td>{item.serviceid?.title}</td>
-        <td>{item.budget}</td>
+      <td>{item.phoneNumber}</td>
         <td>{item.message}</td>
         <td> {new Date(item.createdAt).toLocaleDateString('en-US', {
-          month: 'short',
-          day: '2-digit',
-          year: 'numeric',
-        })}</td>
-        <td>{new Date(item.createdAt).toLocaleDateString('en-US', {
           month: 'short',
           day: '2-digit',
           year: 'numeric',

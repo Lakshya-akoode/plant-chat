@@ -24,7 +24,7 @@ const AllStatistics = () => {
             totalUsers: dashboardData.data.users?.totalUsers || 0,
             totalSurveys: dashboardData.data.surveys?.totalUsersCompletedAnySurvey || 0,
             completedSurveys: dashboardData.data.surveys?.totalUsersCompletedAllSurveys || 0,
-            enquiries: dashboardData.data.newsletter?.totalNewsletter || 0,
+            enquiries: dashboardData.data.enquiry?.totalEnquiry || 0,
           });
         }
       } catch (error) {

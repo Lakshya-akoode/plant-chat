@@ -16,7 +16,7 @@ export default function WhatWeDo() {
                   <p className="wow fadeInUp" data-wow-delay="0.2s">At Plant Chat®, our mission is simple: empower people to understand and optimize their wellness through science-backed, plant-based guidance. Our team blends technology, research, and care to bring this vision to life.</p>
                 </div>
                 <div className="about-content-btn wow fadeInUp" data-wow-delay="0.8s">
-                  <a href="about.html" className="btn-default">Meet the Team</a>
+                  <a href="/about" className="btn-default">Meet the Team</a>
                 </div>
                 {/* What We Item End */}
               </div>
