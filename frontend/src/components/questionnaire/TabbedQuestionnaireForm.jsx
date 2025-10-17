@@ -525,13 +525,22 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
     }
   };
 
+  useEffect(() => {
+    const activeIndex = tabs.findIndex(tab => tab.id === activeTab);
+    const newCompleted = new Set();
+    for (let i = 0; i < activeIndex; i++) {
+      newCompleted.add(tabs[i].id);
+    }
+    setCompletedTabs(newCompleted);
+  }, [activeTab]);
+
   return (
     <div className="form_questionnaire form_tab_two">
       {/* Tab Navigation */}
       <ul className="nav nav-tabs form_tab" id="myTab" role="tablist">
         {tabs.map((tab) => (
           <li key={tab.id} className="nav-item">
-            <button
+            {/* <button
               className={`nav-link ${activeTab === tab.id ? 'active show' : ''}`}
               id={`${tab.id}-tab`}
               type="button"
@@ -539,7 +548,17 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
               role="tab"
               aria-controls={tab.id}
               aria-selected={activeTab === tab.id}
-            >
+            > */}
+            <button
+            className={`nav-link ${activeTab === tab.id ? 'active show' : ''} ${completedTabs.has(tab.id) ? 'complete' : ''}`}
+            id={`${tab.id}-tab`}
+            type="button"
+            onClick={() => handleTabClick(tab.id)}
+            role="tab"
+            aria-controls={tab.id}
+            aria-selected={activeTab === tab.id}
+          >
+
               <span>{tab.number}</span>
               {tab.title}
             </button>
@@ -554,5 +573,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
     </div>
   );
 };
+
+
 
 export default TabbedQuestionnaireForm;

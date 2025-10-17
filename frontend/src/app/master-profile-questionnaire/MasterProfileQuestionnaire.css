@@ -342,7 +342,7 @@
 
 .btn-default.prev_tab:hover:not(:disabled) {
   background: #d4d4d4;
-  color: var(--primary-color);
+  color: var(--white-color);
 }
 
 /* Arrow Icons */

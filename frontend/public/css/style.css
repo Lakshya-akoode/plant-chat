@@ -1976,6 +1976,12 @@ button:focus {
   vertical-align: middle;
   transition: all 0.2s linear;
 }
+.next_tab i {
+  font-size: 20px;
+  margin-right: 5px;
+  vertical-align: middle;
+  transition: all 0.2s linear;
+}
 
 .prev_tab:hover {
   color: var(--accent-color);
@@ -1985,6 +1991,9 @@ button:focus {
   margin-right: 8px;
 }
 
+.next_tab:hover i {
+  margin-right: 8px;
+}
 /*========= plant_contact_box css ========*/
 .plant_box_register_three .divider_border {
   margin-bottom: 20px;
@@ -2185,7 +2194,7 @@ p.condition_text.col-lg-12.forgot-text {
 }
 .master_profile_questionnaire .btn-default i {
     position: relative;
-    top: 3px;
+    top: 0px;
     font-size: 20px;
     transition: 0.2s linear;
     left: 0px;
