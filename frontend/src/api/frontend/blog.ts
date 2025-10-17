@@ -1,12 +1,12 @@
-export async function getBlogTableData() {
+export async function getBlogTableData(page = 1, limit = 3) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
     if (!baseUrl) {
       console.error("NEXT_PUBLIC_FRONTEND_API_URL is not configured");
-      return [];
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
     }
 
-    const url = baseUrl + "api/blogs";
+    const url = `${baseUrl}api/blogs?page=${page}&limit=${limit}`;
     console.log("Fetching blog data from:", url);
 
     const response = await fetch(url, {
@@ -25,11 +25,11 @@ export async function getBlogTableData() {
     
     const data = await response.json();
     console.log("Blog API response:", data);
-    return data.items || data.data || []; // Return the items array from the response
+    return data; // Return the full response with pagination info
   } catch (error) {
     console.error("Error fetching blog:", error);
-    // Return empty array if API fails - no static fallback data
-    return [];
+    // Return empty object with pagination info if API fails
+    return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
   }
 }
 

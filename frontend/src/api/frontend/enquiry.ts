@@ -10,7 +10,8 @@ const createEnquiry = async (enquiryData: {
   try {
     const token = localStorage.getItem('token');
     
-    const response = await fetch(`${process.env.NEXT_PUBLIC_FRONTEND_API_URL}/api/enquiry`, {
+    const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL?.replace(/\/$/, '') || 'http://localhost:5000';
+    const response = await fetch(`${baseUrl}/api/enquiry`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

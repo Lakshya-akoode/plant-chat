@@ -16,7 +16,7 @@ export default function CTA() {
           <div className="col-lg-3">
             {/* Section Button Start */}
             <div className="section-btn wow fadeInUp">
-              <a href="contact.html" className="btn-default btn-highlighted">read more</a>
+              <a href="/contact-us" className="btn-default btn-highlighted">read more</a>
             </div>
             {/* Section Button End */}
           </div>
