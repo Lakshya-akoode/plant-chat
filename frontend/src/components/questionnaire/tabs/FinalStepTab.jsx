@@ -113,7 +113,7 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
                 onClick={onPrevious}
                 disabled={loading}
               >
-                <i className="arrow_left"></i> Previous
+                <i className="fa-solid fa-arrow-left"></i> Previous
               </button>
               <button 
                 type="button" 
@@ -121,7 +121,7 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
                 onClick={handleComplete}
                 disabled={loading}
               >
-                {loading ? 'Completing...' : 'Complete Questionnaire'} <i className="arrow_right"></i>
+                {loading ? 'Completing...' : 'Complete Questionnaire'} <i className="fa-solid fa-arrow-right"></i>
               </button>
             </div>
           </div>

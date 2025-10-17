@@ -526,7 +526,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
   };
 
   return (
-    <div className="form_tab_two">
+    <div className="form_questionnaire form_tab_two">
       {/* Tab Navigation */}
       <ul className="nav nav-tabs form_tab" id="myTab" role="tablist">
         {tabs.map((tab) => (

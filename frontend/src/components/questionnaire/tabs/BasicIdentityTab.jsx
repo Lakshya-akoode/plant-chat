@@ -438,7 +438,7 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
             <div className="form-group plant-mg-top-20">
               <div className="plant-forms__button">
                 <button type="submit" className="btn-default next_tab">
-                  Next to Location & Housing <i className="arrow_right"></i>
+                  Next to Location & Housing <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>
