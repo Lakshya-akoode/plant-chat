@@ -12,7 +12,8 @@ import { addPlantInteractionAPI, getPlantInteractionById } from "../../../api/pl
 import { addTechnologyAccessAPI, getTechnologyAccessById } from "../../../api/technologyAccess";
 import { addSocialSubstanceAPI, getSocialSubstanceById } from "../../../api/socialSubstance";
 import SocialSubstanceTab from "./SocialSubstanceTab";
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const TabbedUserForm = () => {
   const params = useParams();
@@ -137,7 +138,13 @@ const TabbedUserForm = () => {
   const [technologyAccess, setTechnologyAccess] = useState({
     mostUsedDevice: "",
     internetAccessType: "",
-    TechComfortLevel: ""
+    TechComfortLevel: "",
+    internetAccess: "",
+    deviceOwnership: "",
+    socialMediaUsage: "",
+    appUsage: "",
+    digitalLiteracy: "",
+    technologyComfort: ""
   });
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -276,6 +283,12 @@ const TabbedUserForm = () => {
         
         if (data.data) {
           setDietNutrition({
+            dietStyle: data.data.dietStyle || "",
+            dietStyleOther: data.data.dietStyleOther || "",
+            primaryProteinSources: data.data.primaryProteinSources || "",
+            proteinOther: data.data.proteinOther || "",
+            cookingHabits: data.data.cookingHabits || "",
+            cookingOther: data.data.cookingOther || "",
             dietaryRestrictions: data.data.dietaryRestrictions || [],
             dietaryRestrictionsOther: data.data.dietaryRestrictionsOther || "",
             mealFrequency: data.data.mealFrequency || "",
@@ -283,6 +296,8 @@ const TabbedUserForm = () => {
             primaryCookingMethod: data.data.primaryCookingMethod || "",
             primaryCookingMethodOther: data.data.primaryCookingMethodOther || "",
             supplementUse: data.data.supplementUse || "",
+            supplementTypes: data.data.supplementTypes || [],
+            supplementOther: data.data.supplementOther || "",
             supplementDetails: data.data.supplementDetails || "",
             waterIntake: data.data.waterIntake || "",
             caffeineIntake: data.data.caffeineIntake || "",
@@ -290,6 +305,8 @@ const TabbedUserForm = () => {
             alcoholFrequency: data.data.alcoholFrequency || "",
             alcoholQuantity: data.data.alcoholQuantity || "",
             eatingOutFrequency: data.data.eatingOutFrequency || "",
+            favoriteFoodCategories: data.data.favoriteFoodCategories || [],
+            favoriteFoodOther: data.data.favoriteFoodOther || "",
             foodPreferences: data.data.foodPreferences || [],
             foodPreferencesOther: data.data.foodPreferencesOther || "",
             nutritionKnowledge: data.data.nutritionKnowledge || "",
@@ -384,6 +401,9 @@ const TabbedUserForm = () => {
         
         if (data.data) {
           setTechnologyAccess({
+            mostUsedDevice: data.data.mostUsedDevice || "",
+            internetAccessType: data.data.internetAccessType || "",
+            TechComfortLevel: data.data.TechComfortLevel || "",
             internetAccess: data.data.internetAccess || "",
             deviceOwnership: data.data.deviceOwnership || "",
             socialMediaUsage: data.data.socialMediaUsage || "",
@@ -754,6 +774,8 @@ const TabbedUserForm = () => {
 
   const handleTechnologyAccessContinue = async () => {
     try {
+      console.log("Submitting technology access data:", technologyAccess);
+      
       // Send technologyAccess data
       const formData = new FormData();
       formData.append('userId', id);
@@ -761,18 +783,29 @@ const TabbedUserForm = () => {
       formData.append('internetAccessType', technologyAccess.internetAccessType);
       formData.append('TechComfortLevel', technologyAccess.TechComfortLevel);
 
+      console.log("Form data being sent:", {
+        userId: id,
+        mostUsedDevice: technologyAccess.mostUsedDevice,
+        internetAccessType: technologyAccess.internetAccessType,
+        TechComfortLevel: technologyAccess.TechComfortLevel
+      });
+
       const data = await addTechnologyAccessAPI(formData);
       
+      console.log("API response:", data);
       toast.success(data.message);
-      // Continue to next tab (this is the last tab, so show completion message)
-      if(data.status=="success"){
+      
+      // Redirect to user listing page after successful submission
+      if(data.status === "success"){
         setTimeout(() => {
           toast.success("All form data has been saved successfully!");
+          // Redirect to user listing page
+          router.push('/cmsadminlogin/my-user');
         }, 1500); 
       }
     } catch (error) {
+      console.error("Error submitting technology access:", error);
       toast.error(error.message);
-      console.error(error);
     }
   };
 
@@ -1076,7 +1109,7 @@ const TabbedUserForm = () => {
                   data-live-search="true"
                   data-width="100%"
                   name="ethnicity"
-                  value={basicIdentity.ethnicity[0] || ""}
+                  value={basicIdentity.ethnicity?.[0] || ""}
                   onChange={(e) => {
                     const value = e.target.value;
                     setBasicIdentity(prev => ({
@@ -1097,7 +1130,7 @@ const TabbedUserForm = () => {
                 </select>
               </div>
             </div>
-            {basicIdentity.ethnicity[0] === "Other" && (
+            {basicIdentity.ethnicity?.[0] === "Other" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label htmlFor="ethinicityOther">Please specify ethnicity</label>
@@ -1514,7 +1547,7 @@ const TabbedUserForm = () => {
                   className="form-control"
                   id="industry"
                   name="industry"
-                  value={educationOccupation.industry[0] || ""}
+                  value={educationOccupation.industry?.[0] || ""}
                   onChange={(e) => {
                     const value = e.target.value;
                     setEducationOccupation(prev => ({
@@ -2042,7 +2075,7 @@ const TabbedUserForm = () => {
                   className="form-control"
                   id="favoriteFoodCategories"
                   name="favoriteFoodCategories"
-                  value={dietNutrition.favoriteFoodCategories[0] || ""}
+                  value={dietNutrition.favoriteFoodCategories?.[0] || ""}
                   onChange={(e) => {
                     const value = e.target.value;
                     setDietNutrition(prev => ({
@@ -2080,7 +2113,7 @@ const TabbedUserForm = () => {
                     className="form-control"
                     id="supplementTypes"
                     name="supplementTypes"
-                    value={dietNutrition.supplementTypes[0] || ""}
+                    value={dietNutrition.supplementTypes?.[0] || ""}
                     onChange={(e) => {
                       const value = e.target.value;
                       setDietNutrition(prev => ({
@@ -2473,6 +2506,17 @@ const TabbedUserForm = () => {
         </div>
 
       </form>
+      <ToastContainer 
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </>
   );
 };

@@ -42,7 +42,7 @@ const CreateList = () => {
     <form onSubmit={addAgent} className="row">
       <div className="col-lg-6 col-xl-6">
         <div className="my_profile_setting_input form-group">
-          <label htmlFor="agentTitle">Agent Title</label>
+          <label htmlFor="agentTitle">User Title</label>
           <input type="text" className="form-control" id="agentTitle" value={title} onChange={handleTitleChange} />
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>
@@ -63,10 +63,6 @@ const CreateList = () => {
         </div>
       </div>
       {/* End .col */}
-
-     
-
-
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
           <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-dashboard'}>Back</button>
