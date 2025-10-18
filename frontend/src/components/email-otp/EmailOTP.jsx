@@ -9,7 +9,16 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
   const [errors, setErrors] = useState({});
   const [resendTimer, setResendTimer] = useState(0);
   const [canResend, setCanResend] = useState(false);
+  const [emailOtp, setEmailOtp] = useState('');
   const inputRefs = useRef([]);
+
+  useEffect(() => {
+    // Get emailOtp from localStorage
+    if (typeof window !== 'undefined') {
+      const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      setEmailOtp(userData.emailOtp || '');
+    }
+  }, []);
 
   useEffect(() => {
     // Start resend timer (60 seconds)
@@ -80,13 +89,14 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
 
   const validateOTP = () => {
     const otpString = otp.join('');
+    // console.log("otpString"+otpString)
     
-    if (!otpString || otpString.length !== 4) {
+    if (!otpString || otpString.length !== 3) {
       setErrors({ otp: 'Please enter the complete 4-digit OTP' });
       return false;
     }
 
-    if (!/^\d{4}$/.test(otpString)) {
+    if (!/^\d{3}$/.test(otpString)) {
       setErrors({ otp: 'OTP must contain only numbers' });
       return false;
     }
@@ -105,8 +115,12 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
       const userData = JSON.parse(localStorage.getItem("user") || "{}");
       const email = userData.email;
       const response = await verifyEmailOtpAPI(email, otpString);
-      toast.success('Email verified successfully!');
+      if(response.status=="success"){
+       toast.success('Email verified successfully!');
       await onVerify(otpString);
+      } else {
+          toast.error(response.message);
+      }     
     } catch (error) {
       console.error('OTP verification error:', error);
       toast.error(error.message || 'Invalid OTP. Please try again.');
@@ -155,6 +169,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
         <p className="subtitle">
           We've sent a 4-digit verification code to<br />
           <strong>{formatEmail(email)}</strong>
+          {emailOtp && <span style={{ marginLeft: '10px', color: '#28a745' }}>(OTP: {emailOtp})</span>}
         </p>
       </div>
 

@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+// import 'react-toastify/dist/ReactToastify.css';
+// import ToastProvider from '../components/common/ToastProvider';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,6 +54,7 @@ export default function RootLayout({ children }) {
         <link href="/admin/css/dashboard-custom.css" rel="stylesheet" media="screen" /> */}
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} style={{ margin: 0, padding: 0, height: '100%' }}>
+        {/* <ToastProvider /> */}
         {children}
         {/* <Script
           src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"

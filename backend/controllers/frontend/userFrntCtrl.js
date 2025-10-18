@@ -4,14 +4,16 @@ const generateToken = require("../../config/jwtToken");
 const nodemailer = require("nodemailer");
 
 const registerUser = asyncHandler(async (req, res) => {
+  console.log("req.body")
+  console.log(req.body)
   const { name, email, password, role } = req.body;
 
   const userExists = await User.findOne({ email });
   if (userExists) {
-    res.status(400).json({
+    return res.status(200).json({
       status: "error",
       message: "User already exists",
-      code: 400,
+      code: 200,
       errors: { email: "Email already registered" },
       timestamp: new Date().toISOString(),
     });
@@ -86,7 +88,7 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email });
 
   if (!user) {
-    res.status(404).json({
+    return res.status(404).json({
       status: "error",
       message: "User not found",
       code: 404,
@@ -126,10 +128,10 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
     !user.emailOtpExpires ||
     user.emailOtpExpires < new Date()
   ) {
-    return res.status(400).json({
+    return res.status(200).json({
       status: "error",
       message: "OTP has expired. Please request a new one.",
-      code: 400,
+      code: 200,
       timestamp: new Date().toISOString(),
     });
   }
@@ -322,7 +324,7 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const { email, phone } = req.body;
 
   if (!email || !phone) {
-    res.status(400).json({
+    return res.status(400).json({
       status: "error",
       message: "Email and phone are required",
       code: 400,
@@ -333,7 +335,7 @@ const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email });
 
   if (!user) {
-    res.status(404).json({
+    return res.status(404).json({
       status: "error",
       message: "User not found",
       code: 404,

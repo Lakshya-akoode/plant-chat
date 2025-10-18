@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation';
 import { addUserAPI } from "../../api/frontend/user";
 import { toast } from 'react-toastify';
 
+
 const ConsentModal = ({ show, onClose, formData }) => {
   const router = useRouter();
   const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
-
+  
   useEffect(() => {
     if (show && typeof window !== 'undefined') {
       // Wait for Bootstrap to be available
@@ -98,10 +99,11 @@ const ConsentModal = ({ show, onClose, formData }) => {
       // });
      const response = await addUserAPI(submitData);
      console.log("response:", response);
+     console.log('Account created successfully:', response.message);
       
       if (response.status === "success") {
-        toast.success(response.message);
-        console.log('Account created successfully:', response);
+       
+        localStorage.setItem("user", JSON.stringify(response.data));
         
         // Hide modal
         const modalElement = document.getElementById('consentModal');
@@ -109,18 +111,27 @@ const ConsentModal = ({ show, onClose, formData }) => {
           const modal = window.bootstrap.Modal.getInstance(modalElement);
           modal.hide();
         }
-        localStorage.setItem("user", JSON.stringify(response.data));
+        const timer = setTimeout(() => {
+          toast.success(response.message+" OTP :"+response.data.emailOtp);
+        }, 5000);
+        const timers = setTimeout(() => {
+          router.push('/email-otp');
+        }, 10000);
+        console.log('Account created successfully:', response);
+        
         // Redirect to master profile questionnaire
-        router.push('/email-otp');
+        // router.push('/email-otp');
       } else {
+        console.log("responseerror:", response);
         console.log('Failed to create account')
+        toast.success('Failed to create account');
         toast.error(response.message || 'Failed to create account');
-        throw new Error('Failed to create account');
+        // throw new Error('Failed to create account');
       }
       
     } catch (error) {
       console.error('Error creating account:', error);
-      toast.error(error.message || 'Account creation failed. Please try again.');
+      toast.error(error || 'Account creation failed. Please try again.');
       // alert('Account creation failed. Please try again.');
     } finally {
       setLoading(false);
