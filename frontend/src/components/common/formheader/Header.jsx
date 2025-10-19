@@ -15,6 +15,9 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
     setIsClient(true);
   }, []);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   const getOccupation = () =>
     userProfile?.occupation || user?.role || 'Occupation not specified';
@@ -393,6 +396,10 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
 
             {/* Main Menu */}
             <div className={`navbar-collapse main-menu ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
+            <button type="button" className="btn-close" onClick={closeMenu}>
+                  <i className="fa-solid fa-times"></i>
+              </button>
+              <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto" id="menu">
                   <li className="nav-item">
                     <a className="nav-link" href="/">Home</a>
@@ -416,6 +423,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
                     <a className="nav-link" href="/contact-us">Contact</a>
                   </li>
                 </ul>
+                </div>
               
               {/* User/Profile Section */}
               <div className="header-contact-btn">
@@ -525,15 +533,17 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
             </div>
 
             {/* Toggle Button */}
-            <button 
-              className="navbar-toggler navbar-toggle" 
-              type="button" 
-              onClick={toggleMenu}
-              aria-controls="navbarNav" 
-              aria-expanded={isMenuOpen}
-              aria-label="Toggle navigation"
-            >
-              <span className="navbar-toggler-icon"></span>
+            <button
+          className={`menubars navbar-toggler ${isMenuOpen ? 'active' : ''}`}
+          type="button"
+          onClick={toggleMenu}
+          aria-controls="navbarNav"
+          aria-expanded={isMenuOpen}
+          aria-label="Toggle navigation"
+        >
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </nav>
