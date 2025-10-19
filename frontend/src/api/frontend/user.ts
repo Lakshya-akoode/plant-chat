@@ -1,6 +1,4 @@
 export const addUserAPI = async (formData: FormData) => {
-
-
   const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/register", {
     method: "POST",
     headers: {
@@ -10,10 +8,10 @@ export const addUserAPI = async (formData: FormData) => {
     body: formData,
   });
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to add basicidentity");
-  }
+  // if (!response.ok) {
+  //   const errorData = await response.json();
+  //   throw new Error(errorData.message || "Failed to register user");
+  // }
 
   return response.json();
 };
