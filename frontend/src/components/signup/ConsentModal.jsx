@@ -204,7 +204,6 @@ const ConsentModal = ({ show, onClose, formData }) => {
               <div 
                 className="text-danger"
                 id="consentError"
-                style={{ display: 'none' }}
               > {errorMessage}
               </div>
             </div>
