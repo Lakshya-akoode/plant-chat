@@ -111,13 +111,12 @@ const ConsentModal = ({ show, onClose, formData }) => {
           const modal = window.bootstrap.Modal.getInstance(modalElement);
           modal.hide();
         }
-        const timer = setTimeout(() => {
-          toast.success(response.message+" OTP :"+response.data.emailOtp);
-        }, 5000);
+        toast.success(response.message+" OTP :"+response.data.emailOtp);
         setErrorMessage(response.message);
-        const timers = setTimeout(() => {
-          router.push('/email-otp');
-        }, 10000);
+        router.push('/email-otp');
+        
+        
+       
 
         console.log('Account created successfully:', response);
         
