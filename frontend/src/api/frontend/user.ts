@@ -30,7 +30,7 @@ export const addUserAPI = async (formData: FormData) => {
       try {
         const errorData = await response.json();
         errorMessage = errorData.message || errorMessage;
-      } catch (parseError) {
+      } catch {
         console.log("Could not parse error response as JSON");
       }
       throw new Error(errorMessage);
@@ -39,15 +39,18 @@ export const addUserAPI = async (formData: FormData) => {
     const result = await response.json();
     console.log("API Response data:", result);
     return result;
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("API Error details:", error);
-    if (error.name === 'AbortError') {
-      throw new Error("Request timeout. Please check your internet connection and try again.");
+    if (error instanceof Error) {
+      if (error.name === 'AbortError') {
+        throw new Error("Request timeout. Please check your internet connection and try again.");
+      }
+      if (error.message.includes('Failed to fetch')) {
+        throw new Error("Network error. Please check your internet connection and try again.");
+      }
+      throw error;
     }
-    if (error.message.includes('Failed to fetch')) {
-      throw new Error("Network error. Please check your internet connection and try again.");
-    }
-    throw error;
+    throw new Error("An unexpected error occurred");
   }
 };
 
