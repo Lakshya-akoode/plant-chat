@@ -450,7 +450,23 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
               ))}
             </select>
             {errors.homeOwnership && <p className="text-danger">{errors.homeOwnership}</p>}
+
+            {formData.homeOwnership === 'Other' && (
+              <div className="mb-3 mt-2">
+                <label className="form-label">Please specify home ownership</label>
+                <input 
+                  type="text" 
+                  className="form-control" 
+                  name="homeOwnershipOther" 
+                  placeholder="Enter specify home ownership"
+                  value={formData.homeOwnershipOther}
+                  onChange={handleInputChange}
+                />
+              </div>
+            )}
           </div>
+
+          
 
           <div className="form-group col-md-6">
             <label className="input_title">Household Size</label>
