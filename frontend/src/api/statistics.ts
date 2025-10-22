@@ -121,7 +121,7 @@ export const getUserGrowthData = async () => {
     const userDataString = localStorage.getItem("user");
     if (!userDataString) {
       console.error("No user data found in localStorage");
-      return { labels: ["Jan", "Mar", "Jul", "Aug"], data: [0, 0, 0, 0] };
+      return { labels: [], data: [] };
     }
     
     const userData = JSON.parse(userDataString);
@@ -129,10 +129,10 @@ export const getUserGrowthData = async () => {
 
     if (!token) {
       console.error("No authentication token found");
-      return { labels: ["Jan", "Mar", "Jul", "Aug"], data: [0, 0, 0, 0] };
+      return { labels: [], data: [] };
     }
 
-    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/users";
+    const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/dashboard/user-growth";
 
     const response = await fetch(url, {
       method: "GET",
@@ -145,23 +145,30 @@ export const getUserGrowthData = async () => {
     if (!response.ok) {
       const errorText = await response.text();
       console.error("User growth API error response:", errorText);
-      return { labels: ["Jan", "Mar", "Jul", "Aug"], data: [0, 0, 0, 0] };
+      return { labels: [], data: [] };
     }
 
     const data = await response.json();
     
-    // The API returns { items: [...], totalCount: number }
-    const userCount = data.totalCount || (Array.isArray(data) ? data.length : 0);
+    // Backend returns: { jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec }
+    const monthLabels = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
     
-    // For now, return static data structure with actual user count
-    // You can implement actual growth calculation based on user creation dates if needed
+    const monthData = [
+      data.jan || 0, data.feb || 0, data.mar || 0, data.apr || 0,
+      data.may || 0, data.jun || 0, data.jul || 0, data.aug || 0,
+      data.sep || 0, data.oct || 0, data.nov || 0, data.dec || 0
+    ];
+    
     return {
-      labels: ["Jan", "Mar", "Jul", "Aug"],
-      data: [200, 130, 200, userCount]
+      labels: monthLabels,
+      data: monthData
     };
   } catch (error) {
     console.error("Error fetching user growth data:", error);
-    return { labels: ["Jan", "Mar", "Jul", "Aug"], data: [0, 0, 0, 0] };
+    return { labels: [], data: [] };
   }
 };
 
