@@ -3,6 +3,7 @@ const User = require("../models/user");
 const generateToken = require("../config/jwtToken");
 const { verify } = require("jsonwebtoken");
 const nodemailer = require("nodemailer");
+const LocationHousing = require("../models/locationHousing");
 
 // Register
 const registerUser = asyncHandler(async (req, res) => {
@@ -415,28 +416,38 @@ const verifyEmailOtp = asyncHandler(async (req, res) => {
 // get all users
 const getAllUsers = asyncHandler(async (req, res) => {
   try {
-    let limit = 10;
-    let page = 1;
-
-    if (req.query.limit) limit = parseInt(req.query.limit);
-    if (req.query.page) page = parseInt(req.query.page);
+    const limit = parseInt(req.query.limit) || 10;
+    const page = parseInt(req.query.page) || 1;
+    const { name, email, country, state, city } = req.query;
 
     const filter = { role: "user" };
 
+    if (name) filter.name = { $regex: name, $options: "i" };
+    if (email) filter.email = { $regex: email, $options: "i" };
+
+    const locationFilter = {};
+    if (country) locationFilter.country = country;
+    if (state) locationFilter.stateOrProvince = state;
+    if (city) locationFilter.city = city;
+
+    if (Object.keys(locationFilter).length > 0) {
+      const locationUsers = await LocationHousing.find(locationFilter).distinct("userId");
+      filter._id = { $in: locationUsers };
+    }
+
     const [users, totalCount] = await Promise.all([
       User.find(filter)
-        .select("-password -otp")
+        .select("-password -otp -emailOtp -phoneOtp")
         .sort({ _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
-
       User.countDocuments(filter),
     ]);
 
     res.status(200).json({
       items: users,
-      totalCount: totalCount,
+      totalCount,
       currentPage: page,
       totalPages: Math.ceil(totalCount / limit),
     });
@@ -444,9 +455,7 @@ const getAllUsers = asyncHandler(async (req, res) => {
     res.status(500).json({
       status: "error",
       message: "Failed to fetch users",
-      code: 500,
-      errors: error.message,
-      timestamp: new Date().toISOString(),
+      error: error.message,
     });
   }
 });
