@@ -14,7 +14,7 @@ const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.post("/", authMiddleware, isAdmin, upload.none(), createLifestyleAndDailyHabits);
+router.post("/", authMiddleware, isAdmin, createLifestyleAndDailyHabits);
 router.get("/", authMiddleware, isAdmin, getAllLifestyleAndDailyHabits);
 router.get("/:userId", authMiddleware, isAdmin, getLifestyleAndDailyHabitsById);
 router.put("/:id", authMiddleware, isAdmin, updateLifestyleAndDailyHabits);
