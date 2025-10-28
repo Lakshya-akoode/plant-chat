@@ -17,7 +17,7 @@ const router = express.Router();
 router.post("/", authMiddleware, isAdmin, upload.none(), createLifestyleAndDailyHabits);
 router.get("/", authMiddleware, isAdmin, getAllLifestyleAndDailyHabits);
 router.get("/:userId", authMiddleware, isAdmin, getLifestyleAndDailyHabitsById);
-router.put("/:id", authMiddleware, isAdmin, updateLifestyleAndDailyHabits);
+router.put("/:id", authMiddleware, isAdmin, upload.none(), updateLifestyleAndDailyHabits);
 router.delete("/:id", authMiddleware, isAdmin, deleteLifestyleAndDailyHabits);
 
 module.exports = router;
