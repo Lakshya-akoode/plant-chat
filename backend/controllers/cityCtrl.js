@@ -1,4 +1,5 @@
 const City = require("../models/city");
+const State = require("../models/state");
 
 //create
 const createCity = async (req, res) => {
@@ -153,10 +154,53 @@ const deleteCity = async (req, res) => {
   }
 };
 
+//get cities by state id
+const getCitiesByStateId = async (req, res) => {
+  try {
+    let { stateId } = req.params;
+
+    const state = await State.findOne({ id: stateId });
+    if (!state) {
+      return res.status(404).json({
+        status: "error",
+        message: "State not found",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    const cities = await City.find({ state_id: stateId });
+
+    if (!cities || cities.length === 0) {
+      return res.status(404).json({
+        status: "error",
+        message: "No cities found for this state",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    res.status(200).json({
+      status: "success",
+      message: "Cities fetched successfully",
+      data: cities,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: error.message,
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+};
+
 module.exports = {
   createCity,
   getAllCity,
   getCityById,
   updateCity,
   deleteCity,
+  getCitiesByStateId,
 };
