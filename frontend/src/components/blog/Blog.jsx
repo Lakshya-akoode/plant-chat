@@ -158,15 +158,20 @@ export default function BlogPage() {
                      <div className="post-featured-image">
                         <Link href={`/blog-single/${blog.slug || blog._id}`} data-cursor-text="View">
                          <figure className="image-anime">
-                           <Image
-                             src={blog.image}
-                             alt={blog.title || "Blog post"}
-                             width={400}
-                             height={300}
-                             onError={(e) => {
-                               e.target.style.display = 'none';
-                             }}
-                           />
+                          <Image
+                  width={343}
+                  height={220}
+                  priority
+                  className="img-whp cover w-100"
+                  src={
+                    blog.image
+                      ? `${blog.image}`
+                      : `${process.env.NEXT_PUBLIC_API_URL}public/assets/images/thumbnail.webp`
+                  }
+                  alt= {blog.title || "Blog post"}
+                  unoptimized 
+                />
+                          
                          </figure>
                        </Link>
                      </div>
