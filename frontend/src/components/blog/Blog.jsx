@@ -37,7 +37,7 @@ export default function BlogPage() {
           // Extract base URL by removing /admin/ from the end
           const backendUrl = adminApiUrl ? adminApiUrl.replace('/admin/', '') : 'http://localhost:5000';
           // const fullImageUrl = backendUrl + '/public' + blog.image;
-          const fullImageUrl = process.env.NEXT_PUBLIC_API_URL + '/public' + blog.image;
+          const fullImageUrl = process.env.NEXT_PUBLIC_API_URL + 'public' + blog.image;
           
           return {
             ...blog,
