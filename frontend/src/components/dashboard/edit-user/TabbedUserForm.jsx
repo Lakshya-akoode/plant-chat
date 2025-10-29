@@ -14,6 +14,9 @@ import { addSocialSubstanceAPI, getSocialSubstanceById } from "../../../api/soci
 import SocialSubstanceTab from "./SocialSubstanceTab";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { getCountryTableData } from "../../../api/frontend/country";
+import { getStateByCountryTableData } from "../../../api/frontend/state";
+import { getCityByStateTableData } from "../../../api/frontend/city";
 
 const TabbedUserForm = () => {
   const params = useParams();
@@ -44,7 +47,8 @@ const TabbedUserForm = () => {
   const [locationHousing, setLocationHousing] = useState({
     country: "",
     stateOrProvince: "",
-    cityOrZip: "",
+    city: "",
+    zipCode: "",
     livingEnvironment: "",
     livingEnvironmentOther: "",
     housingType: "",
@@ -56,6 +60,14 @@ const TabbedUserForm = () => {
     petsDetails: "",
     petsOther: ""
   });
+
+  // State for country/state/city dropdowns
+  const [countries, setCountries] = useState([]);
+  const [selectedCountry, setSelectedCountry] = useState("");
+  const [states, setStates] = useState([]);
+  const [selectedState, setSelectedState] = useState("");
+  const [cities, setCities] = useState([]);
+  const [selectedCity, setSelectedCity] = useState("");
 
   const [educationOccupation, setEducationOccupation] = useState({
     highestEducationLevel: "",
@@ -189,7 +201,8 @@ const TabbedUserForm = () => {
           setLocationHousing({
             country: data.data.country || "",
             stateOrProvince: data.data.stateOrProvince || "",
-            cityOrZip: data.data.cityOrZip || "",
+            city: data.data.city || "",
+            zipCode: data.data.zipCode || "",
             livingEnvironment: data.data.livingEnvironment || "",
             livingEnvironmentOther: data.data.livingEnvironmentOther || "",
             housingType: data.data.housingType || "",
@@ -201,6 +214,11 @@ const TabbedUserForm = () => {
             petsDetails: data.data.petsDetails || "",
             petsOther: data.data.petsOther || ""
           });
+          
+          // Set selected values for dropdowns
+          setSelectedCountry(data.data.country || "");
+          setSelectedState(data.data.stateOrProvince || "");
+          setSelectedCity(data.data.city || "");
         }
       } catch (error) {
         console.log("No location housing found for user, using default values:", error.message);
@@ -210,6 +228,47 @@ const TabbedUserForm = () => {
 
     fetchLocationHousing();
   }, [id]);
+
+  // Fetch countries on mount
+  useEffect(() => {
+    const fetchCountries = async () => {
+      try {
+        const response = await getCountryTableData();
+        setCountries(response.data || []);
+      } catch (err) {
+        console.error("Error fetching Country:", err);
+      }
+    };
+
+    fetchCountries();
+  }, []);
+
+  // Load states and cities when country/state data is available
+  useEffect(() => {
+    if (locationHousing.country && countries.length > 0) {
+      const fetchStatesForCountry = async () => {
+        try {
+          const country = countries.find(c => c._id === locationHousing.country);
+          if (country && country.id) {
+            const response = await getStateByCountryTableData(country.id);
+            setStates(response.data || []);
+            
+            // Fetch cities if state is selected
+            if (locationHousing.stateOrProvince && response.data) {
+              const state = response.data.find(s => s._id === locationHousing.stateOrProvince);
+              if (state && state.id) {
+                const cityResponse = await getCityByStateTableData(state.id);
+                setCities(cityResponse.data || []);
+              }
+            }
+          }
+        } catch (err) {
+          console.error("Error fetching states/cities:", err);
+        }
+      };
+      fetchStatesForCountry();
+    }
+  }, [locationHousing.country, locationHousing.stateOrProvince, countries]);
 
   useEffect(() => {
     if (!id) return;
@@ -555,7 +614,8 @@ const TabbedUserForm = () => {
       formData.append('userId', id);
       formData.append('country', locationHousing.country);
       formData.append('stateOrProvince', locationHousing.stateOrProvince);
-      formData.append('cityOrZip', locationHousing.cityOrZip);
+      formData.append('city', locationHousing.city);
+      formData.append('zipCode', locationHousing.zipCode);
       formData.append('livingEnvironment', locationHousing.livingEnvironment);
       
       if(locationHousing.livingEnvironmentOther){
@@ -812,6 +872,66 @@ const TabbedUserForm = () => {
   const handleLocationHousingChange = (e) => {
     const { name, value } = e.target;
     setLocationHousing((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCountryChange = async (e) => {
+    const selectedValue = e.target.value;
+    const selectedOption = e.target.options[e.target.selectedIndex];
+    const dataId = selectedOption.getAttribute('data-id');
+    
+    setSelectedCountry(selectedValue);
+    setLocationHousing((prev) => ({
+      ...prev,
+      country: selectedValue,
+      stateOrProvince: '',
+      city: ''
+    }));
+    setSelectedState('');
+    setSelectedCity('');
+    setStates([]);
+    setCities([]);
+
+    if (dataId) {
+      try {
+        const response = await getStateByCountryTableData(dataId);
+        setStates(response.data || []);
+      } catch (err) {
+        console.error("Error fetching states:", err);
+      }
+    }
+  };
+
+  const handleStateChange = async (e) => {
+    const stateId = e.target.value;
+    const selectedOption = e.target.options[e.target.selectedIndex];
+    const dataId = selectedOption.getAttribute('data-id');
+    
+    setSelectedState(stateId);
+    setLocationHousing((prev) => ({
+      ...prev,
+      stateOrProvince: stateId,
+      city: ''
+    }));
+    setSelectedCity('');
+    setCities([]);
+
+    if (dataId) {
+      try {
+        const response = await getCityByStateTableData(dataId);
+        setCities(response.data || []);
+      } catch (err) {
+        console.error("Error fetching cities:", err);
+      }
+    }
+  };
+
+  const handleCityChange = (e) => {
+    const cityId = e.target.value;
+    setSelectedCity(cityId);
+    setLocationHousing((prev) => ({
+      ...prev,
+      city: cityId
+    }));
   };
 
   const handleEducationOccupationChange = (e) => {
@@ -1175,44 +1295,81 @@ const TabbedUserForm = () => {
         return (
           <div className="row">
             <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                 <label htmlFor="country">Country</label>
-                <input
-                  type="text"
-                  className="form-control"
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
                   id="country"
                   name="country"
-                  value={locationHousing.country}
-                  onChange={handleLocationHousingChange}
-                  placeholder="Enter country"
-                />
+                  value={selectedCountry}
+                  onChange={handleCountryChange}
+                >
+                  <option value="">Select Country</option>
+                  {countries?.map((country) => (
+                    <option key={country.id} value={country._id} data-id={country.id}>
+                      {country.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                 <label htmlFor="stateOrProvince">State or Province</label>
-                <input
-                  type="text"
-                  className="form-control"
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
                   id="stateOrProvince"
                   name="stateOrProvince"
-                  value={locationHousing.stateOrProvince}
-                  onChange={handleLocationHousingChange}
-                  placeholder="Enter state or province"
-                />
+                  value={selectedState}
+                  onChange={handleStateChange}
+                  disabled={!selectedCountry}
+                >
+                  <option value="">Select State / Province</option>
+                  {states?.map((state) => (
+                    <option key={state._id} value={state._id} data-id={state.id}>
+                      {state.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label htmlFor="city">City</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  id="city"
+                  name="city"
+                  value={selectedCity}
+                  onChange={handleCityChange}
+                  disabled={!selectedState}
+                >
+                  <option value="">Select City</option>
+                  {cities?.map((city) => (
+                    <option key={city._id} value={city._id}>
+                      {city.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <div className="col-lg-6">
               <div className="my_profile_setting_input form-group">
-                <label htmlFor="cityOrZip">City or ZIP Code</label>
+                <label htmlFor="zipCode">ZIP / Postal Code</label>
                 <input
                   type="text"
                   className="form-control"
-                  id="cityOrZip"
-                  name="cityOrZip"
-                  value={locationHousing.cityOrZip}
+                  id="zipCode"
+                  name="zipCode"
+                  value={locationHousing.zipCode}
                   onChange={handleLocationHousingChange}
-                  placeholder="Enter city or ZIP code"
+                  placeholder="Enter ZIP/Postal Code"
                 />
               </div>
             </div>
