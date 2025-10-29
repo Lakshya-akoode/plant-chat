@@ -131,7 +131,7 @@ const EmailOTP = ({ email, userId, onVerify, onResend, onBack, loading }) => {
     if (!canResend) return;
 
     try {
-      alert(email);
+      // alert(email);
       const response = await resendOtpAPI(email);
       toast.success('OTP resent successfully!');
       

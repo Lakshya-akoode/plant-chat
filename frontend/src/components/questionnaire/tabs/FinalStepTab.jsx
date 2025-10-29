@@ -110,7 +110,7 @@ const FinalStepTab = ({ data, onComplete, onPrevious }) => {
               <button 
                 type="button" 
                 className="btn-default prev_tab" 
-                onClick={onPrevious}
+                onClick={() => onPrevious(data)}
                 disabled={loading}
               >
                 <i className="fa-solid fa-arrow-left"></i> Previous
