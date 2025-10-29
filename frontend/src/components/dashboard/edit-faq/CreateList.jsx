@@ -23,14 +23,16 @@ const CreateList = () => {
         try {
           const data = await getFaqById(id);
           
-          // setFaq({ title: data.data.title, status: data.data.status, description: data.data.description });
-          setTitle(data.data.title)
-          setStatus(data.data.status)
-          setDescription(data.data.description)
-          setSelectedProperty(data.data.propertyid)
+          if (data.status === "success" && data.data) {
+            setTitle(data.data.title || "");
+            setStatus(data.data.status || false);
+            setDescription(data.data.description || "");
+            setSelectedProperty(data.data.propertyid || "");
+          }
           
         } catch (error) {
-          console.error("Error fetching Faq:", error);
+          console.error("Error fetching FAQ:", error);
+          toast.error("Failed to load FAQ data");
         } finally {
           setLoading(false);
         }
@@ -42,23 +44,33 @@ const CreateList = () => {
   
     const handleSubmit = async (e) => {
       e.preventDefault();
+      
+      if (!title.trim()) {
+        setError("Title is required");
+        return;
+      }
+      
+      setError("");
+      
       try {
         const formData = {
-          "title": title,
-          "description": description,
-          "propertyid":selectedProperty};
-        const data =await updateFaqAPI(id, formData);
-        // alert("Faq updated successfully!");
-        // router.push("/akoodeadmin/my-faq");
+          title: title,
+          description: description,
+          status: status
+        };
+        
+        const data = await updateFaqAPI(id, formData);
         toast.success(data.message);
-        if(data.status=="success"){
+        
+        if(data.status === "success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-faq");
+            router.push("/cmsadminlogin/my-faq");
           }, 1500); 
         }
         
       } catch (error) {
-        alert("Failed to update Faq.");
+        setError(error.message);
+        toast.error(error.message);
         console.error(error);
       }
     };
@@ -138,7 +150,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-faq'}>Back</button>
+          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/cmsadminlogin/my-faq'}>Back</button>
           <button className="btn btn2 float-end">Submit</button>
         </div>
       </div>

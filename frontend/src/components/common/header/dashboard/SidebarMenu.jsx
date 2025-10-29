@@ -78,7 +78,7 @@ const SidebarMenu = () => {
   //   { id: 2, name: "Builder List", route: "/cmsadminlogin/my-builder" }
   // ];
   const myUser = [
-    { id: 1, name: "Add User", route: "/cmsadminlogin/add-user" },
+    // { id: 1, name: "Add User", route: "/cmsadminlogin/add-user" },
     { id: 2, name: "User List", route: "/cmsadminlogin/my-user" }
   ];
   const myCommunity = [

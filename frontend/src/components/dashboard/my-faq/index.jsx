@@ -25,19 +25,30 @@ const index = () => {
   
       useEffect(() => {
         const fetchFaqData = async () => {
-        const filter ={
-     
-      "limit":pageSize,
-      "page":currentPage
-    };
-     const data = await getFaqTableData(filter);
-        setFaqList(data.items);
-          // setLoaderProperty(false)
-          // setPropertyList(data.items)
-          setTotalCount(data.totalCount)
-      };
-    fetchFaqData();
-  }, [currentPage]);
+          try {
+            const filter = {
+              limit: pageSize,
+              page: currentPage
+            };
+            
+            const data = await getFaqTableData(filter);
+            
+            if (data && data.items) {
+              setFaqList(data.items);
+              setTotalCount(data.totalCount || 0);
+            } else {
+              setFaqList([]);
+              setTotalCount(0);
+            }
+          } catch (error) {
+            console.error("Error fetching FAQ data:", error);
+            setFaqList([]);
+            setTotalCount(0);
+          }
+        };
+        
+        fetchFaqData();
+      }, [currentPage, pageSize]);
   return (
     <>
       {/* <!-- Main Header Nav --> */}
