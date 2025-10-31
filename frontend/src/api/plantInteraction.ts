@@ -1,4 +1,4 @@
-export const addPlantInteractionAPI = async (data: any) => {
+export const addPlantInteractionAPI = async (data: Record<string, unknown>) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 
@@ -93,7 +93,7 @@ export const getPlantInteractionById = async (id: string) => {
   return response.json();
 };
 
-export const updatePlantInteractionAPI = async (id: string, data: any) => {
+export const updatePlantInteractionAPI = async (id: string, data: Record<string, unknown>) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 

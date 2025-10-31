@@ -210,7 +210,7 @@ export const createCommunityAPI = async (comment: string) => {
   }
 };
 
-export const updateCommunityAPI = async (id: string, updateData: any) => {
+export const updateCommunityAPI = async (id: string, updateData: Record<string, unknown>) => {
   try {
     const userDataString = localStorage.getItem("user");
     if (!userDataString) {
