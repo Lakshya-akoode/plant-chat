@@ -9,19 +9,17 @@ import { toast } from 'react-toastify';
 const TableData = ({faqList,setFaqList}) => {
     const router = useRouter();
     const deleteFaq = async (id) => {
-        const isConfirmed = window.confirm("Are you sure you want to delete this Faq?");
+        const isConfirmed = window.confirm("Are you sure you want to delete this FAQ?");
         if (!isConfirmed) return;
     
         try {
-          const data = await deleteFaqAPI(id); // 🔹 Call the API function
+          const data = await deleteFaqAPI(id);
           
-          // alert(data.message);
           toast.success(data.message);
           setFaqList((prevFaqList) => prevFaqList.filter((faq) => faq._id !== id));
-          //setTitle(""); // ✅ Reset input after success
         } catch (error) {
-          alert("Failed to delete Faq.");
-          //setError(error.message); // ❌ Show error if request fails
+          toast.error(error.message || "Failed to delete FAQ");
+          console.error("Delete error:", error);
         }
       };
   let theadConent = [
@@ -30,61 +28,113 @@ const TableData = ({faqList,setFaqList}) => {
     "Status",
     "Action",
   ];
-  let tbodyContent =faqList?.slice(0, 10)?.map((item) => (
-    <tr key={item._id}>
-      <td scope="row">
-        <div className="feat_property list favorite_page style2">
-          <div className="details">
-            <div className="tc_content">
-              <h4>{item.title}</h4>
-              
-            </div>
-          </div>
+  let tbodyContent = faqList?.slice(0, 10)?.map((item) => (
+    <tr key={item._id} style={{ 
+      backgroundColor: '#f8f9fa',
+      borderBottom: '1px solid #e5e7eb'
+    }}>
+      <td scope="row" style={{ 
+        padding: '12px 15px',
+        border: 'none',
+        color: '#374151',
+        fontSize: '16px',
+        verticalAlign: 'middle',
+        textAlign: 'left'
+      }}>
+        {item.title}
+      </td>
+      {/* End td */}
+
+      <td style={{ 
+        padding: '12px 15px',
+        border: 'none',
+        color: '#374151',
+        fontSize: '16px',
+        verticalAlign: 'middle',
+        textAlign: 'left'
+      }}>
+        {new Date(item.createdAt).toLocaleDateString('en-US', {
+          month: 'short',
+          day: '2-digit',
+          year: 'numeric',
+        })}
+      </td>
+      {/* End td */}
+
+      <td style={{ 
+        padding: '12px 15px',
+        border: 'none',
+        textAlign: 'center',
+        verticalAlign: 'middle'
+      }}>
+        <span style={{
+          backgroundColor: item.status ? '#10b981' : '#ef4444',
+          color: 'white',
+          padding: '4px 12px',
+          borderRadius: '4px',
+          fontSize: '16px',
+          fontWeight: '500'
+        }}>
+          {item.status ? "Active" : "Inactive"}
+        </span>
+      </td>
+      {/* End td */}
+
+      <td style={{ 
+        padding: '12px 15px',
+        border: 'none',
+        textAlign: 'center',
+        verticalAlign: 'middle'
+      }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '5px'
+        }}>
+          <button 
+            onClick={() => router.push(`/cmsadminlogin/edit-faq/${item._id}`)}
+            style={{
+              backgroundColor: '#f3f4f6',
+              border: 'none',
+              borderRadius: '4px',
+              padding: '8px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '36px',
+              height: '36px'
+            }}
+            title="Edit FAQ"
+          >
+            <span className="flaticon-edit" style={{
+              color: '#374151',
+              fontSize: '16px'
+            }}></span>
+          </button>
+          
+          <button 
+            onClick={() => deleteFaq(item._id)}
+            style={{
+              backgroundColor: '#f3f4f6',
+              border: 'none',
+              borderRadius: '4px',
+              padding: '8px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '36px',
+              height: '36px'
+            }}
+            title="Delete FAQ"
+          >
+            <span className="flaticon-garbage" style={{
+              color: '#374151',
+              fontSize: '16px'
+            }}></span>
+          </button>
         </div>
-      </td>
-      {/* End td */}
-
-      <td>{new Date(item.createdAt).toLocaleDateString('en-US', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric',
-  })}</td>
-      {/* End td */}
-
-      <td>
-      
-        <span className={`status_tag ${item.status ? 'badge2' : 'badge'}`}>{item.status ? "Active" : "Deactive"}</span>
-
-      </td>
-      {/* End td */}
-
-     
-
-      <td>
-        <ul className="view_edit_delete_list mb0">
-          <li
-            className="list-inline-item"
-            data-toggle="tooltip"
-            data-placement="top"
-            title="Edit"
-          >
-            <button  onClick={() => router.push(`/akoodeadmin/edit-faq/${item._id}`)}>
-              <span className="flaticon-edit"></span>
-            </button>
-          </li>
-          {/* End li */}
-
-          <li
-            className="list-inline-item"
-            data-toggle="tooltip"
-            data-placement="top"
-            title="Delete"
-          >
-            <a href="#"  onClick={() => deleteFaq(item._id)}>
-              <span className="flaticon-garbage"></span>
-            </a>
-          </li>
-        </ul>
       </td>
       {/* End td */}
     </tr>
@@ -98,13 +148,20 @@ const TableData = ({faqList,setFaqList}) => {
         <thead className="thead-light">
           <tr>
             {theadConent.map((value, i) => (
-              <th scope="col" key={i}>
+              <th scope="col" key={i} style={{
+                backgroundColor: '#1f2937',
+                color: 'white',
+                fontWeight: 'bold',
+                padding: '12px 15px',
+                textAlign: i === 0 ? 'left' : i === 1 ? 'left' : 'center',
+                border: 'none'
+              }}>
                 {value}
               </th>
             ))}
           </tr>
         </thead>
-        {/* End theaad */}
+        {/* End thead */}
 
         <tbody>{tbodyContent}</tbody>
       </table>

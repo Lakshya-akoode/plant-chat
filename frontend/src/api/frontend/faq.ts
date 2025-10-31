@@ -1,21 +1,40 @@
- export async function getFaqTableData() {
-    // Fake delay
-    await new Promise((resolve) => setTimeout(resolve, 10));
-    
-  
-    try {
-      const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/faq/list", {
-        next: { revalidate: 40 } // ISR: update every 60s
-      }); // Replace with actual API endpoint
-      if (!response.ok) {
-        throw new Error("Failed to fetch products");
-      }
-      return await response.json();
-    } catch (error) {
-      console.error("Error fetching products:", error);
-      return []; // Return an empty array in case of an error
+// Frontend FAQ API functions
+
+export async function getFaqs() {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
+    if (!baseUrl) {
+      console.error("NEXT_PUBLIC_FRONTEND_API_URL is not configured");
+      return { status: "error", data: [] };
     }
+
+    const apiUrl = baseUrl + "api/faq";
+    console.log("Fetching FAQs from:", apiUrl);
+    
+    const response = await fetch(apiUrl, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      next: { revalidate: 60 } // ISR: update every 60s
+    });
+    
+    console.log("FAQ API Response status:", response.status);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("FAQ API Error Response:", errorText);
+      throw new Error(`Failed to fetch FAQs: ${response.status} ${response.statusText}`);
+    }
+    
+    const data = await response.json();
+    console.log("FAQ API Response data:", data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching FAQs:", error);
+    return { status: "error", data: [] };
   }
+}
 
 
   export const getFaqById = async (id: string) => {

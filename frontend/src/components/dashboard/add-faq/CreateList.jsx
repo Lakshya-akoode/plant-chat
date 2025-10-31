@@ -27,10 +27,11 @@ const CreateList = () => {
   
     const addFaq = async (e) => {
       e.preventDefault();
-       setisSubmitting(true)
+      setisSubmitting(true);
     
       if (!title.trim()) {
         setError("Title is required");
+        setisSubmitting(false);
         return;
       }
     
@@ -38,25 +39,29 @@ const CreateList = () => {
     
       try {
         const formData = {
-          "title": title,
-          "description": description,
-          "propertyid":selectedProperty};
+          title: title,
+          description: description,
+          status: true // Default to active status
+        };
         
-        const data = await addFaqAPI(formData); // Use FormData here
+        const data = await addFaqAPI(formData);
        
         toast.success(data.message);
        
-        if(data.status=="success"){
+        if(data.status === "success"){
           setTimeout(() => {
-          router.push("/akoodeadmin/my-faq");
+            router.push("/cmsadminlogin/my-faq");
           }, 1500); 
         }
     
         setTitle("");
         setDescription("");
-        setLogo(null);
+        setSelectedProperty("");
       } catch (error) {
         setError(error.message);
+        toast.error(error.message);
+      } finally {
+        setisSubmitting(false);
       }
     };
     
@@ -73,7 +78,7 @@ const CreateList = () => {
         </div>
       </div>
       {/* End .col */}
-      <div className="col-lg-6 col-xl-6">
+      {/* <div className="col-lg-6 col-xl-6">
           <div className="my_profile_setting_input ui_kit_select_search form-group">
             <label htmlFor="propertySelect">Select Property</label>
             <select
@@ -92,7 +97,7 @@ const CreateList = () => {
               ))}
             </select>
           </div>
-        </div>
+        </div> */}
       <div className="col-lg-12">
           <div className="my_profile_setting_textarea form-group">
             <label htmlFor="FaqDescription">Description</label>
@@ -124,7 +129,7 @@ const CreateList = () => {
 
       <div className="col-xl-12">
         <div className="my_profile_setting_input">
-          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/akoodeadmin/my-dashboard'}>Back</button>
+          <button className="btn btn1 float-start" type="button" onClick={() => window.location.href = '/cmsadminlogin/my-dashboard'}>Back</button>
            <button type="submit" className="btn btn2 float-end" disabled={isSubmitting} >{isSubmitting ? 'Sending...' : 'Submit'}</button>
         </div>
       </div>

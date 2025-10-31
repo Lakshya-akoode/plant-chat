@@ -53,34 +53,43 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
     setActiveTab(currentTab);
   }, [currentTab]);
 
-  const handleTabClick = (tabId) => {
+  const handleTabClick = (tabId, data = null) => {
+    if (data) {
+      console.log('handlePreviousTab ssss',data);
+      handleTabComplete(tabId, data);
+    }
     setActiveTab(tabId);
     onTabChange(tabId);
   };
 
   const handleTabComplete = (tabId, data) => {
     setCompletedTabs(prev => new Set([...prev, tabId]));
-    setFormData(prev => ({
-      ...prev,
-      [tabId.toLowerCase()]: data
-    }));
+    if (data) {
+      setFormData(prev => ({
+        ...prev,
+        [tabId.toLowerCase()]: data
+      }));
+    }
   };
 
   const handleNextTab = (currentTabId, data) => {
+    console.log('handleNextTab - saving data for tab:', currentTabId, data);
     handleTabComplete(currentTabId, data);
     
     const currentIndex = tabs.findIndex(tab => tab.id === currentTabId);
     if (currentIndex < tabs.length - 1) {
       const nextTabId = tabs[currentIndex + 1].id;
-      handleTabClick(nextTabId);
+      handleTabClick(nextTabId); // Don't pass data when switching tabs
     }
   };
 
-  const handlePreviousTab = (currentTabId) => {
+  const handlePreviousTab = (currentTabId, data) => {
+    console.log('handlePreviousTab - saving data for tab:', currentTabId, data);
+    handleTabComplete(currentTabId, data);
     const currentIndex = tabs.findIndex(tab => tab.id === currentTabId);
     if (currentIndex > 0) {
       const prevTabId = tabs[currentIndex - 1].id;
-      handleTabClick(prevTabId);
+      handleTabClick(prevTabId); // Don't pass data when switching tabs
     }
   };
   useEffect(() => {
@@ -453,7 +462,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <BasicIdentityTab 
             data={formData.basicIdentity}
             onNext={(data) => handleNextTab('One', data)}
-            onPrevious={() => handlePreviousTab('One')}
+            onPrevious={(data) => handlePreviousTab('One',data)}
           />
         );
       case 'Two':
@@ -461,7 +470,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <LocationHousingTab 
             data={formData.locationHousing}
             onNext={(data) => handleNextTab('Two', data)}
-            onPrevious={() => handlePreviousTab('Two')}
+            onPrevious={(data) => handlePreviousTab('Two',data)}
           />
         );
       case 'Three':
@@ -469,7 +478,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <EducationOccupationTab 
             data={formData.educationOccupation}
             onNext={(data) => handleNextTab('Three', data)}
-            onPrevious={() => handlePreviousTab('Three')}
+            onPrevious={(data) => handlePreviousTab('Three',data)}
           />
         );
       case 'Four':
@@ -477,7 +486,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <LifestyleHabitsTab 
             data={formData.lifestyleHabits}
             onNext={(data) => handleNextTab('Four', data)}
-            onPrevious={() => handlePreviousTab('Four')}
+            onPrevious={(data) => handlePreviousTab('Four',data)}
           />
         );
       case 'Five':
@@ -485,7 +494,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <DietNutritionTab 
             data={formData.dietNutrition}
             onNext={(data) => handleNextTab('Five', data)}
-            onPrevious={() => handlePreviousTab('Five')}
+            onPrevious={(data) => handlePreviousTab('Five',data)}
           />
         );
       case 'Six':
@@ -493,7 +502,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <PlantInteractionTab 
             data={formData.plantInteraction}
             onNext={(data) => handleNextTab('Six', data)}
-            onPrevious={() => handlePreviousTab('Six')}
+            onPrevious={(data) => handlePreviousTab('Six',data)}
           />
         );
       case 'Seven':
@@ -501,7 +510,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <SocialSubstanceTab 
             data={formData.socialSubstance}
             onNext={(data) => handleNextTab('Seven', data)}
-            onPrevious={() => handlePreviousTab('Seven')}
+            onPrevious={(data) => handlePreviousTab('Seven',data)}
           />
         );
       case 'Eight':
@@ -509,7 +518,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <TechnologyAccessTab 
             data={formData.technologyAccess}
             onNext={(data) => handleNextTab('Eight', data)}
-            onPrevious={() => handlePreviousTab('Eight')}
+            onPrevious={(data) => handlePreviousTab('Eight',data)}
           />
         );
       case 'Nine':
@@ -517,7 +526,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
           <FinalStepTab 
             data={formData}
             onComplete={() => router.push('/dashboard')}
-            onPrevious={() => handlePreviousTab('Nine')}
+            onPrevious={(data) => handlePreviousTab('Nine',data)}
           />
         );
       default:
@@ -540,15 +549,6 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
       <ul className="nav nav-tabs form_tab" id="myTab" role="tablist">
         {tabs.map((tab) => (
           <li key={tab.id} className="nav-item">
-            {/* <button
-              className={`nav-link ${activeTab === tab.id ? 'active show' : ''}`}
-              id={`${tab.id}-tab`}
-              type="button"
-              onClick={() => handleTabClick(tab.id)}
-              role="tab"
-              aria-controls={tab.id}
-              aria-selected={activeTab === tab.id}
-            > */}
             <button
             className={`nav-link ${activeTab === tab.id ? 'active show' : ''} ${completedTabs.has(tab.id) ? 'complete' : ''}`}
             id={`${tab.id}-tab`}
