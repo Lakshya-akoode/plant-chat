@@ -431,7 +431,9 @@ const getAllUsers = asyncHandler(async (req, res) => {
     if (city) locationFilter.city = city;
 
     if (Object.keys(locationFilter).length > 0) {
-      const locationUsers = await LocationHousing.find(locationFilter).distinct("userId");
+      const locationUsers = await LocationHousing.find(locationFilter).distinct(
+        "userId"
+      );
       filter._id = { $in: locationUsers };
     }
 
@@ -551,6 +553,29 @@ const verifyUserByAdmin = asyncHandler(async (req, res) => {
   });
 });
 
+// logout
+const logout = asyncHandler(async (req, res) => {
+  const cookie = req.cookies;
+  if (!cookie?.refreshToken) throw new Error("No Refresh Token in Cookies");
+  const refreshToken = cookie.refreshToken;
+  const user = await User.findOne({ refreshToken });
+  if (!user) {
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: true,
+    });
+    return res.sendStatus(204);
+  }
+  await User.findOneAndUpdate(refreshToken, {
+    refreshToken: "",
+  });
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: true,
+  });
+  res.sendStatus(204);
+});
+
 module.exports = {
   registerUser,
   login,
@@ -564,4 +589,5 @@ module.exports = {
   getUserById,
   updateUser,
   deleteUser,
+  logout,
 };

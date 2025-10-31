@@ -12,6 +12,7 @@ const {
   getUserById,
   updateUser,
   deleteUser,
+  logout,
 } = require("../controllers/userCtrl");
 const { authMiddleware, isAdmin } = require("../middlewares/authMiddleware");
 
@@ -30,7 +31,8 @@ router.post("/confirm-email-otp", verifyEmailOtp);
 
 // Admin
 router.get("/", authMiddleware, isAdmin, getAllUsers);
-router.get('/:id',authMiddleware,isAdmin,getUserById)
+router.get("/logout", logout);
+router.get("/:id", authMiddleware, isAdmin, getUserById);
 router.patch("/verify-user/:id", authMiddleware, isAdmin, verifyUserByAdmin);
 router.put("/:id", authMiddleware, isAdmin, updateUser);
 router.delete("/:id", authMiddleware, isAdmin, deleteUser);
