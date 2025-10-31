@@ -4,14 +4,37 @@ import { getUsersApi } from "../../../api/user";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const TableData = () => {
+const TableData = ({ 
+  filters = {}, 
+  currentPage = 1, 
+  pageSize = 10, 
+  onUserListChange, 
+  onTotalCountChange 
+}) => {
    const [userList, setUserList] = useState([]);
+   const [loading, setLoading] = useState(false);
     const router = useRouter();
   
     const fetchUserData = async () => {
-      const data = await getUsersApi();
+      setLoading(true);
+      try {
+        const data = await getUsersApi({
+          ...filters,
+          page: currentPage,
+          limit: pageSize
+        });
   
-      setUserList(data);
+        setUserList(data);
+        if (onUserListChange) onUserListChange(data.items || []);
+        if (onTotalCountChange) onTotalCountChange(data.totalCount || 0);
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+        setUserList({ items: [], totalCount: 0 });
+        if (onUserListChange) onUserListChange([]);
+        if (onTotalCountChange) onTotalCountChange(0);
+      } finally {
+        setLoading(false);
+      }
     };
     
     // const deleteUser = async (id) => {
@@ -64,9 +87,22 @@ const TableData = () => {
       </td>
     </tr>
   )) || [];
-useEffect(() => {
+
+  useEffect(() => {
     fetchUserData();
-  }, []); 
+  }, [filters, currentPage, pageSize]);
+
+  if (loading) {
+    return (
+      <div className="text-center py-4">
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+        <p className="mt-2">Loading users...</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <table className="table">

@@ -42,10 +42,10 @@ export const getCommunityData = async () => {
 
     const data = await response.json();
     
-    if (data.status === "success" && data.data) {
+    if (data.status === "success" && data.items) {
       return {
-        items: data.data,
-        totalCount: data.data.length
+        items: data.items,
+        totalCount: data.totalCount || data.items.length
       };
     }
     
@@ -210,7 +210,7 @@ export const createCommunityAPI = async (comment: string) => {
   }
 };
 
-export const updateCommunityAPI = async (id: string, updateData: Record<string, unknown>) => {
+export const updateCommunityAPI = async (id: string, updateData: any) => {
   try {
     const userDataString = localStorage.getItem("user");
     if (!userDataString) {
@@ -247,3 +247,6 @@ export const updateCommunityAPI = async (id: string, updateData: Record<string, 
     throw error;
   }
 };
+
+
+

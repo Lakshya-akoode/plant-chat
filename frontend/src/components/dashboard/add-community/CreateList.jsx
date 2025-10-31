@@ -57,7 +57,7 @@ const CreateList = () => {
     <form onSubmit={addCommunity} className="row">
       <div className="col-lg-12 col-xl-12">
         <div className="my_profile_setting_input form-group">
-          <label htmlFor="CommunityComment">Community Comment</label>
+          <h3 className="mb30">Add Comment</h3>
           <textarea 
             type="text" 
             className="form-control" 
@@ -65,7 +65,7 @@ const CreateList = () => {
             value={comment} 
             onChange={handleCommentChange}
             rows={4}
-            placeholder="Enter your community comment..."
+            placeholder="Enter your comment..."
           />
           {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
         </div>

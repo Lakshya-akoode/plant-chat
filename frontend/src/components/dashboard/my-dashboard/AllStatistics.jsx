@@ -1,7 +1,10 @@
+"use client";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { getDashboardData, formatNumber } from "../../../api/statistics";
 
 const AllStatistics = () => {
+  const router = useRouter();
   const [statistics, setStatistics] = useState({
     totalUsers: 0,
     totalSurveys: 0,
@@ -119,11 +122,34 @@ const AllStatistics = () => {
     },
   ];
 
+  const handleCardClick = (itemId) => {
+    if (itemId === 1) {
+      
+      router.push("/cmsadminlogin/my-user");
+    } 
+    else if (itemId === 2) {
+     
+      router.push("/cmsadminlogin/my-user");
+    }
+    else if (itemId === 3) {
+      
+      router.push("/cmsadminlogin/my-user");
+    }
+    else {
+      
+      router.push("/cmsadminlogin/my-enquiry");
+    }
+  };
+
   return (
     <>
       {allStatistics.map((item) => (
         <div className="col-sm-6 col-md-6 col-lg-6 col-xl-3" key={item.id}>
-          <div className={`ff_one ${item.blockStyle}`}>
+          <div 
+            className={`ff_one ${item.blockStyle}`}
+            onClick={() => handleCardClick(item.id)}
+            style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}
+          >
             <div className="stat-title">{item.name}</div>
             <div className="stat-content">
               <div className="stat-icon">{item.icon}</div>

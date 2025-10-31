@@ -25,24 +25,22 @@ const TableData = () => {
     const fetchCommunityData = async (page = 1) => {
       setLoading(true);
       try {
-        // Only fetch data once if we don't have it
-        if (allCommunityData.length === 0) {
-          const response = await getCommunityData();
-          if (response && response.items) {
-            setAllCommunityData(response.items || []);
-            setTotalCount(response.items.length);
-            setTotalPages(Math.ceil(response.items.length / pageSize));
-          } else {
-            setAllCommunityData([]);
-            setTotalCount(0);
-            setTotalPages(0);
-          }
+        // Always fetch fresh data
+        const response = await getCommunityData();
+        if (response && response.items) {
+          setAllCommunityData(response.items || []);
+          setTotalCount(response.totalCount || response.items.length);
+          setTotalPages(Math.ceil((response.totalCount || response.items.length) / pageSize));
+        } else {
+          setAllCommunityData([]);
+          setTotalCount(0);
+          setTotalPages(0);
         }
         
         // Implement frontend pagination
         const startIndex = (page - 1) * pageSize;
         const endIndex = startIndex + pageSize;
-        const paginatedData = allCommunityData.slice(startIndex, endIndex);
+        const paginatedData = (response?.items || []).slice(startIndex, endIndex);
         
         setCommunityList(paginatedData);
         setCurrentPage(page);
@@ -76,7 +74,7 @@ const TableData = () => {
     };
 
     const deleteCommunity = async (id) => {
-        const isConfirmed = window.confirm("Are you sure you want to delete this community comment?");
+        const isConfirmed = window.confirm("Are you sure you want to delete this comment?");
         if (!isConfirmed) return;
     
         try {
@@ -92,7 +90,7 @@ const TableData = () => {
           // Refresh the current page data after deletion
           fetchCommunityData(currentPage);
         } catch (error) {
-          alert("Failed to delete community comment.");
+          alert("Failed to delete comment.");
         }
       };
 
@@ -127,11 +125,11 @@ const TableData = () => {
         <div className="d-flex align-items-center gap-2">
           <span className="badge bg-success">
             <i className="fa fa-thumbs-up me-1"></i>
-            {item.likesCount || 0}
+            {item.likes || item.likesCount || 0}
           </span>
           <span className="badge bg-danger">
             <i className="fa fa-thumbs-down me-1"></i>
-            {item.dislikesCount || 0}
+            {item.dislikes || item.dislikesCount || 0}
           </span>
         </div>
       </td>

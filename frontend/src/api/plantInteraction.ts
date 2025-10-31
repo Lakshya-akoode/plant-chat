@@ -1,4 +1,4 @@
-export const addPlantInteractionAPI = async (formData: FormData) => {
+export const addPlantInteractionAPI = async (data: any) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 
@@ -6,12 +6,13 @@ export const addPlantInteractionAPI = async (formData: FormData) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/plant-interaction-form", {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/plant-interaction", {
     method: "POST",
     headers: {
+      "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: formData,
+    body: JSON.stringify(data),
   });
 
   if (!response.ok) {
@@ -26,7 +27,7 @@ export async function getPlantInteractionTableData(filter: { limit: number; page
   await new Promise((resolve) => setTimeout(resolve, 10));
 
   try {
-    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/plant-interaction-form?limit=" + filter.limit + "&skip=" + filter.page, {
+    const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/plant-interaction?limit=" + filter.limit + "&skip=" + filter.page, {
       next: { revalidate: 60 }
     });
     if (!response.ok) {
@@ -47,7 +48,7 @@ export const deletePlantInteractionAPI = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction-form/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction/${id}`, {
     method: "DELETE",
     headers: {
       "Content-Type": "application/json",
@@ -72,7 +73,7 @@ export const getPlantInteractionById = async (id: string) => {
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction-form/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -92,7 +93,7 @@ export const getPlantInteractionById = async (id: string) => {
   return response.json();
 };
 
-export const updatePlantInteractionAPI = async (id: string, formData: FormData) => {
+export const updatePlantInteractionAPI = async (id: string, data: any) => {
   const userData = JSON.parse(localStorage.getItem("user") || "{}");
   const token = userData.token;
 
@@ -100,12 +101,13 @@ export const updatePlantInteractionAPI = async (id: string, formData: FormData) 
     throw new Error("User not authenticated!");
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction-form/${id}`, {
+  const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL + `api/plant-interaction/${id}`, {
     method: "PUT",
     headers: {
+      "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: formData,
+    body: JSON.stringify(data),
   });
 
   if (!response.ok) {

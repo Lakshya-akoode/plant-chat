@@ -82,8 +82,8 @@ const SidebarMenu = () => {
     { id: 2, name: "User List", route: "/cmsadminlogin/my-user" }
   ];
   const myCommunity = [
-    { id: 1, name: "Add Community", route: "/cmsadminlogin/add-community" },
-    { id: 2, name: "Community List", route: "/cmsadminlogin/my-community" }
+    { id: 1, name: "Add Comment", route: "/cmsadminlogin/add-community" },
+    { id: 2, name: "Comment List", route: "/cmsadminlogin/my-community" }
   ];
   // const mySeller = [
   //   { id: 1, name: "Add Seller", route: "/cmsadminlogin/add-seller" },
@@ -125,7 +125,7 @@ const SidebarMenu = () => {
   ];
   const enquerylist = [
     { id: 1, name: "My enquery list", route: "/cmsadminlogin/my-enquiry" },
-    { id: 2, name: "My job enquery list", route: "/cmsadminlogin/my-jobenquiry" },
+    // { id: 2, name: "My job enquery list", route: "/cmsadminlogin/my-jobenquiry" },
     // { id: 3, name: "My landing enquery list", route: "/cmsadminlogin/my-landingenquiry" },
     // { id: 4, name: "My Subscribe enquery list", route: "/cmsadminlogin/my-subscribeenquiry" },
     // { id: 5, name: "My brochure enquery list", route: "/cmsadminlogin/my-brochureenquiry" },
