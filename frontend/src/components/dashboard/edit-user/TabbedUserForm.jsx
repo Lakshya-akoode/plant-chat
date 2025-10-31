@@ -83,7 +83,7 @@ const TabbedUserForm = () => {
   const [lifestyleHabits, setLifestyleHabits] = useState({
     physicalActivityLevel: "",
     exerciseFrequency: "",
-    exerciseType: "",
+    exerciseType: [],
     exerciseTypeOther: "",
     outdoorTime: "",
     height: { value: "", unit: "" },
@@ -153,6 +153,24 @@ const TabbedUserForm = () => {
     addictionHistory: "",
     cannabisUse: ""
   });
+
+  // State for multiselect dropdowns
+  const [favoriteFoodDropdownOpen, setFavoriteFoodDropdownOpen] = useState(false);
+  const [favoriteFoodSearch, setFavoriteFoodSearch] = useState("");
+  const [supplementTypesDropdownOpen, setSupplementTypesDropdownOpen] = useState(false);
+  const [supplementTypesSearch, setSupplementTypesSearch] = useState("");
+  const [plantTypesDropdownOpen, setPlantTypesDropdownOpen] = useState(false);
+  const [plantTypesSearch, setPlantTypesSearch] = useState("");
+  const [extractTypesDropdownOpen, setExtractTypesDropdownOpen] = useState(false);
+  const [extractTypesSearch, setExtractTypesSearch] = useState("");
+  const [methodsOfUseDropdownOpen, setMethodsOfUseDropdownOpen] = useState(false);
+  const [methodsOfUseSearch, setMethodsOfUseSearch] = useState("");
+  const [agesOfChildrenDropdownOpen, setAgesOfChildrenDropdownOpen] = useState(false);
+  const [agesOfChildrenSearch, setAgesOfChildrenSearch] = useState("");
+  const [ethnicityDropdownOpen, setEthnicityDropdownOpen] = useState(false);
+  const [ethnicitySearch, setEthnicitySearch] = useState("");
+  const [exerciseTypeDropdownOpen, setExerciseTypeDropdownOpen] = useState(false);
+  const [exerciseTypeSearch, setExerciseTypeSearch] = useState("");
 
   const [technologyAccess, setTechnologyAccess] = useState({
     mostUsedDevice: "",
@@ -318,7 +336,13 @@ const TabbedUserForm = () => {
           setLifestyleHabits({
             physicalActivityLevel: data.data.physicalActivityLevel || "",
             exerciseFrequency: data.data.exerciseFrequency || "",
-            exerciseType: data.data.exerciseType || "",
+            exerciseType: (() => {
+              let exerciseType = data.data.exerciseType || [];
+              if (typeof exerciseType === 'string') {
+                try { exerciseType = JSON.parse(exerciseType); } catch(e) { exerciseType = []; }
+              }
+              return Array.isArray(exerciseType) ? exerciseType : [];
+            })(),
             exerciseTypeOther: data.data.exerciseTypeOther || "",
             outdoorTime: data.data.outdoorTime || "",
             height: data.data.height || { value: "", unit: "" },
@@ -757,9 +781,8 @@ const TabbedUserForm = () => {
         formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
       }
       
-      if(lifestyleHabits.exerciseType){
-        // Convert string to array for backend
-        formData.append('exerciseType', JSON.stringify([lifestyleHabits.exerciseType]));
+      if(lifestyleHabits.exerciseType && lifestyleHabits.exerciseType.length > 0){
+        formData.append('exerciseType', JSON.stringify(lifestyleHabits.exerciseType));
       }
       
       if(lifestyleHabits.exerciseTypeOther){
@@ -1020,12 +1043,34 @@ const TabbedUserForm = () => {
 
   const handleDietNutritionChange = (e) => {
     const { name, value } = e.target;
-    setDietNutrition((prev) => ({ ...prev, [name]: value }));
+    
+    // Handle array fields (multi-select)
+    if (name === 'favoriteFoodCategories' || name === 'supplementTypes') {
+      setDietNutrition((prev) => {
+        // For multi-select, get all selected options
+        const values = Array.from(e.target.selectedOptions, option => option.value);
+        return { ...prev, [name]: values.filter(v => v !== '') };
+      });
+    } else {
+      // Handle regular fields
+      setDietNutrition((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handlePlantInteractionChange = (e) => {
     const { name, value } = e.target;
-    setPlantInteraction((prev) => ({ ...prev, [name]: value }));
+    
+    // Handle array fields (multi-select)
+    if (name === 'plantTypes' || name === 'extractTypes' || name === 'methodsOfUse') {
+      setPlantInteraction((prev) => {
+        // For multi-select, get all selected options
+        const values = Array.from(e.target.selectedOptions, option => option.value);
+        return { ...prev, [name]: values.filter(v => v !== '') };
+      });
+    } else {
+      // Handle regular fields
+      setPlantInteraction((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSocialSubstanceChange = (e) => {
@@ -1269,62 +1314,147 @@ const TabbedUserForm = () => {
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label>Ages of Children (Select all that apply)</label>
-                  <select
-                    className="form-control"
-                    id="agesOfchildren"
-                    name="agesOfchildren"
-                    multiple
-                    value={basicIdentity.agesOfchildren || []}
-                    onChange={(e) => {
-                      const selectedOptions = Array.from(e.target.selectedOptions, option => option.value);
-                      setBasicIdentity(prev => ({
-                        ...prev,
-                        agesOfchildren: selectedOptions
-                      }));
-                    }}
-                    style={{ minHeight: '120px' }}
+                  <div 
+                    className={`custom-multiselect ${agesOfChildrenDropdownOpen ? 'is-open' : ''}`}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setAgesOfChildrenDropdownOpen(true)}
+                    onMouseLeave={() => setAgesOfChildrenDropdownOpen(false)}
                   >
-                    <option value="Infant (0-2)">Infant (0-2)</option>
-                    <option value="Child (3-12)">Child (3-12)</option>
-                    <option value="Teen (13-19)">Teen (13-19)</option>
-                    <option value="Adult (18+)">Adult (18+)</option>
-                  </select>
-                  <small className="form-text text-muted">
-                    Hold Ctrl (or Cmd on Mac) to select multiple age ranges
-                  </small>
+                    <div className="multiselect-container">
+                      <div className="selected-items" onClick={() => setAgesOfChildrenDropdownOpen(!agesOfChildrenDropdownOpen)}>
+                        {basicIdentity.agesOfchildren && basicIdentity.agesOfchildren.length > 0 ? (
+                          <div className="selected-tags">
+                            {basicIdentity.agesOfchildren.map((item, index) => (
+                              <span key={index} className="selected-tag">
+                                {item}
+                                <button
+                                  type="button"
+                                  className="remove-tag"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newAges = basicIdentity.agesOfchildren.filter((_, i) => i !== index);
+                                    setBasicIdentity(prev => ({ ...prev, agesOfchildren: newAges }));
+                                  }}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="placeholder">Select age ranges</span>
+                        )}
+                      </div>
+                      {agesOfChildrenDropdownOpen && (
+                        <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                          
+                          <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
+                            {['Infant (0-2)', 'Child (3-12)', 'Teen (13-19)', 'Adult (18+)']
+                              .filter(option => option.toLowerCase().includes(agesOfChildrenSearch.toLowerCase()))
+                              .map(option => (
+                                <label key={option} className="multiselect-option">
+                                  <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={basicIdentity.agesOfchildren?.includes(option) || false}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      const isChecked = e.target.checked;
+                                      let newAges;
+                                      
+                                      if (isChecked) {
+                                        newAges = [...(basicIdentity.agesOfchildren || []), value];
+                                      } else {
+                                        newAges = (basicIdentity.agesOfchildren || []).filter(item => item !== value);
+                                      }
+                                      
+                                      setBasicIdentity(prev => ({ ...prev, agesOfchildren: newAges }));
+                                    }}
+                                  />
+                                  <span className="checkmark"></span>
+                                  <span className="option-text">{option}</span>
+                                </label>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
             <div className="col-lg-6">
-              <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Ethnicity</label>
-                <select
-                  className="selectpicker form-select"
-                  data-live-search="true"
-                  data-width="100%"
-                  name="ethnicity"
-                  value={basicIdentity.ethnicity?.[0] || ""}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setBasicIdentity(prev => ({
-                      ...prev,
-                      ethnicity: value ? [value] : []
-                    }));
-                  }}
+              <div className="my_profile_setting_input form-group">
+                <label>Ethnicity (Select all that apply)</label>
+                <div 
+                  className={`custom-multiselect ${ethnicityDropdownOpen ? 'is-open' : ''}`}
+                  style={{ position: 'relative' }}
+                  onMouseEnter={() => setEthnicityDropdownOpen(true)}
+                  onMouseLeave={() => setEthnicityDropdownOpen(false)}
                 >
-                  <option value="">Select Ethnicity</option>
-                  <option value="White">White</option>
-                  <option value="Black / African descent">Black / African descent</option>
-                  <option value="Hispanic / Latino">Hispanic / Latino</option>
-                  <option value="Asian / Pacific Islander">Asian / Pacific Islander</option>
-                  <option value="Native American / Indigenous">Native American / Indigenous</option>
-                  <option value="Middle Eastern / North African">Middle Eastern / North African</option>
-                  <option value="Mixed race">Mixed race</option>
-                  <option value="Other">Other</option>
-                </select>
+                  <div className="multiselect-container">
+                    <div className="selected-items" onClick={() => setEthnicityDropdownOpen(!ethnicityDropdownOpen)}>
+                      {basicIdentity.ethnicity && basicIdentity.ethnicity.length > 0 ? (
+                        <div className="selected-tags">
+                          {basicIdentity.ethnicity.map((item, index) => (
+                            <span key={index} className="selected-tag">
+                              {item}
+                              <button
+                                type="button"
+                                className="remove-tag"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const newEthnicity = basicIdentity.ethnicity.filter((_, i) => i !== index);
+                                  setBasicIdentity(prev => ({ ...prev, ethnicity: newEthnicity }));
+                                }}
+                              >
+                                ×
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="placeholder">Select ethnicity</span>
+                      )}
+                    </div>
+                    {ethnicityDropdownOpen && (
+                      <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                      
+                        <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
+                          {['White', 'Black / African descent', 'Hispanic / Latino', 'Asian / Pacific Islander', 'Native American / Indigenous', 'Middle Eastern / North African', 'Mixed race', 'Other']
+                            .filter(option => option.toLowerCase().includes(ethnicitySearch.toLowerCase()))
+                            .map(option => (
+                              <label key={option} className="multiselect-option">
+                                <input
+                                  type="checkbox"
+                                  value={option}
+                                  checked={basicIdentity.ethnicity?.includes(option) || false}
+                                  onChange={(e) => {
+                                    const value = e.target.value;
+                                    const isChecked = e.target.checked;
+                                    let newEthnicity;
+                                    
+                                    if (isChecked) {
+                                      newEthnicity = [...(basicIdentity.ethnicity || []), value];
+                                    } else {
+                                      newEthnicity = (basicIdentity.ethnicity || []).filter(item => item !== value);
+                                    }
+                                    
+                                    setBasicIdentity(prev => ({ ...prev, ethnicity: newEthnicity }));
+                                  }}
+                                />
+                                <span className="checkmark"></span>
+                                <span className="option-text">{option}</span>
+                              </label>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
-            {basicIdentity.ethnicity?.[0] === "Other" && (
+            {basicIdentity.ethnicity?.includes("Other") && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label htmlFor="ethinicityOther">Please specify ethnicity</label>
@@ -1880,32 +2010,76 @@ const TabbedUserForm = () => {
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Exercise Type</label>
-                <select
-                  className="selectpicker form-select"
-                  data-live-search="true"
-                  data-width="100%"
-                  name="exerciseType"
-                  value={lifestyleHabits.exerciseType}
-                  onChange={handleLifestyleHabitsChange}
+              <div className="my_profile_setting_input form-group">
+                <label>Exercise Type (Select all that apply)</label>
+                <div 
+                  className={`custom-multiselect ${exerciseTypeDropdownOpen ? 'is-open' : ''}`}
+                  style={{ position: 'relative' }}
+                  onMouseEnter={() => setExerciseTypeDropdownOpen(true)}
+                  onMouseLeave={() => setExerciseTypeDropdownOpen(false)}
                 >
-                  <option value="">Select Exercise Type</option>
-                  <option value="Walking">Walking</option>
-                  <option value="Running / Jogging">Running / Jogging</option>
-                  <option value="Cycling">Cycling</option>
-                  <option value="Swimming">Swimming</option>
-                  <option value="Yoga / Pilates">Yoga / Pilates</option>
-                  <option value="Strength Training / weights">Strength Training / weights</option>
-                  <option value="Martial Arts / Boxing">Martial Arts / Boxing</option>
-                  <option value="Dance">Dance</option>
-                  <option value="Team Sports">Team Sports</option>
-                  <option value="Hiking / Outdoor Activities">Hiking / Outdoor Activities</option>
-                  <option value="Other">Other</option>
-                </select>
+                  <div className="multiselect-container">
+                    <div className="selected-items" onClick={() => setExerciseTypeDropdownOpen(!exerciseTypeDropdownOpen)}>
+                      {lifestyleHabits.exerciseType && lifestyleHabits.exerciseType.length > 0 ? (
+                        <div className="selected-tags">
+                          {lifestyleHabits.exerciseType.map((item, index) => (
+                            <span key={index} className="selected-tag">
+                              {item}
+                              <button
+                                type="button"
+                                className="remove-tag"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const newTypes = lifestyleHabits.exerciseType.filter((_, i) => i !== index);
+                                  setLifestyleHabits(prev => ({ ...prev, exerciseType: newTypes }));
+                                }}
+                              >
+                                ×
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="placeholder">Select exercise types</span>
+                      )}
+                    </div>
+                    {exerciseTypeDropdownOpen && (
+                      <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                        <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
+                          {['Walking', 'Running / Jogging', 'Cycling', 'Swimming', 'Yoga / Pilates', 'Strength Training / weights', 'Martial Arts / Boxing', 'Dance', 'Team Sports', 'Hiking / Outdoor Activities', 'Other']
+                            .filter(option => option.toLowerCase().includes(exerciseTypeSearch.toLowerCase()))
+                            .map(option => (
+                              <label key={option} className="multiselect-option">
+                                <input
+                                  type="checkbox"
+                                  value={option}
+                                  checked={lifestyleHabits.exerciseType?.includes(option) || false}
+                                  onChange={(e) => {
+                                    const value = e.target.value;
+                                    const isChecked = e.target.checked;
+                                    let newTypes;
+                                    
+                                    if (isChecked) {
+                                      newTypes = [...(lifestyleHabits.exerciseType || []), value];
+                                    } else {
+                                      newTypes = (lifestyleHabits.exerciseType || []).filter(item => item !== value);
+                                    }
+                                    
+                                    setLifestyleHabits(prev => ({ ...prev, exerciseType: newTypes }));
+                                  }}
+                                />
+                                <span className="checkmark"></span>
+                                <span className="option-text">{option}</span>
+                              </label>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
-            {lifestyleHabits.exerciseType === "Other" && (
+            {lifestyleHabits.exerciseType?.includes("Other") && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label htmlFor="exerciseTypeOther">Please specify exercise type</label>
@@ -2300,24 +2474,91 @@ const TabbedUserForm = () => {
             </div>
             <div className="col-lg-6">
               <div className="my_profile_setting_input form-group">
-                <label htmlFor="favoriteFoodCategories">Favorite Food Categories</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  id="favoriteFoodCategories"
-                  name="favoriteFoodCategories"
-                  value={dietNutrition.favoriteFoodCategories?.[0] || ""}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setDietNutrition(prev => ({
-                      ...prev,
-                      favoriteFoodCategories: value ? [value] : []
-                    }));
-                  }}
-                  placeholder="Enter favorite food categories"
-                />
+                <label htmlFor="favoriteFoodCategories">Favorite Food Categories (Select all that apply)</label>
+                <div 
+                  className={`custom-multiselect ${favoriteFoodDropdownOpen ? 'is-open' : ''}`}
+                  style={{ position: 'relative' }}
+                  onMouseEnter={() => setFavoriteFoodDropdownOpen(true)}
+                  onMouseLeave={() => setFavoriteFoodDropdownOpen(false)}
+                >
+                  <div className="multiselect-container">
+                    <div className="selected-items" onClick={() => setFavoriteFoodDropdownOpen(!favoriteFoodDropdownOpen)}>
+                      {dietNutrition.favoriteFoodCategories && dietNutrition.favoriteFoodCategories.length > 0 ? (
+                        <div className="selected-tags">
+                          {dietNutrition.favoriteFoodCategories.map((item, index) => (
+                            <span key={index} className="selected-tag">
+                              {item}
+                              <button
+                                type="button"
+                                className="remove-tag"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const newCategories = dietNutrition.favoriteFoodCategories.filter((_, i) => i !== index);
+                                  setDietNutrition(prev => ({ ...prev, favoriteFoodCategories: newCategories }));
+                                }}
+                              >
+                                ×
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="placeholder">Select favorite food categories</span>
+                      )}
+                    </div>
+                    {favoriteFoodDropdownOpen && (
+                      <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                       
+                        <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
+                          {['Fresh fruits', 'Leafy greens', 'Grains', 'Legumes', 'Meat', 'Dairy', 'Sugary snacks', 'Fried foods', 'Other']
+                            .filter(option => option.toLowerCase().includes(favoriteFoodSearch.toLowerCase()))
+                            .map(option => (
+                              <label key={option} className="multiselect-option">
+                                <input
+                                  type="checkbox"
+                                  value={option}
+                                  checked={dietNutrition.favoriteFoodCategories?.includes(option) || false}
+                                  onChange={(e) => {
+                                    const value = e.target.value;
+                                    const isChecked = e.target.checked;
+                                    let newCategories;
+                                    
+                                    if (isChecked) {
+                                      newCategories = [...(dietNutrition.favoriteFoodCategories || []), value];
+                                    } else {
+                                      newCategories = (dietNutrition.favoriteFoodCategories || []).filter(item => item !== value);
+                                    }
+                                    
+                                    setDietNutrition(prev => ({ ...prev, favoriteFoodCategories: newCategories }));
+                                  }}
+                                />
+                                <span className="checkmark"></span>
+                                <span className="option-text">{option}</span>
+                              </label>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
+            {dietNutrition.favoriteFoodCategories?.includes("Other") && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="favoriteFoodOther">Please specify other favorite food category</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="favoriteFoodOther"
+                    name="favoriteFoodOther"
+                    value={dietNutrition.favoriteFoodOther}
+                    onChange={handleDietNutritionChange}
+                    placeholder="Enter favorite food category"
+                  />
+                </div>
+              </div>
+            )}
             <div className="col-lg-6">
               <div className="my_profile_setting_input ui_kit_select_search form-group">
                 <label>Supplement Use</label>
@@ -2338,21 +2579,88 @@ const TabbedUserForm = () => {
             {dietNutrition.supplementUse === "Yes" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
-                  <label htmlFor="supplementTypes">Supplement Types</label>
+                  <label htmlFor="supplementTypes">Supplement Types (Select all that apply)</label>
+                  <div 
+                    className={`custom-multiselect ${supplementTypesDropdownOpen ? 'is-open' : ''}`}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setSupplementTypesDropdownOpen(true)}
+                    onMouseLeave={() => setSupplementTypesDropdownOpen(false)}
+                  >
+                    <div className="multiselect-container">
+                      <div className="selected-items" onClick={() => setSupplementTypesDropdownOpen(!supplementTypesDropdownOpen)}>
+                        {dietNutrition.supplementTypes && dietNutrition.supplementTypes.length > 0 ? (
+                          <div className="selected-tags">
+                            {dietNutrition.supplementTypes.map((item, index) => (
+                              <span key={index} className="selected-tag">
+                                {item}
+                                <button
+                                  type="button"
+                                  className="remove-tag"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newTypes = dietNutrition.supplementTypes.filter((_, i) => i !== index);
+                                    setDietNutrition(prev => ({ ...prev, supplementTypes: newTypes }));
+                                  }}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="placeholder">Select supplement types</span>
+                        )}
+                      </div>
+                      {supplementTypesDropdownOpen && (
+                        <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                          
+                          <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
+                            {['Multivitamins', 'Omega-3 / Fish oils', 'Probiotics', 'Herbal blends (turmeric, holy basil, etc.)', 'Adaptogens (ashwagandha, rhodiola, etc.)', 'Amino acids / Protein powders', 'CBD / Hemp supplements', 'Other']
+                              .filter(option => option.toLowerCase().includes(supplementTypesSearch.toLowerCase()))
+                              .map(option => (
+                                <label key={option} className="multiselect-option">
+                                  <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={dietNutrition.supplementTypes?.includes(option) || false}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      const isChecked = e.target.checked;
+                                      let newTypes;
+                                      
+                                      if (isChecked) {
+                                        newTypes = [...(dietNutrition.supplementTypes || []), value];
+                                      } else {
+                                        newTypes = (dietNutrition.supplementTypes || []).filter(item => item !== value);
+                                      }
+                                      
+                                      setDietNutrition(prev => ({ ...prev, supplementTypes: newTypes }));
+                                    }}
+                                  />
+                                  <span className="checkmark"></span>
+                                  <span className="option-text">{option}</span>
+                                </label>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {dietNutrition.supplementUse === "Yes" && dietNutrition.supplementTypes?.includes("Other") && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="supplementOther">Please specify other supplement type</label>
                   <input
                     type="text"
                     className="form-control"
-                    id="supplementTypes"
-                    name="supplementTypes"
-                    value={dietNutrition.supplementTypes?.[0] || ""}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      setDietNutrition(prev => ({
-                        ...prev,
-                        supplementTypes: value ? [value] : []
-                      }));
-                    }}
-                    placeholder="Enter supplement types"
+                    id="supplementOther"
+                    name="supplementOther"
+                    value={dietNutrition.supplementOther}
+                    onChange={handleDietNutritionChange}
+                    placeholder="Enter supplement type"
                   />
                 </div>
               </div>
@@ -2385,181 +2693,511 @@ const TabbedUserForm = () => {
       case "plant-interaction":
         return (
           <div className="row">
+            {/* Grow Plants */}
             <div className="col-lg-6">
               <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Extract Type</label>
+                <label>Do you grow plants?</label>
                 <select
                   className="selectpicker form-select"
                   data-live-search="true"
                   data-width="100%"
-                  name="extractType"
-                  value={plantInteraction.extractType}
+                  name="growPlants"
+                  value={plantInteraction.growPlants}
                   onChange={handlePlantInteractionChange}
                 >
-                  <option value="">Select Extract Type</option>
-                  <option value="plant extract">Plant Extract</option>
-                  <option value="cannabis tincture">Cannabis Tincture</option>
-                  <option value="CBD oil">CBD Oil</option>
-                  <option value="mushroom extract">Mushroom Extract</option>
-                  <option value="turmeric">Turmeric</option>
-                  <option value="other">Other</option>
+                  <option value="">Select Option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
                 </select>
               </div>
             </div>
-            {plantInteraction.extractType === "other" && (
+            
+            {/* Plant Types - Custom Multi-select dropdown */}
+            {plantInteraction.growPlants === "Yes" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
-                  <label htmlFor="extractTypeOther">Please specify extract type</label>
+                  <label>What types of plants do you grow? (Select all that apply)</label>
+                  <div 
+                    className={`custom-multiselect ${plantTypesDropdownOpen ? 'is-open' : ''}`}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setPlantTypesDropdownOpen(true)}
+                    onMouseLeave={() => setPlantTypesDropdownOpen(false)}
+                  >
+                    <div className="multiselect-container">
+                      <div className="selected-items" onClick={() => setPlantTypesDropdownOpen(!plantTypesDropdownOpen)}>
+                        {plantInteraction.plantTypes && plantInteraction.plantTypes.length > 0 ? (
+                          <div className="selected-tags">
+                            {plantInteraction.plantTypes.map((item, index) => (
+                              <span key={index} className="selected-tag">
+                                {item}
+                                <button
+                                  type="button"
+                                  className="remove-tag"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newTypes = plantInteraction.plantTypes.filter((_, i) => i !== index);
+                                    setPlantInteraction(prev => ({ ...prev, plantTypes: newTypes }));
+                                  }}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="placeholder">Select plant types</span>
+                        )}
+                      </div>
+                      {plantTypesDropdownOpen && (
+                        <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                          
+                          <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
+                            {['Cannabis', 'Vegetables', 'Fruits', 'Herbs', 'Flowers', 'Other']
+                              .filter(option => option.toLowerCase().includes(plantTypesSearch.toLowerCase()))
+                              .map(option => (
+                                <label key={option} className="multiselect-option">
+                                  <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={plantInteraction.plantTypes?.includes(option) || false}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      const isChecked = e.target.checked;
+                                      let newTypes;
+                                      
+                                      if (isChecked) {
+                                        newTypes = [...(plantInteraction.plantTypes || []), value];
+                                      } else {
+                                        newTypes = (plantInteraction.plantTypes || []).filter(item => item !== value);
+                                      }
+                                      
+                                      setPlantInteraction(prev => ({ ...prev, plantTypes: newTypes }));
+                                    }}
+                                  />
+                                  <span className="checkmark"></span>
+                                  <span className="option-text">{option}</span>
+                                </label>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {/* Plant Other */}
+            {plantInteraction.growPlants === "Yes" && plantInteraction.plantTypes?.includes("Other") && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="plantOther">Please specify other plant type</label>
                   <input
                     type="text"
                     className="form-control"
-                    id="extractTypeOther"
-                    name="extractTypeOther"
-                    value={plantInteraction.extractTypeOther}
+                    id="plantOther"
+                    name="plantOther"
+                    value={plantInteraction.plantOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter plant type"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Use Plant Extracts */}
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
+                <label>Do you use plant extracts?</label>
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
+                  name="usePlantExtracts"
+                  value={plantInteraction.usePlantExtracts}
+                  onChange={handlePlantInteractionChange}
+                >
+                  <option value="">Select Option</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Extract Types - Custom Multi-select dropdown */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label>What types of extracts do you use? (Select all that apply)</label>
+                  <div 
+                    className={`custom-multiselect ${extractTypesDropdownOpen ? 'is-open' : ''}`}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setExtractTypesDropdownOpen(true)}
+                    onMouseLeave={() => setExtractTypesDropdownOpen(false)}
+                  >
+                    <div className="multiselect-container">
+                      <div className="selected-items" onClick={() => setExtractTypesDropdownOpen(!extractTypesDropdownOpen)}>
+                        {plantInteraction.extractTypes && plantInteraction.extractTypes.length > 0 ? (
+                          <div className="selected-tags">
+                            {plantInteraction.extractTypes.map((item, index) => (
+                              <span key={index} className="selected-tag">
+                                {item}
+                                <button
+                                  type="button"
+                                  className="remove-tag"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newTypes = plantInteraction.extractTypes.filter((_, i) => i !== index);
+                                    setPlantInteraction(prev => ({ ...prev, extractTypes: newTypes }));
+                                  }}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="placeholder">Select extract types</span>
+                        )}
+                      </div>
+                      {extractTypesDropdownOpen && (
+                        <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                          
+                          <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
+                            {['Cannabis oils', 'Essential oils', 'Herbal tinctures', 'Mushroom extracts', 'Other']
+                              .filter(option => option.toLowerCase().includes(extractTypesSearch.toLowerCase()))
+                              .map(option => (
+                                <label key={option} className="multiselect-option">
+                                  <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={plantInteraction.extractTypes?.includes(option) || false}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      const isChecked = e.target.checked;
+                                      let newTypes;
+                                      
+                                      if (isChecked) {
+                                        newTypes = [...(plantInteraction.extractTypes || []), value];
+                                      } else {
+                                        newTypes = (plantInteraction.extractTypes || []).filter(item => item !== value);
+                                      }
+                                      
+                                      setPlantInteraction(prev => ({ ...prev, extractTypes: newTypes }));
+                                    }}
+                                  />
+                                  <span className="checkmark"></span>
+                                  <span className="option-text">{option}</span>
+                                </label>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Extract Other */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.extractTypes?.includes("Other") && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="extractOther">Please specify other extract type</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="extractOther"
+                    name="extractOther"
+                    value={plantInteraction.extractOther}
                     onChange={handlePlantInteractionChange}
                     placeholder="Enter extract type"
                   />
                 </div>
               </div>
             )}
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
-                <label htmlFor="doseSizeAndFrequency">Dose Size and Frequency</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  id="doseSizeAndFrequency"
-                  name="doseSizeAndFrequency"
-                  value={plantInteraction.doseSizeAndFrequency}
-                  onChange={handlePlantInteractionChange}
-                  placeholder="Enter dose size and frequency"
-                />
+
+            {/* Therapeutic Use */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>Do you use plant extracts for therapeutic purposes?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="therapeuticUse"
+                    value={plantInteraction.therapeuticUse}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Purpose</label>
-                <select
-                  className="selectpicker form-select"
-                  data-live-search="true"
-                  data-width="100%"
-                  name="purpose"
-                  value={plantInteraction.purpose}
-                  onChange={handlePlantInteractionChange}
-                >
-                  <option value="">Select Purpose</option>
-                  <option value="recreation">Recreation</option>
-                  <option value="stress">Stress</option>
-                  <option value="focus">Focus</option>
-                  <option value="sleep">Sleep</option>
-                  <option value="wellness">Wellness</option>
-                  <option value="other">Other</option>
-                </select>
+            )}
+
+            {/* Therapeutic Focus */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.therapeuticUse === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>What is your therapeutic focus?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="therapeuticFocus"
+                    value={plantInteraction.therapeuticFocus}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Therapeutic Focus</option>
+                    <option value="General wellness">General wellness</option>
+                    <option value="Stress management">Stress management</option>
+                    <option value="Sleep support">Sleep support</option>
+                    <option value="Energy & focus">Energy & focus</option>
+                    <option value="Recovery (exercise, illness, pain)">Recovery (exercise, illness, pain)</option>
+                    <option value="Immune support">Immune support</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            {plantInteraction.purpose === "other" && (
+            )}
+
+            {/* Therapeutic Other */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.therapeuticUse === "Yes" && plantInteraction.therapeuticFocus === "Other" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
-                  <label htmlFor="purposeOther">Please specify purpose</label>
+                  <label htmlFor="therapeuticOther">Please specify therapeutic focus</label>
                   <input
                     type="text"
                     className="form-control"
-                    id="purposeOther"
-                    name="purposeOther"
-                    value={plantInteraction.purposeOther}
+                    id="therapeuticOther"
+                    name="therapeuticOther"
+                    value={plantInteraction.therapeuticOther}
                     onChange={handlePlantInteractionChange}
-                    placeholder="Enter purpose"
+                    placeholder="Enter therapeutic focus"
                   />
                 </div>
               </div>
             )}
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Pre-use Symptoms</label>
-                <select
-                  className="selectpicker form-select"
-                  data-live-search="true"
-                  data-width="100%"
-                  name="preuseSymptoms"
-                  value={plantInteraction.preuseSymptoms}
-                  onChange={handlePlantInteractionChange}
-                >
-                  <option value="">Select Pre-use Symptoms</option>
-                  <option value="mood">Mood</option>
-                  <option value="pain">Pain</option>
-                  <option value="energy">Energy</option>
-                  <option value="lack of focus">Lack of Focus</option>
-                  <option value="other">Other</option>
-                </select>
+
+            {/* Recreational Use */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>Do you use plant extracts for recreational purposes?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="recreationalUse"
+                    value={plantInteraction.recreationalUse}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Option</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            {plantInteraction.preuseSymptoms === "other" && (
+            )}
+
+            {/* Recreational Type */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.recreationalUse === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>What type of recreational use?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="recreationalType"
+                    value={plantInteraction.recreationalType}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Recreational Type</option>
+                    <option value="Cannabis (flower, concentrates, edibles)">Cannabis (flower, concentrates, edibles)</option>
+                    <option value="Alcohol (plant-derived, e.g., wine, beer)">Alcohol (plant-derived, e.g., wine, beer)</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            {/* Recreational Other */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.recreationalUse === "Yes" && plantInteraction.recreationalType === "Other" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
-                  <label htmlFor="preuseSymptomsOther">Please specify pre-use symptoms</label>
+                  <label htmlFor="recreationalOther">Please specify recreational type</label>
                   <input
                     type="text"
                     className="form-control"
-                    id="preuseSymptomsOther"
-                    name="preuseSymptomsOther"
-                    value={plantInteraction.preuseSymptomsOther}
+                    id="recreationalOther"
+                    name="recreationalOther"
+                    value={plantInteraction.recreationalOther}
                     onChange={handlePlantInteractionChange}
-                    placeholder="Enter pre-use symptoms"
+                    placeholder="Enter recreational type"
                   />
                 </div>
               </div>
             )}
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input ui_kit_select_search form-group">
-                <label>Post-use Symptoms</label>
-                <select
-                  className="selectpicker form-select"
-                  data-live-search="true"
-                  data-width="100%"
-                  name="postuseSymptoms"
-                  value={plantInteraction.postuseSymptoms}
-                  onChange={handlePlantInteractionChange}
-                >
-                  <option value="">Select Post-use Symptoms</option>
-                  <option value="relieved">Relieved</option>
-                  <option value="somewhat">Somewhat</option>
-                  <option value="didn't work">Didn't Work</option>
-                  <option value="other">Other</option>
-                </select>
+
+            {/* Frequency of Use */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>How often do you use plant extracts?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="frequencyOfUse"
+                    value={plantInteraction.frequencyOfUse}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Frequency</option>
+                    <option value="Daily">Daily</option>
+                    <option value="Rarely">Rarely</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            {plantInteraction.postuseSymptoms === "other" && (
+            )}
+
+            {/* Methods of Use - Custom Multi-select dropdown */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
-                  <label htmlFor="postuseSymptomsOther">Please specify post-use symptoms</label>
+                  <label>What methods do you use? (Select all that apply)</label>
+                  <div 
+                    className={`custom-multiselect ${methodsOfUseDropdownOpen ? 'is-open' : ''}`}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setMethodsOfUseDropdownOpen(true)}
+                    onMouseLeave={() => setMethodsOfUseDropdownOpen(false)}
+                  >
+                    <div className="multiselect-container">
+                      <div className="selected-items" onClick={() => setMethodsOfUseDropdownOpen(!methodsOfUseDropdownOpen)}>
+                        {plantInteraction.methodsOfUse && plantInteraction.methodsOfUse.length > 0 ? (
+                          <div className="selected-tags">
+                            {plantInteraction.methodsOfUse.map((item, index) => (
+                              <span key={index} className="selected-tag">
+                                {item}
+                                <button
+                                  type="button"
+                                  className="remove-tag"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const newMethods = plantInteraction.methodsOfUse.filter((_, i) => i !== index);
+                                    setPlantInteraction(prev => ({ ...prev, methodsOfUse: newMethods }));
+                                  }}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="placeholder">Select methods</span>
+                        )}
+                      </div>
+                      {methodsOfUseDropdownOpen && (
+                        <div className="multiselect-dropdown" style={{ display: 'block' }}>
+                          
+                          <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
+                            {['Ingestion (capsules, teas, tinctures, edibles)', 'Inhalation (smoking, vaping)', 'Topical (lotions, creams, balms)', 'Aromatherapy (diffuser, scent)', 'Other']
+                              .filter(option => option.toLowerCase().includes(methodsOfUseSearch.toLowerCase()))
+                              .map(option => (
+                                <label key={option} className="multiselect-option">
+                                  <input
+                                    type="checkbox"
+                                    value={option}
+                                    checked={plantInteraction.methodsOfUse?.includes(option) || false}
+                                    onChange={(e) => {
+                                      const value = e.target.value;
+                                      const isChecked = e.target.checked;
+                                      let newMethods;
+                                      
+                                      if (isChecked) {
+                                        newMethods = [...(plantInteraction.methodsOfUse || []), value];
+                                      } else {
+                                        newMethods = (plantInteraction.methodsOfUse || []).filter(item => item !== value);
+                                      }
+                                      
+                                      setPlantInteraction(prev => ({ ...prev, methodsOfUse: newMethods }));
+                                    }}
+                                  />
+                                  <span className="checkmark"></span>
+                                  <span className="option-text">{option}</span>
+                                </label>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Method Other */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.methodsOfUse?.includes("Other") && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="methodOther">Please specify other method</label>
                   <input
                     type="text"
                     className="form-control"
-                    id="postuseSymptomsOther"
-                    name="postuseSymptomsOther"
-                    value={plantInteraction.postuseSymptomsOther}
+                    id="methodOther"
+                    name="methodOther"
+                    value={plantInteraction.methodOther}
                     onChange={handlePlantInteractionChange}
-                    placeholder="Enter post-use symptoms"
+                    placeholder="Enter method"
                   />
                 </div>
               </div>
             )}
-            <div className="col-lg-6">
-              <div className="my_profile_setting_input form-group">
-                <label htmlFor="beforeAfterDeltaScores">Before/After Delta Scores (1-10)</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  id="beforeAfterDeltaScores"
-                  name="beforeAfterDeltaScores"
-                  value={plantInteraction.beforeAfterDeltaScores}
-                  onChange={handlePlantInteractionChange}
-                  placeholder="Rate from 1-10"
-                  min="1"
-                  max="10"
-                />
+
+            {/* Source of Extracts */}
+            {plantInteraction.usePlantExtracts === "Yes" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input ui_kit_select_search form-group">
+                  <label>Where do you get your plant extracts from?</label>
+                  <select
+                    className="selectpicker form-select"
+                    data-live-search="true"
+                    data-width="100%"
+                    name="sourceOfExtracts"
+                    value={plantInteraction.sourceOfExtracts}
+                    onChange={handlePlantInteractionChange}
+                  >
+                    <option value="">Select Source</option>
+                    <option value="Self-grown / self-made">Self-grown / self-made</option>
+                    <option value="Purchased (dispensary, herbalist, health store)">Purchased (dispensary, herbalist, health store)</option>
+                    <option value="Gifted / shared">Gifted / shared</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Source Other */}
+            {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.sourceOfExtracts === "Other" && (
+              <div className="col-lg-6">
+                <div className="my_profile_setting_input form-group">
+                  <label htmlFor="sourceOther">Please specify other source</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="sourceOther"
+                    name="sourceOther"
+                    value={plantInteraction.sourceOther}
+                    onChange={handlePlantInteractionChange}
+                    placeholder="Enter source"
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Action Buttons for Plant Interaction Tab - Back and Continue */}
             <div className="col-12">
               <div className="row mt-4">

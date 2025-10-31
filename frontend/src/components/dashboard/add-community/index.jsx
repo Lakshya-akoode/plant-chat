@@ -11,7 +11,7 @@ const index = () => {
       <Header />
 
       {/* <!--  Mobile Menu --> */}
-      
+      <MobileMenu />
 
       <div className="dashboard_sidebar_menu">
         <div
@@ -21,7 +21,7 @@ const index = () => {
           data-bs-scroll="true"
         >
           <SidebarMenu />
-          <MobileMenu />
+          
         </div>
       </div>
       {/* End sidebar_menu */}
@@ -51,7 +51,7 @@ const index = () => {
 
                 <div className="col-lg-12 mb10">
                   <div className="breadcrumb_content style2">
-                    <h2 className="breadcrumb_title">Add New Community Comment</h2>
+                    <h2 className="breadcrumb_title">Add Community Comment</h2>
                     <p>Create a new community comment to engage with the community.</p>
                   </div>
                 </div>
@@ -60,9 +60,9 @@ const index = () => {
                 <div className="col-lg-12">
                   <div className="my_dashboard_review">
                     <div className="row">
-                      <div className="col-lg-12">
+                      {/* <div className="col-lg-12">
                         <h3 className="mb30">Create Community Comment</h3>
-                      </div>
+                      </div> */}
 
                       <CreateList />
                     </div>

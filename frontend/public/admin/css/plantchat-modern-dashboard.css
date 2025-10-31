@@ -1090,3 +1090,153 @@
     flex: 1 !important;
   }
 }
+
+/* Custom Multi-Select Component */
+.custom-multiselect {
+  position: relative;
+  border: 2px solid var(--border-gray);
+  border-radius: 8px;
+  background: var(--bg-white);
+  transition: all 0.3s ease;
+}
+
+.custom-multiselect:hover {
+  border-color: #d4d4d4;
+}
+
+.custom-multiselect.is-invalid {
+  border-color: #ef4444;
+}
+
+.custom-multiselect.is-open .multiselect-dropdown {
+  display: block;
+}
+
+.multiselect-container {
+  position: relative;
+}
+
+.selected-items {
+  min-height: 48px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.placeholder {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.selected-tag {
+  background: var(--primary-green);
+  color: var(--bg-white);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.remove-tag {
+  background: none;
+  border: none;
+  color: var(--bg-white);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.remove-tag:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.multiselect-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-white);
+  border: 2px solid var(--border-gray);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+
+.multiselect-option {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.multiselect-option:hover {
+  background: var(--light-green);
+}
+
+.multiselect-option input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-gray);
+  border-radius: 4px;
+  margin-right: 10px;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.multiselect-option input[type="checkbox"]:checked ~ .checkmark {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+}
+
+.multiselect-option input[type="checkbox"]:checked ~ .checkmark:after {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: -2px;
+  color: var(--bg-white);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.option-text {
+  font-size: 14px;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.multiselect-option input[type="checkbox"]:checked ~ .option-text {
+  color: var(--primary-green);
+  font-weight: 500;
+}

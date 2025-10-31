@@ -86,7 +86,7 @@ const index = () => {
                   <div className="recent_job_activity">
                     <h4 className="title mb-4">
                       <span className="flaticon-leaf" style={{ marginRight: '8px', color: '#22c55e' }}></span>
-                      Top 5 Recommended Plants
+                      Trending Plant Choices
                     </h4>
                     <TopRecommendedPlants />
                   </div>
@@ -105,7 +105,8 @@ const index = () => {
 
                 <div className="col-xl-5">
                   <div className="recent_job_activity">
-                    <h4 className="title mb-4">Demographic Breakdown</h4>
+                    <h4 className="title mb-4">Audience Demographics</h4>
+                    <p>Distribution of users based on gender identity</p>
                     <HealthCategoryDistribution />
                   </div>
                 </div>
