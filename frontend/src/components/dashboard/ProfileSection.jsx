@@ -127,7 +127,7 @@ const ProfileSection = ({ user, userProfile, summaryTags }) => {
                 </button>
               </div>
               
-              <div className="profile-details">
+              {/* <div className="profile-details">
                 <div className="detail-item">
                   <i className="fas fa-briefcase"></i>
                   <span>{getOccupation()}</span>
@@ -140,7 +140,7 @@ const ProfileSection = ({ user, userProfile, summaryTags }) => {
                   <i className="fas fa-birthday-cake"></i>
                   <span>{getAgeRange()}</span>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
           

@@ -225,14 +225,14 @@ const CommunityTab = ({ user }) => {
                   className="action-btn like-btn"
                   onClick={() => handleLike(post.id)}
               >
-                  <span className="action-icon">❤️</span>
+                  <span className="action-icon"><i className="fa-solid fa-heart"></i></span>
                   <span className="action-count">{post.likes}</span>
               </button>
                 <button 
                   className="action-btn dislike-btn"
                   onClick={() => handleDislike(post.id)}
                 >
-                  <span className="action-icon">👎</span>
+                  <span className="action-icon"><i className="fa-solid fa-thumbs-down"></i></span>
                   <span className="action-count">{post.dislikes}</span>
                 </button>
                     </div>
@@ -259,7 +259,7 @@ const CommunityTab = ({ user }) => {
             className="post-input"
           />
           <button type="submit" className="send-btn">
-            <span className="send-icon">✈️</span>
+            <span className="send-icon"><i className="fa-solid fa-arrow-up-long"></i></span>
           </button>
         </form>
 

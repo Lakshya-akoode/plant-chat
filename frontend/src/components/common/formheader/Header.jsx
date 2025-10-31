@@ -114,7 +114,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
       .default-avatar {
         width: 100%;
         height: 100%;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(72, 165, 75, 1);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -483,20 +483,7 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
                 </button>
               </div>
               
-              <div className="profile-details">
-                <div className="detail-item">
-                  <i className="fas fa-briefcase"></i>
-                  <span>{getOccupation()}</span>
-                </div>
-                <div className="detail-item">
-                  <i className="fas fa-map-marker-alt"></i>
-                  <span>{getLocationString() || 'Location not specified'}</span>
-                </div>
-                <div className="detail-item">
-                  <i className="fas fa-birthday-cake"></i>
-                  <span>{getAgeRange()}</span>
-                </div>
-              </div>
+              
             </div>
           </div>
           
@@ -514,12 +501,13 @@ export default function Header({ user, userProfile = {}, summaryTags = [] }) {
           </div>
           
           <div className="profile-actions">
+          <button className="action-btn" onClick={() => window.location.href = '/dashboard'}>
+                          <i className="fas fa-user-cog"></i> Dashboard
+            </button>
                         <button className="action-btn" onClick={() => window.location.href = '/edit-profile'}>
                           <i className="fas fa-edit"></i> Edit Profile
                         </button>
-            <button className="action-btn">
-                          <i className="fas fa-user-cog"></i> Account Settings
-            </button>
+           
             <button className="action-btn" onClick={handleLogout}>
                           <i className="fas fa-sign-out-alt"></i> Sign Out
             </button>
