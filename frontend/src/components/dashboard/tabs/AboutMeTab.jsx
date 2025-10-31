@@ -52,9 +52,9 @@ const AboutMeTab = ({ userProfile, basicIdentityData, locationHousingData, educa
      
       
       // Location & Housing - Updated to match LocationHousingTab fields
-      country: locationHousing.country || 'Not specified',
-      state: locationHousing.state || 'Not specified',
-      city: locationHousing.city || 'Not specified',
+      country: locationHousing.country?.name || 'Not specified',
+      state: locationHousing.stateOrProvince?.name || 'Not specified',
+      city: locationHousing.city?.name || 'Not specified',
       zipCode: locationHousing.zipCode || 'Not specified',
       livingEnvironment: locationHousing.livingEnvironment || 'Not specified',
       livingEnvironmentOther: locationHousing.livingEnvironmentOther || '',

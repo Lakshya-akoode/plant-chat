@@ -29,8 +29,8 @@ export default function RootLayout({ children }) {
         <meta name="description" content="Nourishing the Master Regulator: Real-time, evidence-informed guidance on plant-based wellness." />
         <meta name="keywords" content="plant-based wellness, herbal medicine, AI-driven insights, holistic health" />
         <meta name="author" content="Plant Chat®" />
-        <link rel="shortcut icon" type="image/png" href={`${process.env.NEXT_PUBLIC_API_URL}assets/images/favicon.png`} />
-        <link rel="icon" type="image/png" sizes="32x32" href={`${process.env.NEXT_PUBLIC_API_URL}assets/images/favicon.png`} />
+        <link rel="shortcut icon" type="image/png" href={`${process.env.NEXT_PUBLIC_API_URL}public/images/favicon.png`} />
+        <link rel="icon" type="image/png" sizes="32x32" href={`${process.env.NEXT_PUBLIC_API_URL}public/images/favicon.png`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Sora:wght@100..800&display=swap" rel="stylesheet" />

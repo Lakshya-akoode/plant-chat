@@ -176,19 +176,37 @@ export const logoutUserAPI = async () => {
   }
 
   const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/logout", {
-    method: "POST",
+    method: "GET",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
+    credentials: 'include', // Important: Include cookies for logout
   });
 
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Logout failed");
+    let errorMessage = "Logout failed";
+    try {
+      const errorData = await response.json();
+      errorMessage = errorData.message || errorMessage;
+    } catch {
+      // If response has no body, use status text
+      errorMessage = response.statusText || errorMessage;
+    }
+    throw new Error(errorMessage);
   }
 
-  return response.json();
+  // Handle 204 No Content (success but no body) or 200 with JSON
+  if (response.status === 204) {
+    return { status: "success", message: "Logged out successfully" };
+  }
+
+  try {
+    return await response.json();
+  } catch {
+    // If response has no body, return success anyway
+    return { status: "success", message: "Logged out successfully" };
+  }
 };
 
 
@@ -309,4 +327,27 @@ export const  getUserByStateTableData = async (id: string) => {
     console.error("Error fetching state:", error);
     return []; // Return an empty array in case of an error
   }
+};
+
+
+export const masterProfileQuestionnaire = async (id: string) => {
+    const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const token = userData.token;
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/master-profile-questionnaire", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      id
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to confirm OTP");
+  }
+
+  return response.json();
 };

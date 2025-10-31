@@ -4,12 +4,18 @@ const EducationOccupation = require("../models/educationOccupation");
 const createEducationOccupation = async (req, res) => {
   try {
     const { userId } = req.body;
-
+  const processedBody = { ...req.body };
+   if (
+        processedBody.householdIncomeBracket &&
+        typeof processedBody.householdIncomeBracket === "string"
+      ) {
+        processedBody.householdIncomeBracket = JSON.parse(processedBody.householdIncomeBracket);
+      }
     let educationOccupation = await EducationOccupation.findOne({ userId });
     if (educationOccupation) {
       educationOccupation = await EducationOccupation.findOneAndUpdate(
         { userId },
-        req.body,
+        processedBody,
         { new: true }
       );
       return res.status(200).json({
@@ -20,7 +26,7 @@ const createEducationOccupation = async (req, res) => {
       });
     }
 
-    educationOccupation = await EducationOccupation.create(req.body);
+    educationOccupation = await EducationOccupation.create(processedBody);
     res.status(201).json({
       status: "success",
       message: "Education Occupation created successfully",

@@ -26,7 +26,7 @@ const lifestyleAndDailyHabitsSchema = mongoose.Schema(
     },
     exerciseFrequency: {
       type: String,
-      enum: ["Never", "1-2x per week ", "3-4x per week", "5+ per week"],
+      enum: ["Never", "1-2x per week", "3-4x per week", "5+ per week"],
     },
     exerciseType: [
       {

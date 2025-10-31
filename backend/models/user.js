@@ -48,6 +48,10 @@ const userSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    masterProfileQuestionnaireCompleted: {
+      type: Boolean,
+      default: false,
+    },
     status: {
       type: Boolean,
       default: true,

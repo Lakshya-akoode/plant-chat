@@ -79,6 +79,7 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
       // Store user data in localStorage
       localStorage.setItem("user", JSON.stringify(response.data));
       
+      
       toast.success('Successfully signed in!');
       if(!response.data.isEmailVerified){
         router.push('/email-otp');

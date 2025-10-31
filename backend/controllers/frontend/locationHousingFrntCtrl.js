@@ -58,11 +58,8 @@ const createLocationHousing = async (req, res) => {
 const getLocationHousingById = async (req, res) => {
   try {
     const { userId } = req.params;
-    console.log("userId")
-    console.log(userId)
-    const locationHousing = await LocationHousing.findOne({ userId });
-    console.log("locationHousing")
-    console.log(locationHousing)
+   
+    const locationHousing = await LocationHousing.findOne({ userId }).populate("country").populate("stateOrProvince").populate("city");
     if (!locationHousing)
       return res.status(404).json({
         status: "error",

@@ -65,10 +65,27 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
   const handleTabComplete = (tabId, data) => {
     setCompletedTabs(prev => new Set([...prev, tabId]));
     if (data) {
+      // Map tab IDs to formData keys
+      const tabKeyMap = {
+        'One': 'basicIdentity',
+        'Two': 'locationHousing',
+        'Three': 'educationOccupation',
+        'Four': 'lifestyleHabits',
+        'Five': 'dietNutrition',
+        'Six': 'plantInteraction',
+        'Seven': 'socialSubstance',
+        'Eight': 'technologyAccess',
+        'Nine': 'finalStep'
+      };
+      
+      const formDataKey = tabKeyMap[tabId] || tabId.toLowerCase();
+      
       setFormData(prev => ({
         ...prev,
-        [tabId.toLowerCase()]: data
+        [formDataKey]: data
       }));
+      
+      console.log(`Stored data for tab ${tabId} in key ${formDataKey}:`, data);
     }
   };
 
@@ -440,7 +457,7 @@ const TabbedQuestionnaireForm = ({ currentTab, onTabChange }) => {
             
             setFormData(prevFormData => ({
               ...prevFormData,
-              technologyAccess: technologyAccessData
+              technologyAccess: technologyAccessData  
             }));
 
             console.log('Technology access data loaded:', apiData);

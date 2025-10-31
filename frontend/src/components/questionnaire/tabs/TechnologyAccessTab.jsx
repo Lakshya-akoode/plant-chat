@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
-import { addTechnologyAccessAPI } from "../../../api/frontend/technologyaccess";
+import { addTechnologyAccessAPI, getTechnologyAccessById } from "../../../api/frontend/technologyaccess";
 
 const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
   const [formData, setFormData] = useState({
@@ -13,8 +13,26 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Fetch technology access data on component mount
+  // Update formData when data prop changes (prioritize data prop)
   useEffect(() => {
+    if (data && Object.keys(data).length > 0) {
+      console.log('TechnologyAccessTab received data prop:', data);
+      setFormData({
+        mostUsedDevice: data.mostUsedDevice || '',
+        internetAccessType: data.internetAccessType || '',
+        TechComfortLevel: data.TechComfortLevel || ''
+      });
+      setLoading(false);
+    }
+  }, [data]);
+
+  // Fetch technology access data on component mount only if no data prop is provided
+  useEffect(() => {
+    // Only fetch if data prop is not provided or empty
+    if (data && Object.keys(data).length > 0) {
+      return;
+    }
+
     const fetchTechnologyAccess = async () => {
       setLoading(true);
       try {
@@ -22,16 +40,20 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
         const userId = userData._id;
         
         if (userId) {
-          // TODO: Add API call when technology access API is ready
-          // const response = await getTechnologyAccessById(userId);
-          // if (response.status === 'success' && response.data) {
-          //   const apiData = response.data;
-          //   setFormData({
-          //     mostUsedDevice: apiData.mostUsedDevice || '',
-          //     internetAccessType: apiData.internetAccessType || '',
-          //     TechComfortLevel: apiData.TechComfortLevel || ''
-          //   });
-          // }
+          try {
+            const response = await getTechnologyAccessById(userId);
+            if (response.status === 'success' && response.data) {
+              const apiData = response.data;
+              setFormData({
+                mostUsedDevice: apiData.mostUsedDevice || '',
+                internetAccessType: apiData.internetAccessType || '',
+                TechComfortLevel: apiData.TechComfortLevel || ''
+              });
+            }
+          } catch (apiError) {
+            // API might not be available, that's okay
+            console.log('Could not fetch technology access data:', apiError.message);
+          }
         }
       } catch (error) {
         console.log('No technology access data found for user, using default values:', error.message);
@@ -41,12 +63,6 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
     };
 
     fetchTechnologyAccess();
-  }, []);
-
-  useEffect(() => {
-    if (data && Object.keys(data).length > 0) {
-      setFormData(data);
-    }
   }, [data]);
 
   const handleInputChange = (e) => {
@@ -110,7 +126,21 @@ const TechnologyAccessTab = ({ data, onNext, onPrevious }) => {
         const response = await addTechnologyAccessAPI(formDataToSend);
         
         if (response.status === 'success') {
-          onNext(formData);
+          // Update local state with submitted data so it shows immediately
+          setFormData({
+            mostUsedDevice: formData.mostUsedDevice,
+            internetAccessType: formData.internetAccessType,
+            TechComfortLevel: formData.TechComfortLevel
+          });
+          
+          // Pass data to parent component with completion flag
+          onNext({
+            mostUsedDevice: formData.mostUsedDevice,
+            internetAccessType: formData.internetAccessType,
+            TechComfortLevel: formData.TechComfortLevel,
+            technologyAndAccessCompleted: true
+          });
+          
           toast.success('Technology & Access information saved successfully!');
         } else {
           toast.error('Failed to save data. Please try again.');

@@ -297,6 +297,7 @@ const login = asyncHandler(async (req, res) => {
         status: user.status,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
+        masterProfileQuestionnaireCompleted:user.masterProfileQuestionnaireCompleted,
         badge:
           user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
         token: generateToken(user._id),
@@ -316,24 +317,53 @@ const login = asyncHandler(async (req, res) => {
 //logout
 const logout = asyncHandler(async (req, res) => {
   const cookie = req.cookies;
-  if (!cookie?.refreshToken) throw new Error("No Refresh Token in Cookies");
-  const refreshToken = cookie.refreshToken;
-  const user = await User.findOne({ refreshToken });
-  if (!user) {
+  if (!cookie?.refreshToken) {
+    // No refresh token in cookies, just clear cookie and return success
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: true,
+      sameSite: 'strict'
     });
-    return res.sendStatus(204);
+    return res.status(200).json({
+      status: "success",
+      message: "Logged out successfully",
+      timestamp: new Date().toISOString(),
+    });
   }
-  await User.findOneAndUpdate(refreshToken, {
+  
+  const refreshToken = cookie.refreshToken;
+  const user = await User.findOne({ refreshToken });
+  
+  if (!user) {
+    // User not found, clear cookie anyway
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'strict'
+    });
+    return res.status(200).json({
+      status: "success",
+      message: "Logged out successfully",
+      timestamp: new Date().toISOString(),
+    });
+  }
+  
+  // Clear refresh token from database - fixed: use query object { refreshToken } instead of just refreshToken
+  await User.findOneAndUpdate({ refreshToken }, {
     refreshToken: "",
   });
+  
   res.clearCookie("refreshToken", {
     httpOnly: true,
     secure: true,
+    sameSite: 'strict'
   });
-  res.sendStatus(204);
+  
+  res.status(200).json({
+    status: "success",
+    message: "Logged out successfully",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 //verify phone
@@ -548,6 +578,63 @@ const resendPhoneOtp = asyncHandler(async (req, res) => {
   });
 });
 
+
+const masterProfileQuestionnaire = asyncHandler(async (req, res) => {
+  const { id } = req.body;
+  
+  if (!id) {
+    return res.status(400).json({
+      status: "error",
+      message: "User ID is required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  console.log("Master Profile Questionnaire - User ID:", id);
+  
+  const userdata = {
+    masterProfileQuestionnaireCompleted: true
+  };
+  
+  try {
+    // findByIdAndUpdate expects the ID as first parameter (not an object)
+    const user = await User.findByIdAndUpdate(
+      id,
+      userdata,
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found",
+        code: 404,
+        errors: { id: "No record found with this ID" },
+        timestamp: new Date().toISOString(),
+      });
+    }
+    
+    console.log("Master Profile Questionnaire completed for user:", user._id);
+    
+    res.status(200).json({
+      status: "success",
+      message: "Master Profile Questionnaire Completed Successfully",
+      data: user,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error("Error in masterProfileQuestionnaire:", err);
+    res.status(500).json({
+      status: "error",
+      message: "Server error",
+      code: 500,
+      errors: err.message || "Internal server error",
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
 module.exports = {
   registerUser,
   verifyEmailOtp,
@@ -557,4 +644,5 @@ module.exports = {
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
+  masterProfileQuestionnaire
 };

@@ -12,12 +12,16 @@ function PhoneSignupContent() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
+  const [masterProfileQuestionnaireCompleted, setmasterProfileQuestionnaireCompleted] = useState('');
+
   
   // Get email from localStorage (passed from email OTP verification)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userData = JSON.parse(localStorage.getItem("user") || "{}");
+      
       setEmail(userData.email || '');
+      setmasterProfileQuestionnaireCompleted(userData.masterProfileQuestionnaireCompleted || '')
     }
   }, []);
 
@@ -42,7 +46,13 @@ function PhoneSignupContent() {
 
   const handleSkipPhone = () => {
     // Skip phone verification and go to master profile questionnaire
+  
+    if(masterProfileQuestionnaireCompleted){
+    router.push('/dashboard');
+    } else {
     router.push('/master-profile-questionnaire');
+    }
+    
   };
 
   useEffect(() => {

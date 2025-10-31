@@ -57,11 +57,10 @@ const educationOccupationSchema = mongoose.Schema(
     occupationOther: {
       type: String,
     },
-    industry: [
+    industry: 
       {
         type: String,
       },
-    ],
     householdIncomeBracket: {
       type: String,
       enum: [
