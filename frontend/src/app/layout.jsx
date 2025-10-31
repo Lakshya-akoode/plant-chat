@@ -56,12 +56,9 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} style={{ margin: 0, padding: 0, height: '100%' }}>
         {/* <ToastProvider /> */}
         {children}
-        {/* <Script
-          src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-          strategy="beforeInteractive"
-        /> */}
+       
         <Script
-          src="/js/bootstrap.min.js"
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
           strategy="afterInteractive"
         />
         <Script
@@ -82,7 +79,7 @@ export default function RootLayout({ children }) {
         />
         <Script
           src="/js/custom.js"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
        
       </body>

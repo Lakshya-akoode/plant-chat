@@ -3868,6 +3868,12 @@ p.condition_text.col-lg-12.forgot-text {
   .action-icon {
     font-size: 1rem;
   }
+  .action-icon .fa-heart{
+    color: #ff0000;
+  }
+  .action-icon .fa-thumbs-down{
+    color: var(--black-color);
+  }
 
   .action-count {
     font-size: 0.85rem;
@@ -3928,7 +3934,7 @@ p.condition_text.col-lg-12.forgot-text {
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    background: #007bff;
+    background: var(--accent-color);
     border: none;
     color: white;
     cursor: pointer;
@@ -3939,7 +3945,7 @@ p.condition_text.col-lg-12.forgot-text {
   }
 
   .send-btn:hover {
-    background: #0056b3;
+    background: var(--black-color);
     transform: scale(1.05);
   }
 
