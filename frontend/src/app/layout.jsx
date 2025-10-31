@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+// import 'react-toastify/dist/ReactToastify.css';
+// import ToastProvider from '../components/common/ToastProvider';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,8 +29,8 @@ export default function RootLayout({ children }) {
         <meta name="description" content="Nourishing the Master Regulator: Real-time, evidence-informed guidance on plant-based wellness." />
         <meta name="keywords" content="plant-based wellness, herbal medicine, AI-driven insights, holistic health" />
         <meta name="author" content="Plant Chat®" />
-        <link rel="shortcut icon" type="image/x-icon" href={`${process.env.NEXT_PUBLIC_API_URL}public/assets/images/favicon.png`} />
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32"/><link rel="icon" href={`${process.env.NEXT_PUBLIC_API_URL}public/assets/images/favicon.png`} />
+        <link rel="shortcut icon" type="image/png" href={`${process.env.NEXT_PUBLIC_API_URL}assets/images/favicon.png`} />
+        <link rel="icon" type="image/png" sizes="32x32" href={`${process.env.NEXT_PUBLIC_API_URL}assets/images/favicon.png`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Sora:wght@100..800&display=swap" rel="stylesheet" />
@@ -52,6 +54,7 @@ export default function RootLayout({ children }) {
         <link href="/admin/css/dashboard-custom.css" rel="stylesheet" media="screen" /> */}
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} style={{ margin: 0, padding: 0, height: '100%' }}>
+        {/* <ToastProvider /> */}
         {children}
         {/* <Script
           src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
@@ -81,6 +84,7 @@ export default function RootLayout({ children }) {
           src="/js/custom.js"
           strategy="lazyOnload"
         />
+       
       </body>
     </html>
   );

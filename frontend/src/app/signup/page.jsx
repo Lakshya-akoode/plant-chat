@@ -6,6 +6,7 @@ import AccountCreation from '../../components/signup/AccountCreation';
 import ConsentModal from '../../components/signup/ConsentModal';
 import SigninHeader from '../../components/common/formheader/Header';
 import Footer from '../../components/common/footer/Footer';
+// import ApiTest from '../../components/common/ApiTest';
 
 export default function SigninAccountCreationPage() {
   const [activeTab, setActiveTab] = useState('register'); // 'signin' or 'register'
@@ -32,6 +33,9 @@ export default function SigninAccountCreationPage() {
       {/* Header Start */}
       <SigninHeader />
       {/* Header End */}
+
+      {/* API Test - Remove this after testing */}
+      
 
       {/* Signin Section Start */}
       <div className="body_wrapper frm-vh-md-100">

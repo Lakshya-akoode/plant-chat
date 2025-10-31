@@ -13,6 +13,9 @@ export default function Header() {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className="main-header">
@@ -27,36 +30,41 @@ export default function Header() {
 
             {/* Main Menu Start */}
             <div className={`navbar-collapse main-menu ${isMenuOpen ? 'show' : ''}`} id="navbarNav">
+              <button type="button" className="btn-close" onClick={closeMenu}>
+                  <i className="fa-solid fa-times"></i>
+              </button>
               <div className="nav-menu-wrapper">
                 <ul className="navbar-nav mr-auto" id="menu">
-                  <li className="nav-item"><a className="nav-link" href="/">Home</a></li> 
-                  <li className="nav-item"><a className="nav-link" href="/how-to-use">How to Use</a></li>       
-                  <li className="nav-item"><a className="nav-link" href="/about">About</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/" onClick={closeMenu}>Home</a></li> 
+                  <li className="nav-item"><a className="nav-link" href="/how-to-use" onClick={closeMenu}>How to Use</a></li>       
+                  <li className="nav-item"><a className="nav-link" href="/about" onClick={closeMenu}>About</a></li>
                   
-                  <li className="nav-item"><a className="nav-link" href="/research-mission">Research Mission</a></li>
-                  <li className="nav-item"><a className="nav-link" href="/blog">PC News Blog</a></li>
-                  <li className="nav-item"><a className="nav-link" href="/advanced-education">Advanced Education</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/research-mission" onClick={closeMenu}>Research Mission</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/blog" onClick={closeMenu}>PC News Blog</a></li>
+                  <li className="nav-item"><a className="nav-link" href="/advanced-education" onClick={closeMenu}>Advanced Education</a></li>
                  
-                  <li className="nav-item"><a className="nav-link" href="/contact-us">Contact</a></li>         
+                  <li className="nav-item"><a className="nav-link" href="/contact-us" onClick={closeMenu}>Contact</a></li>         
                 </ul>
               </div>
               
               {/* Header Contact Btn Start */}
               <div className="header-contact-btn">
-                <a href="/signup" className="btn-default">Sign In / Create Account</a>
+                <a href="/signup" className="btn-default" onClick={closeMenu}>Sign In / Create Account</a>
               </div>
               {/* Header Contact Btn End */}
             </div>
             {/* Main Menu End */}
-            <button 
-              className="navbar-toggler navbar-toggle" 
-              type="button" 
-              onClick={toggleMenu}
-              aria-controls="navbarNav" 
-              aria-expanded={isMenuOpen}
-              aria-label="Toggle navigation"
-            >
-              <span className="navbar-toggler-icon"></span>
+            <button
+          className={`menubars navbar-toggler ${isMenuOpen ? 'active' : ''}`}
+          type="button"
+          onClick={toggleMenu}
+          aria-controls="navbarNav"
+          aria-expanded={isMenuOpen}
+          aria-label="Toggle navigation"
+        >
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </nav>

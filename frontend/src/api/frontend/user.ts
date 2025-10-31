@@ -1,21 +1,57 @@
 export const addUserAPI = async (formData: FormData) => {
+  try {
+    // Create AbortController for timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
 
+    // Use fallback API URL if environment variable is not set
+    const apiUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL || "https://plantchatapi.akoodedemo.com/";
+    const fullUrl = apiUrl + "api/users/register";
+    
+    console.log("Making API request to:", fullUrl);
 
-  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/register", {
-    method: "POST",
-    headers: {
-      // "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`,
-    },
-    body: formData,
-  });
+    const response = await fetch(fullUrl, {
+      method: "POST",
+      headers: {
+        // "Content-Type": "application/json",
+        // Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+      signal: controller.signal,
+    });
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to add basicidentity");
+    clearTimeout(timeoutId);
+
+    console.log("API Response status:", response.status);
+    console.log("API Response headers:", response.headers);
+
+    if (!response.ok) {
+      let errorMessage = `HTTP ${response.status}: ${response.statusText}`;
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.message || errorMessage;
+      } catch {
+        console.log("Could not parse error response as JSON");
+      }
+      throw new Error(errorMessage);
+    }
+
+    const result = await response.json();
+    console.log("API Response data:", result);
+    return result;
+  } catch (error: unknown) {
+    console.error("API Error details:", error);
+    if (error instanceof Error) {
+      if (error.name === 'AbortError') {
+        throw new Error("Request timeout. Please check your internet connection and try again.");
+      }
+      if (error.message.includes('Failed to fetch')) {
+        throw new Error("Network error. Please check your internet connection and try again.");
+      }
+      throw error;
+    }
+    throw new Error("An unexpected error occurred");
   }
-
-  return response.json();
 };
 
 export const loginUserAPI = async (email: string, password: string) => {

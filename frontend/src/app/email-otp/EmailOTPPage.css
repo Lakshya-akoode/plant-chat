@@ -242,7 +242,7 @@
 
 .btn-default.prev_tab:hover:not(:disabled) {
   background: #d4d4d4;
-  color: var(--primary-color);
+  color: var(--white-color);
 }
 
 /* Arrow Icons */
@@ -384,7 +384,7 @@
   position: relative;
 }
 
-.btn-default:disabled::after {
+/* .btn-default:disabled::after {
   content: '';
   width: 16px;
   height: 16px;
@@ -393,6 +393,9 @@
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-left: 8px;
+} */
+.btn-default:disabled:hover{
+  color: var(--white-color);
 }
 
 @keyframes spin {

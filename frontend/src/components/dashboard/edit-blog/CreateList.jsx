@@ -55,7 +55,7 @@ const CreateList = () => {
           
           setSelectedBlogcategory(data.data.blogCategory?._id || data.data.blogCategory || "")
           if(data.data.image) {
-          setLogoImage(process.env.NEXT_PUBLIC_API_URL+data.data.image)
+          setLogoImage(process.env.NEXT_PUBLIC_API_URL+'public/'+data.data.image)
           }
         } catch (error) {
           console.error("Error fetching Blog:", error);

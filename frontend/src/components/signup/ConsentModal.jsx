@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation';
 import { addUserAPI } from "../../api/frontend/user";
 import { toast } from 'react-toastify';
 
+
 const ConsentModal = ({ show, onClose, formData }) => {
   const router = useRouter();
   const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
-
+  const [errorMessage, setErrorMessage] = useState('');
   useEffect(() => {
     if (show && typeof window !== 'undefined') {
       // Wait for Bootstrap to be available
@@ -98,10 +99,11 @@ const ConsentModal = ({ show, onClose, formData }) => {
       // });
      const response = await addUserAPI(submitData);
      console.log("response:", response);
+     console.log('Account created successfully:', response.message);
       
       if (response.status === "success") {
-        toast.success(response.message);
-        console.log('Account created successfully:', response);
+       
+        localStorage.setItem("user", JSON.stringify(response.data));
         
         // Hide modal
         const modalElement = document.getElementById('consentModal');
@@ -109,19 +111,36 @@ const ConsentModal = ({ show, onClose, formData }) => {
           const modal = window.bootstrap.Modal.getInstance(modalElement);
           modal.hide();
         }
-        localStorage.setItem("user", JSON.stringify(response.data));
-        // Redirect to master profile questionnaire
+        toast.success(response.message+" OTP :"+response.data.emailOtp);
+        setErrorMessage(response.message);
         router.push('/email-otp');
+        
+        
+       
+
+        console.log('Account created successfully:', response);
+        
+        // Redirect to master profile questionnaire
+        // router.push('/email-otp');
       } else {
+        console.log("responseerror:", response);
         console.log('Failed to create account')
+        const modalElement = document.getElementById('consentModal');
+        if (modalElement) {
+          const modal = window.bootstrap.Modal.getInstance(modalElement);
+          modal.hide();
+        }
+        setErrorMessage(response.message || 'Failed to create account');
         toast.error(response.message || 'Failed to create account');
-        throw new Error('Failed to create account');
+        // throw new Error('Failed to create account');
       }
       
     } catch (error) {
       console.error('Error creating account:', error);
-      toast.error(error.message || 'Account creation failed. Please try again.');
-      // alert('Account creation failed. Please try again.');
+      const errorMessage = error.message || 'Account creation failed. Please try again.';
+      setErrorMessage(errorMessage);
+      toast.error(errorMessage);
+      console.log('Error details:', error);
     } finally {
       setLoading(false);
     }
@@ -182,6 +201,11 @@ const ConsentModal = ({ show, onClose, formData }) => {
               <label className="form-check-label" htmlFor="consentCheck">
                 I agree to the <a href="/terms-of-use"><strong>Terms of Use: Data Consent</strong></a> and consent to the sharing of my anonymized data in Plant Chat research initiatives on the Master Regulator, the Endocannabinoid System, Lifestyle, Plants, Wellness, and in other ways deemed suitable in Plant Chat's Get Balanced Research Initiative by Nanobles Corporation.
               </label>
+              <div 
+                className="text-danger"
+                id="consentError"
+              > {errorMessage}
+              </div>
             </div>
             <div className="text-center pt-4">
               <button 

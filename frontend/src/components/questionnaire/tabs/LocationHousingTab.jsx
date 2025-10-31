@@ -36,15 +36,48 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
   const [selectedCity, setSelectedCity] = useState("");
   const [loading, setLoading] = useState(false);
   useEffect(() => {
-    if (data && Object.keys(data).length > 0) {
-      // console.log("data eati")
-      // console.log(data)
+    if (data && Object.keys(data).length > 0 && countries.length > 0) {
+      console.log("Loading data into form:", data);
       setFormData(data);
       setSelectedCountry(data.country || '');
-      setSelectedState(data.stateOrProvince || '');
+      // Handle both 'state' and 'stateOrProvince' field names
+      const stateValue = data.stateOrProvince || data.state || '';
+      setSelectedState(stateValue);
       setSelectedCity(data.city || '');
+      
+      // Fetch states if country is selected
+      if (data.country) {
+        const fetchStatesForCountry = async () => {
+          try {
+            // Find the country in the countries array
+            const country = countries.find(c => c._id === data.country);
+            if (country && country.id) {
+              console.log("Found country ID:", country.id);
+              const response = await getStateByCountryTableData(country.id);
+              setStates(response.data || []);
+              console.log("Loaded states:", response.data);
+              
+              // Fetch cities if state is selected
+              if (stateValue && response.data) {
+                const state = response.data.find(s => s._id === stateValue);
+                if (state && state.id) {
+                  console.log("Found state ID:", state.id);
+                  const cityResponse = await getCityByStateTableData(state.id);
+                  setCities(cityResponse.data || []);
+                  console.log("Loaded cities:", cityResponse.data);
+                }
+              }
+            } else {
+              console.warn("Country not found in countries array:", data.country);
+            }
+          } catch (err) {
+            console.error("Error fetching states/cities:", err);
+          }
+        };
+        fetchStatesForCountry();
+      }
     }
-  }, [data]);
+  }, [data, countries]);
   useEffect(() => {
     const fetchCountries = async () => {
       try {
@@ -450,7 +483,23 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
               ))}
             </select>
             {errors.homeOwnership && <p className="text-danger">{errors.homeOwnership}</p>}
+
+            {formData.homeOwnership === 'Other' && (
+              <div className="mb-3 mt-2">
+                <label className="form-label">Please specify home ownership</label>
+                <input 
+                  type="text" 
+                  className="form-control" 
+                  name="homeOwnershipOther" 
+                  placeholder="Enter specify home ownership"
+                  value={formData.homeOwnershipOther}
+                  onChange={handleInputChange}
+                />
+              </div>
+            )}
           </div>
+
+          
 
           <div className="form-group col-md-6">
             <label className="input_title">Household Size</label>
@@ -527,11 +576,11 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
           <div className="col-12">
             <div className="form-group plant-mg-top-20">
               <div className="plant-forms__button">
-                <button type="button" className="btn-default prev_tab" onClick={onPrevious}>
-                  <i className="arrow_left"></i> Previous
+                <button type="button" className="btn-default prev_tab" onClick={() => onPrevious(formData)}>
+                  <i className="fa-solid fa-arrow-left"></i> Previous
                 </button>
                 <button type="submit" className="btn-default next_tab">
-                  Next to Education & Occupation <i className="arrow_right"></i>
+                  Next to Education & Occupation <i className="fa-solid fa-arrow-right"></i>
                 </button>
               </div>
             </div>

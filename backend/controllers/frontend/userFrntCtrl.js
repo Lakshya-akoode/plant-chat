@@ -4,11 +4,16 @@ const generateToken = require("../../config/jwtToken");
 const nodemailer = require("nodemailer");
 
 const registerUser = asyncHandler(async (req, res) => {
+  console.log("=== Registration started ===");
+  console.log("Request body:", req.body);
+  
   const { name, email, password, role } = req.body;
 
+  console.log("Checking if user exists...");
   const userExists = await User.findOne({ email });
+  console.log("User exists check completed:", !!userExists);
   if (userExists) {
-    res.status(400).json({
+    return res.status(400).json({
       status: "error",
       message: "User already exists",
       code: 400,
@@ -17,9 +22,12 @@ const registerUser = asyncHandler(async (req, res) => {
     });
   }
 
+  console.log("Generating OTP...");
   const emailOtp = Math.floor(1000 + Math.random() * 9000).toString();
   const emailOtpExpires = new Date(Date.now() + 2 * 60 * 1000);
+  console.log("OTP generated:", emailOtp);
 
+  console.log("Creating user in database...");
   const user = await User.create({
     name,
     email,
@@ -32,8 +40,11 @@ const registerUser = asyncHandler(async (req, res) => {
     emailOtpExpires,
     status: true,
   });
+  console.log("User created successfully:", user._id);
 
   if (user) {
+    console.log("Preparing to send email...");
+    // Send email asynchronously (non-blocking) - don't await
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -42,12 +53,18 @@ const registerUser = asyncHandler(async (req, res) => {
       },
     });
 
-    await transporter.sendMail({
+    // Fire and forget - email sends in background
+    transporter.sendMail({
       from: `"PlantChat" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Verify your email",
       text: `Your OTP is: ${emailOtp}`,
+    }).catch(emailError => {
+      console.error("Email sending failed:", emailError);
     });
+
+    // Respond immediately without waiting for email
+    console.log("Sending success response to client...");
     res.status(201).json({
       status: "success",
       message: "User registered. Please verify your email using OTP sent.",
@@ -68,8 +85,10 @@ const registerUser = asyncHandler(async (req, res) => {
       },
       timestamp: new Date().toISOString(),
     });
+    console.log("=== Registration completed successfully ===");
   } else {
-    res.status(500).json({
+    console.log("=== Registration failed - User creation failed ===");
+    return res.status(500).json({
       status: "error",
       message: "Invalid user data",
       code: 500,

@@ -8,11 +8,11 @@
 }
 
 @media (max-width: 991.98px) {
-  .main-menu {
+  /* .main-menu {
     display: none !important;
-  }
+  } */
   
-  .main-menu.show {
+  /* .main-menu.show {
     display: flex !important;
     flex-direction: column;
     width: 100%;
@@ -23,7 +23,7 @@
     z-index: 1000;
     padding: 1rem;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  }
+  } */
 }
 
 .navbar-toggle {
@@ -465,7 +465,12 @@ body::after, html::after, .main::after {
   display: none !important;
   content: none !important;
 }
-
+.form_questionnaire.form_tab_two{
+  max-width: 100%;
+}
+.form_questionnaire .nav-tabs .nav-item.show .nav-link, .form_questionnaire .nav-tabs .nav-link.active{
+  background-color:transparent;
+}
 /* Force footer to stick to bottom */
 .footer-main {
   position: relative;

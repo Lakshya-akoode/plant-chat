@@ -243,7 +243,7 @@
 
 .btn-default.prev_tab:hover:not(:disabled) {
   background: #d4d4d4;
-  color: var(--primary-color);
+  color: var(--white-color);
 }
 
 .btn-default.skip_tab {
@@ -254,7 +254,7 @@
 
 .btn-default.skip_tab:hover:not(:disabled) {
   background: var(--light-color);
-  color: var(--primary-color);
+  color: var(--white-color);
   border-color: var(--primary-color);
 }
 
