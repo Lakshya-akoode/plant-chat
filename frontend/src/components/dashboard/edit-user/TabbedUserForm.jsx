@@ -21,7 +21,7 @@ const TabbedUserForm = () => {
   const router = useRouter();
   
   const [activeTab, setActiveTab] = useState("profile");
-  const [agent, setAgent] = useState({ 
+  const [user, setUser] = useState({ 
     title: "", 
     status: false,
     name: "",
@@ -100,16 +100,23 @@ const TabbedUserForm = () => {
   });
 
   const [plantInteraction, setPlantInteraction] = useState({
-    extractType: "",
-    extractTypeOther: "",
-    doseSizeAndFrequency: "",
-    purpose: "",
-    purposeOther: "",
-    preuseSymptoms: "",
-    preuseSymptomsOther: "",
-    postuseSymptoms: "",
-    postuseSymptomsOther: "",
-    beforeAfterDeltaScores: ""
+    growPlants: "",
+    plantTypes: [],
+    plantOther: "",
+    usePlantExtracts: "",
+    extractTypes: [],
+    extractOther: "",
+    therapeuticUse: "",
+    therapeuticFocus: "",
+    therapeuticOther: "",
+    recreationalUse: "",
+    recreationalType: "",
+    recreationalOther: "",
+    frequencyOfUse: "",
+    methodsOfUse: [],
+    methodOther: "",
+    sourceOfExtracts: "",
+    sourceOther: ""
   });
 
   const [socialSubstance, setSocialSubstance] = useState({
@@ -329,20 +336,54 @@ const TabbedUserForm = () => {
     const fetchPlantInteraction = async () => {
       try {
         const data = await getPlantInteractionById(id);
-        console.log("Plant Interaction data:", data);
+        console.log("Plant Interaction data received:", data);
         
-        if (data.data) {
+        if (data && data.data) {
+          console.log("Setting Plant Interaction state with:", data.data);
+          
+          // Parse array fields if they're strings
+          let plantTypes = data.data.plantTypes || [];
+          if (typeof plantTypes === 'string') {
+            try { plantTypes = JSON.parse(plantTypes); } catch(e) { plantTypes = []; }
+          }
+          
+          let extractTypes = data.data.extractTypes || [];
+          if (typeof extractTypes === 'string') {
+            try { extractTypes = JSON.parse(extractTypes); } catch(e) { extractTypes = []; }
+          }
+          
+          let methodsOfUse = data.data.methodsOfUse || [];
+          if (typeof methodsOfUse === 'string') {
+            try { methodsOfUse = JSON.parse(methodsOfUse); } catch(e) { methodsOfUse = []; }
+          }
+          
           setPlantInteraction({
-            extractType: data.data.extractType || "",
-            doseSizeAndFrequency: data.data.doseSizeAndFrequency || "",
-            purpose: data.data.purpose || "",
-            preuseSymptoms: data.data.preuseSymptoms || "",
-            postuseSymptoms: data.data.postuseSymptoms || "",
-            beforeAfterDeltaScores: data.data.beforeAfterDeltaScores || ""
+            growPlants: data.data.growPlants || "",
+            plantTypes: plantTypes,
+            plantOther: data.data.plantOther || "",
+            usePlantExtracts: data.data.usePlantExtracts || "",
+            extractTypes: extractTypes,
+            extractOther: data.data.extractOther || "",
+            therapeuticUse: data.data.therapeuticUse || "",
+            therapeuticFocus: data.data.therapeuticFocus || "",
+            therapeuticOther: data.data.therapeuticOther || "",
+            recreationalUse: data.data.recreationalUse || "",
+            recreationalType: data.data.recreationalType || "",
+            recreationalOther: data.data.recreationalOther || "",
+            frequencyOfUse: data.data.frequencyOfUse || "",
+            methodsOfUse: methodsOfUse,
+            methodOther: data.data.methodOther || "",
+            sourceOfExtracts: data.data.sourceOfExtracts || "",
+            sourceOther: data.data.sourceOther || ""
           });
+          console.log("Plant Interaction state updated successfully");
+        } else {
+          console.log("No data.data found in response");
         }
       } catch (error) {
-        console.log("No plant interaction found for user, using default values:", error.message);
+        console.log("⚠️ No plant interaction found for user:", id);
+        console.log("Error:", error.message);
+        console.log("This is normal if the user hasn't filled out this section yet");
         // If no plant interaction exists yet, keep the default empty values
       }
     };
@@ -439,7 +480,7 @@ const TabbedUserForm = () => {
     const fetchAgent = async () => {
       try {
         const data = await getUserById(id);
-        setAgent({ 
+        setUser({ 
           title: data.data.title || "", 
           status: data.data.status || false,
           name: data.data.name || "",
@@ -461,11 +502,11 @@ const TabbedUserForm = () => {
     try {
       // Update basic user data
       const updateData = {
-        title: agent.title,
-        status: agent.status,
-        name: agent.name,
-        email: agent.email,
-        phone: agent.phone
+        title: user.title,
+        status: user.status,
+        name: user.name,
+        email: user.email,
+        phone: user.phone
       };
       await updateUserAPI(id, updateData);
 
@@ -488,14 +529,14 @@ const TabbedUserForm = () => {
       toast.success(data.message);
       router.push("/cmsadminlogin/my-user");
     } catch (error) {
-      toast.error(data.message);
+      toast.error(error.message);
       // alert("Failed to update User or Basic Identity.");
       console.error(error);
     }
   };
 
   const handleChange = (e) => {
-    setAgent((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setUser((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleBasicIdentityChange = (e) => {
@@ -643,25 +684,59 @@ const TabbedUserForm = () => {
 
   const handleLifestyleHabitsContinue = async () => {
     try {
-      // Send lifestyleHabits data
+      // Send lifestyleHabits data as FormData
       const formData = new FormData();
       formData.append('userId', id);
-      formData.append('physicalActivityLevel', lifestyleHabits.physicalActivityLevel);
-      formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
-      formData.append('exerciseType', JSON.stringify(lifestyleHabits.exerciseType));
+      
+      // Only append non-empty values to avoid validation errors
+      if(lifestyleHabits.physicalActivityLevel){
+        formData.append('physicalActivityLevel', lifestyleHabits.physicalActivityLevel);
+      }
+      
+      if(lifestyleHabits.exerciseFrequency){
+        formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
+      }
+      
+      if(lifestyleHabits.exerciseType){
+        // Convert string to array for backend
+        formData.append('exerciseType', JSON.stringify([lifestyleHabits.exerciseType]));
+      }
       
       if(lifestyleHabits.exerciseTypeOther){
         formData.append('exerciseTypeOther', lifestyleHabits.exerciseTypeOther);
       }
       
-      formData.append('outdoorTime', lifestyleHabits.outdoorTime);
-      formData.append('height', JSON.stringify(lifestyleHabits.height));
-      formData.append('weight', JSON.stringify(lifestyleHabits.weight));
-      formData.append('sleepDuration', lifestyleHabits.sleepDuration);
-      formData.append('sleepQuality', lifestyleHabits.sleepQuality);
-      formData.append('stressLevel', lifestyleHabits.stressLevel);
-      formData.append('patienceLevel', lifestyleHabits.patienceLevel);
-      formData.append('workLifeBalance', lifestyleHabits.workLifeBalance);
+      if(lifestyleHabits.outdoorTime){
+        formData.append('outdoorTime', lifestyleHabits.outdoorTime);
+      }
+      
+      if(lifestyleHabits.height && (lifestyleHabits.height.value || lifestyleHabits.height.unit)){
+        formData.append('height', JSON.stringify(lifestyleHabits.height));
+      }
+      
+      if(lifestyleHabits.weight && (lifestyleHabits.weight.value || lifestyleHabits.weight.unit)){
+        formData.append('weight', JSON.stringify(lifestyleHabits.weight));
+      }
+      
+      if(lifestyleHabits.sleepDuration){
+        formData.append('sleepDuration', lifestyleHabits.sleepDuration);
+      }
+      
+      if(lifestyleHabits.sleepQuality){
+        formData.append('sleepQuality', lifestyleHabits.sleepQuality);
+      }
+      
+      if(lifestyleHabits.stressLevel){
+        formData.append('stressLevel', lifestyleHabits.stressLevel);
+      }
+      
+      if(lifestyleHabits.patienceLevel){
+        formData.append('patienceLevel', lifestyleHabits.patienceLevel);
+      }
+      
+      if(lifestyleHabits.workLifeBalance){
+        formData.append('workLifeBalance', lifestyleHabits.workLifeBalance);
+      }
 
       const data = await addLifestyleHabitsAPI(formData);
       
@@ -727,37 +802,36 @@ const TabbedUserForm = () => {
 
   const handlePlantInteractionContinue = async () => {
     try {
-      // Send plantInteraction data
-      const formData = new FormData();
-      formData.append('userId', id);
-      formData.append('extractType', plantInteraction.extractType);
-      
-      if(plantInteraction.extractTypeOther){
-        formData.append('extractTypeOther', plantInteraction.extractTypeOther);
-      }
-      
-      formData.append('doseSizeAndFrequency', plantInteraction.doseSizeAndFrequency);
-      formData.append('purpose', plantInteraction.purpose);
-      
-      if(plantInteraction.purposeOther){
-        formData.append('purposeOther', plantInteraction.purposeOther);
-      }
-      
-      formData.append('preuseSymptoms', plantInteraction.preuseSymptoms);
-      
-      if(plantInteraction.preuseSymptomsOther){
-        formData.append('preuseSymptomsOther', plantInteraction.preuseSymptomsOther);
-      }
-      
-      formData.append('postuseSymptoms', plantInteraction.postuseSymptoms);
-      
-      if(plantInteraction.postuseSymptomsOther){
-        formData.append('postuseSymptomsOther', plantInteraction.postuseSymptomsOther);
-      }
-      
-      formData.append('beforeAfterDeltaScores', plantInteraction.beforeAfterDeltaScores);
+      // Send plantInteraction data as JSON object
+      const requestData = {
+        userId: id,
+        growPlants: plantInteraction.growPlants || undefined,
+        plantTypes: plantInteraction.plantTypes && plantInteraction.plantTypes.length > 0 ? plantInteraction.plantTypes : undefined,
+        plantOther: plantInteraction.plantOther || undefined,
+        usePlantExtracts: plantInteraction.usePlantExtracts || undefined,
+        extractTypes: plantInteraction.extractTypes && plantInteraction.extractTypes.length > 0 ? plantInteraction.extractTypes : undefined,
+        extractOther: plantInteraction.extractOther || undefined,
+        therapeuticUse: plantInteraction.therapeuticUse || undefined,
+        therapeuticFocus: plantInteraction.therapeuticFocus || undefined,
+        therapeuticOther: plantInteraction.therapeuticOther || undefined,
+        recreationalUse: plantInteraction.recreationalUse || undefined,
+        recreationalType: plantInteraction.recreationalType || undefined,
+        recreationalOther: plantInteraction.recreationalOther || undefined,
+        frequencyOfUse: plantInteraction.frequencyOfUse || undefined,
+        methodsOfUse: plantInteraction.methodsOfUse && plantInteraction.methodsOfUse.length > 0 ? plantInteraction.methodsOfUse : undefined,
+        methodOther: plantInteraction.methodOther || undefined,
+        sourceOfExtracts: plantInteraction.sourceOfExtracts || undefined,
+        sourceOther: plantInteraction.sourceOther || undefined
+      };
 
-      const data = await addPlantInteractionAPI(formData);
+      // Remove undefined values
+      Object.keys(requestData).forEach(key => {
+        if (requestData[key] === undefined) {
+          delete requestData[key];
+        }
+      });
+
+      const data = await addPlantInteractionAPI(requestData);
       
       toast.success(data.message);
       // Continue to next tab
@@ -884,7 +958,7 @@ const TabbedUserForm = () => {
                         className="form-control"
                         id="userName"
                         name="name"
-                        value={agent.name}
+                        value={user.name}
                         onChange={handleChange}
                         placeholder="Enter user name"
                       />
@@ -898,7 +972,7 @@ const TabbedUserForm = () => {
                         className="form-control"
                         id="userEmail"
                         name="email"
-                        value={agent.email}
+                        value={user.email}
                         onChange={handleChange}
                         placeholder="Enter email address"
                       />
@@ -912,7 +986,7 @@ const TabbedUserForm = () => {
                         className="form-control"
                         id="userPhone"
                         name="phone"
-                        value={agent.phone}
+                        value={user.phone}
                         onChange={handleChange}
                         placeholder="Enter phone number"
                       />

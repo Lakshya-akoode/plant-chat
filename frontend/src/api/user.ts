@@ -26,7 +26,15 @@ export const addUserAPI = async (title: string) => {
   };
   
 
-  export async function getUsersApi() {
+  export async function getUsersApi(filters?: {
+    name?: string;
+    email?: string;
+    country?: string;
+    state?: string;
+    city?: string;
+    limit?: number;
+    page?: number;
+  }) {
     try {
       const userData = JSON.parse(localStorage.getItem("user") || "{}");
       const token = userData?.token;
@@ -35,8 +43,22 @@ export const addUserAPI = async (title: string) => {
         throw new Error("User not authenticated!");
       }
 
-      const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/users";
+      // Build query parameters
+      const queryParams = new URLSearchParams();
+      
+      if (filters?.name) queryParams.append('name', filters.name);
+      if (filters?.email) queryParams.append('email', filters.email);
+      if (filters?.country) queryParams.append('country', filters.country);
+      if (filters?.state) queryParams.append('state', filters.state);
+      if (filters?.city) queryParams.append('city', filters.city);
+      if (filters?.limit) queryParams.append('limit', filters.limit.toString());
+      if (filters?.page) queryParams.append('page', filters.page.toString());
+
+      const url = process.env.NEXT_PUBLIC_ADMIN_API_URL + "api/users" + 
+        (queryParams.toString() ? `?${queryParams.toString()}` : '');
+      
       console.log("Fetching users from:", url);
+      console.log("Filters:", filters);
       console.log("Token:", token ? "Present" : "Missing");
 
       const response = await fetch(url, {
@@ -59,7 +81,7 @@ export const addUserAPI = async (title: string) => {
       return await response.json();
     } catch (error) {
       console.error("Error fetching users:", error);
-      return []; // Return an empty array in case of an error
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 }; // Return proper structure in case of an error
     }
   }
 
