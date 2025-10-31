@@ -209,6 +209,33 @@ export const logoutUserAPI = async () => {
   }
 };
 
+export const changePasswordAPI = async (currentPassword: string, newPassword: string) => {
+  const userData = JSON.parse(localStorage.getItem("user") || "{}");
+  const token = userData.token;
+  
+  if (!token) {
+    throw new Error("User not authenticated!");
+  }
+
+  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/change-password", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      currentPassword,
+      newPassword
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to change password");
+  }
+
+  return response.json();
+};
 
 export async function getUserTableData() {
   // Fake delay

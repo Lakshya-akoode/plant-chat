@@ -366,6 +366,74 @@ const logout = asyncHandler(async (req, res) => {
   });
 });
 
+//change password
+const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  const userId = req.user._id; // Get user ID from auth middleware
+
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({
+      status: "error",
+      message: "Current password and new password are required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (newPassword.length < 6) {
+    return res.status(400).json({
+      status: "error",
+      message: "New password must be at least 6 characters long",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  try {
+    // Find user by ID
+    const user = await User.findById(userId);
+
+    if (!user) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found",
+        code: 404,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    // Verify current password
+    const isPasswordCorrect = await user.matchPassword(currentPassword);
+
+    if (!isPasswordCorrect) {
+      return res.status(400).json({
+        status: "error",
+        message: "Current password is incorrect",
+        code: 400,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    // Update password
+    user.password = newPassword;
+    await user.save(); // Password will be hashed by pre-save hook
+
+    res.status(200).json({
+      status: "success",
+      message: "Password changed successfully",
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Error changing password:", error);
+    res.status(500).json({
+      status: "error",
+      message: "Server error",
+      code: 500,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
 //verify phone
 const verifyPhoneByEmail = asyncHandler(async (req, res) => {
   const { email, phone } = req.body;
@@ -641,6 +709,7 @@ module.exports = {
   resendEmailOtp,
   login,
   logout,
+  changePassword,
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,

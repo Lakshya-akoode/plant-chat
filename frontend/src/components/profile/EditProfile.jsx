@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'react-toastify';
 import SigninHeader from '../common/formheader/Header';
 import Footer from '../common/footer/Footer';
+import { changePasswordAPI } from '../../api/frontend/user';
 
 const EditProfile = ({ user }) => {
   const router = useRouter();
@@ -25,6 +27,13 @@ const EditProfile = ({ user }) => {
       instagram: ''
     }
   });
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  });
+  const [passwordErrors, setPasswordErrors] = useState({});
+  const [passwordLoading, setPasswordLoading] = useState(false);
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
@@ -149,6 +158,82 @@ const EditProfile = ({ user }) => {
     router.push('/dashboard');
   };
 
+  const handlePasswordChange = (e) => {
+    const { name, value } = e.target;
+    setPasswordData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+
+    // Clear error when user starts typing
+    if (passwordErrors[name]) {
+      setPasswordErrors(prev => ({
+        ...prev,
+        [name]: null
+      }));
+    }
+  };
+
+  const validatePasswordForm = () => {
+    const newErrors = {};
+
+    if (!passwordData.currentPassword.trim()) {
+      newErrors.currentPassword = 'Current password is required';
+    }
+
+    if (!passwordData.newPassword.trim()) {
+      newErrors.newPassword = 'New password is required';
+    } else if (passwordData.newPassword.length < 6) {
+      newErrors.newPassword = 'New password must be at least 6 characters';
+    }
+
+    if (!passwordData.confirmPassword.trim()) {
+      newErrors.confirmPassword = 'Please confirm your new password';
+    } else if (passwordData.newPassword !== passwordData.confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
+    }
+
+    if (passwordData.currentPassword === passwordData.newPassword) {
+      newErrors.newPassword = 'New password must be different from current password';
+    }
+
+    setPasswordErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handlePasswordSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!validatePasswordForm()) {
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      const response = await changePasswordAPI(
+        passwordData.currentPassword,
+        passwordData.newPassword
+      );
+      
+      if (response.status === 'success') {
+        toast.success('Password changed successfully!');
+        // Clear password fields
+        setPasswordData({
+          currentPassword: '',
+          newPassword: '',
+          confirmPassword: ''
+        });
+      } else {
+        toast.error(response.message || 'Failed to change password');
+      }
+    } catch (error) {
+      console.error('Error changing password:', error);
+      toast.error(error.message || 'Failed to change password. Please try again.');
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
+
   return (
     <>
       {/* Header Start */}
@@ -259,6 +344,83 @@ const EditProfile = ({ user }) => {
                       </div>
 
                       
+                    </div>
+
+                    {/* Change Password Section */}
+                    <div className="form-section">
+                      <h3>Change Password</h3>
+                      <form onSubmit={handlePasswordSubmit} className="password-form">
+                        <div className="row">
+                          <div className="col-md-6">
+                            <div className="form-group">
+                              <label className="form-label">Current Password *</label>
+                              <input
+                                type="password"
+                                className={`form-control ${passwordErrors.currentPassword ? 'is-invalid' : ''}`}
+                                name="currentPassword"
+                                value={passwordData.currentPassword}
+                                onChange={handlePasswordChange}
+                                placeholder="Enter current password"
+                              />
+                              {passwordErrors.currentPassword && (
+                                <div className="invalid-feedback">{passwordErrors.currentPassword}</div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="row">
+                          <div className="col-md-6">
+                            <div className="form-group">
+                              <label className="form-label">New Password *</label>
+                              <input
+                                type="password"
+                                className={`form-control ${passwordErrors.newPassword ? 'is-invalid' : ''}`}
+                                name="newPassword"
+                                value={passwordData.newPassword}
+                                onChange={handlePasswordChange}
+                                placeholder="Enter new password (min. 6 characters)"
+                              />
+                              {passwordErrors.newPassword && (
+                                <div className="invalid-feedback">{passwordErrors.newPassword}</div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="col-md-6">
+                            <div className="form-group">
+                              <label className="form-label">Confirm New Password *</label>
+                              <input
+                                type="password"
+                                className={`form-control ${passwordErrors.confirmPassword ? 'is-invalid' : ''}`}
+                                name="confirmPassword"
+                                value={passwordData.confirmPassword}
+                                onChange={handlePasswordChange}
+                                placeholder="Confirm new password"
+                              />
+                              {passwordErrors.confirmPassword && (
+                                <div className="invalid-feedback">{passwordErrors.confirmPassword}</div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="password-form-actions">
+                          <button
+                            type="submit"
+                            className="btn btn-primary"
+                            disabled={passwordLoading}
+                          >
+                            {passwordLoading ? (
+                              <>
+                                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Changing...
+                              </>
+                            ) : (
+                              'Change Password'
+                            )}
+                          </button>
+                        </div>
+                      </form>
                     </div>
 
                     {/* Form Actions */}
@@ -505,6 +667,19 @@ const EditProfile = ({ user }) => {
         .btn:disabled {
           opacity: 0.6;
           cursor: not-allowed;
+        }
+
+        .password-form {
+          background: #f8f9fa;
+          padding: 1.5rem;
+          border-radius: 8px;
+          margin-top: 1rem;
+        }
+
+        .password-form-actions {
+          display: flex;
+          justify-content: flex-start;
+          padding-top: 1rem;
         }
 
         @media (max-width: 768px) {

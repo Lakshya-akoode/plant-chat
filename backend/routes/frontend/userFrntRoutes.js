@@ -7,6 +7,7 @@ const {
   resendEmailOtp,
   login,
   logout,
+  changePassword,
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
@@ -38,6 +39,7 @@ router.post(
   verifyPhoneByEmail
 );
 router.get("/logout", logout);
+router.post("/change-password", upload.none(), authMiddleware, isUser, changePassword);
 router.post("/confirm-otp", upload.none(), authMiddleware, isUser, confirmOtp);
 router.post("/resend-phone-otp", authMiddleware, isUser, resendPhoneOtp);
 router.post("/master-profile-questionnaire", authMiddleware, isUser, masterProfileQuestionnaire);
