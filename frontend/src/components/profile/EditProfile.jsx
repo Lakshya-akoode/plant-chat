@@ -346,83 +346,6 @@ const EditProfile = ({ user }) => {
                       
                     </div>
 
-                    {/* Change Password Section */}
-                    <div className="form-section">
-                      <h3>Change Password</h3>
-                      <form onSubmit={handlePasswordSubmit} className="password-form">
-                        <div className="row">
-                          <div className="col-md-6">
-                            <div className="form-group">
-                              <label className="form-label">Current Password *</label>
-                              <input
-                                type="password"
-                                className={`form-control ${passwordErrors.currentPassword ? 'is-invalid' : ''}`}
-                                name="currentPassword"
-                                value={passwordData.currentPassword}
-                                onChange={handlePasswordChange}
-                                placeholder="Enter current password"
-                              />
-                              {passwordErrors.currentPassword && (
-                                <div className="invalid-feedback">{passwordErrors.currentPassword}</div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="row">
-                          <div className="col-md-6">
-                            <div className="form-group">
-                              <label className="form-label">New Password *</label>
-                              <input
-                                type="password"
-                                className={`form-control ${passwordErrors.newPassword ? 'is-invalid' : ''}`}
-                                name="newPassword"
-                                value={passwordData.newPassword}
-                                onChange={handlePasswordChange}
-                                placeholder="Enter new password (min. 6 characters)"
-                              />
-                              {passwordErrors.newPassword && (
-                                <div className="invalid-feedback">{passwordErrors.newPassword}</div>
-                              )}
-                            </div>
-                          </div>
-                          <div className="col-md-6">
-                            <div className="form-group">
-                              <label className="form-label">Confirm New Password *</label>
-                              <input
-                                type="password"
-                                className={`form-control ${passwordErrors.confirmPassword ? 'is-invalid' : ''}`}
-                                name="confirmPassword"
-                                value={passwordData.confirmPassword}
-                                onChange={handlePasswordChange}
-                                placeholder="Confirm new password"
-                              />
-                              {passwordErrors.confirmPassword && (
-                                <div className="invalid-feedback">{passwordErrors.confirmPassword}</div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="password-form-actions">
-                          <button
-                            type="submit"
-                            className="btn btn-primary"
-                            disabled={passwordLoading}
-                          >
-                            {passwordLoading ? (
-                              <>
-                                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                                Changing...
-                              </>
-                            ) : (
-                              'Change Password'
-                            )}
-                          </button>
-                        </div>
-                      </form>
-                    </div>
-
                     {/* Form Actions */}
                     <div className="form-actions">
                       <button
@@ -449,6 +372,83 @@ const EditProfile = ({ user }) => {
                       </button>
                     </div>
                   </form>
+
+                  {/* Change Password Section - Separate Form */}
+                  <div className="form-section password-section">
+                    <h3>Change Password</h3>
+                    <form onSubmit={handlePasswordSubmit} className="password-form">
+                      <div className="row">
+                        <div className="col-md-6">
+                          <div className="form-group">
+                            <label className="form-label">Current Password *</label>
+                            <input
+                              type="password"
+                              className={`form-control ${passwordErrors.currentPassword ? 'is-invalid' : ''}`}
+                              name="currentPassword"
+                              value={passwordData.currentPassword}
+                              onChange={handlePasswordChange}
+                              placeholder="Enter current password"
+                            />
+                            {passwordErrors.currentPassword && (
+                              <div className="invalid-feedback">{passwordErrors.currentPassword}</div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="row">
+                        <div className="col-md-6">
+                          <div className="form-group">
+                            <label className="form-label">New Password *</label>
+                            <input
+                              type="password"
+                              className={`form-control ${passwordErrors.newPassword ? 'is-invalid' : ''}`}
+                              name="newPassword"
+                              value={passwordData.newPassword}
+                              onChange={handlePasswordChange}
+                              placeholder="Enter new password (min. 6 characters)"
+                            />
+                            {passwordErrors.newPassword && (
+                              <div className="invalid-feedback">{passwordErrors.newPassword}</div>
+                            )}
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="form-group">
+                            <label className="form-label">Confirm New Password *</label>
+                            <input
+                              type="password"
+                              className={`form-control ${passwordErrors.confirmPassword ? 'is-invalid' : ''}`}
+                              name="confirmPassword"
+                              value={passwordData.confirmPassword}
+                              onChange={handlePasswordChange}
+                              placeholder="Confirm new password"
+                            />
+                            {passwordErrors.confirmPassword && (
+                              <div className="invalid-feedback">{passwordErrors.confirmPassword}</div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="password-form-actions">
+                        <button
+                          type="submit"
+                          className="btn btn-primary"
+                          disabled={passwordLoading}
+                        >
+                          {passwordLoading ? (
+                            <>
+                              <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                              Changing...
+                            </>
+                          ) : (
+                            'Change Password'
+                          )}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
                 </div>
               </div>
             </div>
@@ -667,6 +667,12 @@ const EditProfile = ({ user }) => {
         .btn:disabled {
           opacity: 0.6;
           cursor: not-allowed;
+        }
+
+        .password-section {
+          margin-top: 3rem;
+          padding-top: 2rem;
+          border-top: 2px solid #e9ecef;
         }
 
         .password-form {

@@ -11,7 +11,7 @@ const registerUser = asyncHandler(async (req, res) => {
 
   const userExists = await User.findOne({ email });
   if (userExists) {
-    res.status(400).json({
+    return res.status(400).json({
       status: "error",
       message: "User already exists",
       code: 400,
@@ -82,6 +82,15 @@ const login = asyncHandler(async (req, res) => {
 
   const user = await User.findOne({ email });
 
+  if (!user) {
+    return res.status(401).json({
+      status: "error",
+      message: "Invalid email or password",
+      code: 401,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
   if (!user.status) {
     return res.status(403).json({
       status: "error",
@@ -91,7 +100,7 @@ const login = asyncHandler(async (req, res) => {
     });
   }
 
-  if (user && (await user.matchPassword(password))) {
+  if (await user.matchPassword(password)) {
     res.json({
       status: "success",
       message: "Login successful",
@@ -103,6 +112,7 @@ const login = asyncHandler(async (req, res) => {
         status: user.status,
         isEmailVerified: user.isEmailVerified,
         isPhoneVerified: user.isPhoneVerified,
+        registrationCompleted: user.registrationCompleted,
         badge:
           user.isEmailVerified && user.isPhoneVerified ? "Verified" : "Basic",
         token: generateToken(user._id),
@@ -110,11 +120,10 @@ const login = asyncHandler(async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } else {
-    res.status(500).json({
+    res.status(401).json({
       status: "error",
       message: "Invalid email or password",
-      code: 400,
-      errors: error.errors,
+      code: 401,
       timestamp: new Date().toISOString(),
     });
   }

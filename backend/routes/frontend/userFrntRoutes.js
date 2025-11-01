@@ -11,7 +11,9 @@ const {
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
-  masterProfileQuestionnaire
+  masterProfileQuestionnaire,
+  forgotPassword,
+  resetPassword
 } = require("../../controllers/frontend/userFrntCtrl");
 
 const { authMiddleware, isUser } = require("../../middlewares/authMiddleware");
@@ -31,6 +33,8 @@ router.post(
 );
 router.post("/resend-email-otp", authMiddleware, isUser, resendEmailOtp);
 router.post("/login", upload.none(), login);
+router.post("/forgot-password", upload.none(), forgotPassword);
+router.post("/reset-password", upload.none(), resetPassword);
 router.post(
   "/verify-phone-by-email",
   upload.none(),

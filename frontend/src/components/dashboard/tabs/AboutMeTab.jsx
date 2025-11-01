@@ -162,7 +162,7 @@ const AboutMeTab = ({ userProfile, basicIdentityData, locationHousingData, educa
   ];
   const trueCount = keys.filter(key =>  demographics[key] === true).length;
   
-const percentage = (trueCount / keys.length) * 90;
+const percentage = (trueCount / keys.length) * 100;
 
   if (loading) {
     return (

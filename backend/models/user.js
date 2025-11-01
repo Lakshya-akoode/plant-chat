@@ -31,6 +31,12 @@ const userSchema = mongoose.Schema(
     phoneOtpExpires: {
       type: Date,
     },
+    resetPasswordToken: {
+      type: String,
+    },
+    resetPasswordExpires: {
+      type: Date,
+    },
     isEmailVerified: {
       type: Boolean,
       default: false,

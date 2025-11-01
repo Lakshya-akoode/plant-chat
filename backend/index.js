@@ -165,6 +165,7 @@ app.use("/frontend/api/community", communityFrntRoutes);
 app.use("/frontend/api/enquiry", enquiryFrntRoutes);
 app.use("/frontend/api/faq", faqFrntRoutes);
 
+
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use(notFound);
 app.use(errorHandler);

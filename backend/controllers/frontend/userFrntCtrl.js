@@ -2,6 +2,7 @@ const User = require("../../models/user");
 const asyncHandler = require("express-async-handler");
 const generateToken = require("../../config/jwtToken");
 const nodemailer = require("nodemailer");
+const crypto = require("crypto");
 
 const registerUser = asyncHandler(async (req, res) => {
   console.log("=== Registration started ===");
@@ -703,6 +704,118 @@ const masterProfileQuestionnaire = asyncHandler(async (req, res) => {
   }
 });
 
+// Forgot password
+const forgotPassword = asyncHandler(async (req, res) => {
+  const { email } = req.body;
+
+  if (!email) {
+    return res.status(400).json({
+      status: "error",
+      message: "Email is required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    // Don't reveal that the user doesn't exist for security
+    return res.status(200).json({
+      status: "success",
+      message: "If an account exists with that email, a password reset link has been sent.",
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!user.status) {
+    return res.status(403).json({
+      status: "error",
+      message: "Your account has been deactivated.",
+      code: 403,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // Generate reset token
+  const resetToken = crypto.randomBytes(32).toString("hex");
+  user.resetPasswordToken = resetToken;
+  user.resetPasswordExpires = Date.now() + 10 * 60 * 1000; // 10 minutes
+  await user.save();
+
+  // Send email with reset link (fire and forget - send in background)
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
+    },
+  });
+
+  const resetUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/reset-password?token=${resetToken}`;
+
+  transporter.sendMail({
+    from: `"PlantChat" <${process.env.EMAIL_USER}>`,
+    to: email,
+    subject: "Password Reset Request",
+    html: `
+      <p>Hello ${user.name},</p>
+      <p>You requested a password reset. Click the link below to reset your password:</p>
+      <p><a href="${resetUrl}">${resetUrl}</a></p>
+      <p>This link will expire in 10 minutes.</p>
+      <p>If you didn't request this, please ignore this email.</p>
+    `,
+  }).catch(emailError => {
+    console.error("Email sending failed:", emailError);
+  });
+
+  res.status(200).json({
+    status: "success",
+    message: "Password reset email sent successfully",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Reset password
+const resetPassword = asyncHandler(async (req, res) => {
+  const { token, password } = req.body;
+
+  if (!token || !password) {
+    return res.status(400).json({
+      status: "error",
+      message: "Token and password are required",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  const user = await User.findOne({
+    resetPasswordToken: token,
+    resetPasswordExpires: { $gt: Date.now() },
+  });
+
+  if (!user) {
+    return res.status(400).json({
+      status: "error",
+      message: "Invalid or expired reset token",
+      code: 400,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  // Update password and clear reset token
+  user.password = password;
+  user.resetPasswordToken = undefined;
+  user.resetPasswordExpires = undefined;
+  await user.save();
+
+  res.status(200).json({
+    status: "success",
+    message: "Password reset successfully",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 module.exports = {
   registerUser,
   verifyEmailOtp,
@@ -713,5 +826,7 @@ module.exports = {
   verifyPhoneByEmail,
   confirmOtp,
   resendPhoneOtp,
-  masterProfileQuestionnaire
+  masterProfileQuestionnaire,
+  forgotPassword,
+  resetPassword
 };

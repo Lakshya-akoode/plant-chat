@@ -465,16 +465,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Diet log saved successfully!');
-          // Reset form
-          setFormData({
-            mealType: '',
-            dietaryPreference: '',
-            supplementUse: '',
-            supplementUseOther: '',
-            wholeOrProcessedFood: '',
-            foodQualityRating: '',
-            nutrientDiversityScore: ''
-          });
+          // Reload the saved data to display in form
+          await loadDietLogData();
         } else {
           toast.error('Failed to save diet log. Please try again.');
         }
@@ -553,17 +545,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Wellness symptom log saved successfully!');
-          // Reset form
-          setWellnessFormData({
-            fatigue: '',
-            pain: '',
-            anxiety: '',
-            moodSwings: '',
-            digestion: '',
-            inflammation: '',
-            skinCondition: '',
-            stressToleranceRating: ''
-          });
+          // Reload the saved data to display in form
+          await loadWellnessLogData();
         } else {
           toast.error('Failed to save wellness symptom log. Please try again.');
         }
@@ -650,19 +633,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Lifestylelog activity log saved successfully!');
-          // Reset form
-          setLifestyleFormData({
-            exerciseType: '',
-            exerciseTypeOther: '',
-            durationMinutes: '',
-            perceivedExertion: '',
-            stressRatingBefore: '',
-            stressAfterExercise: '',
-            sleepQualityRating: '',
-            dreamJournal: '',
-            dreamJournalEntry: '',
-            activityLoadIndex: ''
-          });
+          // Reload the saved data to display in form
+          await loadLifestyleLogData();
         } else {
           toast.error('Failed to save lifestyle activity log. Please try again.');
         }
@@ -745,21 +717,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Plant growth log saved successfully!');
-          // Reset form
-          setPlantGrowthFormData({
-            plantType: '',
-            environmentType: '',
-            soilType: '',
-            fertilizersUsed: '',
-            datePlanted: '',
-            growthStage: '',
-            wateringScheduleNotes: '',
-            lightExposureHours: '',
-            stressEvents: '',
-            harvestDate: '',
-            growthSuccessRating: '',
-            stressEventsVsYield: ''
-          });
+          // Reload the saved data to display in form
+          await loadPlantGrowthLogData();
         } else {
           toast.error('Failed to save plant growth log. Please try again.');
         }
@@ -846,19 +805,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Plant extract use log saved successfully!');
-          // Reset form
-          setPlantExtractFormData({
-            extractType: '',
-            extractTypeOther: '',
-            doseSizeAndFrequency: '',
-            purpose: '',
-            purposeOther: '',
-            preuseSymptoms: '',
-            preuseSymptomsOther: '',
-            postuseSymptoms: '',
-            postuseSymptomsOther: '',
-            beforeAfterDeltaScores: ''
-          });
+          // Reload the saved data to display in form
+          await loadPlantExtractLogData();
         } else {
           toast.error('Failed to save plant extract use log. Please try again.');
         }
@@ -917,12 +865,8 @@ const LogsTab = ({ user }) => {
         
         if (response.status === 'success') {
           toast.success('Parenting & family log saved successfully!');
-          // Reset form
-          setParentingFormData({
-            numberOfChildren: '',
-            ageRanges: '',
-            parentingSpecificNotes: ''
-          });
+          // Reload the saved data to display in form
+          await loadParentingLogData();
         } else {
           toast.error('Failed to save parenting & family log. Please try again.');
         }

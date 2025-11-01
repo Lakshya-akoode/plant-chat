@@ -146,6 +146,15 @@ const SignIn = ({ onSwitchToRegister, onShowConsentModal }) => {
                   </span>
                 </div>
                 {errors.password && <p className="text-danger">{errors.password.message}</p>}
+                <div className="text-end plant-mg-top-10">
+                  <a 
+                    href="/forgot-password"
+                    className="forgot-password-link"
+                    style={{ fontSize: '14px', color: '#007bff', textDecoration: 'none' }}
+                  >
+                    Forgot Password?
+                  </a>
+                </div>
               </div>
             </div>
           </div>
