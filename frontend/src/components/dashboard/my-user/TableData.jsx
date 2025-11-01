@@ -54,6 +54,7 @@ const TableData = ({
     "Listing Title",
     "User Email",
     "Status",
+    "Logs",
     "Action",
   ];
   const tbodyContent = userList?.items?.map((item) => (
@@ -72,6 +73,17 @@ const TableData = ({
         <span className={`status_tag ${item.isEmailVerified && item.isPhoneVerified ? 'badge2' : 'badge'}`}>
           {item.isEmailVerified && item.isPhoneVerified ? "Verified" : "Basic"}
         </span>
+      </td>
+      
+      <td className="py-2 px-3 align-middle">
+        <button 
+          className="btn btn-sm"
+          style={{ backgroundColor: '#5cb85c', color: 'white', border: 'none' }}
+          onClick={() => router.push(`/cmsadminlogin/edit-logs/${item._id}`)}
+          title="View Logs"
+        >
+          View
+        </button>
       </td>
 
       <td className="py-2 px-3 align-middle">

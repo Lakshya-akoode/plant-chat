@@ -145,7 +145,7 @@ export const addCityAPI = async (cityData: FormData) => {
         throw new Error("User not authenticated!");
       }
 
-      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/bystate/${id}`, {
+      const response = await fetch(process.env.NEXT_PUBLIC_ADMIN_API_URL+`api/city/${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

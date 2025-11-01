@@ -1,8 +1,8 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { getCountryTableData } from '../../../api/country';
-import { getStateTableData } from '../../../api/state';
-import { getCityTableData } from '../../../api/city';
+import { getStateTableData, getStateByCountryTableData } from '../../../api/state';
+import { getCityTableData, getCityByStateTableData } from '../../../api/city';
 
 const Filtering = ({ onFilterChange, currentFilters }) => {
   const [name, setName] = useState(currentFilters?.name || '');
@@ -35,14 +35,19 @@ const Filtering = ({ onFilterChange, currentFilters }) => {
     const fetchStates = async () => {
       if (country) {
         try {
-          const response = await getStateTableData(1, 1000);
-          if (response && response.items) {
-            // Filter states by selected country
-            const filteredStates = response.items.filter(state => state.country === country);
-            setStates(filteredStates);
+          // Find the selected country to get its numeric id
+          const selectedCountry = countries.find(c => c._id === country);
+          if (selectedCountry && selectedCountry.id) {
+            const response = await getStateByCountryTableData(selectedCountry.id);
+            if (response && response.data) {
+              setStates(response.data);
+            } else if (response && response.items) {
+              setStates(response.items);
+            }
           }
         } catch (error) {
           console.error('Error fetching states:', error);
+          setStates([]);
         }
       } else {
         setStates([]);
@@ -51,21 +56,26 @@ const Filtering = ({ onFilterChange, currentFilters }) => {
       setCity(''); // Reset city when country changes
     };
     fetchStates();
-  }, [country]);
+  }, [country, countries]);
 
   // Fetch cities when state changes
   useEffect(() => {
     const fetchCities = async () => {
       if (state) {
         try {
-          const response = await getCityTableData(1, 1000);
-          if (response && response.items) {
-            // Filter cities by selected state
-            const filteredCities = response.items.filter(city => city.state === state);
-            setCities(filteredCities);
+          // Find the selected state to get its numeric id
+          const selectedState = states.find(s => s._id === state);
+          if (selectedState && selectedState.id) {
+            const response = await getCityByStateTableData(selectedState.id);
+            if (response && response.data) {
+              setCities(response.data);
+            } else if (response && response.items) {
+              setCities(response.items);
+            }
           }
         } catch (error) {
           console.error('Error fetching cities:', error);
+          setCities([]);
         }
       } else {
         setCities([]);
@@ -73,7 +83,7 @@ const Filtering = ({ onFilterChange, currentFilters }) => {
       setCity(''); // Reset city when state changes
     };
     fetchCities();
-  }, [state]);
+  }, [state, states]);
 
   const handleSearch = () => {
     onFilterChange({ name, email, country, state, city });
