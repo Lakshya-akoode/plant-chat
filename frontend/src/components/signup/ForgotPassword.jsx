@@ -79,9 +79,15 @@ const ForgotPassword = () => {
 
       const result = await response.json();
       console.log('Reset email sent:', result);
+      if(result.status=="success"){
+         toast.success('Password reset email sent! Please check your inbox.');
       
-      toast.success('Password reset email sent! Please check your inbox.');
+
+      } else {
+   toast.error(result.message);
+      }
       setEmailSent(true);
+     
       
     } catch (error) {
       console.error('Forgot password error:', error);

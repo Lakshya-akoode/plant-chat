@@ -718,6 +718,8 @@ const forgotPassword = asyncHandler(async (req, res) => {
   }
 
   const user = await User.findOne({ email });
+  console.log("user")
+  console.log(user)
 
   if (!user) {
     // Don't reveal that the user doesn't exist for security

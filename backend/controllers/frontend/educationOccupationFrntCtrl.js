@@ -10,19 +10,19 @@ const createEducationOccupation = async (req, res) => {
     
     // Convert householdIncomeBracket - parse JSON array and take only the first value
     // since the schema expects a single string, not an array
-    if (processedBody.householdIncomeBracket && typeof processedBody.householdIncomeBracket === 'string') {
-      try {
-        // Try to parse as JSON array first
-        const incomeBrackets = JSON.parse(processedBody.householdIncomeBracket);
-        if (Array.isArray(incomeBrackets) && incomeBrackets.length > 0) {
-          processedBody.householdIncomeBracket = incomeBrackets[0];
-        }
-      } catch (e) {
-        // If not JSON, try comma-separated
-        const incomeBrackets = processedBody.householdIncomeBracket.split(',');
-        processedBody.householdIncomeBracket = incomeBrackets[0].trim();
-      }
-    }
+    // if (processedBody.householdIncomeBracket && typeof processedBody.householdIncomeBracket === 'string') {
+    //   try {
+    //     // Try to parse as JSON array first
+    //     const incomeBrackets = JSON.parse(processedBody.householdIncomeBracket);
+    //     if (Array.isArray(incomeBrackets) && incomeBrackets.length > 0) {
+    //       processedBody.householdIncomeBracket = incomeBrackets[0];
+    //     }
+    //   } catch (e) {
+    //     // If not JSON, try comma-separated
+    //     const incomeBrackets = processedBody.householdIncomeBracket.split(',');
+    //     processedBody.householdIncomeBracket = incomeBrackets[0].trim();
+    //   }
+    // }
     
     // Convert boolean field
     
