@@ -132,7 +132,7 @@ const SurveyHistoryTab = ({ user }) => {
       const userId = userData._id;
       
       if (userId) {
-        const response = await getPlantExtractLogHistoryById(userId);
+        const response = await getPlantExtractlogHistoryById(userId);
         if (response.status === 'success' && response.data) {
           console.log('Plant extract use log history loaded:', response.data);
           setHistoryData(Array.isArray(response.data) ? response.data : [response.data]);

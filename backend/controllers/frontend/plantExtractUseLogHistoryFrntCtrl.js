@@ -3,7 +3,8 @@ const PlantExtractUseLogHistory = require("../../models/plantExtractUseLogHistor
 const getPlantExtractUseLogHistoryByUserId = async (req, res) => {
   try {
     const { userId } = req.params;
-
+console.log("userId")
+console.log(userId)
     if (!userId) {
       return res.status(400).json({
         status: "error",
