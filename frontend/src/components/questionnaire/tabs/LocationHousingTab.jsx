@@ -211,9 +211,9 @@ const LocationHousingTab = ({ data, onNext, onPrevious }) => {
     if (!formData.petsInHousehold) {
       newErrors.petsInHousehold = 'Pets in household is required';
     }
-    if (!formData.petsDetails) {
-      newErrors.petsDetails = 'Pets details is required';
-    }
+    // if (!formData.petsDetails) {
+    //   newErrors.petsDetails = 'Pets details is required';
+    // }
     
 
     // if (!formData.householdIncome) {

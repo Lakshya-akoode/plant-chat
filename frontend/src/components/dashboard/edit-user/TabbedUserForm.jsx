@@ -76,7 +76,7 @@ const TabbedUserForm = () => {
     employmentStatusOther: "",
     occupation: "",
     occupationOther: "",
-    industry: [],
+    industry: "",
     householdIncomeBracket: ""
   });
 
@@ -304,6 +304,30 @@ const TabbedUserForm = () => {
         console.log("Education Occupation data:", data);
         
         if (data.data) {
+          // Handle industry - convert from array/string to plain text
+          let industryValue = "";
+          if (data.data.industry) {
+            if (Array.isArray(data.data.industry)) {
+              // If it's an array, get the first element
+              industryValue = data.data.industry[0] || "";
+            } else if (typeof data.data.industry === 'string') {
+              // If it's a string, try to parse it (might be JSON string)
+              try {
+                const parsed = JSON.parse(data.data.industry);
+                if (Array.isArray(parsed)) {
+                  industryValue = parsed[0] || "";
+                } else {
+                  industryValue = parsed || data.data.industry;
+                }
+              } catch (e) {
+                // If parsing fails, use it as plain string
+                industryValue = data.data.industry;
+              }
+            } else {
+              industryValue = String(data.data.industry);
+            }
+          }
+
           setEducationOccupation({
             highestEducationLevel: data.data.highestEducationLevel || "",
             highestEducationLevelOther: data.data.highestEducationLevelOther || "",
@@ -311,8 +335,8 @@ const TabbedUserForm = () => {
             employmentStatusOther: data.data.employmentStatusOther || "",
             occupation: data.data.occupation || "",
             occupationOther: data.data.occupationOther || "",
-            industry: data.data.industry || [],
-            householdIncomeBracket: data.data.householdIncomeBracket || []
+            industry: industryValue,
+            householdIncomeBracket: data.data.householdIncomeBracket || ""
           });
         }
       } catch (error) {
@@ -748,7 +772,7 @@ const TabbedUserForm = () => {
         formData.append('occupationOther', educationOccupation.occupationOther);
       }
       
-      formData.append('industry', JSON.stringify(educationOccupation.industry));
+      formData.append('industry', educationOccupation.industry || '');
       formData.append('householdIncomeBracket', JSON.stringify(educationOccupation.householdIncomeBracket));
 
       const data = await addEducationOccupationAPI(formData);
@@ -774,15 +798,15 @@ const TabbedUserForm = () => {
       
       // Only append non-empty values to avoid validation errors
       if(lifestyleHabits.physicalActivityLevel){
-        formData.append('physicalActivityLevel', lifestyleHabits.physicalActivityLevel);
+      formData.append('physicalActivityLevel', lifestyleHabits.physicalActivityLevel);
       }
       
       if(lifestyleHabits.exerciseFrequency){
-        formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
+      formData.append('exerciseFrequency', lifestyleHabits.exerciseFrequency);
       }
       
       if(lifestyleHabits.exerciseType && lifestyleHabits.exerciseType.length > 0){
-        formData.append('exerciseType', JSON.stringify(lifestyleHabits.exerciseType));
+      formData.append('exerciseType', JSON.stringify(lifestyleHabits.exerciseType));
       }
       
       if(lifestyleHabits.exerciseTypeOther){
@@ -790,35 +814,35 @@ const TabbedUserForm = () => {
       }
       
       if(lifestyleHabits.outdoorTime){
-        formData.append('outdoorTime', lifestyleHabits.outdoorTime);
+      formData.append('outdoorTime', lifestyleHabits.outdoorTime);
       }
       
       if(lifestyleHabits.height && (lifestyleHabits.height.value || lifestyleHabits.height.unit)){
-        formData.append('height', JSON.stringify(lifestyleHabits.height));
+      formData.append('height', JSON.stringify(lifestyleHabits.height));
       }
       
       if(lifestyleHabits.weight && (lifestyleHabits.weight.value || lifestyleHabits.weight.unit)){
-        formData.append('weight', JSON.stringify(lifestyleHabits.weight));
+      formData.append('weight', JSON.stringify(lifestyleHabits.weight));
       }
       
       if(lifestyleHabits.sleepDuration){
-        formData.append('sleepDuration', lifestyleHabits.sleepDuration);
+      formData.append('sleepDuration', lifestyleHabits.sleepDuration);
       }
       
       if(lifestyleHabits.sleepQuality){
-        formData.append('sleepQuality', lifestyleHabits.sleepQuality);
+      formData.append('sleepQuality', lifestyleHabits.sleepQuality);
       }
       
       if(lifestyleHabits.stressLevel){
-        formData.append('stressLevel', lifestyleHabits.stressLevel);
+      formData.append('stressLevel', lifestyleHabits.stressLevel);
       }
       
       if(lifestyleHabits.patienceLevel){
-        formData.append('patienceLevel', lifestyleHabits.patienceLevel);
+      formData.append('patienceLevel', lifestyleHabits.patienceLevel);
       }
       
       if(lifestyleHabits.workLifeBalance){
-        formData.append('workLifeBalance', lifestyleHabits.workLifeBalance);
+      formData.append('workLifeBalance', lifestyleHabits.workLifeBalance);
       }
 
       const data = await addLifestyleHabitsAPI(formData);
@@ -1053,7 +1077,7 @@ const TabbedUserForm = () => {
       });
     } else {
       // Handle regular fields
-      setDietNutrition((prev) => ({ ...prev, [name]: value }));
+    setDietNutrition((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -1069,7 +1093,7 @@ const TabbedUserForm = () => {
       });
     } else {
       // Handle regular fields
-      setPlantInteraction((prev) => ({ ...prev, [name]: value }));
+    setPlantInteraction((prev) => ({ ...prev, [name]: value }));
     }
   };
 
@@ -1429,8 +1453,8 @@ const TabbedUserForm = () => {
                                   type="checkbox"
                                   value={option}
                                   checked={basicIdentity.ethnicity?.includes(option) || false}
-                                  onChange={(e) => {
-                                    const value = e.target.value;
+                  onChange={(e) => {
+                    const value = e.target.value;
                                     const isChecked = e.target.checked;
                                     let newEthnicity;
                                     
@@ -1447,8 +1471,8 @@ const TabbedUserForm = () => {
                                 <span className="option-text">{option}</span>
                               </label>
                             ))}
-                        </div>
-                      </div>
+              </div>
+            </div>
                     )}
                   </div>
                 </div>
@@ -1908,14 +1932,8 @@ const TabbedUserForm = () => {
                   className="form-control"
                   id="industry"
                   name="industry"
-                  value={educationOccupation.industry?.[0] || ""}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setEducationOccupation(prev => ({
-                      ...prev,
-                      industry: value ? [value] : []
-                    }));
-                  }}
+                  value={educationOccupation.industry || ""}
+                  onChange={handleEducationOccupationChange}
                   placeholder="Enter industry"
                 />
               </div>
@@ -2038,11 +2056,11 @@ const TabbedUserForm = () => {
                               </button>
                             </span>
                           ))}
-                        </div>
+              </div>
                       ) : (
                         <span className="placeholder">Select exercise types</span>
                       )}
-                    </div>
+            </div>
                     {exerciseTypeDropdownOpen && (
                       <div className="multiselect-dropdown" style={{ display: 'block' }}>
                         <div style={{ maxHeight: '125px', overflowY: 'auto' }}>
@@ -2514,12 +2532,12 @@ const TabbedUserForm = () => {
                             .filter(option => option.toLowerCase().includes(favoriteFoodSearch.toLowerCase()))
                             .map(option => (
                               <label key={option} className="multiselect-option">
-                                <input
+                <input
                                   type="checkbox"
                                   value={option}
                                   checked={dietNutrition.favoriteFoodCategories?.includes(option) || false}
-                                  onChange={(e) => {
-                                    const value = e.target.value;
+                  onChange={(e) => {
+                    const value = e.target.value;
                                     const isChecked = e.target.checked;
                                     let newCategories;
                                     
@@ -2536,8 +2554,8 @@ const TabbedUserForm = () => {
                                 <span className="option-text">{option}</span>
                               </label>
                             ))}
-                        </div>
-                      </div>
+              </div>
+            </div>
                     )}
                   </div>
                 </div>
@@ -2619,12 +2637,12 @@ const TabbedUserForm = () => {
                               .filter(option => option.toLowerCase().includes(supplementTypesSearch.toLowerCase()))
                               .map(option => (
                                 <label key={option} className="multiselect-option">
-                                  <input
+                  <input
                                     type="checkbox"
                                     value={option}
                                     checked={dietNutrition.supplementTypes?.includes(option) || false}
-                                    onChange={(e) => {
-                                      const value = e.target.value;
+                    onChange={(e) => {
+                      const value = e.target.value;
                                       const isChecked = e.target.checked;
                                       let newTypes;
                                       
@@ -2826,8 +2844,8 @@ const TabbedUserForm = () => {
 
             {/* Extract Types - Custom Multi-select dropdown */}
             {plantInteraction.usePlantExtracts === "Yes" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input form-group">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
                   <label>What types of extracts do you use? (Select all that apply)</label>
                   <div 
                     className={`custom-multiselect ${extractTypesDropdownOpen ? 'is-open' : ''}`}
@@ -2904,38 +2922,38 @@ const TabbedUserForm = () => {
               <div className="col-lg-6">
                 <div className="my_profile_setting_input form-group">
                   <label htmlFor="extractOther">Please specify other extract type</label>
-                  <input
-                    type="text"
-                    className="form-control"
+                <input
+                  type="text"
+                  className="form-control"
                     id="extractOther"
                     name="extractOther"
                     value={plantInteraction.extractOther}
-                    onChange={handlePlantInteractionChange}
+                  onChange={handlePlantInteractionChange}
                     placeholder="Enter extract type"
-                  />
-                </div>
+                />
               </div>
+            </div>
             )}
 
             {/* Therapeutic Use */}
             {plantInteraction.usePlantExtracts === "Yes" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input ui_kit_select_search form-group">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                   <label>Do you use plant extracts for therapeutic purposes?</label>
-                  <select
-                    className="selectpicker form-select"
-                    data-live-search="true"
-                    data-width="100%"
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
                     name="therapeuticUse"
                     value={plantInteraction.therapeuticUse}
-                    onChange={handlePlantInteractionChange}
-                  >
+                  onChange={handlePlantInteractionChange}
+                >
                     <option value="">Select Option</option>
                     <option value="Yes">Yes</option>
                     <option value="No">No</option>
-                  </select>
-                </div>
+                </select>
               </div>
+            </div>
             )}
 
             {/* Therapeutic Focus */}
@@ -2984,23 +3002,23 @@ const TabbedUserForm = () => {
 
             {/* Recreational Use */}
             {plantInteraction.usePlantExtracts === "Yes" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input ui_kit_select_search form-group">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                   <label>Do you use plant extracts for recreational purposes?</label>
-                  <select
-                    className="selectpicker form-select"
-                    data-live-search="true"
-                    data-width="100%"
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
                     name="recreationalUse"
                     value={plantInteraction.recreationalUse}
-                    onChange={handlePlantInteractionChange}
-                  >
+                  onChange={handlePlantInteractionChange}
+                >
                     <option value="">Select Option</option>
                     <option value="Yes">Yes</option>
                     <option value="No">No</option>
-                  </select>
-                </div>
+                </select>
               </div>
+            </div>
             )}
 
             {/* Recreational Type */}
@@ -3045,23 +3063,23 @@ const TabbedUserForm = () => {
 
             {/* Frequency of Use */}
             {plantInteraction.usePlantExtracts === "Yes" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input ui_kit_select_search form-group">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input ui_kit_select_search form-group">
                   <label>How often do you use plant extracts?</label>
-                  <select
-                    className="selectpicker form-select"
-                    data-live-search="true"
-                    data-width="100%"
+                <select
+                  className="selectpicker form-select"
+                  data-live-search="true"
+                  data-width="100%"
                     name="frequencyOfUse"
                     value={plantInteraction.frequencyOfUse}
-                    onChange={handlePlantInteractionChange}
-                  >
+                  onChange={handlePlantInteractionChange}
+                >
                     <option value="">Select Frequency</option>
                     <option value="Daily">Daily</option>
                     <option value="Rarely">Rarely</option>
-                  </select>
-                </div>
+                </select>
               </div>
+            </div>
             )}
 
             {/* Methods of Use - Custom Multi-select dropdown */}
@@ -3182,20 +3200,20 @@ const TabbedUserForm = () => {
 
             {/* Source Other */}
             {plantInteraction.usePlantExtracts === "Yes" && plantInteraction.sourceOfExtracts === "Other" && (
-              <div className="col-lg-6">
-                <div className="my_profile_setting_input form-group">
+            <div className="col-lg-6">
+              <div className="my_profile_setting_input form-group">
                   <label htmlFor="sourceOther">Please specify other source</label>
-                  <input
+                <input
                     type="text"
-                    className="form-control"
+                  className="form-control"
                     id="sourceOther"
                     name="sourceOther"
                     value={plantInteraction.sourceOther}
-                    onChange={handlePlantInteractionChange}
+                  onChange={handlePlantInteractionChange}
                     placeholder="Enter source"
-                  />
-                </div>
+                />
               </div>
+            </div>
             )}
 
             {/* Action Buttons for Plant Interaction Tab - Back and Continue */}

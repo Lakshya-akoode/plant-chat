@@ -11,42 +11,48 @@ import Pagination from "./Pagination";
 // import moment from 'moment';
 
 const TableData = () => {
-   const [communityList, setCommunityList] = useState([]);
-   const [userList, setUserList] = useState([]);
-   const [currentPage, setCurrentPage] = useState(1);
-   const [totalCount, setTotalCount] = useState(0);
-   const [totalPages, setTotalPages] = useState(0);
-   const [loading, setLoading] = useState(false);
-   const pageSize = 10;
+    const [communityList, setCommunityList] = useState([]);
+    const [userList, setUserList] = useState([]);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalCount, setTotalCount] = useState(0);
+    const [totalPages, setTotalPages] = useState(0);
+    const [loading, setLoading] = useState(false);
+    const pageSize = 10;
     const router = useRouter();
-  
+
     const [allCommunityData, setAllCommunityData] = useState([]);
 
     const fetchCommunityData = async (page = 1) => {
       setLoading(true);
       try {
-        // Always fetch fresh data
-        const response = await getCommunityData();
-        if (response && response.items) {
-          setAllCommunityData(response.items || []);
-          setTotalCount(response.totalCount || response.items.length);
-          setTotalPages(Math.ceil((response.totalCount || response.items.length) / pageSize));
-        } else {
-          setAllCommunityData([]);
-          setTotalCount(0);
-          setTotalPages(0);
-        }
+        let sortedItems = allCommunityData;
         
-        // Implement frontend pagination
+        // Fetch all data first time, then use cached data for pagination
+        if (allCommunityData.length === 0) {
+          // Fetch all data with a large limit to get all items
+          const response = await getCommunityData(1, 10000);
+          if (response && response.items) {
+            // Sort all items by createdAt descending (newest first)
+            sortedItems = [...(response.items || [])].sort((a, b) => {
+              const dateA = new Date(a.createdAt || a.created_at || 0);
+              const dateB = new Date(b.createdAt || b.created_at || 0);
+              return dateB - dateA; // Descending order (newest first)
+            });
+            setAllCommunityData(sortedItems);
+            setTotalCount(response.totalCount || sortedItems.length);
+            setTotalPages(Math.ceil((response.totalCount || sortedItems.length) / pageSize));
+          }
+        }
+
+        // Paginate the sorted data on frontend
         const startIndex = (page - 1) * pageSize;
         const endIndex = startIndex + pageSize;
-        const paginatedData = (response?.items || []).slice(startIndex, endIndex);
+        const paginatedData = sortedItems.slice(startIndex, endIndex);
         
         setCommunityList(paginatedData);
         setCurrentPage(page);
       } catch (error) {
         console.error("Error fetching community data:", error);
-        setAllCommunityData([]);
         setCommunityList([]);
         setTotalCount(0);
         setTotalPages(0);
@@ -87,8 +93,18 @@ const TableData = () => {
           setTotalCount(updatedData.length);
           setTotalPages(Math.ceil(updatedData.length / pageSize));
           
-          // Refresh the current page data after deletion
-          fetchCommunityData(currentPage);
+          // After deletion, check if current page becomes empty
+          // If we're on a page that will become empty, go to previous page
+          const startIndex = (currentPage - 1) * pageSize;
+          if (updatedData.length <= startIndex && currentPage > 1) {
+            // Current page will be empty, go to previous page
+            const newPage = currentPage - 1;
+            setCurrentPage(newPage);
+            fetchCommunityData(newPage);
+          } else {
+            // Refresh the current page data after deletion
+            fetchCommunityData(currentPage);
+          }
         } catch (error) {
           alert("Failed to delete comment.");
         }

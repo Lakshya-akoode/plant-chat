@@ -1,11 +1,11 @@
 // Community API functions
 
-export const getCommunityData = async () => {
+export const getCommunityData = async (page: number = 1, limit: number = 10) => {
   try {
     const userDataString = localStorage.getItem("user");
     if (!userDataString) {
       console.error("No user data found in localStorage");
-      return { items: [], totalCount: 0 };
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
     }
     
     const userData = JSON.parse(userDataString);
@@ -13,17 +13,17 @@ export const getCommunityData = async () => {
 
     if (!token) {
       console.error("No authentication token found");
-      return { items: [], totalCount: 0 };
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
     }
 
     // Check if API URL is configured
     const baseUrl = process.env.NEXT_PUBLIC_ADMIN_API_URL;
     if (!baseUrl) {
       console.error("NEXT_PUBLIC_ADMIN_API_URL is not configured");
-      return { items: [], totalCount: 0 };
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
     }
 
-    const url = baseUrl + "api/community";
+    const url = `${baseUrl}api/community?page=${page}&limit=${limit}`;
     console.log("Fetching community data from:", url);
 
     const response = await fetch(url, {
@@ -37,7 +37,7 @@ export const getCommunityData = async () => {
     if (!response.ok) {
       const errorText = await response.text();
       console.error("Community API error response:", errorText);
-      return { items: [], totalCount: 0 };
+      return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
     }
 
     const data = await response.json();
@@ -45,11 +45,13 @@ export const getCommunityData = async () => {
     if (data.status === "success" && data.items) {
       return {
         items: data.items,
-        totalCount: data.totalCount || data.items.length
+        totalCount: data.totalCount || 0,
+        currentPage: data.currentPage || page,
+        totalPages: data.totalPages || Math.ceil((data.totalCount || 0) / limit)
       };
     }
     
-    return { items: [], totalCount: 0 };
+    return { items: [], totalCount: 0, currentPage: 1, totalPages: 0 };
   } catch (error) {
     console.error("Error fetching community data:", error);
     // Return mock data for development if API fails
@@ -74,7 +76,9 @@ export const getCommunityData = async () => {
           createdAt: new Date().toISOString()
         }
       ], 
-      totalCount: 2 
+      totalCount: 2,
+      currentPage: page,
+      totalPages: Math.ceil(2 / limit)
     };
   }
 };
