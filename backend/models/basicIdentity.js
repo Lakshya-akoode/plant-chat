@@ -7,9 +7,9 @@ const basicIdentitySchema = mongoose.Schema(
       ref: "User",
       required: true,
     },
-    // fullName: {
-    //   type: String,
-    // },
+    fullName: {
+      type: String,
+    },
     dateOfBirth: {
       type: Date,
     },

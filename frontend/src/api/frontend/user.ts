@@ -172,40 +172,53 @@ export const logoutUserAPI = async () => {
   const token = userData.token;
   
   if (!token) {
-    throw new Error("User not authenticated!");
+    return { status: "success", message: "Already logged out" };
   }
 
-  const response = await fetch(process.env.NEXT_PUBLIC_FRONTEND_API_URL+"api/users/logout", {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    credentials: 'include', // Important: Include cookies for logout
-  });
-
-  if (!response.ok) {
-    let errorMessage = "Logout failed";
-    try {
-      const errorData = await response.json();
-      errorMessage = errorData.message || errorMessage;
-    } catch {
-      // If response has no body, use status text
-      errorMessage = response.statusText || errorMessage;
-    }
-    throw new Error(errorMessage);
-  }
-
-  // Handle 204 No Content (success but no body) or 200 with JSON
-  if (response.status === 204) {
-    return { status: "success", message: "Logged out successfully" };
+  const apiUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
+  if (!apiUrl) {
+    console.warn("NEXT_PUBLIC_FRONTEND_API_URL is not configured");
+    return { status: "success", message: "Logged out locally" };
   }
 
   try {
-    return await response.json();
-  } catch {
-    // If response has no body, return success anyway
-    return { status: "success", message: "Logged out successfully" };
+    const response = await fetch(`${apiUrl}api/users/logout`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      credentials: 'include', // Important: Include cookies for logout
+    });
+
+    if (!response.ok) {
+      let errorMessage = "Logout failed";
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.message || errorMessage;
+      } catch {
+        errorMessage = response.statusText || errorMessage;
+      }
+      console.warn("Logout API error:", errorMessage);
+      return { status: "success", message: "Logged out locally" };
+    }
+
+    if (response.status === 204) {
+      return { status: "success", message: "Logged out successfully" };
+    }
+
+    try {
+      return await response.json();
+    } catch {
+      return { status: "success", message: "Logged out successfully" };
+    }
+  } catch (error) {
+    if (error instanceof TypeError && error.message === "Failed to fetch") {
+      console.warn("Logout API request failed (network error). Logging out locally.");
+    } else {
+      console.warn("Logout API error:", error);
+    }
+    return { status: "success", message: "Logged out locally" };
   }
 };
 

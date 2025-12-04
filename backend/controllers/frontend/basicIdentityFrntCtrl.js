@@ -28,6 +28,7 @@ const createBasicIdentity = async (req, res) => {
     // Process the data before creating
     const basicIdentityData = {
       userId,
+      fullName: req.body.fullName,
       dateOfBirth: req.body.dateOfBirth,
       genderIdentity: req.body.genderIdentity,
       genderOther: req.body.genderOther,

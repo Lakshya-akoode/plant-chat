@@ -7,7 +7,7 @@ import { addBasicidentityAPI,getBasicidentityById } from "../../../api/frontend/
 const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
   
   const [formData, setFormData] = useState({
-    // fullName: '',
+    fullName: '',
     dateOfBirth: '',
     gender: '',
     genderOther: '',
@@ -20,12 +20,13 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-
+  const [fullName,setFullName]=useState('');
   // Fetch basic identity data on component mount
   
-
+        
   useEffect(() => {
-   
+    setFullName(JSON.parse(localStorage.getItem("user")).name);
+    console.log("Full name from localStorage:",JSON.parse(localStorage.getItem("user")).name);
     if (data && Object.keys(data).length > 0) {
       
       setFormData(data);
@@ -91,6 +92,7 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
   };
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
     
     if (validateForm()) {
@@ -101,7 +103,7 @@ const BasicIdentityTab = ({ data, onNext, onPrevious }) => {
         // Create FormData for API submission
         const apiFormData = new FormData();
         apiFormData.append('userId', userId);
-        // apiFormData.append('fullName', formData.fullName);
+        apiFormData.append('fullName', fullName);
         apiFormData.append('dateOfBirth', formData.dateOfBirth);
         apiFormData.append('genderIdentity', formData.gender);
         apiFormData.append('genderOther', formData.genderOther);
