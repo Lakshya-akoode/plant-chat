@@ -144,6 +144,7 @@ const BlogSingle = () => {
                       const frontendApiUrl = process.env.NEXT_PUBLIC_FRONTEND_API_URL;
                       const baseUrl = frontendApiUrl ? frontendApiUrl.replace('/frontend/', '') : 'http://localhost:5000';
                       imageUrl = baseUrl + '/public' + imageUrl;
+                      console.log("Constructed image URL:", imageUrl);
                     }
                     return (
                       <Image

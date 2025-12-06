@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'plantchatapi.akoodedemo.com',
+        hostname: 'api.plantchat.com',
         port: '',
         pathname: '/public/images/**',
       },

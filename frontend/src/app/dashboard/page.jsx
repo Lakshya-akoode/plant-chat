@@ -135,9 +135,9 @@ export default function DashboardPage() {
         const allCompleted = Object.values(completionStatus).every(status => status === true);
 
         if (!allCompleted) {
-          console.log('Questionnaire not fully completed, redirecting...');
-          console.log('Completion status:', completionStatus);
-          // router.push('/master-profile-questionnaire');
+          // console.log('Questionnaire not fully completed, redirecting...');
+          // console.log('Completion status:', completionStatus);
+          router.push('/master-profile-questionnaire');
           return;
         }
 
